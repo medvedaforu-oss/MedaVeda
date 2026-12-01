@@ -1,0 +1,10 @@
+{
+  "observed_at": "2026-12-01T04:01:29.659589+00:00",
+  "status": "PASS",
+  "current_report_local_links_checked": 29,
+  "build_invocations": 1,
+  "artifact_verification": "PASS",
+  "current_android_quota_remaining": 15,
+  "production": "NO-GO",
+  "unauthorized_production_changes": 0
+}

@@ -1,0 +1,1 @@
+PostgreSQL assertion message (sanitized from local server log): explicit paid test order inflated production revenue. SQLSTATE P0004. No other server log content retained.

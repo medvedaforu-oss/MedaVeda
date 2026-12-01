@@ -1,0 +1,22 @@
+[
+  {
+    "project_ref": "xbvenkfmesugrbjuufyw",
+    "method": "GET",
+    "path": "/v1/projects/xbvenkfmesugrbjuufyw/database/backups",
+    "started_at": "2026-11-27T20:21:41.943605+00:00",
+    "result": "UNAVAILABLE",
+    "error_class": "URLError",
+    "raw_error_retained": false,
+    "finished_at": "2026-11-27T20:21:41.980831+00:00"
+  },
+  {
+    "project_ref": "xbvenkfmesugrbjuufyw",
+    "method": "GET",
+    "path": "/v1/projects/xbvenkfmesugrbjuufyw/secrets",
+    "started_at": "2026-11-27T20:21:41.980848+00:00",
+    "result": "UNAVAILABLE",
+    "error_class": "URLError",
+    "raw_error_retained": false,
+    "finished_at": "2026-11-27T20:21:41.981195+00:00"
+  }
+]

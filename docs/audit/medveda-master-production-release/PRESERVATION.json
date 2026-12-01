@@ -1,0 +1,71 @@
+{
+  "head_unchanged": true,
+  "preexisting_files_compared": 2380,
+  "changed_preexisting_files": [
+    {
+      "path": "mobile-app/src/constants/privacyInventory.ts",
+      "before": "0a3a66f44a9839e3adbd6e29b7f75f2afe92d19ed03bdd9103131368bc593970",
+      "after": "b4f2fb5fc18e202e386e00228e71328f69004020b77c7ba0d366e79ef3d9492d"
+    },
+    {
+      "path": "mobile-app/src/screens/privacy/PrivacyScreen.tsx",
+      "before": "d261af522d8047d8260c1d7eae7fd2b9537c357297528bad7ac83d46b33efb23",
+      "after": "343e2a064e9a968a4f59a1865c24e5430a6ea2240d45380c0f96dbc9d004e965"
+    },
+    {
+      "path": "mobile-app/src/screens/terms/TermsScreen.tsx",
+      "before": "989ddc3bff92faa5c05c33153cba078781f0283b2a67de64b2101ee57af77d9b",
+      "after": "33610673b3ac3de73a25efe1961c4700e2af29503147d4b769cced226e34fb94"
+    },
+    {
+      "path": "website/_src/pages/download.html",
+      "before": "c8599d3f4da22710e4a4885c5d5c5d30cb0e3b03813e7796e8abfd97a90ce3ce",
+      "after": "d5c9afb5e271ddc79e512eb76deb878da230db7869d787a1e558102c9ccb72bc"
+    },
+    {
+      "path": "website/_src/pages/privacy-policy.html",
+      "before": "c28a941ae9039d1141916fb6a011da2f46b0b23a0c96e76c8653ad36f9af6f5c",
+      "after": "cca969176a9779953167b64309bc661a895f7e0baeb7a85f807aaa2633c9e476"
+    },
+    {
+      "path": "website/_src/pages/terms.html",
+      "before": "051ce1aa00a0a3f50b9f7dfef6abc840f9363ff7660a244609e5f8861b488a18",
+      "after": "359e4367aa0a35cd7bd6bfa78c6d94532f77e1212c63613e6eeb7b6abcd7d4f4"
+    },
+    {
+      "path": "website/download.html",
+      "before": "8bf3958bc45bbeeac65191e1ca5048e29d8d67f4204483e1fd7358a8507e9e80",
+      "after": "2d18f943fac7b7438ee563ee7c5132c7a87b3b43fa974cd668318f5368d370c3"
+    },
+    {
+      "path": "website/privacy-policy.html",
+      "before": "18a67f18d0e1051681445ae70a5cd829e4cbc33f0847c6e10283a87ccaa9148a",
+      "after": "56cd0e84b9ea811372e1dd5036f7cbbf1d55692cce45796f0f57a272996bcab2"
+    },
+    {
+      "path": "website/terms.html",
+      "before": "00deed1948e2793aa042b6a18603e38d26e7509339d0668eab8af044ccd65d5d",
+      "after": "5853fd3b4467a0b1c58e3b3b161ec48a11bfd4fd662a9ebdb7b189ad63948ac2"
+    }
+  ],
+  "missing_preexisting_files": [],
+  "protected_implementation_changes": 0,
+  "hosted_inspections": 9,
+  "hosted_writes": 2,
+  "provider_calls": 0,
+  "git_mutations": 0,
+  "unauthorized_changes": 0,
+  "boundary": "9 copy-only source/generated files; all other baseline files byte-identical; task-owned new tests/evidence excluded from preexisting-file count.",
+  "continuation": {
+    "source_files_compared": 2380,
+    "unexpected_source_changes": 0,
+    "existing_public_functions_preserved": 169,
+    "ledger_originals_preserved": 94,
+    "only_added_versions": [
+      "20261126190000",
+      "20261127130000"
+    ],
+    "financial_dml": 0,
+    "production_financial_row_comparison": false
+  }
+}

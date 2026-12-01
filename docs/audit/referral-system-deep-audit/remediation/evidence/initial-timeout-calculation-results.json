@@ -1,0 +1,26 @@
+[
+  {
+    "scenario_id": "CALC-razorpay-5",
+    "provider": "razorpay",
+    "expected": {
+      "price": 5,
+      "discount": 0.5,
+      "wallet": 0.0,
+      "payable": 4.5,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 5.0,
+      "discount": 0.5,
+      "wallet": 0.0,
+      "payable": 4.5,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  }
+]

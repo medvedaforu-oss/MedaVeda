@@ -17,7 +17,7 @@ begin
     assert public.fail_play_price_sync(49,j.lease_id,'fixture catalog API failure',retry);
     assert not exists(select 1 from public.play_price_tiers where play_sku=j.candidate_sku and active),
       'catalog failure created a usable tier';
-    result := public.create_play_order(buyer,'seed_product');
+    result := public.create_play_order(buyer,'seed_product','production');
     assert result->>'code'='price_tier_pending', 'failed or backing-off sync allowed checkout';
     assert not public.user_can_access_note(buyer,'seed_note'), 'catalog failure granted notes access';
   end loop;

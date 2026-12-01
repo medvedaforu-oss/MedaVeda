@@ -1,0 +1,11 @@
+{
+  "db": "postgres",
+  "port": "55457",
+  "user": "postgres",
+  "listen": "",
+  "socket": "/tmp/medveda-phase7-ota3l71c/socket",
+  "version": "17.12 (Debian 17.12-1.pgdg13+1)",
+  "server_addr": null,
+  "data_directory": "/tmp/medveda-phase7-ota3l71c/data",
+  "system_identifier": "7712883895666683915"
+}

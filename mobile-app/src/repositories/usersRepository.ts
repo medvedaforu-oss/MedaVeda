@@ -36,6 +36,7 @@ export async function getUserDoc(
 }
 
 export async function setUserDoc(uid: string, data: Record<string, any>): Promise<void> {
-  const { error } = await supabase.from("profiles").update(toSnakeCase(data)).eq("id", uid);
+  const { data: updated, error } = await supabase.from("profiles").update(toSnakeCase(data)).eq("id", uid).select("id").abortSignal(AbortSignal.timeout(15000)).single();
   if (error) throw error;
+  if (updated?.id !== uid) throw new Error("Profile save could not be confirmed. Reload before retrying.");
 }

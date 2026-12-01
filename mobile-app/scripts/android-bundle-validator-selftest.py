@@ -22,7 +22,7 @@ CONFIG = {
 
 class ValidatorTests(unittest.TestCase):
     def inspect(self, permissions=('android.permission.INTERNET',), config=None,
-                with_config=True, permission_tag='uses-permission', package='in.medveda.app'):
+                with_config=True, permission_tag='uses-permission', package='in.medveda.app', play_testing=False, play_production=False):
         with tempfile.TemporaryDirectory(prefix='medveda-validator-') as directory:
             root = Path(directory)
             bundle, xml, cfg, output = [root / n for n in ['fixture.aab', 'manifest.xml', 'config.json', 'report.json']]
@@ -40,6 +40,10 @@ class ValidatorTests(unittest.TestCase):
             command = [sys.executable, str(INSPECTOR), str(bundle), '--manifest', str(xml), '--output', str(output)]
             if with_config:
                 command += ['--release-config', str(cfg)]
+            if play_testing:
+                command += ['--play-testing']
+            if play_production:
+                command += ['--play-production']
             result = subprocess.run(command, capture_output=True, text=True, timeout=10)
             report = json.loads(output.read_text()) if output.exists() else None
             return result, report
@@ -60,6 +64,72 @@ class ValidatorTests(unittest.TestCase):
 
     def test_billing_permission_fails(self):
         self.rejected('retired Google Play Billing permission', permissions=(BILLING, 'android.permission.INTERNET'))
+
+    def play_config(self):
+        config = copy.deepcopy(CONFIG)
+        config['extra'].update(medvedaPaymentProvider='play', medvedaDistribution='google-play-testing',
+                               medvedaBuildTarget='play-testing', medvedaBuildProfile='play-billing-testing')
+        config['android']['runtimeVersion'] = '1.2.2-standalone-play-testing-v1'
+        config['updates'] = {'enabled': False}
+        return config
+
+    def test_explicit_standalone_play_testing_passes_without_certifying_production(self):
+        result, report = self.inspect(config=self.play_config(), permissions=(BILLING,), play_testing=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(report['releaseValidation']['billingIntegration'], 'standalone-license-testing')
+        self.assertIn('purchase acceptance NOT VERIFIED', report['releaseValidation']['scope'])
+        self.rejected('retired Google Play Billing permission', config=self.play_config(), permissions=(BILLING,))
+
+    def test_standalone_testing_requires_exact_metadata_and_billing_permission(self):
+        self.rejected('requires the Billing permission', config=self.play_config(), play_testing=True)
+        for key in ['medvedaPaymentProvider', 'medvedaDistribution', 'medvedaBuildTarget', 'medvedaBuildProfile']:
+            config = self.play_config(); config['extra'][key] = 'wrong'
+            self.rejected('requires its exact', config=config, permissions=(BILLING,), play_testing=True)
+        for flag in [True, 'false', 0]:
+            config = self.play_config(); config['extra']['medvedaUcbTestAccepted'] = flag
+            self.rejected('must not assert', config=config, permissions=(BILLING,), play_testing=True)
+
+    def test_standalone_testing_rejects_wrong_runtime_ota_and_unreviewed_permissions(self):
+        config = self.play_config(); config['android']['runtimeVersion'] = 'wrong'
+        self.rejected('isolated Android runtime', config=config, permissions=(BILLING,), play_testing=True)
+        config = self.play_config(); config['updates']['enabled'] = True
+        self.rejected('OTA updates disabled', config=config, permissions=(BILLING,), play_testing=True)
+        self.rejected('Unexpected release permissions', config=self.play_config(), permissions=(BILLING, 'android.permission.CAMERA'), play_testing=True)
+
+    def production_play_config(self):
+        config = self.play_config()
+        config['extra'].update(medvedaDistribution='google-play-production', medvedaBuildTarget='production',
+                               medvedaBuildProfile='play-billing-production')
+        config['android']['runtimeVersion'] = '1.2.2-standard-play-production-v1'
+        return config
+
+    def test_explicit_production_play_requires_exact_contract(self):
+        config = self.production_play_config()
+        result, report = self.inspect(config=config, permissions=(BILLING,), play_production=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(report['releaseValidation']['billingIntegration'], 'standard-production-play')
+        self.assertIn('acceptance NOT VERIFIED', report['releaseValidation']['scope'])
+        self.rejected('retired Google Play Billing permission', config=config, permissions=(BILLING,))
+        self.rejected('requires the Billing permission', config=config, play_production=True)
+        self.rejected('requires its exact', config=self.play_config(), permissions=(BILLING,), play_production=True)
+        self.rejected('requires its exact', config=config, permissions=(BILLING,), play_testing=True)
+        for key in ['medvedaPaymentProvider', 'medvedaDistribution', 'medvedaBuildTarget', 'medvedaBuildProfile']:
+            altered = self.production_play_config(); altered['extra'][key] = 'wrong'
+            self.rejected('requires its exact', config=altered, permissions=(BILLING,), play_production=True)
+
+    def test_production_play_rejects_wrong_runtime_ota_ucb_version_and_permissions(self):
+        config = self.production_play_config(); config['android']['runtimeVersion'] = 'wrong'
+        self.rejected('isolated Android runtime', config=config, permissions=(BILLING,), play_production=True)
+        config = self.production_play_config(); config['updates']['enabled'] = True
+        self.rejected('OTA updates disabled', config=config, permissions=(BILLING,), play_production=True)
+        config = self.production_play_config(); config['version'] = 'wrong'
+        config['android']['runtimeVersion'] = 'wrong-standard-play-production-v1'
+        self.rejected('manifest/config version mismatch', config=config, permissions=(BILLING,), play_production=True)
+        for flag in [True, 'false', 0]:
+            config = self.production_play_config(); config['extra']['medvedaIndiaUcbEnrolled'] = flag
+            self.rejected('must not assert', config=config, permissions=(BILLING,), play_production=True)
+        self.rejected('Unexpected release permissions', config=self.production_play_config(),
+                      permissions=(BILLING, 'android.permission.CAMERA'), play_production=True)
 
     def test_unexpected_permissions_fail(self):
         for permission in ['android.permission.CAMERA', 'android.permission.RECORD_AUDIO',

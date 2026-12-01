@@ -1,0 +1,11 @@
+{
+  "command": [
+    "eas",
+    "project:info"
+  ],
+  "exit_code": 0,
+  "result": {
+    "project_info": "fullName  @ganeshp0305/ayurpulse\nID        2d642c70-8ec1-4d7b-a388-2f2f99e8a8df"
+  },
+  "raw_stderr_retained": false
+}

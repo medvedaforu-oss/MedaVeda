@@ -1,0 +1,21 @@
+{
+  "head": "dbae295073f6e62a8e4fc3d50e3e8983d34a4bc6",
+  "baseline_files": 1872,
+  "intentionally_modified": 10,
+  "unchanged": 1862,
+  "missing": [],
+  "new_source_tests": [
+    "mobile-app/scripts/play-recovery-pagination-selftest.cjs",
+    "mobile-app/scripts/web-notes-document-selftest.cjs"
+  ],
+  "prior_audit_directory_files": 3474,
+  "historical_files_unchanged": 3473,
+  "authorized_current_review_manifest_refresh": [
+    "docs/audit/play-production-readiness-final/play-remediation-manifest.json"
+  ],
+  "unrelated_new_paths": [],
+  "candidate_manifest_sha256": "afbeceea871fa10f0363b969e994c447a39a4816f02b46a8bc5164ff9df2645b",
+  "report_sha256": "5f971d3dd6b6759dc661d83607a83c63b75314170adfd669575c2c41b982b5d3",
+  "validated_source_references": 17,
+  "disposable_environment_removed": true
+}

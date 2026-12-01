@@ -1,0 +1,1 @@
+{"command": ["/usr/lib/postgresql/17/bin/pg_ctl", "-D", "/tmp/medveda-post-audit-8fuxx1k8/data", "-l", "/tmp/medveda-post-audit-8fuxx1k8/server.log", "-w", "start"], "exit": 0}

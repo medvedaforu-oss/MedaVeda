@@ -1,0 +1,7 @@
+commit dbae295073f6e62a8e4fc3d50e3e8983d34a4bc6
+Author:     Ganesh Pache <medvedaforu@gmail.com>
+AuthorDate: Thu Nov 26 16:51:01 2026 +0000
+Commit:     Ganesh Pache <medvedaforu@gmail.com>
+CommitDate: Thu Nov 26 16:51:01 2026 +0000
+
+    fix(website): combine question paper examination session navigation

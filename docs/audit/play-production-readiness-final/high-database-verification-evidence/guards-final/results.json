@@ -1,0 +1,33 @@
+[
+  {
+    "label": "identity",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "postgres",
+      "-c",
+      "select jsonb_build_object('db',current_database(),'user',current_user,'version',current_setting('server_version'),'data_directory',current_setting('data_directory'),'socket',current_setting('unix_socket_directories'),'listen',current_setting('listen_addresses'),'port',current_setting('port'),'server_addr',inet_server_addr(),'system_identifier',(select system_identifier::text from pg_control_system()));"
+    ],
+    "exit": 0,
+    "seconds": 0.033,
+    "log": "identity.log"
+  },
+  {
+    "label": "guards",
+    "command": [
+      "python3",
+      "supabase/tests/play_prepared_runner_test.py"
+    ],
+    "exit": 0,
+    "seconds": 0.702,
+    "log": "guards.log"
+  }
+]

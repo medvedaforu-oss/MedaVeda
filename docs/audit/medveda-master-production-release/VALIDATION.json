@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-27 UTC",
+  "continuation": "continuation/VALIDATION.json",
+  "status": "PASS_SCOPED_EXECUTION_EVIDENCE",
+  "production_verdict": "NO-GO",
+  "fa01": "OPEN",
+  "limitations": "No production customer/device/financial-row acceptance; Google reads blocked before OAuth."
+}

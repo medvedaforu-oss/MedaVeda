@@ -1,0 +1,92 @@
+[
+  {
+    "path": "docs/audit/play-production-readiness-final/PHASE-7-INDEPENDENT-TARGETED-VERIFICATION.txt",
+    "sha256": "22198f72c8fd44791eaa80c52ac994e46d836b55951ec48cb6854c6b6b89332b",
+    "bytes": 59018
+  },
+  {
+    "path": "docs/audit/play-production-readiness-final/phase-7-evidence/database-summary.json",
+    "sha256": "0780ae73ed40ad5f9c64c972b78cedbff2d9975514860dfb74663164e54c39da",
+    "bytes": 3629
+  },
+  {
+    "path": "docs/audit/play-production-readiness-final/phase-7-evidence/regression-summary.json",
+    "sha256": "3797c378fafa8b6787771429232a043cf3b99ad2d2824aa35bc76de861fbaac2",
+    "bytes": 1103
+  },
+  {
+    "path": "docs/audit/play-production-readiness-final/phase-7-evidence/commands.json",
+    "sha256": "cbdb8ebb1dab04c02df44ffbf6b38b71b7c479a9a9ac00000f1097b6976b05f7",
+    "bytes": 78659
+  },
+  {
+    "path": "docs/audit/play-production-readiness-final/phase-7-evidence/evidence-sha256.json",
+    "sha256": "3ae090118bcd04d6dad9a85fdedfaf6ad91d8ee0a5e68d0c2581eea31ed1ef71",
+    "bytes": 62671
+  },
+  {
+    "path": "docs/audit/play-production-readiness-final/phase-7-evidence/candidate-source-manifest.json",
+    "sha256": "d96f8cd08f2117f872f5c1d3c91d5b443f449803d0e2fc080ad516be39b907e8",
+    "bytes": 266567
+  },
+  {
+    "path": "docs/audit/play-production-readiness-final/PHASE-8-HOSTED-READ-ONLY-PARITY-AUDIT.txt",
+    "sha256": "d61abf617b89d4804673d2da7b34633f15739c87db353ccd8c00341761274993",
+    "bytes": 80060
+  },
+  {
+    "path": "docs/audit/play-production-readiness-final/phase-8-evidence/migration-parity-matrix.json",
+    "sha256": "0f092ef067a91593e81fe340c06b12f4eafc832e3f2d2cbab7b548e72ed0e7d3",
+    "bytes": 85510
+  },
+  {
+    "path": "docs/audit/play-production-readiness-final/DAY-2-ESSENTIAL-GOOGLE-PLAY-FIXES-REPORT.txt",
+    "sha256": "5041a0e2541a90ee34e8f6f48613eefbd6f8b57550593df55add5ffaf9b3f2ae",
+    "bytes": 41186
+  },
+  {
+    "path": "docs/audit/play-production-readiness-final/day-2-evidence/test-results.json",
+    "sha256": "bc48fc4ac28798f283866c6f949c063973ca4697d94794b33b1babe4953a6982",
+    "bytes": 9679
+  },
+  {
+    "path": "docs/audit/play-production-readiness-final/DAY-3-APPROVAL-A-PREFLIGHT-RESULT.txt",
+    "sha256": "61aba1a38b4081fe3db8a3b49c5b34d6f7ca1b5d5b63a4a362b82c17b8d52986",
+    "bytes": 21501
+  },
+  {
+    "path": "docs/audit/play-production-readiness-final/day-3-approval-a-evidence/sql-results.json",
+    "sha256": "97592584e4511da5822a8a90ce683e8cc3e06874323cc8d16140e33839e2ca63",
+    "bytes": 128531
+  },
+  {
+    "path": "docs/audit/play-production-readiness-final/day-3-approval-a-evidence/contract-comparison.json",
+    "sha256": "ed0b7aad59481bcfe898aa8a2ca23185c1ff6651a802ce1cef32a354435241ff",
+    "bytes": 35431
+  },
+  {
+    "path": "docs/audit/play-production-readiness-final/day-3-approval-a-evidence/evidence-sha256.json",
+    "sha256": "07554ecfd6496be6cda8e448bec353dfc09c594e5208aa801e5bb6bdb8684076",
+    "bytes": 1319
+  },
+  {
+    "path": "docs/audit/play-production-readiness-final/DAY-3-DEPLOYMENT-APPROVAL-MANIFEST.txt",
+    "sha256": "278a43227961679fa01f5ff5551acaf0325b35ea7274be87f0ed4b2894472410",
+    "bytes": 11127
+  },
+  {
+    "path": "docs/audit/play-production-readiness-final/day-3-evidence/deployment-approval-manifest.json",
+    "sha256": "3e1b0495ed070841a398b16f8ba3cf79be619d9bb151def8c32137e205cc58cc",
+    "bytes": 17746
+  },
+  {
+    "path": "docs/audit/play-production-readiness-final/FINAL-BACKEND-BLOCKER-RESOLUTION.txt",
+    "sha256": "6077d6eac0de4647c1781501dd8ff6256b7abc708748fb6da6d89b2935fd85b9",
+    "bytes": 8293
+  },
+  {
+    "path": "docs/audit/play-production-readiness-final/post-remediation-evidence/aab-decoded-manifest.json",
+    "sha256": "c72985e3fe2120c6c59d77e02115fc50988989aa4a1b7a90589b4f0d75881c74",
+    "bytes": 33801
+  }
+]

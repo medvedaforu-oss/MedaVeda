@@ -1,0 +1,6 @@
+{
+  "command": "node scripts/check-play-release-contracts.cjs",
+  "observed_output": "PASS 8 dependency bundles/JWT policies and 32 exact named RPC call contracts; SQL NOT EXECUTED",
+  "timing": "Executed earlier in Phase 9A; exact start/duration not captured in this observation record. Tool transcript retains execution.",
+  "rerun": false
+}

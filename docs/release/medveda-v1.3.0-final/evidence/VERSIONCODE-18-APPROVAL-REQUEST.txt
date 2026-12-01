@@ -1,0 +1,55 @@
+MedVeda 1.3.0 — remote versionCode 18 approval request
+30 November 2026 UTC. AWAITING EXPLICIT OWNER APPROVAL.
+
+Owner confirmation received in this session:
+"I confirm both checks are complete and 18 is unused and unreserved."
+The question explicitly covered in.medveda.app, App integrity → Upload key
+certificate as the fingerprint source, and View all app bundles, every track
+(including inactive releases), drafts and pending uploads: highest used code
+17; no code 18 or higher already used or reserved. Latest releases alone was
+not treated as exhaustive. This is owner-attested evidence; no independent
+Console inspection is claimed.
+
+Registered upload certificate SHA256 matches the retained public EAS signer:
+8C:95:98:E4:EA:07:22:BC:D6:F2:69:0B:10:60:B0:01:D9:FF:F6:19:F7:C1:8B:4B:3B:B5:B0:92:A4:CB:F3:00
+
+Approve changing ONLY the EAS remote Android versionCode from the retained
+17 to exactly 18 for in.medveda.app, project @ganeshp0305/ayurpulse,
+2d642c70-8ec1-4d7b-a388-2f2f99e8a8df, profile play-billing-production,
+followed by read-back verification of exactly 18. Stop on discrepancy.
+Preserve versionName 1.3.0, all 494 frozen inputs and existing credentials.
+
+After explicit approval only, from mobile-app:
+EAS_NO_VCS=1 EAS_PROJECT_ROOT=/home/ganeshp8545/AyurPulse/mobile-app eas build:version:set --platform android --profile play-billing-production
+Enter exactly 18 at the interactive versionCode prompt. Then read back:
+EAS_NO_VCS=1 EAS_PROJECT_ROOT=/home/ganeshp8545/AyurPulse/mobile-app eas build:version:get --platform android --profile play-billing-production --json --non-interactive
+
+Local preservation check at request preparation: all 494 manifest entries
+match SHA256 and size; zero drift. Expo/package/lock versions remain 1.3.0.
+Frozen manifest: release-inputs.json. Recorded aggregate source-tree SHA256:
+e939be146429deab862a08082535d68fb8ad9900bb3eae92f90a9ef1d884e1e4
+
+After verified remote read-back, prepare a SEPARATE approval request for
+exactly one cloud validation AAB build, with refreshed quota, environment,
+signing and freeze evidence. Carry the incomplete local Metro export as an
+explicitly acknowledged build uncertainty; do not repeat completed audits or
+exports. The current owner instruction permits carrying that uncertainty and
+supersedes the older preflight's requirement to resolve it before requesting
+approval. Neither prerequisite confirmation nor code approval authorizes a build.
+
+After separate build approval, execute exactly once:
+cd /home/ganeshp8545/AyurPulse/mobile-app
+EAS_NO_VCS=1 EAS_PROJECT_ROOT=/home/ganeshp8545/AyurPulse/mobile-app eas build --platform android --profile play-billing-production --freeze-credentials --non-interactive --no-wait
+
+After successful compilation, download and inspect the actual new signed
+MedVeda-v1.3.0-18-production.aab: package, versionName, versionCode, signer,
+SHA256, native billing, manifest, SDK, ABI, 16 KB alignment and production
+configuration. Preserve validation-only status until all mandatory production
+acceptance gates pass. Merchant Account is NOT READY; production NO-GO.
+
+Preserve UI, Razorpay, payment architecture, Wallet, Referral, prices and
+migrations. No backup work, production deployment, provider operation,
+automatic build retry, paid overage or release submission is authorized.
+
+Remote update NOT EXECUTED. Build NOT STARTED. New AAB NONE.
+Unauthorized production changes ZERO.

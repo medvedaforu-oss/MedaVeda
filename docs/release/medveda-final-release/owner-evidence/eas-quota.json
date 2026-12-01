@@ -1,0 +1,74 @@
+{
+  "command": [
+    "eas",
+    "account:usage",
+    "ganeshp0305",
+    "--json",
+    "--non-interactive"
+  ],
+  "exit_code": 0,
+  "result": {
+    "builds": {
+      "plan": {
+        "used": 11,
+        "limit": 30,
+        "percentUsed": 36
+      },
+      "overage": {
+        "count": 0,
+        "costCents": 0,
+        "byWorkerSize": []
+      },
+      "byPlatformAndSize": [
+        {
+          "platform": "android",
+          "resourceClass": "medium",
+          "count": 11
+        }
+      ],
+      "ios": {
+        "plan": {
+          "used": 0,
+          "limit": 15,
+          "percentUsed": 0
+        }
+      },
+      "android": {
+        "plan": {
+          "used": 11,
+          "limit": 15,
+          "percentUsed": 73
+        }
+      }
+    },
+    "updates": {
+      "uniqueUpdaters": {
+        "plan": {
+          "used": 0,
+          "limit": 1000,
+          "percentUsed": 0
+        },
+        "overage": {
+          "count": 0,
+          "costCents": 0
+        }
+      },
+      "bandwidth": {
+        "plan": {
+          "usedBytes": 85370,
+          "usedFormatted": "0.08 MiB",
+          "limitBytes": 107374182400,
+          "limitFormatted": "100 GiB",
+          "percentUsed": 0
+        },
+        "overage": {
+          "usedBytes": 0,
+          "usedFormatted": "0.00 MiB",
+          "costCents": 0
+        }
+      },
+      "overageCostCents": 0
+    }
+  },
+  "raw_stderr_retained": false
+}

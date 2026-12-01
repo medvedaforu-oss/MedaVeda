@@ -1,0 +1,105 @@
+[
+  {
+    "scenario_id": "PENDING-rate_limited-1",
+    "expected": "Keep retryable response; next invocation applies successfully",
+    "actual": {
+      "pending_retained": true,
+      "rpc_calls": 2
+    },
+    "result": "PASS",
+    "issue": "REF-01"
+  },
+  {
+    "scenario_id": "PENDING-rate_limited-2",
+    "expected": "Keep retryable response; next invocation applies successfully",
+    "actual": {
+      "pending_retained": true,
+      "rpc_calls": 2
+    },
+    "result": "PASS",
+    "issue": "REF-01"
+  },
+  {
+    "scenario_id": "PENDING-phone_not_verified-1",
+    "expected": "Keep retryable response; next invocation applies successfully",
+    "actual": {
+      "pending_retained": true,
+      "rpc_calls": 2
+    },
+    "result": "PASS",
+    "issue": "REF-01"
+  },
+  {
+    "scenario_id": "PENDING-phone_not_verified-2",
+    "expected": "Keep retryable response; next invocation applies successfully",
+    "actual": {
+      "pending_retained": true,
+      "rpc_calls": 2
+    },
+    "result": "PASS",
+    "issue": "REF-01"
+  },
+  {
+    "scenario_id": "PENDING-error-1",
+    "expected": "Keep retryable response; next invocation applies successfully",
+    "actual": {
+      "pending_retained": true,
+      "rpc_calls": 2
+    },
+    "result": "PASS",
+    "issue": "REF-01"
+  },
+  {
+    "scenario_id": "PENDING-error-2",
+    "expected": "Keep retryable response; next invocation applies successfully",
+    "actual": {
+      "pending_retained": true,
+      "rpc_calls": 2
+    },
+    "result": "PASS",
+    "issue": "REF-01"
+  },
+  {
+    "scenario_id": "UI-CODE-COPY",
+    "expected": "copy displayed own referral code",
+    "actual": "ABC2345",
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "UI-SHARE",
+    "expected": "shared message contains correct code and store URL",
+    "actual": {
+      "message": "Join me on MedVeda - the study app for Ayurveda students.\n\nSign up with my referral code ABC2345. An eligible first purchase may earn me referral balance under the current program terms.\nGoogle Play purchases have no referral checkout discount or Wallet redemption.\n\nhttps://play.google.com/store/apps/details?id=in.medveda.app"
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "UI-BALANCES",
+    "expected": "show fetched pending, available and earned",
+    "actual": "Eligible referrals may earn ₹50 Eligible Google Play first purchases may earn referrer rewards. No referral checkout discount or Wallet redemption on Google Play. Your referral code ABC2345 Your wallet Available balance ₹25 ₹50 Pending Awaiting release; review or dispute holds may apply ₹75 Total earned Wallet redemption is not available on Google Play purchases. How it works Your referrals Referral terms & conditions",
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "UI-PLAY-OFFER",
+    "expected": "Play referral messaging discloses no checkout discount or Wallet redemption",
+    "actual": {
+      "text": "Eligible referrals may earn ₹50 Eligible Google Play first purchases may earn referrer rewards. No referral checkout discount or Wallet redemption on Google Play. Your referral code ABC2345 Your wallet Available balance ₹25 ₹50 Pending Awaiting release; review or dispute holds may apply ₹75 Total earned Wallet redemption is not available on Google Play purchases. How it works Your referrals Referral terms & conditions",
+      "share": "Join me on MedVeda - the study app for Ayurveda students.\n\nSign up with my referral code ABC2345. An eligible first purchase may earn me referral balance under the current program terms.\nGoogle Play purchases have no referral checkout discount or Wallet redemption.\n\nhttps://play.google.com/store/apps/details?id=in.medveda.app",
+      "provider_check_in_source": true
+    },
+    "result": "PASS",
+    "issue": "REF-02"
+  },
+  {
+    "scenario_id": "UI-PLAY-TERMS",
+    "expected": "provider-specific checkout terms reflect Play zero discount and zero Wallet",
+    "actual": {
+      "text": "Referral terms 1 .  Enter a referral code at signup. Interrupted attribution can resume for the same account within the configured undefined-day signup window, before the first purchase. One code per account; self-referral is not allowed. 2 .  Google Play charges the listed price. No referral checkout discount applies to Google Play purchases. 3 .  An eligible first production purchase may earn the referrer ₹50 of referral balance under the current settings, including eligible Google Play purchases. One reward per friend; test purchases do not qualify. 4 .  New rewards are held for 7 days; a review or a dispute may delay availability. If your friend's payment is refunded during the hold, the reward is cancelled. A refund after release may recover the reward from your available balance. 5 .  Wallet redemption is not available on Google Play purchases. 6 .  Referral balance has no cash value and cannot be withdrawn or transferred. 7 .  Accounts found abusing the program (fake accounts, self-referrals) may lose rewards or be suspended. MedVeda may change or end the program at any time. Expiry changes apply to newly earned credits. Existing credits keep their dates."
+    },
+    "result": "PASS",
+    "issue": "REF-02"
+  }
+]

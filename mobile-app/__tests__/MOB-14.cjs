@@ -1,6 +1,6 @@
 const {assert,load,run,deferred,tick}=require('./audit-harness.cjs');
 function setup(rows,fail=true,options={}) {
-  let uid='B',epoch=0,now=Date.UTC(2026,10,13);const writes=[],remote=[];
+  let uid='B',epoch=0,now=Date.UTC(2026,10,13);const writes=[],remote=[],progress=[];
   class Clock extends Date {static now(){return now}}
   const db={getAllSync:()=>rows,runSync:(sql,args)=>writes.push([sql,args])};
   const query=(table,op,payload)=>{const entry={table,op,payload,filters:[],headers:{}};
@@ -8,12 +8,14 @@ function setup(rows,fail=true,options={}) {
       remote.push(entry);options.onDispatch?.(()=>{uid='B';epoch++});
       return Promise.resolve({data:{status:'verified',score:1,total:1},error:fail?new Error('offline'):null}).then(resolve,reject);
     }};return q};
-  const engine=load('src/services/syncEngine.ts',{'@react-native-community/netinfo':{default:{fetch:async()=>({isConnected:true,isInternetReachable:true})},__esModule:true},'../config/database':{getDb:()=>db,OFFLINE_DB_SUPPORTED:true},'../config/supabase':{supabase:{auth:{getSession:async()=>options.session?options.session():{data:{session:{user:{id:uid},access_token:'owner-'+uid}},error:null}},from:table=>({upsert:payload=>query(table,'upsert',payload),delete:()=>query(table,'delete')}),rpc:(name,payload)=>query(name,'rpc',payload)}},'../utils/logger':{logDebug(){}},'./authState':{getCurrentUser:()=>({id:uid}),getAuthEpoch:()=>epoch}},{Date:Clock});
-  return{engine,writes,remote,owner(id){uid=id;epoch++},advanceDay(){now+=24*60*60*1000}};
+  const engine=load('src/services/syncEngine.ts',{'@react-native-community/netinfo':{default:{fetch:async()=>({isConnected:true,isInternetReachable:true})},__esModule:true},'../config/database':{getDb:()=>db,OFFLINE_DB_SUPPORTED:true},'../config/supabase':{supabase:{auth:{getSession:async()=>options.session?options.session():{data:{session:{user:{id:uid},access_token:'owner-'+uid}},error:null}},from:table=>({upsert:payload=>query(table,'upsert',payload),delete:()=>query(table,'delete')}),rpc:(name,payload)=>query(name,'rpc',payload)}},'../utils/logger':{logDebug(){}},'./quizProgressEvents':{notifyQuizProgress:owner=>progress.push(owner)},'./authState':{getCurrentUser:()=>({id:uid}),getAuthEpoch:()=>epoch}},{Date:Clock});
+  return{engine,writes,remote,progress,owner(id){uid=id;epoch++},advanceDay(){now+=24*60*60*1000}};
 }
 const row=(entity,operation='upsert')=>({queue_id:'q-'+entity,entity_type:entity,operation,payload:JSON.stringify({id:'b',attempt_id:'b',user_id:'A',answers:[],question_revision:1}),created_at:1,attempt_count:4});
 const synced=s=>s.writes.filter(([sql])=>sql.includes('SET synced_at'));
 run(async()=>{
+  const verified=setup([row('quiz_attempt')],false);verified.owner('A');await verified.engine.drainQueue();
+  assert.deepEqual(verified.progress,['A'],'trusted scoring notifies the original owner');
   const all=['bookmark','reading_progress','watch_history','quiz_attempt'];const foreign=setup(all.map(e=>row(e)));await foreign.engine.drainQueue();assert.equal(foreign.remote.length,0,'every entity rejects foreign owner');assert.equal(foreign.writes.length,0,'foreign rows remain untouched');
   for(const entity of ['quiz_attempt']) {
     const s=setup([row(entity)]);s.owner('A');await s.engine.drainQueue();await s.engine.drainQueue();assert.equal(s.remote.length,1,entity+' immediate drain respects cooldown');

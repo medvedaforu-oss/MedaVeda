@@ -1,0 +1,38 @@
+{
+  "started_at": "2026-11-30T17:49:34.134554+00:00",
+  "command": [
+    "node",
+    "node_modules/expo/bin/cli",
+    "export",
+    "--platform",
+    "android",
+    "--output-dir",
+    "/home/ganeshp8545/AyurPulse/build/final-production/js-export-unrestricted-verification",
+    "--max-workers",
+    "2"
+  ],
+  "cwd": "/home/ganeshp8545/AyurPulse/mobile-app",
+  "budget_seconds": 240,
+  "environment": {
+    "EXPO_PUBLIC_SUPABASE_URL": "https://xbvenkfmesugrbjuufyw.supabase.co",
+    "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_fXCKukdHR8Yy05Er-t47wQ_fxHuYMZD",
+    "MEDVEDA_BUILD_TARGET": "production",
+    "MEDVEDA_DISTRIBUTION": "google-play-production",
+    "MEDVEDA_PAYMENT_PROVIDER": "play",
+    "EAS_BUILD_PROFILE": "play-billing-production",
+    "EAS_BUILD_PLATFORM": "android",
+    "NODE_ENV": "production",
+    "CI": "1",
+    "EXPO_OFFLINE": "1",
+    "EXPO_NO_DOTENV": "1",
+    "EXPO_DEBUG": "1",
+    "DEBUG": "Metro:*"
+  },
+  "cloud_build": false,
+  "native_compilation": false,
+  "timed_out": true,
+  "exit_code": 0,
+  "seconds": 252.17,
+  "output_directory": "/home/ganeshp8545/AyurPulse/build/final-production/js-export-unrestricted-verification",
+  "output_exists": true
+}

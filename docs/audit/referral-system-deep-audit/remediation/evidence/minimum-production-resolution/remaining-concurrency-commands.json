@@ -1,0 +1,17 @@
+[
+  {
+    "config": "test",
+    "suite": "supplementary",
+    "exit": 0
+  },
+  {
+    "config": "production",
+    "suite": "probes",
+    "exit": 0
+  },
+  {
+    "config": "production",
+    "suite": "supplementary",
+    "exit": 0
+  }
+]

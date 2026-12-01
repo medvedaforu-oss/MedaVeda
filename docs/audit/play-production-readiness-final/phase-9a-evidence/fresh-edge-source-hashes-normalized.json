@@ -1,0 +1,695 @@
+[
+  {
+    "name": "create-order-nonplay-test",
+    "revision": 5,
+    "verify_jwt": true,
+    "metadata_source_hash": "e84673a4ab16f12ea4e73089b1eb95fd233fb6ca50cd6bdb2284c8cf99dd6c3e",
+    "phase8_revision_matches": null,
+    "phase8_local_bundle_sha256": null,
+    "modules": [
+      {
+        "path": "supabase/functions/create-order-nonplay-test/index.ts",
+        "hosted_sha256": "ec17a1fa5a8edc0c1b6e062bf1c967318f179768bd1da570809aace144c88143",
+        "local_sha256": "ec17a1fa5a8edc0c1b6e062bf1c967318f179768bd1da570809aace144c88143"
+      },
+      {
+        "path": "supabase/functions/_shared/nonplayTestRuntime.ts",
+        "hosted_sha256": "84a0507e41ac5bc08489562c2f1e95dd9f12e2dc156debb61870c60db46a07eb",
+        "local_sha256": "84a0507e41ac5bc08489562c2f1e95dd9f12e2dc156debb61870c60db46a07eb"
+      },
+      {
+        "path": "supabase/functions/_shared/supabaseAdmin.ts",
+        "hosted_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791"
+      },
+      {
+        "path": "supabase/functions/_shared/nonplayTestHandlers.ts",
+        "hosted_sha256": "6635a1c67e00e52ebad639a393bef76dbeddd2f3c29cb4c01be6e15694f4ea34",
+        "local_sha256": "6635a1c67e00e52ebad639a393bef76dbeddd2f3c29cb4c01be6e15694f4ea34"
+      },
+      {
+        "path": "supabase/functions/_shared/nonplayTestConfig.ts",
+        "hosted_sha256": "cec80f0d5da73288ba29b690bbacb200e27cd03ee5617e86a44ba67661f34300",
+        "local_sha256": "cec80f0d5da73288ba29b690bbacb200e27cd03ee5617e86a44ba67661f34300"
+      },
+      {
+        "path": "supabase/functions/_shared/nonplayTestProvider.ts",
+        "hosted_sha256": "f458653a2df6f4414c497000f7bfe55a39cce9463b332bc238dda2ca2c9d9f14",
+        "local_sha256": "f458653a2df6f4414c497000f7bfe55a39cce9463b332bc238dda2ca2c9d9f14"
+      }
+    ]
+  },
+  {
+    "name": "create-order",
+    "revision": 28,
+    "verify_jwt": true,
+    "metadata_source_hash": "ebd37d3074b3d2b38315881f7ebca1c37e372ad096ac6247aa7f3280d09b1e65",
+    "phase8_revision_matches": null,
+    "phase8_local_bundle_sha256": null,
+    "modules": [
+      {
+        "path": "supabase/functions/create-order/index.ts",
+        "hosted_sha256": "3cc059b42ef38f2b2de2cd2729e0a4f9c246c6e78f9171cc1f198e88a68c577c",
+        "local_sha256": "3cc059b42ef38f2b2de2cd2729e0a4f9c246c6e78f9171cc1f198e88a68c577c"
+      },
+      {
+        "path": "supabase/functions/_shared/createOrderHandler.ts",
+        "hosted_sha256": "900da945c5e78dfb9129fb5094b25c9d42d868c3326ef94fc2f0d2e6bc03b11c",
+        "local_sha256": "900da945c5e78dfb9129fb5094b25c9d42d868c3326ef94fc2f0d2e6bc03b11c"
+      },
+      {
+        "path": "supabase/functions/_shared/newOrderGate.ts",
+        "hosted_sha256": "d16531069cfff621e0e28bb056302468d58d36b447145010c7cff9b44f5cdfd7",
+        "local_sha256": "d16531069cfff621e0e28bb056302468d58d36b447145010c7cff9b44f5cdfd7"
+      },
+      {
+        "path": "supabase/functions/_shared/cors.ts",
+        "hosted_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "local_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f"
+      },
+      {
+        "path": "supabase/functions/_shared/supabaseAdmin.ts",
+        "hosted_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791"
+      },
+      {
+        "path": "supabase/functions/_shared/razorpay.ts",
+        "hosted_sha256": "84e91ee2d49062b84f3b1022c2b167544e24142051829111c168931459fcc786",
+        "local_sha256": "84e91ee2d49062b84f3b1022c2b167544e24142051829111c168931459fcc786"
+      },
+      {
+        "path": "supabase/functions/_shared/rateLimit.ts",
+        "hosted_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "local_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3"
+      },
+      {
+        "path": "supabase/functions/_shared/ucbStates.ts",
+        "hosted_sha256": "6075da6bb94458f741cafb825d2c00befd1e4250d52cde2dae470de783fe81f7",
+        "local_sha256": "6075da6bb94458f741cafb825d2c00befd1e4250d52cde2dae470de783fe81f7"
+      },
+      {
+        "path": "supabase/functions/_shared/paymentGate.ts",
+        "hosted_sha256": "751b17c1558b8dfdd23ededaf27575ff91e7a5d6c5b59cbd8ed92b50f935d762",
+        "local_sha256": "751b17c1558b8dfdd23ededaf27575ff91e7a5d6c5b59cbd8ed92b50f935d762"
+      },
+      {
+        "path": "supabase/functions/_shared/notesChoiceGate.ts",
+        "hosted_sha256": "c2e5893b648583c99522ac4734f25a363c419919490f60e15b99fa6786753f33",
+        "local_sha256": "c2e5893b648583c99522ac4734f25a363c419919490f60e15b99fa6786753f33"
+      },
+      {
+        "path": "supabase/functions/_shared/nonPlayTestCheckout.ts",
+        "hosted_sha256": "7d9e5d478c372df96d0e3600af99cb041d6d772730e3869776dc2ebdb4b3a560",
+        "local_sha256": "7d9e5d478c372df96d0e3600af99cb041d6d772730e3869776dc2ebdb4b3a560"
+      }
+    ]
+  },
+  {
+    "name": "create-play-order",
+    "revision": 7,
+    "verify_jwt": true,
+    "metadata_source_hash": "741dca94778da063a30abe7d2e196d05e9d06d4fc5d03b6702d020f3175206c2",
+    "phase8_revision_matches": true,
+    "phase8_local_bundle_sha256": "25e8a6dc8ccba3c110cb12b383f7042f8dfe8b84009edd5c0457c40dfa5425c6",
+    "modules": [
+      {
+        "path": "supabase/functions/create-play-order/index.ts",
+        "hosted_sha256": "87da25d46953334b0a235e0560a92d58b2352ad9acdc81d4388446242f0f971f",
+        "local_sha256": "0fa272b69df0f51b0affddcc314a9e4ea2fb0db7a166a151fedfaee0f1a96398",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/cors.ts",
+        "hosted_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "local_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/supabaseAdmin.ts",
+        "hosted_sha256": "6ef7980900206f1ac91b07bf371f6794c17930d30c6c1a16a1097331f040b2da",
+        "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/rateLimit.ts",
+        "hosted_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "local_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "phase8_original_match": true
+      }
+    ]
+  },
+  {
+    "name": "create-standalone-play-order",
+    "revision": 4,
+    "verify_jwt": true,
+    "metadata_source_hash": "07878be672b83e77abce5585356583601b10a42374803b8b012e713de39e1d7e",
+    "phase8_revision_matches": true,
+    "phase8_local_bundle_sha256": "09c291d6e2577564786d33fad47b690718e9b0a1a7c5ad531606ccffb1030381",
+    "modules": [
+      {
+        "path": "supabase/functions/create-standalone-play-order/index.ts",
+        "hosted_sha256": "ffd0294b03787d14d63779fc0e4f9994273d49e19cf0582b4f1e33285d929d67",
+        "local_sha256": "b8176e8c7a26d131a7b4899d3125eef35345b7339f08e46795a22f59aa601e7d",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/newOrderGate.ts",
+        "hosted_sha256": "d16531069cfff621e0e28bb056302468d58d36b447145010c7cff9b44f5cdfd7",
+        "local_sha256": "d16531069cfff621e0e28bb056302468d58d36b447145010c7cff9b44f5cdfd7",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/cors.ts",
+        "hosted_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "local_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/supabaseAdmin.ts",
+        "hosted_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/rateLimit.ts",
+        "hosted_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "local_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/deno.json",
+        "hosted_sha256": "c8db67544fd9a052ae87a644e256402e0a380f2bec03943f79eedfad40d60378",
+        "local_sha256": "c8db67544fd9a052ae87a644e256402e0a380f2bec03943f79eedfad40d60378",
+        "phase8_original_match": null
+      }
+    ]
+  },
+  {
+    "name": "play-payment-worker",
+    "revision": 7,
+    "verify_jwt": false,
+    "metadata_source_hash": "27c88fc007237798492b4b659652b3f7bef8135c9476ffdc3b412e40b353285a",
+    "phase8_revision_matches": true,
+    "phase8_local_bundle_sha256": "416e706dc5c51be86f9f8dc4c467a9ee72b7608fa63da5360ad7a47aa18c63b8",
+    "modules": [
+      {
+        "path": "supabase/functions/play-payment-worker/index.ts",
+        "hosted_sha256": "d53528998caf0dd8ae7bdcc9a24ca53e912fbbb979460d63cbb867b0d68c0458",
+        "local_sha256": "c1eb4199afc96cfe2b88761040a1d48df4c7f50d20b256d6fd1db5922ba5b627",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/cors.ts",
+        "hosted_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "local_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/supabaseAdmin.ts",
+        "hosted_sha256": "6ef7980900206f1ac91b07bf371f6794c17930d30c6c1a16a1097331f040b2da",
+        "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/googlePlay.ts",
+        "hosted_sha256": "d38975020491c430fce7e9966d4c5c634e13ec0910c0611bf879e0acd5401bf7",
+        "local_sha256": "5c4052bd959e3a85c26a1326422f5dbaf0afea795efbde09ebfbb1881b82094d",
+        "phase8_original_match": null
+      },
+      {
+        "path": "supabase/functions/_shared/paymentQueue.ts",
+        "hosted_sha256": "28c20b2eb6e8481f0cc658af9707f4c48e54c2fc7f360f4f34a032be82000714",
+        "local_sha256": "28c20b2eb6e8481f0cc658af9707f4c48e54c2fc7f360f4f34a032be82000714",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/ucbAlert.ts",
+        "hosted_sha256": "c1b7ebba7ed4a75ad3570ac4b9c2998d87d6e1974375c91d176d8b42ca298ef8",
+        "local_sha256": "c1b7ebba7ed4a75ad3570ac4b9c2998d87d6e1974375c91d176d8b42ca298ef8",
+        "phase8_original_match": true
+      }
+    ]
+  },
+  {
+    "name": "question-paper-access",
+    "revision": 7,
+    "verify_jwt": true,
+    "metadata_source_hash": "3370d05cd14161f473d578a2d1fd1b24509a52a1feaafa4fb2e8a4a8aedf4331",
+    "phase8_revision_matches": true,
+    "phase8_local_bundle_sha256": "1cdd05160c5ac965d98e0784ff0ec9366ffa07db4ebe46541cc1c006d6acc5b2",
+    "modules": [
+      {
+        "path": "supabase/functions/question-paper-access/index.ts",
+        "hosted_sha256": "4e9d11ae1b26455c53c54abbb50722df45692d9db26e04ea63e04c42517a60d5",
+        "local_sha256": "4e9d11ae1b26455c53c54abbb50722df45692d9db26e04ea63e04c42517a60d5",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/question-paper-access/handler.ts",
+        "hosted_sha256": "a913f60653e3bac62a1fa6dd23c91479b80d02dfee490c208784a9ecc1bbbace",
+        "local_sha256": "5710ec51e56b8a25699a6de41729d883083377e76aa5facbe3bd6acf477c1064",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/question-paper-access/validate.ts",
+        "hosted_sha256": "9eb409fca4a5304f71f74a0f52feff148e7dc1be53e080f81a8b87fa36453176",
+        "local_sha256": "9eb409fca4a5304f71f74a0f52feff148e7dc1be53e080f81a8b87fa36453176",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/question-paper-access/boundedParser.ts",
+        "hosted_sha256": "39cddf8b7094125d92e5806ec6e2e4a104b0b42fda9b185f8c6efa3b2d91c8d1",
+        "local_sha256": "39cddf8b7094125d92e5806ec6e2e4a104b0b42fda9b185f8c6efa3b2d91c8d1",
+        "phase8_original_match": true
+      }
+    ]
+  },
+  {
+    "name": "razorpay-compensation-worker",
+    "revision": 3,
+    "verify_jwt": false,
+    "metadata_source_hash": "2cc11251d8ba1ea6f8e7d35b8bb6886527522f3e0c48063ca80294157f3e21f5",
+    "phase8_revision_matches": true,
+    "phase8_local_bundle_sha256": "43e7d8ae2c9ea4903af36bb6a658fa0f6e44a6b5d5199c2e9d217e5d859333e4",
+    "modules": [
+      {
+        "path": "supabase/functions/razorpay-compensation-worker/index.ts",
+        "hosted_sha256": "a54ddcd9752b8339cc8552405624cd18c68a955d82f5c6076d5555540152fb01",
+        "local_sha256": "07ce0b3bbcc55e5481d70f1558a79fa43bc1f1c20bbb6b79709c915e39740b3c",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/cors.ts",
+        "hosted_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "local_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/supabaseAdmin.ts",
+        "hosted_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/razorpayCompensation.ts",
+        "hosted_sha256": "01ec4e232a43c0fc1af4b13c3003779e6c2ae3bba432a00099288b63f4b44bf9",
+        "local_sha256": "01ec4e232a43c0fc1af4b13c3003779e6c2ae3bba432a00099288b63f4b44bf9",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/razorpay.ts",
+        "hosted_sha256": "84e91ee2d49062b84f3b1022c2b167544e24142051829111c168931459fcc786",
+        "local_sha256": "84e91ee2d49062b84f3b1022c2b167544e24142051829111c168931459fcc786",
+        "phase8_original_match": true
+      }
+    ]
+  },
+  {
+    "name": "razorpay-webhook-nonplay-test",
+    "revision": 5,
+    "verify_jwt": false,
+    "metadata_source_hash": "157cbf263db159550e1d268f965c188b7f59882a54a874916774c5c997827ee6",
+    "phase8_revision_matches": null,
+    "phase8_local_bundle_sha256": null,
+    "modules": [
+      {
+        "path": "supabase/functions/razorpay-webhook-nonplay-test/index.ts",
+        "hosted_sha256": "b33c1ff43044160ff4f9b8e5fe6affec0bf84ae145714e9ffc52c8b4c575720b",
+        "local_sha256": "b33c1ff43044160ff4f9b8e5fe6affec0bf84ae145714e9ffc52c8b4c575720b"
+      },
+      {
+        "path": "supabase/functions/_shared/nonplayTestRuntime.ts",
+        "hosted_sha256": "84a0507e41ac5bc08489562c2f1e95dd9f12e2dc156debb61870c60db46a07eb",
+        "local_sha256": "84a0507e41ac5bc08489562c2f1e95dd9f12e2dc156debb61870c60db46a07eb"
+      },
+      {
+        "path": "supabase/functions/_shared/supabaseAdmin.ts",
+        "hosted_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791"
+      },
+      {
+        "path": "supabase/functions/_shared/nonplayTestHandlers.ts",
+        "hosted_sha256": "6635a1c67e00e52ebad639a393bef76dbeddd2f3c29cb4c01be6e15694f4ea34",
+        "local_sha256": "6635a1c67e00e52ebad639a393bef76dbeddd2f3c29cb4c01be6e15694f4ea34"
+      },
+      {
+        "path": "supabase/functions/_shared/nonplayTestConfig.ts",
+        "hosted_sha256": "cec80f0d5da73288ba29b690bbacb200e27cd03ee5617e86a44ba67661f34300",
+        "local_sha256": "cec80f0d5da73288ba29b690bbacb200e27cd03ee5617e86a44ba67661f34300"
+      },
+      {
+        "path": "supabase/functions/_shared/nonplayTestProvider.ts",
+        "hosted_sha256": "f458653a2df6f4414c497000f7bfe55a39cce9463b332bc238dda2ca2c9d9f14",
+        "local_sha256": "f458653a2df6f4414c497000f7bfe55a39cce9463b332bc238dda2ca2c9d9f14"
+      }
+    ]
+  },
+  {
+    "name": "razorpay-webhook",
+    "revision": 56,
+    "verify_jwt": false,
+    "metadata_source_hash": "9f2602c9c2020536b24651d146bf71d6f90746121e70524561e1f81593bc3f73",
+    "phase8_revision_matches": null,
+    "phase8_local_bundle_sha256": null,
+    "modules": [
+      {
+        "path": "supabase/functions/razorpay-webhook/index.ts",
+        "hosted_sha256": "1e061e4ec05891f665b29cb7cee9652b2f0828b3a78fbc147bea016481fefe0d",
+        "local_sha256": "1e061e4ec05891f665b29cb7cee9652b2f0828b3a78fbc147bea016481fefe0d"
+      },
+      {
+        "path": "supabase/functions/_shared/settle.ts",
+        "hosted_sha256": "825c31653eb83abd62003ef0b0c43e78123c576ad13a7bf340d6439f5910f903",
+        "local_sha256": "825c31653eb83abd62003ef0b0c43e78123c576ad13a7bf340d6439f5910f903"
+      },
+      {
+        "path": "supabase/functions/_shared/supabaseAdmin.ts",
+        "hosted_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791"
+      },
+      {
+        "path": "supabase/functions/_shared/razorpay.ts",
+        "hosted_sha256": "84e91ee2d49062b84f3b1022c2b167544e24142051829111c168931459fcc786",
+        "local_sha256": "84e91ee2d49062b84f3b1022c2b167544e24142051829111c168931459fcc786"
+      },
+      {
+        "path": "supabase/functions/_shared/externalReporting.ts",
+        "hosted_sha256": "7d44aad9ad84f8097f68e44b8a5d82f3e6380a4f0238469b0ab0cb4cd169b729",
+        "local_sha256": "7d44aad9ad84f8097f68e44b8a5d82f3e6380a4f0238469b0ab0cb4cd169b729"
+      },
+      {
+        "path": "supabase/functions/_shared/googlePlay.ts",
+        "hosted_sha256": "9a3791f6ecb3375d57a64f1b7ac796650a717238a188dacedef6c165d4fc7470",
+        "local_sha256": "5c4052bd959e3a85c26a1326422f5dbaf0afea795efbde09ebfbb1881b82094d"
+      },
+      {
+        "path": "supabase/functions/_shared/ucbStates.ts",
+        "hosted_sha256": "6075da6bb94458f741cafb825d2c00befd1e4250d52cde2dae470de783fe81f7",
+        "local_sha256": "6075da6bb94458f741cafb825d2c00befd1e4250d52cde2dae470de783fe81f7"
+      },
+      {
+        "path": "supabase/functions/_shared/ucbAlert.ts",
+        "hosted_sha256": "c1b7ebba7ed4a75ad3570ac4b9c2998d87d6e1974375c91d176d8b42ca298ef8",
+        "local_sha256": "c1b7ebba7ed4a75ad3570ac4b9c2998d87d6e1974375c91d176d8b42ca298ef8"
+      },
+      {
+        "path": "supabase/functions/_shared/notesChoiceAuthorization.ts",
+        "hosted_sha256": "149f9f9b997c6037ec7cbe4b1e4a9a7cd7811a9a9b16b5f2e125218ecd4be43b",
+        "local_sha256": "149f9f9b997c6037ec7cbe4b1e4a9a7cd7811a9a9b16b5f2e125218ecd4be43b"
+      }
+    ]
+  },
+  {
+    "name": "sync-play-catalog",
+    "revision": 10,
+    "verify_jwt": false,
+    "metadata_source_hash": "047fdb4f69edfa83af1c0314b1a716158b08b655ec95ae0db56ca28c7a4efef5",
+    "phase8_revision_matches": true,
+    "phase8_local_bundle_sha256": "dcdb1b783cf344e5b7d701581119a33b143aeb3953295c62fb74bda76b8f289d",
+    "modules": [
+      {
+        "path": "supabase/functions/sync-play-catalog/index.ts",
+        "hosted_sha256": "8a58e6b33fb5004fa40ad50cfef49b081f41f57f25d1a54825bfc272245bfc62",
+        "local_sha256": "eacf3384191f2d9d357a0062ef4a6ae93a0f9a762a7f40a5029f771092961ba1",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/cors.ts",
+        "hosted_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "local_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/supabaseAdmin.ts",
+        "hosted_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/googlePlay.ts",
+        "hosted_sha256": "b0967a96c30066a770c1c4fccbdf57772e51367eea7f45e0c4c77cd176c1abfb",
+        "local_sha256": "5c4052bd959e3a85c26a1326422f5dbaf0afea795efbde09ebfbb1881b82094d",
+        "phase8_original_match": null
+      },
+      {
+        "path": "supabase/functions/_shared/playCatalog.ts",
+        "hosted_sha256": "d9e9ae8a593cbf09e8857ca1300b648d307ee2f6fd68d84f337b19e38609c091",
+        "local_sha256": "d9e9ae8a593cbf09e8857ca1300b648d307ee2f6fd68d84f337b19e38609c091",
+        "phase8_original_match": true
+      }
+    ]
+  },
+  {
+    "name": "upload-note-pdf",
+    "revision": 7,
+    "verify_jwt": false,
+    "metadata_source_hash": "8b51d39dbd79852d383450443590afac754a52089f55975ab7371efe08f492af",
+    "phase8_revision_matches": null,
+    "phase8_local_bundle_sha256": null,
+    "modules": [
+      {
+        "path": "supabase/functions/upload-note-pdf/index.ts",
+        "hosted_sha256": "a4ab4ff0f1f3098470d0af41d2544f43d3a4a0cbf9673c05023efb289559bbf9",
+        "local_sha256": "dc809a5639b1d8ecde3f3996bd35b0b0b523c3de0f4c6e931ecb892481fdb656"
+      },
+      {
+        "path": "supabase/functions/_shared/noteQuarantine.ts",
+        "hosted_sha256": "979f52a72ee5e1c5eb0b82d0d095b8431a217859ce7b8c538a381e8e2f598830",
+        "local_sha256": "979f52a72ee5e1c5eb0b82d0d095b8431a217859ce7b8c538a381e8e2f598830"
+      },
+      {
+        "path": "supabase/functions/_shared/rateLimit.ts",
+        "hosted_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "local_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3"
+      },
+      {
+        "path": "supabase/functions/_shared/supabaseAdmin.ts",
+        "hosted_sha256": "6ef7980900206f1ac91b07bf371f6794c17930d30c6c1a16a1097331f040b2da",
+        "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791"
+      },
+      {
+        "path": "supabase/functions/_shared/cors.ts",
+        "hosted_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "local_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f"
+      },
+      {
+        "path": "supabase/functions/_shared/boundedFormData.ts",
+        "hosted_sha256": "b3f61bbf436ee3294547a2c1f927f48ef110b3d429e7c6ef4bdd0780b8f2ed8d",
+        "local_sha256": "b3f61bbf436ee3294547a2c1f927f48ef110b3d429e7c6ef4bdd0780b8f2ed8d"
+      },
+      {
+        "path": "supabase/functions/_shared/notePdfHash.ts",
+        "hosted_sha256": "911113393876c5c91a5ecacd7752bd39896acc28404d34989ad49e9d57035fa4",
+        "local_sha256": "911113393876c5c91a5ecacd7752bd39896acc28404d34989ad49e9d57035fa4"
+      },
+      {
+        "path": "supabase/functions/_shared/notePdfUpload.ts",
+        "hosted_sha256": "2d1f25bd969660cbb3a49b9834ab8ab4f96c8a39cbc7af4b20c998494a55f760",
+        "local_sha256": "2d1f25bd969660cbb3a49b9834ab8ab4f96c8a39cbc7af4b20c998494a55f760"
+      },
+      {
+        "path": "supabase/functions/_shared/validatePdfStructure.ts",
+        "hosted_sha256": "a246f0a436bfe864445383296cb094f699a4cffd6974ff7a0c17f8e379533917",
+        "local_sha256": "a246f0a436bfe864445383296cb094f699a4cffd6974ff7a0c17f8e379533917"
+      }
+    ]
+  },
+  {
+    "name": "verify-payment-nonplay-test",
+    "revision": 5,
+    "verify_jwt": true,
+    "metadata_source_hash": "9383e2c5e3eff2b0cd1d08512ea24b3a8023267dd6cca42b2cc5a3fe757b9da8",
+    "phase8_revision_matches": null,
+    "phase8_local_bundle_sha256": null,
+    "modules": [
+      {
+        "path": "supabase/functions/verify-payment-nonplay-test/index.ts",
+        "hosted_sha256": "73a4f8d6ab1a3c5fc36dc577c3d36681565cbe6dfb4cac1133c59ea2706ed771",
+        "local_sha256": "73a4f8d6ab1a3c5fc36dc577c3d36681565cbe6dfb4cac1133c59ea2706ed771"
+      },
+      {
+        "path": "supabase/functions/_shared/nonplayTestRuntime.ts",
+        "hosted_sha256": "84a0507e41ac5bc08489562c2f1e95dd9f12e2dc156debb61870c60db46a07eb",
+        "local_sha256": "84a0507e41ac5bc08489562c2f1e95dd9f12e2dc156debb61870c60db46a07eb"
+      },
+      {
+        "path": "supabase/functions/_shared/supabaseAdmin.ts",
+        "hosted_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791"
+      },
+      {
+        "path": "supabase/functions/_shared/nonplayTestHandlers.ts",
+        "hosted_sha256": "6635a1c67e00e52ebad639a393bef76dbeddd2f3c29cb4c01be6e15694f4ea34",
+        "local_sha256": "6635a1c67e00e52ebad639a393bef76dbeddd2f3c29cb4c01be6e15694f4ea34"
+      },
+      {
+        "path": "supabase/functions/_shared/nonplayTestConfig.ts",
+        "hosted_sha256": "cec80f0d5da73288ba29b690bbacb200e27cd03ee5617e86a44ba67661f34300",
+        "local_sha256": "cec80f0d5da73288ba29b690bbacb200e27cd03ee5617e86a44ba67661f34300"
+      },
+      {
+        "path": "supabase/functions/_shared/nonplayTestProvider.ts",
+        "hosted_sha256": "f458653a2df6f4414c497000f7bfe55a39cce9463b332bc238dda2ca2c9d9f14",
+        "local_sha256": "f458653a2df6f4414c497000f7bfe55a39cce9463b332bc238dda2ca2c9d9f14"
+      }
+    ]
+  },
+  {
+    "name": "verify-payment",
+    "revision": 74,
+    "verify_jwt": false,
+    "metadata_source_hash": "a529e906ce8e1712f6ee4891e399f35a493b3ce4c0c56a52af18b4739c86396b",
+    "phase8_revision_matches": null,
+    "phase8_local_bundle_sha256": null,
+    "modules": [
+      {
+        "path": "supabase/functions/verify-payment/index.ts",
+        "hosted_sha256": "6667e4b991d1bf6a87d36d35a3e7ce304859ad0caf008fe022745854e9c12c5a",
+        "local_sha256": "6667e4b991d1bf6a87d36d35a3e7ce304859ad0caf008fe022745854e9c12c5a"
+      },
+      {
+        "path": "supabase/functions/_shared/cors.ts",
+        "hosted_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "local_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f"
+      },
+      {
+        "path": "supabase/functions/_shared/supabaseAdmin.ts",
+        "hosted_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791"
+      },
+      {
+        "path": "supabase/functions/_shared/razorpay.ts",
+        "hosted_sha256": "84e91ee2d49062b84f3b1022c2b167544e24142051829111c168931459fcc786",
+        "local_sha256": "84e91ee2d49062b84f3b1022c2b167544e24142051829111c168931459fcc786"
+      },
+      {
+        "path": "supabase/functions/_shared/settle.ts",
+        "hosted_sha256": "825c31653eb83abd62003ef0b0c43e78123c576ad13a7bf340d6439f5910f903",
+        "local_sha256": "825c31653eb83abd62003ef0b0c43e78123c576ad13a7bf340d6439f5910f903"
+      },
+      {
+        "path": "supabase/functions/_shared/externalReporting.ts",
+        "hosted_sha256": "7d44aad9ad84f8097f68e44b8a5d82f3e6380a4f0238469b0ab0cb4cd169b729",
+        "local_sha256": "7d44aad9ad84f8097f68e44b8a5d82f3e6380a4f0238469b0ab0cb4cd169b729"
+      },
+      {
+        "path": "supabase/functions/_shared/googlePlay.ts",
+        "hosted_sha256": "9a3791f6ecb3375d57a64f1b7ac796650a717238a188dacedef6c165d4fc7470",
+        "local_sha256": "5c4052bd959e3a85c26a1326422f5dbaf0afea795efbde09ebfbb1881b82094d"
+      },
+      {
+        "path": "supabase/functions/_shared/ucbStates.ts",
+        "hosted_sha256": "6075da6bb94458f741cafb825d2c00befd1e4250d52cde2dae470de783fe81f7",
+        "local_sha256": "6075da6bb94458f741cafb825d2c00befd1e4250d52cde2dae470de783fe81f7"
+      },
+      {
+        "path": "supabase/functions/_shared/ucbAlert.ts",
+        "hosted_sha256": "c1b7ebba7ed4a75ad3570ac4b9c2998d87d6e1974375c91d176d8b42ca298ef8",
+        "local_sha256": "c1b7ebba7ed4a75ad3570ac4b9c2998d87d6e1974375c91d176d8b42ca298ef8"
+      },
+      {
+        "path": "supabase/functions/_shared/rateLimit.ts",
+        "hosted_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "local_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3"
+      }
+    ]
+  },
+  {
+    "name": "verify-play-purchase",
+    "revision": 7,
+    "verify_jwt": true,
+    "metadata_source_hash": "6dd4a7d25fb53d39d00ed56d3104825cb851336dedaaf5bf64b329ebe8740d4f",
+    "phase8_revision_matches": true,
+    "phase8_local_bundle_sha256": "f73fb74830de3f43e9d5db91924faffb20a0618707bfd7317d6cf154cbbed6e8",
+    "modules": [
+      {
+        "path": "supabase/functions/verify-play-purchase/index.ts",
+        "hosted_sha256": "51956e614a3f00eb6d9be94b41f8e101e242812beab003f8e3f950a3be01448a",
+        "local_sha256": "31d5223ac79a024012d016615f6c60ada6723d32342ed2ccfac97a518eb76ddf",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/cors.ts",
+        "hosted_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "local_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/supabaseAdmin.ts",
+        "hosted_sha256": "6ef7980900206f1ac91b07bf371f6794c17930d30c6c1a16a1097331f040b2da",
+        "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/rateLimit.ts",
+        "hosted_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "local_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/googlePlay.ts",
+        "hosted_sha256": "d38975020491c430fce7e9966d4c5c634e13ec0910c0611bf879e0acd5401bf7",
+        "local_sha256": "5c4052bd959e3a85c26a1326422f5dbaf0afea795efbde09ebfbb1881b82094d",
+        "phase8_original_match": null
+      },
+      {
+        "path": "supabase/functions/_shared/playPurchaseValidation.ts",
+        "hosted_sha256": "cfa1a8af6c409fdc5f140f0379d17ffe554af4bf361e296ed0a600de273f1924",
+        "local_sha256": "4c280a035e6a406a0f35dd388f9d2d765e73f3bad3a670c974e8a5f7de6facd3",
+        "phase8_original_match": true
+      }
+    ]
+  },
+  {
+    "name": "verify-standalone-play-purchase",
+    "revision": 4,
+    "verify_jwt": true,
+    "metadata_source_hash": "4d6c937b72ea1805388a3d1e506e6fe2da96328731e5e9b079279cd8873d2229",
+    "phase8_revision_matches": true,
+    "phase8_local_bundle_sha256": "455eca46904a3193ce0a14b1a8750eb2a25c40c338da403accd4f60fb7a91719",
+    "modules": [
+      {
+        "path": "supabase/functions/verify-standalone-play-purchase/index.ts",
+        "hosted_sha256": "75ccef50f7f66754647e76c4305094cf2c17c85c9f4607904192626451a7037f",
+        "local_sha256": "a947d11f9aaabab7456895ac8a923562cbb14e5ab84f0d97ca955d1db954da4c",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/cors.ts",
+        "hosted_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "local_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/supabaseAdmin.ts",
+        "hosted_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/rateLimit.ts",
+        "hosted_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "local_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/googlePlay.ts",
+        "hosted_sha256": "9a3791f6ecb3375d57a64f1b7ac796650a717238a188dacedef6c165d4fc7470",
+        "local_sha256": "5c4052bd959e3a85c26a1326422f5dbaf0afea795efbde09ebfbb1881b82094d",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/functions/_shared/playPurchaseValidation.ts",
+        "hosted_sha256": "cfa1a8af6c409fdc5f140f0379d17ffe554af4bf361e296ed0a600de273f1924",
+        "local_sha256": "4c280a035e6a406a0f35dd388f9d2d765e73f3bad3a670c974e8a5f7de6facd3",
+        "phase8_original_match": true
+      },
+      {
+        "path": "supabase/deno.json",
+        "hosted_sha256": "c8db67544fd9a052ae87a644e256402e0a380f2bec03943f79eedfad40d60378",
+        "local_sha256": "c8db67544fd9a052ae87a644e256402e0a380f2bec03943f79eedfad40d60378",
+        "phase8_original_match": null
+      }
+    ]
+  }
+]

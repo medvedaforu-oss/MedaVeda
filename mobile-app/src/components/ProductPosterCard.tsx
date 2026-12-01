@@ -1,6 +1,6 @@
 import { paymentProvider } from "../config/paymentProvider";
 import React from "react";
-import { TouchableOpacity, View, Text, StyleSheet } from "react-native";
+import { TouchableOpacity, View, Text, StyleSheet, useWindowDimensions } from "react-native";
 
 import { COLORS } from "../theme/colors";
 import { FONT } from "../theme/fonts";
@@ -46,6 +46,8 @@ export default function ProductPosterCard({
   onBuyPress,
   buying = false,
 }: Props) {
+  const { width, fontScale } = useWindowDimensions();
+  const cardWidth = Math.min(Math.max(CARD_WIDTH, CARD_WIDTH * Math.min(fontScale, 2)), Math.max(CARD_WIDTH, width - 48));
   const coverColor =
     COLORS.yearAccents[colorIndex % COLORS.yearAccents.length];
   const purchasesUnavailable = paymentProvider === "disabled";
@@ -55,7 +57,7 @@ export default function ProductPosterCard({
     : 0;
 
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, {width: cardWidth}]}>
       <TouchableOpacity
         accessibilityRole="button"
         accessibilityLabel={`Open ${title}${caption ? `, ${caption}` : ""}${owned ? ", Owned" : ""}`}
@@ -63,7 +65,7 @@ export default function ProductPosterCard({
         onPress={onPress}
         activeOpacity={0.85}
       >
-        <View style={[styles.cover, { backgroundColor: coverColor }]}>
+        <View style={[styles.cover, { backgroundColor: coverColor, minHeight: cardWidth * 1.35 }]}>
           <Text style={styles.coverIcon}>{icon}</Text>
 
           {owned && (
@@ -127,8 +129,9 @@ const styles = StyleSheet.create({
     marginRight: SPACING.sm,
   },
   cover: {
-    width: CARD_WIDTH,
-    height: CARD_WIDTH * 1.35,
+    width: "100%",
+    padding: 8,
+    gap: 8,
     borderRadius: RADIUS.md,
     alignItems: "center",
     justifyContent: "center",
@@ -138,10 +141,7 @@ const styles = StyleSheet.create({
     fontSize: 40,
   },
   ownedBadge: {
-    position: "absolute",
-    top: 8,
-    left: 8,
-    right: 8,
+    alignSelf: "stretch",
     backgroundColor: COLORS.success,
     borderRadius: RADIUS.sm,
     paddingVertical: 4,

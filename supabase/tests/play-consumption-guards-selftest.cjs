@@ -8,6 +8,8 @@ const validation = load('supabase/functions/_shared/playPurchaseValidation.ts', 
 async function run(file, opts = {}) {
   let handler, consumed = 0, marked = 0, proofCalls = 0;
   const order = { id, user_id: owner, product_id: 'notes', provider: 'play', status: 'paid',
+    play_order_lane: file.includes('verify-standalone-play-purchase') ? 'standalone_test' :
+      file.includes('verify-play-purchase') ? 'production' : null,
     play_sku: 'sku', purchase_token: token, play_purchase_option_id: opts.legacy ? null : 'buy', amount: 49,
     external_transaction_token: null, external_choice_bound_order_id: null, play_consumption_status: 'failed' };
   let reads = 0;
@@ -32,7 +34,8 @@ async function run(file, opts = {}) {
     getProductPurchase: async () => ({ purchaseState: 0, consumptionState: opts.alreadyConsumed ? 1 : 0, refundableQuantity: 1,
       regionCode: 'IN', quantity: 1, productId: opts.wrongSku ? 'wrong' : 'sku', purchaseToken: token, purchaseTimeMillis: String(Date.now() - 1000),
       obfuscatedExternalAccountId: opts.wrongOwner ? 'wrong' : `hash:${owner}`, obfuscatedExternalProfileId: `hash:${id}` }),
-    getProductPurchaseV2: async () => ({ testPurchaseContext: {}, regionCode: 'IN',
+    getProductPurchaseV2: async () => ({
+      testPurchaseContext: file.endsWith('/verify-play-purchase/index.ts') ? undefined : {}, regionCode: 'IN',
       purchaseStateContext: { purchaseState: 'PURCHASED' }, purchaseCompletionTime: new Date(Date.now() - 1000).toISOString(),
       obfuscatedExternalAccountId: `hash:${owner}`, obfuscatedExternalProfileId: `hash:${id}`,
       productLineItem: [{ productId: 'sku', productOfferDetails: { purchaseOptionId: opts.wrongOption ? 'wrong' : 'buy',
@@ -62,6 +65,13 @@ async function run(file, opts = {}) {
   for (const file of ['verify-play-purchase/index.ts', 'verify-standalone-play-purchase/index.ts',
     'play-payment-worker/index.ts', 'report-external-transaction/index.ts', 'report-external-transaction/index.fix3.ts']) {
     const path = `supabase/functions/${file}`;
+    if (file.startsWith('verify-standalone')) {
+      const held = await run(path, { proof: true });
+      assert.equal(held.status, 409); assert.equal(held.consumed, 0);
+      assert.equal(held.proofCalls, 0); assert.equal(held.marked, 0);
+      console.log('PASS standalone source hold blocks even permissive older settlement ports');
+      continue;
+    }
     for (const options of [{}, { alreadyConsumed: true }, { proofError: true }, { proof: 'true' }]) {
       const r = await run(path, options); assert.equal(r.consumed, 0, `${file}: no authoritative proof`);
       assert.equal(r.marked, 0, `${file}: cannot mark consumed without proof`);

@@ -1,0 +1,26 @@
+{
+  "baseline_files": 1579,
+  "changed": [
+    "docs/audit/play-production-readiness-final/play-remediation-manifest.json",
+    "mobile-app/scripts/final-play-launch-selftest.cjs",
+    "mobile-app/scripts/play-billing-tests/lifecycle.test.cjs",
+    "mobile-app/src/services/playBillingCore.ts",
+    "scripts/check-play-release-contracts.cjs",
+    "supabase/functions/play-payment-worker/index.ts",
+    "supabase/functions/razorpay-compensation-worker/index.ts",
+    "supabase/tests/payment-concurrency.sh",
+    "supabase/tests/play-lane-fixtures-selftest.cjs",
+    "supabase/tests/play-release-contracts-selftest.cjs",
+    "supabase/tests/play-worker-boundary-selftest.cjs",
+    "supabase/tests/play_prepared_runner_test.py",
+    "supabase/tests/play_test_financial_isolation_checks.sql",
+    "supabase/tests/private_purchase_history_checks.sql",
+    "supabase/tests/razorpay-compensation-worker-selftest.cjs",
+    "supabase/tests/run-all.sh",
+    "supabase/tests/run-play-lane-checks.py"
+  ],
+  "unchanged": 1562,
+  "missing": [],
+  "original_high_report_preserved": true,
+  "all_migration_bytes_preserved": true
+}

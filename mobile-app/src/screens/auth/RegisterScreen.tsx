@@ -8,7 +8,7 @@ import { registerSchema } from "../../validation/registerSchema";
 import { parseAuthIdentifier } from "../../features/auth/identity";
 import { registerWithEmailAndMobile } from "../../features/auth/authService";
 import { getPasswordStrength } from "../../utils/passwordStrength";
-import { savePendingReferral } from "../../utils/pendingReferral";
+import { clearPendingReferral, savePendingReferral } from "../../utils/pendingReferral";
 import { COLORS } from "../../theme/colors";
 import { RADIUS } from "../../theme/radius";
 import { SPACING } from "../../theme/spacing";
@@ -49,6 +49,14 @@ export default function RegisterScreen() {
     submitting.current = true;
     setLoading(true);
     try {
+      // Persist before the remote request: its response can be interrupted
+      // after the account has already been created.
+      const referralCode = data.referralCode?.trim().toUpperCase();
+      let referralSaved = true;
+      try {
+        if (referralCode) await savePendingReferral(referralCode, email.value);
+        else await clearPendingReferral();
+      } catch { referralSaved = false; }
       const { error } = await registerWithEmailAndMobile({
         fullName: data.fullName.trim(), email: email.value, mobileNumber: mobile.value, password: data.password,
       });
@@ -57,13 +65,6 @@ export default function RegisterScreen() {
       // Optional referral code: it can only be applied once there's a
       // session, so keep it on the device until the student logs in. It never
       // affects whether registration succeeds.
-      const referralCode = data.referralCode?.trim().toUpperCase();
-      let referralSaved = true;
-      if (referralCode) {
-        try { await savePendingReferral(referralCode, email.value); }
-        catch { referralSaved = false; }
-      }
-
       Alert.alert(
         "Verification email sent",
         "A verification email has been sent. Please verify your email before logging in." +

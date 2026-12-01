@@ -1,0 +1,1291 @@
+MEDVEDA — PHASE 9A: URGENT HOSTED FINANCIAL SAFETY CONTAINMENT PLANNING
+Prepared: 2026-11-27 UTC
+Repository: /home/ganeshp8545/AyurPulse
+Target: MedVeda / xbvenkfmesugrbjuufyw / PRODUCTION
+Authority exercised: local planning and hosted read-only inspection only.
+All proposed mutations below are UNEXECUTED and require separate owner approval.
+
+IMMEDIATE FINANCIAL CONTAINMENT: BLOCKED
+FULL BACKEND DEPLOYMENT: BLOCKED
+PRODUCTION RELEASE: NO-GO
+
+Narrow sub-verdict: A1 CREATION-ONLY RISK REDUCTION is READY FOR SEPARATE OWNER
+APPROVAL. A1 is two existing-control changes, not complete financial containment.
+Approval of A1 must not be interpreted as approval of A-HOLD, A-PRIVACY, A-MFA,
+the full deployment B, historical review C, provider/operational acceptance D,
+sales enablement or a production release.
+
+Evidence directory: phase-9a-evidence/ (relative to this report).
+Machine-readable approval scope: proposed-containment-change-manifest.json.
+Exact A1 transaction: PROPOSED-A1-CREATION-CONTAINMENT.sql.txt.
+Exact independent verification: PROPOSED-A1-VERIFY.sql.txt.
+
+1. EXECUTIVE SUMMARY
+
+The Phase 8 financial/security drift remains present in fresh Phase 9A metadata
+and downloaded source. The hosted ledger still has 94 migrations versus 103
+local files. The same nine are absent. All eight reviewed bundles still differ
+from the unchanged local candidate; revisions and comparable original module
+hashes agree with Phase 8. No new local remediation or hosted change occurred.
+
+The smallest independently reviewable reduction of NEW purchase exposure is:
+ A1a: public.purchase_settings WHERE id=true: new_orders_enabled true -> false.
+ A1b: public.create_play_order(uuid,text): service_role EXECUTE true -> false.
+Perform both in one bounded transaction after exact identity/configuration/
+definition/owner/ACL rechecks. Removing this one service EXECUTE grant closes the
+old general Play creator's sales-switch bypass without replacing code, adding a
+lane column, calling a missing RPC or stopping verification/refund workers.
+The observed SQL ACL is owner + service only; anon/authenticated already lack
+EXECUTE. Both deployed Play creators call this legacy signature. No other public
+SQL function body in the captured catalog calls it. Database owner access remains
+privileged; this is containment of observed deployed callers, not compromised-
+credential containment or a guarantee against an arbitrary future privileged write.
+
+A1 preserves existing settlement/recovery/refund paths and therefore DOES NOT
+establish the required standalone financial hold for old receipts or repair the
+old production verifier/worker consumption proof. Existing pending/provider-
+issued orders and requests already beyond the creation gate remain obligations.
+Do not report zero transactions or completed containment just because A1 commits.
+
+Complete immediate containment remains BLOCKED: no usable recovery point is
+demonstrated, no old-request drain/compatible transition has been rehearsed, and
+supported-client/pending-payment handling needs an owner decision. The exact
+candidate hold requires coordinated SQL and Edge changes. It must deny unknown
+legacy settlement while preserving authoritative already-committed access.
+That interruption of unfulfilled legacy Play recovery cannot be hidden as a
+compatible production rollout.
+
+Newly established configuration exposure: referral_settings.enabled=true,
+qualify_on=first_purchase, reward_type=credit, credit_hold_days=1,
+wallet_max_percent=70. Installed settlement can reach shared payment, purchase,
+identity, referral and pending-credit logic. This is a demonstrated code path
+under observed settings, NOT evidence that any historical test transaction did
+so. No customer financial records, actual tokens, amounts, balances or individual
+payment provenance were inspected. No contamination amount or victim is claimed.
+
+Backup API GET succeeded: walg_enabled=true, pitr_enabled=false, backups=[], and
+physical_backup_data={} in the returned metadata. A backup mechanism being on
+does not establish a usable recovery point. No backup was downloaded, created,
+restored or enabled. A1's recovery evidence is its exact configuration/ACL/source
+snapshot; A-HOLD/B need separately proved recovery and an isolated rehearsal.
+
+2. VERIFIED HOSTED EXPOSURE
+
+Identity was freshly confirmed through the Supabase connector: project/ref
+xbvenkfmesugrbjuufyw, name MedVeda, ACTIVE_HEALTHY, ap-northeast-2,
+database host db.xbvenkfmesugrbjuufyw.supabase.co, PostgreSQL 17.6.1.147,
+created 2026-07-16T12:02:48.489171Z. PRODUCTION is the owner's established
+environment designation, not inferred from the project name or cached CLI link.
+
+SQL preflight at 2026-11-27 17:18:37.231482 UTC returned database postgres,
+current/session role postgres, transaction_read_only=on, rolsuper=false and
+rolbypassrls=true. This differs from Phase 8's dedicated read-only endpoint role
+supabase_read_only_user. This phase used the connector's SQL tool, explicitly
+BEGIN READ ONLY, 15-second statement/2-second lock limits and ROLLBACK for each
+inspection. No mutating function was selected. The privileged role cannot prove
+ordinary-user RLS/gateway behavior. No role assumption, JWT or synthetic session
+was used. Role difference and actual query text are retained, not disguised as
+the narrower Phase 8 account. Dedicated GET fallback was needed only for backup
+and secret-name metadata, which have no connector tools in this session.
+
+The catalog/control observations at 17:19 UTC and operational postflight at
+17:22:52.935489 UTC bracket the read-only checks; this is not an atomic snapshot
+across SQL, Edge and provider services. Initial/final SQL settings both show
+new_orders_enabled=true and require_mfa=false. The active compensation schedule
+continues independently. Audit inspection did not invoke it.
+
+Primary fresh evidence:
+ - connector-project-identity.json and connector-sql-preflight.json.
+ - financial-controls[-decoded].json: configuration only, no financial records.
+ - function-catalog[-decoded].json: all installed public function definitions,
+   signatures, owners, argument names, search paths and effective EXECUTE flags.
+ - grants-policies[-decoded].json: effective token-column privileges, RLS policies
+   and relevant relation grants; privileged-view-metadata[-decoded].json.
+ - migration-ledger[-decoded].json; current-migration-comparison.json.
+ - connector-<function>.json: 15 downloaded function bundles as returned by the
+   connector, including the eight drift targets, upload and actual Razorpay paths.
+ - fresh-edge-source-hashes-normalized.json: fresh original content hashes,
+   revisions/JWT settings and Phase 8 comparison. Its earlier unnormalized file
+   is retained; the Question Paper relative-path correction supersedes that row.
+ - schema-jobs[-decoded].json; operational-aggregates-postflight.json.
+ - platform-backup-metadata-permitted.json and secret-name metadata counterpart.
+
+All fresh public function definition hashes equal the Phase 8 installed catalog.
+This supports the detailed earlier definition/ACL comparisons; it does not certify
+all historic migration effects. Critical facts directly checked again: no lane
+column, no lane guard trigger, no explicit-lane create/settle signatures, actual
+legacy implementations service-callable, token columns still client-readable,
+same missing-policy admin implementations. The same 94 ledger versions remain;
+the nine local hashes still equal Phase 7/8 and the release contract. No ledger
+repair/replay is justified by the 11 unresolved older payload serializations.
+
+Fresh secret metadata still contains neither PLAY_STANDALONE_TEST_ENABLED nor
+PLAY_STANDALONE_TEST_USER_IDS. Their absence from the returned inventory plus the
+literal deployed env checks supports a fail-closed configured tester branch.
+No tester IDs, runtime env values or a request were examined. Inventory absence
+does not replace independent handler/SQL holds, and does not protect the general
+production verifier from a test receipt. No ability to exercise a currently
+working purchase was inferred from a true sales flag: catalog readiness, account,
+product and provider gates may still reject it. Phase 8 observed stale/failed
+catalog state; it was not fixed or invoked here.
+
+All three token-column privilege checks are authenticated=true, anon=false,
+service=true. orders owner/admin and payments owner/admin RLS constrain rows.
+An authenticated user can potentially request their permitted rows' sensitive
+columns; RLS does not remove columns. Admins can have broader permitted row access.
+This is not a global anonymous token leak or evidence that tokens were retrieved.
+No direct SELECT of a sensitive value, SELECT(*) customer query or Data API test
+was performed. The five reviewed public views contain no reference to the raw
+purchase/external token columns. Only admin_play_billing_status is authenticated-
+readable among those views; it remains admin-gated. Other reviewed metrics/terms
+views are service-only. The captured authenticated function definitions show no
+additional raw-token return API; get_my_play_fulfillment returns a safe verdict.
+This scoped review is not an exhaustive assessment of unrelated schemas/services.
+
+3. EXACT AFFECTED SALES AND FINANCIAL CONTROLS
+
+Control / entrypoint | Observed behavior | Exposure and recovery boundary
+
+public.purchase_settings(id=true).new_orders_enabled = true
+ - Deployed _shared/newOrderGate.ts reads exactly this singleton and returns true
+   only for strict boolean true without query error. Missing/error is denied.
+ - Deployed create-order revision 28 calls it after verified Auth and BEFORE
+   body/pricing, rate-limit writes, create_priced_order and Razorpay API work.
+ - Deployed create-standalone-play-order revision 4 also calls it.
+ - Deployed general create-play-order revision 7 DOES NOT import/check it.
+ - It is not a universal SQL settlement, callback, reconciliation or refund gate.
+
+public.create_play_order(uuid,text)
+ - Owner postgres, SECURITY DEFINER, search_path=public; ACL exactly
+   {postgres=X/postgres,service_role=X/postgres}.
+ - Definition SHA-256 c6aa065dbd759cfbb65e8936bde96ef573d61016b12938b3fe1d762900d0ced6.
+ - No sales/tester/lane check in body. It performs account/publication/product/
+   ownership/price-tier checks, cancels prior unpaid Play attempts and inserts a
+   shared Play order. Creation can fail on product/catalog checks; true flag is
+   permission posture, not proof of a successful current purchase.
+ - Both deployed Play creators call this exact signature with verified buyer ID.
+ - Removing its service EXECUTE grant is the smallest observed bypass closure.
+   It leaves the object/owner/body/signature intact for review and later wrappers.
+
+Standalone Play tester controls
+ - PLAY_STANDALONE_TEST_ENABLED must equal literal "true" and authenticated UUID
+   must be in PLAY_STANDALONE_TEST_USER_IDS. Both env names absent in fresh list.
+ - Old allowlist code accepts matching entries without rejecting an otherwise
+   malformed list; current code validates the whole list and normalizes case.
+ - Creator checks sales switch too. Verifier DOES NOT check new_orders_enabled,
+   appropriately separating creation from old-paid recovery. It requires a BUY
+   option and Google testPurchaseContext, but has NO source hard hold or lane.
+ - Old standalone verifier has a commitment reread/proof, yet still calls shared
+   lane-less settlement BEFORE that proof. Proof-after-settlement is not isolation.
+
+General Play create/verify
+ - General creator lacks sales gate; create_play_order is the shared new-order sink.
+ - General verifier revision 7 is authenticated, validates owner/product/provider,
+   SKU/account/profile binding and provider receipt, then calls six-argument settle.
+ - It has no persisted lane or authoritative test-marker rejection matching the
+   current candidate. It consumes after settlement.ok, before duplicate handling,
+   without the current independent exact commitment reread/proof.
+ - A client distribution/header cannot confer lane provenance. Tester env absence
+   on the dedicated endpoint does not establish safety of this other route.
+
+Razorpay new orders / distribution
+ - create-order revision 28 shared handler matches current captured first-party
+   source. It gates ordinary website/Android Razorpay orders with the sales switch.
+ - _shared/paymentGate.ts adds provider/distribution policy; optional UCB input
+   requires notesChoiceAllowed and valid bound order/state. Those are not global
+   sales controls. Missing choice opt-ins were observed in Phase 8/fresh name list.
+ - create_priced_order(uuid,text,boolean) is service-only; its legacy delegate is
+   owner-only. Pricing/reservations derive server values, not client amounts.
+   These SQL bodies have no universal new_orders switch, so privileged manual SQL
+   creation is outside the ordinary Edge sales boundary. No arbitrary service
+   credential use/new privileged caller is authorized by A1.
+ - prepare_notes_choice_checkout(uuid,text,text,boolean,text) is service-only and
+   internally calls pricing; corresponding local choice/UCB endpoints are absent
+   from deployed inventory. Ordinary users cannot directly execute it. Do not
+   deploy those absent endpoints as a parity workaround.
+
+Separate isolated non-Play test controls
+ - Downloaded create-order-nonplay-test revision 5 imports nonplayTestRuntime,
+   not the live order handler. Its create gate is NONPLAY_TEST_NEW_ORDERS_ENABLED,
+   independent of the production sales singleton. Verification does not use that
+   new-order flag. Thus production switch alone would not control this route.
+ - Configuration also requires exact NONPLAY_TEST_ENVIRONMENT, target URL,
+   NONPLAY_TEST_CHECKOUT_ENABLED, separate test credentials and user/product lists;
+   Auth/app_metadata/SQL allowlists and test package headers remain necessary.
+ - NONE of the required NONPLAY_TEST_* names appear in the fresh inventory.
+   Source therefore denies before the isolated handler can create provider work.
+   No enabling, credential inspection or invocation is proposed. This existing
+   isolated non-Play system is not an isolated standalone Play entitlement system.
+
+Existing verification / settlement
+ - verify-payment revision 74 and razorpay-webhook revision 56 use shared settle.ts;
+   no new-order sales gate suppresses their recovery/refund obligations.
+ - Unsigned recovery authenticates/owner-binds; signed callbacks require HMAC;
+   shared helper checks authoritative provider order/payment/currency/amount and
+   exact commitment. Captures/reversals/disputes have durable SQL handling.
+ - These handlers were read, not invoked. Their downloaded shared googlePlay
+   dependency differs from current source; they are not granted a new global
+   source-parity acceptance or silently added to B's eight bundles.
+ - settle_razorpay_payment(text,text,text,bigint,timestamptz) is service-only.
+   It preserves captured/reversal obligations, queues ambiguous/additional capture
+   compensation and proves committed entitlement before marking granted.
+ - settle_play_purchase(uuid,text,text,text,text,timestamptz) is service-only,
+   real shared implementation, definition SHA-256
+   e71bc80013b88b151072c8fef6641be3479cdf2d7eb8a10f029b088a32ebf72f.
+   It can insert payments/purchases, mark paid, record first-purchase identity,
+   qualify referrals and insert pending wallet credit. Paid same-token replay
+   returns already_settled without current lane or independent commitment denial.
+
+Receipt / reward / wallet / reporting controls
+ - play_entitlement_committed and play_duplicate_recorded are installed service
+   proofs; get_my_play_fulfillment(text) exposes an owner-bound safe verdict.
+   Paid order.status alone is not the commitment proof.
+ - Old Play worker revision 7 uses a dedicated secret. Its consume branch checks
+   paid status and provider facts but lacks current commitment proof. It does not
+   create new shared purchases; recovery/reverse phases remain necessary.
+ - Play consume/reconcile/void/catalog cron jobs are inactive. Manual secret-
+   authorized invocation remains a code surface; inactive cron is not a hard hold.
+ - Referral rules observed above permit a pending credit after qualifying first
+   purchase. release_due_wallet_credits can make due credits available; it is
+   called by release schedule and wallet reads/pricing, and honors dispute/review
+   conditions. Disabling referral_settings.enabled alone does not freeze existing
+   credits or repair existing identity/entitlement/reporting effects.
+ - record_purchase_identity and has_prior_purchase_identity can affect future
+   eligibility; capture of their definitions is not a review of identity records.
+ - Hosted get_admin_analytics counts shared paid orders without explicit-test lane
+   exclusion. Legacy NULLs cannot be assumed production or test for reporting.
+ - reverse_play_payment and Razorpay refund/dispute helpers reverse access and
+   eligible credits, retain unrecovered-credit flags, and require preserved
+   recovery paths. A1 changes none of them.
+
+4. IMMEDIATE CONTAINMENT OPTIONS
+
+Option A0: sales flag false alone.
+ Useful narrow reduction for gated Razorpay/standalone creation; INSUFFICIENT for
+ general Play and independently gated non-Play test creation. Do not authorize
+ it as "all sales stopped." Not the recommended complete A1 unit.
+
+Option A1: sales flag false + revoke legacy Play creator service EXECUTE.
+ Recommended first approval package; two changes to existing controls, no code or
+ schema contract replacement, no provider interaction, no financial row mutation.
+ Both are transactional and independently verifiable through metadata. Current
+ source/current grants prove the sink; invocation is unnecessary and excluded.
+ Existing clients see sales_disabled on gated paths and old Play creator generic
+ 500 on denied RPC. This is a deliberate checkout outage. They must retain any
+ prior paid/pending attempt and use existing recovery/support, not pay again.
+ Independent non-Play test creation is already configured off; retain those
+ absent flags. New or changed env/inventory/source would invalidate this scope.
+ A1 cannot invalidate provider orders already handed out or cancel native billing
+ dialogs already launched. No existing order cancellation is included.
+
+Option A-HOLD: coordinated lane/SQL/Edge hold and consumption proof.
+ Required for full containment; BLOCKED for execution pending prerequisites in
+ sections 6-10. Temporary targeted settler EXECUTE denial is available as a
+ separate, explicitly disruptive stage; it is not silently included in A1.
+ Blanket disabling all verifiers/workers would also remove legitimate refunds,
+ captured-payment recovery and reversals and is not recommended.
+
+Option A-PRIVACY and A-MFA: narrow independent security proposals in section 8.
+ They require their own line-item decisions. Neither closes the creation gap or
+ financial hold. Compatibility cannot be preserved by weakening RLS/auth/MFA.
+
+Not recommended: disabling referral rules, wallet release jobs, every payment
+worker, refunds, all content access or all authentication. Those changes do not
+establish provenance and would unnecessarily affect legitimate prior obligations.
+No such writes are in A1. Existing historical credits remain outside A1; if an
+owner later substantiates tainted released credit, a separate evidence-scoped
+finance hold/disposition decision is needed. This phase makes no such finding.
+
+5. RECOMMENDED MINIMAL CHANGE SET
+
+A1a exact object: public.purchase_settings, row id=true, new_orders_enabled.
+ Current: one row, boolean true. Proposed: false, no other column update.
+ Provider/distribution: ordinary Razorpay website/Android plus gated standalone
+ creator. New requests denied before pricing, reservations and provider work.
+ Existing paid: entitlements/proof/content paths unchanged. Pending: verification
+ and already-issued provider orders stay available; no automatic cancellation.
+ Refund/reconcile: no endpoint/grant/schedule change. Dependency: A1b closes the
+ general Play bypass. Verify: exact singleton false and unchanged handler hashes.
+ Recovery: retain false; reopening requires separate sales authority and resolved
+ gates. Configuration snapshot permits review, not automatic reopen.
+
+A1b exact object: EXECUTE ON FUNCTION public.create_play_order(uuid,text),
+ grant recipient service_role only. Current true; proposed false. Owner/body/
+ search_path/other privileges unchanged. PUBLIC/anon/authenticated remain denied.
+ Provider/distribution: all observed deployed Play creators use this signature.
+ New purchases: service call fails before creator body; no shared new order,
+ cancellation or wallet side effect from it. Paid/pending verification: unchanged.
+ Refund/reconcile: unchanged. Dependency: exact current source/ACL comparison,
+ no new indirect creator or new signature. Verify: service/authenticated/anon
+ has_function_privilege all false, function definition hash unchanged.
+ Recovery: maintain denial; after approved lane migration the legacy grant may
+ return only on the refusal wrapper. Never simply regrant this real old creator
+ while the source/SQL safety gap persists. A stale already-running call can finish.
+
+Maximum A1 mutation scope: exactly one setting row and one function's service
+EXECUTE grant removal, in one transaction. No mutation of function body, migration
+history, table grants, financial records, schedules, secrets, provider settings,
+retention, MFA, versions or source. Exact postcondition failure rolls back the
+transaction. SQL lock_timeout=2s, statement_timeout=15s, idle timeout=15s.
+These are proposed conservative budgets, not measured lock-duration guarantees.
+Unknown network outcome requires metadata inspection before any retry.
+
+The exact SQL and proposed connector arguments are independently retained below
+and in evidence. Approval should bind their SHA-256, target and expected current
+values. A1 can be approved on configuration/ACL snapshots without restoring a
+financial database; it performs no financial DML. That does not waive recovery-
+point prerequisites for A-HOLD or B. No mutation was tested on production or
+presented as executed. This is a reviewable low-scope proposal, not an established
+post-change posture or an A-HOLD readiness claim.
+
+6. EXISTING CUSTOMER AND IN-FLIGHT PAYMENT IMPACT
+
+Case | A1 effect | Required hold/deployment treatment and limitations
+
+Paid and authoritatively fulfilled
+ - A1 changes no entitlement, signer, purchase read or recovery grant.
+ - Preserve owner-bound get_my_play_fulfillment and content proof. Never re-settle
+   to recover recorded access. A legacy paid status without proof stays pending.
+ - Old installed clients may rely on verifier instead of proof; that path can be
+   unavailable during A-HOLD. Name supported clients and support fallback first.
+
+Paid at provider but unfulfilled locally
+ - A1 preserves current verification, so its old Play safety risks remain.
+ - Under A-HOLD, unknown-lane Play cannot be automatically settled safely. Preserve
+   receipt/account/order hints, truthful pending/support state, and provider
+   deadlines. No new charge, receipt consumption or inferred lane as recovery.
+ - Owner must approve temporary fulfillment delay and an evidence-scoped case
+   process before that disruptive stage. Razorpay captured-payment verification,
+   webhook and compensation paths should remain available.
+
+Pending provider transaction / late receipt
+ - Closing creation does not revoke existing Razorpay orders or native billing
+   dialogs, and does not prove no charge. A request past an earlier gate can still
+   create/attach provider work. Keep known attempt identity and no-replacement-charge
+   behavior; accept correctly authenticated callbacks through supported recovery.
+ - During Play hold, retain pending; do not mark failed solely on a timeout or
+   unknown lane. Provider acknowledgment/consumption timing and auto-refund risk
+   need provider-owner advice under D; no deadlines were invented or provider
+   acceptance claimed in this read-only phase.
+
+Ambiguous response / already-consumed receipt
+ - Never infer no charge from a missing local row, empty queue, timeout or short
+   capped page. Record no new inference here. No receipt is consumed by the audit.
+ - A consumed receipt with genuine stored commitment can recover existing access;
+   a consumed receipt without proof needs reconciliation, never fabricated grant
+   or blind retry. Under A-HOLD, SQL and Edge hold before new shared effects.
+
+Outstanding refund / void / dispute / compensation
+ - A1 leaves service grants, Razorpay callbacks and active compensation untouched.
+ - Keep durable refund identifiers/dispatch markers and provider readback when
+   outcome is ambiguous. Do not queue a second refund merely because a lease
+   expired. No refund initiation, release, reversal or manual disposition here.
+ - Play refund/reconcile/void phase code remains necessary, but inactive jobs
+   stay inactive. A later activation needs D, correct proofs/fences and monitoring.
+   Maintaining their current state is not operational acceptance.
+
+Worker leases / duplicate callbacks
+ - Fresh operational aggregates show no rows/unexpired leases in play_payment_jobs
+   and no compensation rows at the observation. No per-order identifiers returned.
+ - This does not prove no Edge requests, lost receipts, provider work or future
+   jobs. Recheck leases/old revision traffic in approved maintenance. Do not reset
+   attempts, clear leases, force expiry or replay callbacks. Duplicate delivery
+   must continue to use existing idempotent identities and authoritative proof.
+ - Already-running old verification can settle/consume before a revoke takes
+   effect for it. No SQL ACL change can recall an external request already sent.
+
+Legacy NULL-lane orders
+ - Hosted has no lane column today; candidate migration leaves ALL existing rows
+   NULL. NULL is unknown, not production by default. No financial backfill or
+   reclassification is proposed, including for genuine previously paid orders.
+ - Preserve recorded fulfillment and supported proved-paid worker recovery.
+   Uncommitted legacy receipts stay held for separate review. An old client/header,
+   account allowlist, date, SKU, consumed flag or absence of a test marker cannot
+   prove which server endpoint created the historical order.
+
+7. STANDALONE FINANCIAL HOLD PLAN
+
+Local independently verified contract versus actual hosted implementation:
+ - Local creators/verifiers: literal STANDALONE_ISOLATION_HOLD=true; hosted both
+   standalone entrypoints omit it. Current verifier also requires stored lane.
+ - Local SQL: immutable lane; standalone creator refuses BEFORE shared locks/
+   cancellations/inserts; settlement refuses unknown, mismatch and standalone
+   (including paid replay) before internal shared settlement delegation.
+ - Hosted SQL: no lane, old real creator/settler service-callable. Google test
+   context on standalone verifier establishes provider test receipt, not isolation.
+ - Local production verifier rejects v2 test marker/v1 purchaseType=0 and requires
+   exact commitment and duplicate disposition before consumption; hosted lacks
+   these controls. Candidate worker proves recorded commitment before consumption.
+ - Local analytics excludes explicit standalone_test but retains NULL unknown.
+   Hosted analytics lacks that exclusion; no historical reporting cure is claimed.
+
+Minimum compatible candidate hold envelope to REVIEW, not execute:
+ - Token privacy migration 20261126190100 before lane, to retain intended server-
+   only newly added lane-column read privileges and protect tokens (A-PRIVACY).
+ - Exact 20261127090000_play_order_lane_isolation.sql.
+ - Exact candidate create-play-order, create-standalone-play-order,
+   verify-play-purchase, verify-standalone-play-purchase and play-payment-worker
+   transitive bundles with existing JWT policies. The worker needs no lane column
+   in its projection and preserves proved-paid legacy consumption/reversal.
+ - All named worker signatures already exist, but its claim body has stale retry
+   fences. Do not represent a worker-only upgrade as full H05 acceptance. The
+   retry-fence migration also changes compensation finalization; applying that
+   entire migration requires the compensation worker coordination in B.
+ - Explicit-test analytics replacement 20261127121000 is a later lane-dependent
+   reporting defense in B. The minimal hold prevents any new test payment/order/
+   purchase/referral/wallet/identity writes, so no new held-test revenue row should
+   exist to report. Existing NULL-origin reporting stays a C review problem.
+
+This subset is a dependency analysis, NOT a newly rehearsed deployable subset.
+Phase 7 tested the complete migrated snapshot. Subset lock/old-client/recovery
+rehearsal and exact version-preserving migration execution are unverified; hence
+A-HOLD is BLOCKED. Privacy alone needs no lane/history/digest RPC. Hold arities
+come from the lane migration. Token digest migration is not needed to resolve
+those arities, but omitting it retains known long-token/index availability risk;
+that cannot be called full backend readiness. Do not add an unreviewed bridge RPC.
+
+Safely staged sequence for later separate approval:
+ 0. Verify recovery point/restore rehearsal, source freeze, old-client support,
+    live config/ACL/source snapshot and named finance/DBA/SRE owners. Complete A1.
+ 1. Establish an owner-approved no-new-manual-Play-invocation maintenance posture;
+    leave the four already-inactive schedules inactive. Do not stop refunds or
+    blanket-disable workers. Observe existing leases and old revision request
+    tails without logging tokens/customer payloads. Drain before hold certification.
+ 2. If separately approved, temporarily REVOKE service EXECUTE on the six-argument
+    legacy settler. No installed public SQL function calls it internally; observed
+    callers are old Edge verifiers. Its owner privilege remains, so privileged
+    manual settlement is excluded. Both old verifiers return pending/503 on RPC
+    denial BEFORE their consumption branch. Even already-paid verifier replays
+    then become pending; stored fulfillment reads remain available.
+    This stage does not fix old worker consumption proof and cannot recall
+    in-flight provider calls. It is not an independently complete hold.
+ 3. Install approved privacy then lane schema in bounded committed transactions.
+    Lane migration renames real legacy settler to owner-only internal function,
+    creates the seven-argument guarded settlement, replaces old arities with
+    explicit refusal wrappers, and adds immutable lane constraint/trigger.
+    Its service regrants are only on guarded/new or denying/old signatures; verify
+    that before exposing new code. No new production user caller uses the new
+    creator until current code is installed; A1 sales setting remains false.
+ 4. After schema proof, deploy both standalone literal-hold handlers, production
+    verifier and proof-before-consume worker; deploy current production creator
+    with its sales gate last. Keep existing JWT flags, tester settings absent and
+    sales false. Every potentially reachable new RPC/column now exists. During
+    old-code overlap only legacy refusals are callable, not shared old settlement.
+    New-source-before-schema deployment is specifically NOT this plan.
+ 5. Recheck every bundle's original transitive source hash and SQL contract/ACL,
+    drain old revision traffic and preserve pending support paths. Run separately
+    authorized synthetic negative acceptance ONLY on approved fixtures. No owner
+    customer payment/receipt may be used as a smoke test.
+ 6. Certify hold only after no unapproved shared financial effect and proof-before-
+    consume are established across creator, verifier, SQL and worker. Provider
+    and historical acceptance remain open. Never remove either literal hold or
+    invent an isolated Play test entitlement store in this phase.
+
+Database transaction boundaries can be atomic internally. SQL + multiple Edge
+revisions + external provider requests have no atomic deployment transaction.
+Draining and explicit safe intermediate refusals are required. No missing-RPC
+signature is introduced as a nominally supported intermediate state.
+
+8. TOKEN PRIVACY AND MFA CONTAINMENT PLAN
+
+A-PRIVACY — urgent narrow security remediation, execution BLOCKED on compatible
+supported-client decision and reviewed/rehearsed executor, not on permission to
+inspect real tokens. Exact reviewed SQL is the unchanged
+20261126190100_private_payment_tokens.sql, SHA-256
+c711ed1f474628a9decd741d7b82ab4c18f3ddcec678ec838275191b00112868.
+
+Current effective authenticated SELECT=true on orders.purchase_token,
+orders.external_transaction_token and payments.purchase_token. Proposed false
+for authenticated/anon/PUBLIC. Table-level SELECT must be revoked too; merely
+revoking column privileges does not override a table grant. Grant authenticated
+only the non-sensitive existing metadata columns. Keep service-role privileges,
+ownership RLS and all row data unchanged. No new view with definer-bypass or
+permission relaxation is part of the plan.
+
+Affected providers: Play receipts and external-choice tokens; all distributions
+using direct table reads. Current mobile ORDER_FIELDS and admin order projection
+are explicitly token-free and source-compatible. Backend service callers retain
+their private token reads. Purchase history is a different API/table concern.
+The versionCode 17 artifact-associated orders projection is not proved a wildcard
+client; its associated history source needs missing get_my_purchase_history.
+Unknown older orders/payments SELECT(*) clients may receive permission errors
+and lose history/recovery queries immediately after revocation. Need installed
+version inventory, supported minimum-version/support decision and synthetic
+projection acceptance; do not regain compatibility by granting token access.
+
+Verification: all three has_column_privilege checks false for authenticated and
+anon, service true; safe explicit projections granted; table SELECT no longer
+widens access; RLS text unchanged; inspect public-view/RPC return paths. Later
+HTTP token denial uses approved synthetic data/roles, never a real token. An
+error from a foreign-row lookup is not sufficient evidence of column privacy.
+Rollback limit: never restore token exposure. Keep deny and forward-fix clients
+or token-free APIs; supported paid access remains an explicit acceptance gate.
+
+A-MFA — two distinct decisions, execution BLOCKED until scoped approval and a
+known enrolled admin/recovery plan:
+ (i) Deploy exact 20261127132000_admin_policy_fail_closed.sql, SHA-256
+     9f63068c5a3efbe0bfab8b348bdb81e347553467982c7b434f5eae2759925437,
+     plus exact current upload-note-pdf transitive bundle (separate from B's eight).
+ (ii) Decide whether public.admin_settings(id=true).require_mfa false -> true.
+      Proposed secure policy is true; it is not silently enabled by (i), whose
+      reviewed migration deliberately preserves an explicit boolean policy.
+
+Current row is present, boolean NOT NULL false. That explicit value permits
+AAL1 admins by policy today; it is not malformed or proof of anonymous/student
+admin access. admin_mfa_required coalesces missing/null policy to false;
+am_i_admin depends on it, so a missing row permits an authenticated known admin's
+protected operations without requiring AAL2. upload-note-pdf checks
+settings?.require_mfa, so missing settings skips MFA; query errors still throw.
+SQL boolean typing currently prevents a malformed textual boolean, but the old
+handler lacks explicit policy/assurance shape validation. No policy row was
+removed or malformed in production, no admin IDs/sessions/enrollment read.
+
+Proposed DB functions fail closed on missing/null policy, pin safe search_path,
+retain ACLs and require valid admin membership/policy/AAL. Proposed upload denies
+missing/error/non-boolean settings or invalid assurance before parsing/upload or
+quarantine actions. JWT gateway flag remains false for this existing handler;
+it still verifies Auth/admin itself. Do not change gateway flags to mask ES256
+acceptance gaps. TOTP enrollment/verify enabled in Phase 8 is configuration,
+not proof a usable enrolled admin exists now.
+
+Impact: no student entitlement/creation/refund row change. AAL1 admins are blocked
+if explicit policy becomes true; owner needs an authorized existing AAL2 operator
+for support/refund-review work. Service-role payment workers do not depend on a
+human MFA session. Existing paid users retain ordinary access, while admin-assisted
+pending cases require compliant operators. Narrow changes do not require disabling
+customer recovery or broad session/key rotation. Never delete the policy row,
+restore fail-open logic or turn MFA off as a compatibility rollback.
+
+Verify source/ACL/search paths, singleton cardinality/typed boolean and new upload
+guard ordering. Separate authorized acceptance must exercise AAL1/AAL2 admin,
+non-admin, unavailable policy and actual gateway/Storage paths using safe fixtures
+or an isolated environment. No live upload/signing invocation is included here.
+An exact optional policy SQL statement is included in section 11; approval of
+fail-closed logic alone does not authorize this toggle.
+
+9. SCHEMA AND EDGE DEPENDENCIES / FULL DEPLOYMENT B
+
+Exact nine missing migrations, original reviewed order and current SHA-256:
+ 20261126190000_private_purchase_history.sql
+  SHA-256 2622a4f4c2860540f77efee20319625fa08f5effc2f4c489fae53a00a20348dd
+ 20261126190100_private_payment_tokens.sql
+  SHA-256 c711ed1f474628a9decd741d7b82ab4c18f3ddcec678ec838275191b00112868
+ 20261126190200_play_token_digest_indexes.sql
+  SHA-256 0c5b045228e1cc4cb57c68aeb5667b5e16db580da459bd64fba9b9cedc3d5aa5
+ 20261127090000_play_order_lane_isolation.sql
+  SHA-256 bb2ffdcfc206cee2ef2879d26b9378775b8da9df7c0af26173590ccc07862451
+ 20261127120000_worker_crash_retry_fences.sql
+  SHA-256 0f4d16ac95947f8845b64412585dbd18e06c7d1f48da2947badda1129868a275
+ 20261127121000_explicit_test_analytics_isolation.sql
+  SHA-256 dcc42f0bc570306260ea2fa369acf69693eb413fdfadd4d3cea0665306fd95be
+ 20261127130000_purchase_content_destinations.sql
+  SHA-256 0c9f260afba452eb674c6a39b00ab105a6ec4ebfee5b69cd30f43fa5259476ab
+ 20261127131000_financial_retention_review_only.sql
+  SHA-256 c16e8b17174f7d3c0bb5cea111b22f1819b25a50ba080bc421db61ca60d8cc2e
+ 20261127132000_admin_policy_fail_closed.sql
+  SHA-256 9f63068c5a3efbe0bfab8b348bdb81e347553467982c7b434f5eae2759925437
+
+These are the only absent versions from the compared 103-file chain. All match
+Phase 7 source/replay/manifest hashes. Do not replay the 94 present versions.
+Full B requires the nine-file locally verified order, not a cherry-pick presented
+as already tested. If A-PRIVACY/A-HOLD was separately applied first, re-inventory
+actual ledger/effects and authorize the resulting remaining plan; never mark
+unapplied files complete, repair timestamps or blindly reapply a renamed settler.
+
+Eight mandatory candidate bundles and existing JWT policy:
+ create-play-order | verify_jwt=true
+  Bundle SHA-256 25e8a6dc8ccba3c110cb12b383f7042f8dfe8b84009edd5c0457c40dfa5425c6
+ create-standalone-play-order | verify_jwt=true
+  Bundle SHA-256 09c291d6e2577564786d33fad47b690718e9b0a1a7c5ad531606ccffb1030381
+ verify-play-purchase | verify_jwt=true
+  Bundle SHA-256 f73fb74830de3f43e9d5db91924faffb20a0618707bfd7317d6cf154cbbed6e8
+ verify-standalone-play-purchase | verify_jwt=true
+  Bundle SHA-256 455eca46904a3193ce0a14b1a8750eb2a25c40c338da403accd4f60fb7a91719
+ play-payment-worker | verify_jwt=false
+  Bundle SHA-256 416e706dc5c51be86f9f8dc4c467a9ee72b7608fa63da5360ad7a47aa18c63b8
+ sync-play-catalog | verify_jwt=false
+  Bundle SHA-256 dcdb1b783cf344e5b7d701581119a33b143aeb3953295c62fb74bda76b8f289d
+ razorpay-compensation-worker | verify_jwt=false
+  Bundle SHA-256 43e7d8ae2c9ea4903af36bb6a658fa0f6e44a6b5d5199c2e9d217e5d859333e4
+ question-paper-access | verify_jwt=true
+  Bundle SHA-256 1cdd05160c5ac965d98e0784ff0ec9366ffa07db4ebe46541cc1c006d6acc5b2
+
+Hashes identify current first-party transitive inputs, not the raw hosted ESZIP
+representation. Phase 8 complete archive/module/source-map hashes remain retained;
+fresh normalized source/module hashes independently agree where comparable. No
+archive-vs-bundle hash equality or signed remote dependency provenance is claimed.
+The Phase 8 redacted-original googlePlay hash limitations remain labelled; fresh
+connector source hashes provide additional source evidence, not archive signing.
+
+Dependencies:
+ - History adds safe client history RPC; privacy revokes table/token reads; digest
+   indexes protect opaque token sizes and equality/uniqueness; lane schema is
+   required before all four current Play creator/verifier source bundles.
+ - Worker fence migration changes claim/catalog retry and compensation finish
+   bodies. Coordinate play-payment-worker, sync-play-catalog and
+   razorpay-compensation-worker after those SQL effects. Compensation is already
+   active; SRE must arrange/drain its transition under D without blindly disabling
+   it or forcing/clearing leases. No scheduler mutation is part of B as described.
+ - Explicit-test analytics requires lane; destination API requires its migration;
+   retention adds review-only tables/RPCs and no deletion authority; admin policy
+   migration supplies fail-closed SQL. Keep retention REVIEW_ONLY/NOT_APPROVED and
+   zero deletion eligibility; do not activate retention policy/schedules.
+ - Question Paper access has its source Bearer-shape delta; preserve verified
+   Auth/nonanonymous/RLS behavior and exact JWT policy.
+ - upload-note-pdf is a separate ninth security deployment item under A-MFA,
+   not concealed inside an "eight functions" authorization. Its whole transitive
+   file/lock/config review must be frozen before executable approval.
+ - Three absent local choice/UCB endpoints and three deployed-only diagnostic
+   functions are not automatically created/deleted. Distribution/provider scope
+   and diagnostic ownership require their own decision.
+
+B is BLOCKED for execution and deployment readiness: no demonstrated backup
+point, isolated transition/lock rehearsal, named support/MFA/old-client decisions,
+exact source freeze, old request/lease drain evidence or version-preserving
+executor. Connector apply_migration accepts name/query/project but exposes no
+explicit version argument; this phase did not verify how it maps the nine local
+versions into hosted history. A direct psql file alone does not register history.
+No guessed CLI flags, generic db push, migration-history patch or anonymous
+unbounded SQL execution command is supplied as a ready workaround. The exact SQL
+bytes and desired versions are reviewable; choosing and rehearsing their executor
+is an explicit remaining blocker. Full backend review is not release approval.
+
+10. BACKUP AND RECOVERY PREREQUISITES
+
+Observed 17:20:09 UTC GET /v1/projects/xbvenkfmesugrbjuufyw/database/backups:
+region ap-northeast-2; WAL-G enabled; PITR disabled; returned backup list empty;
+returned physical-backup recovery timestamps absent. HTTP 200 proves metadata
+access, not a recoverable backup. This does not prove every organizational or
+off-platform backup is nonexistent; none was demonstrated in authorized metadata.
+No download URL/backup payload or customer data was accessed. Initial sandbox
+GET failed with URLError; exact authorized GET rerun succeeded after network
+permission. Neither failed capture was overwritten. No auto-review rejection.
+
+A1: securely retain exact pre-change singleton/creator definition/ACL/revisions,
+the proposed SQL hash and post-change metadata. This is sufficient to review and
+forward-fix a configuration/ACL-only emergency closure, not a financial rollback.
+No paid/pending/refund rows are changed by A1. Do not delay describing the exposure
+while treating an unverified PITR switch as a safety guarantee.
+
+A-HOLD/B: DBA/owner must separately establish a verified restorable recovery point
+immediately before the authorized maintenance boundary, identify its UTC/cutoff,
+RPO/RTO/retention/restore permissions, cover schema + financial ledger/callback/
+queue/cursor/dispatch facts and rehearse restore only in an approved isolated
+environment. No such restore is authorized now. Capture configuration, grants,
+definitions, revisions/JWT flags, scheduler metadata and source hashes separately;
+database backups do not provide a complete external provider/Edge/config restore.
+Storage object contents also require a separate recovery inventory. Provider
+effects after the recovery point must be reconciled; database time travel cannot
+undo charges, refunds or receipt consumption. Do not place financial dumps here.
+
+Expected locks, not measured production timing:
+ - A1: singleton row/catalog privilege updates, no index rebuild/table rewrite;
+   short bounded transaction. Concurrent configuration/DDL can block or race;
+   exact expected-value/owner/ACL checks and owner change freeze required.
+ - Privacy/history/admin/analytics/functions: catalog/access privilege changes
+   and concurrent caller invalidation; old wildcard permission failures immediate.
+ - Digest: non-concurrent index replacements/hash lookup creation, stored generated
+   column and primary-key change on play_void_tokens. Treat as potentially blocking
+   DDL/rewrite/validation, with dependency/duplicate checks in an authorized rehearsal.
+ - Lane: ALTER orders column/check/trigger plus rename/revoke/wrapper creation;
+   incompatible old settlement semantics, potential access-exclusive locking.
+ - Worker/catalog/compensation changes affect live lease interpretation; no row
+   cleanup/retry reset is implied by replacing the functions.
+
+Phase 8 metadata sizes (retained, not fresh row counts): orders heap 24,576 /
+total 196,608 bytes; payments 8,192 / 106,496; play_void_tokens heap 0 / total
+16,384, estimate unknown. Small estimates do not prove lock availability. Never
+query actual customer rows or delete duplicate financial rows to make DDL pass.
+First three original migration files lack local lock limits; approve bounded
+session execution without altering their reviewed bytes/history unexpectedly.
+
+A1 needs a brief controlled change interval, no full customer maintenance outage
+beyond checkout closure; already-running creation must be treated as in-flight.
+A-HOLD/B require an owner-approved maintenance/support window with duration chosen
+from rehearsal, observed traffic/lease tails and provider obligations. No arbitrary
+"wait 30 seconds" is a proved drain. Missing recovery/drain evidence is a stop
+condition for these wider stages, not justification for dropping holds or recovery.
+
+11. EXACT PROPOSED EXECUTION COMMANDS — DO NOT EXECUTE IN PHASE 9A
+
+A1: one project-scoped SQL execution with exactly the following transaction.
+The proposed tool name, project_id and literal query are retained as JSON data in
+proposed-A1-tool-arguments.json. No tool invocation was performed from that JSON.
+SQL SHA-256: 10f1833861851de24fcb645dac92c5246496a8123da0b5a50108d0c543669e25
+
+-- PROPOSED A1 ONLY. NOT EXECUTED. Exact owner approval required.
+-- Target is selected externally by project_id=xbvenkfmesugrbjuufyw.
+BEGIN;
+SET LOCAL lock_timeout='2s';
+SET LOCAL statement_timeout='15s';
+SET LOCAL idle_in_transaction_session_timeout='15s';
+DO $containment$
+DECLARE changed integer; f oid;
+BEGIN
+  IF current_database()<>'postgres' THEN RAISE EXCEPTION 'Unexpected database'; END IF;
+  IF (SELECT count(*) FROM public.purchase_settings WHERE id=true)<>1
+     OR (SELECT new_orders_enabled FROM public.purchase_settings WHERE id=true) IS DISTINCT FROM true
+  THEN RAISE EXCEPTION 'Sales snapshot changed; stop for review'; END IF;
+  f:=to_regprocedure('public.create_play_order(uuid,text)');
+  IF f IS NULL THEN RAISE EXCEPTION 'Legacy creator absent'; END IF;
+  IF encode(extensions.digest(pg_get_functiondef(f),'sha256'),'hex')<>
+     'c6aa065dbd759cfbb65e8936bde96ef573d61016b12938b3fe1d762900d0ced6'
+     OR (SELECT pg_get_userbyid(proowner) FROM pg_proc WHERE oid=f)<>'postgres'
+     OR (SELECT proacl::text FROM pg_proc WHERE oid=f)<>'{postgres=X/postgres,service_role=X/postgres}'
+     OR NOT has_function_privilege('service_role',f,'EXECUTE')
+     OR has_function_privilege('anon',f,'EXECUTE')
+     OR has_function_privilege('authenticated',f,'EXECUTE')
+  THEN RAISE EXCEPTION 'Creator source/ACL snapshot changed'; END IF;
+  UPDATE public.purchase_settings SET new_orders_enabled=false WHERE id=true AND new_orders_enabled=true;
+  GET DIAGNOSTICS changed=ROW_COUNT;
+  IF changed<>1 THEN RAISE EXCEPTION 'Expected exactly one setting update'; END IF;
+END $containment$;
+REVOKE EXECUTE ON FUNCTION public.create_play_order(uuid,text) FROM service_role;
+DO $verify$
+BEGIN
+  IF (SELECT new_orders_enabled FROM public.purchase_settings WHERE id=true) IS DISTINCT FROM false
+     OR has_function_privilege('service_role','public.create_play_order(uuid,text)','EXECUTE')
+     OR has_function_privilege('anon','public.create_play_order(uuid,text)','EXECUTE')
+     OR has_function_privilege('authenticated','public.create_play_order(uuid,text)','EXECUTE')
+  THEN RAISE EXCEPTION 'Containment postcondition failed'; END IF;
+END $verify$;
+COMMIT;
+
+No automatic retries, ledger entry, additional grant or cleanup operation is
+authorized. Immediately after an approved execution, use the exact read-only
+PROPOSED-A1-VERIFY.sql.txt query (reproduced in section 12). If review selects a
+different execution channel, it must preserve this exact transaction/target and
+prove the same project identity; do not run a cached linked-project command.
+
+A-HOLD temporary settlement-denial stage — BLOCKED, NOT INCLUDED IN A1:
+ Expected object: public.settle_play_purchase(uuid,text,text,text,text,timestamptz)
+ Expected owner/ACL: postgres; {postgres=X/postgres,service_role=X/postgres}
+ Expected definition SHA: e71bc80013b88b151072c8fef6641be3479cdf2d7eb8a10f029b088a32ebf72f
+ Proposed statement after identity/hash/ACL checks, within bounded transaction:
+ REVOKE EXECUTE ON FUNCTION
+ public.settle_play_purchase(uuid,text,text,text,text,timestamptz) FROM service_role;
+ Verify service/anon/authenticated EXECUTE false; do not invoke settlement.
+ BLOCKED until support/paid-replay consequences, backup/drain, worker proof and
+ coordinated continuation in section 7 are accepted. It preserves stored access,
+ but blocks all legacy Play settlement/replays; never market it as seamless recovery.
+
+A-PRIVACY: reviewed SQL is exactly the bytes of
+ supabase/migrations/20261126190100_private_payment_tokens.sql
+ with the hash in section 8. No financial row update or token retrieval. This is
+ not permission to run the whole migration chain; old-client acceptance and exact
+ bounded executor/rehearsal remain BLOCKED.
+
+A-MFA fail-closed SQL: exactly
+ supabase/migrations/20261127132000_admin_policy_fail_closed.sql
+ with section 8 hash, plus separately frozen upload-note-pdf bundle. The migration
+ does NOT change the explicit require_mfa boolean. Optional policy toggle, requiring
+ its own line-item approval after known enrolled-admin/operator acceptance:
+ BEGIN;
+ SET LOCAL lock_timeout='2s'; SET LOCAL statement_timeout='15s';
+ DO $policy$
+ DECLARE changed integer;
+ BEGIN
+   IF (SELECT count(*) FROM public.admin_settings WHERE id=true)<>1
+      OR (SELECT require_mfa FROM public.admin_settings WHERE id=true) IS DISTINCT FROM false
+   THEN RAISE EXCEPTION 'Admin policy snapshot changed'; END IF;
+   UPDATE public.admin_settings SET require_mfa=true WHERE id=true AND require_mfa=false;
+   GET DIAGNOSTICS changed=ROW_COUNT;
+   IF changed<>1 THEN RAISE EXCEPTION 'Expected exactly one policy row'; END IF;
+ END $policy$;
+ COMMIT;
+ No policy deletion, MFA-off rollback, session rotation or admin data inspection.
+
+B exact operation boundaries, BLOCKED:
+ reviewed-deployment-inputs.json binds each of the nine original SQL paths,
+ versions and hashes, the eight transitive bundle maps/JWT policies, exact named
+ RPC calls and separate upload adjunct. Full source files are already preserved
+ in the candidate; they are not copied into an unbounded shell deploy command.
+ Each later migration execution must use exactly those bytes/order/version with
+ the independently reviewed bounded executor; the migration executor is currently
+ a blocker, not an implicit authorization to use apply_migration's generated IDs.
+ Each later Edge deployment must pass name=<exact listed function>,
+ project_id=xbvenkfmesugrbjuufyw, verify_jwt=<listed existing policy>,
+ entrypoint_path=supabase/functions/<function>/index.ts and all transitive files
+ at their exact reviewed paths/hashes, plus applicable Deno/import-map/lock config.
+ The connector supports explicit files, entrypoint and JWT arguments; no secret
+ provisioning, function invocation or scheduler operation belongs to that call.
+ Reproducible remote dependency/lock packaging must be rehearsed and frozen first.
+ An eight-bundle manifest alone does not prove the remote build uses its lock.
+
+C and D: no financial-record, provider, scheduler, refund, consume, settlement or
+synthetic runtime commands are authorized or generated as executable operations.
+Separate exact record/API/fixture/operational scopes must precede those requests.
+
+12. POST-CHANGE VERIFICATION PLAN
+
+No post-change pass is claimed, because no change was executed.
+
+A1 metadata verification, independently captured in a fresh read-only transaction:
+BEGIN READ ONLY;
+SET LOCAL statement_timeout='15s'; SET LOCAL lock_timeout='2s';
+SELECT clock_timestamp() AS observed_at,current_database() AS database,
+ current_setting('transaction_read_only') AS read_only;
+SELECT id,new_orders_enabled FROM public.purchase_settings WHERE id=true;
+SELECT pg_get_userbyid(proowner) AS owner,proacl::text AS acl,
+ encode(extensions.digest(pg_get_functiondef(oid),'sha256'),'hex') AS definition_sha256,
+ has_function_privilege('service_role',oid,'EXECUTE') AS service_execute,
+ has_function_privilege('authenticated',oid,'EXECUTE') AS authenticated_execute,
+ has_function_privilege('anon',oid,'EXECUTE') AS anon_execute
+FROM pg_proc WHERE oid=to_regprocedure('public.create_play_order(uuid,text)');
+SELECT p.oid::regprocedure::text AS signature,
+ has_function_privilege('service_role',p.oid,'EXECUTE') AS service_execute,
+ encode(extensions.digest(pg_get_functiondef(p.oid),'sha256'),'hex') AS definition_sha256
+FROM pg_proc p WHERE p.oid IN (
+ to_regprocedure('public.settle_play_purchase(uuid,text,text,text,text,timestamptz)'),
+ to_regprocedure('public.settle_razorpay_payment(text,text,text,bigint,timestamptz)'),
+ to_regprocedure('public.reverse_play_payment(text)'),
+ to_regprocedure('public.get_my_play_fulfillment(text)'));
+SELECT jobname,active,schedule FROM cron.job
+WHERE jobname LIKE 'play-%' OR jobname='razorpay-compensation' ORDER BY jobname;
+ROLLBACK;
+
+Expected after A1: one purchase singleton false; legacy creator body hash and
+owner unchanged; only service EXECUTE removed; authenticated/anon remain false.
+Settlers/reverse/proof definitions/privileges and five job states must equal the
+pre-change snapshots. No new function revision, missing signature or financial
+row write is expected. Compare all touched grants plus relevant definitions;
+do not accept only a successful SQL response. Unknown commit outcome: SELECT first.
+Source trace plus effective ACL checks verify the server boundary without executing
+a creator/financial RPC. Live denial is NOT claimed from metadata alone.
+
+When separately approved, synthetic runtime negative acceptance should prove:
+ - New Razorpay/standalone requests deny before pricing/provider work; general
+   Play cannot execute its legacy creator. No provider call is an acceptance
+   success criterion. Current phase permits no such invocation.
+ - A-HOLD: standalone creator/verifier and SQL test lane have no shared payment,
+   purchase, wallet/referral/identity/reporting mutation; wrong/unknown lanes deny;
+   paid test replay holds; old signatures refuse; internal settlement is owner-only.
+ - Consumption only after exact persisted owner/product/token/SKU/payment/purchase
+   commitment; duplicate disposition never consumes or grants a second entitlement.
+ - Legitimate stored fulfillment, refund/void and authorized recovery remain
+   supported; unknown unfulfilled receipts stay pending without replacement charge.
+ - Token denial is effective for normal authenticated/anon roles while explicit
+   safe projections work. RLS owner/foreign/admin boundaries hold under real GET.
+ - MFA policy unavailable/missing/malformed/invalid assurance denies, known admin
+   AAL1 is denied when true and AAL2 succeeds only in an authorized safe journey.
+Use approved existing non-financial synthetic fixtures or isolated replay. A
+production policy-row deletion, financial fixture INSERT, receipt replay, upload,
+signing call or real payment is not a harmless metadata test.
+
+Independent verification must retain UTC, project/revision/source hashes, exact
+query/role, result/error category, expected/current values and scope. No credentials,
+tokens, raw headers/provider payload or customer row dumps. After any drift, stop
+and re-review; local Phase 7 passes cannot replace hosted/provider acceptance.
+
+13. ABORT AND FORWARD-FIX STRATEGY
+
+Before A1, stop if project identity, singleton, creator hash/owner/ACL, observed
+caller signatures or configured test gates changed; source drift or a newly
+enabled alternate creation path invalidates the claimed scope. Require a named
+DBA/change owner and acknowledgment of checkout outage and in-flight exceptions.
+
+During A1, stop on 2-second lock/15-second statement budget, row-count mismatch,
+SQL error, unexpected privilege, lost connection or postcondition failure. A
+server error inside the uncommitted transaction should leave both controls
+unchanged; do not infer rollback after an ambiguous network failure. Re-read both
+objects with fresh identity. Do not blindly retry, undo a grant, or enable sales.
+Partial/uncertain state must be recorded accurately. If transaction rolled back,
+sales may still be ON; it is not a contained outcome.
+
+For A-HOLD/B, also stop for missing recovery point/rehearsal/source freeze/support
+decision, unknown active old requests/leases, index/dependency/duplicate conflict,
+wrong RPC arity/owner/ACL/search_path, unsafe internal settler accessibility,
+unexpected schedule/provider work or failure of hold/privacy/proof acceptance.
+Never skip a failing migration or invent a historical lane to proceed.
+
+Safe forward posture: retain closed creation and denial/hold behavior, preserve
+receipts/commitments/refund identities, use compliant owner support, then review
+the smallest forward fix with new exact hashes. A1's forward continuation is the
+approved lane-aware schema/callers under sales=false; any legacy EXECUTE regrant
+is safe only on verified refusal wrappers. No current permission to regrant old
+real creation or restore old source is implied.
+
+Financial database restore after external activity can lose obligations or
+duplicate grants/refunds/consumption; do not treat PITR/backup restore as an
+automatic rollback. A rolled-back uncommitted DDL transaction is different from
+undoing completed migrations or provider effects. Do not downgrade source to
+old arities/proof-less consumption, expose raw tokens or relax MFA/RLS. Provider-
+aware financial reconciliation and any actual restore require their own owner
+incident authorization. No destructive rollback command is included.
+
+14. HISTORICAL FINANCIAL REVIEW C — PREREQUISITES ONLY
+
+C is separate read authority, not part of A1/A-HOLD/B. No customer record was
+inspected now. Owner must name finance/security/DBA/provider reviewers, time range,
+project/accounts/distributions, record classes, query limits, purpose, secure
+evidence destination/access, retention/legal holds and escalation/adjudication
+criteria. No unrestricted SELECT(*) or provider export should be approved.
+
+Required minimized categories and questions:
+ - Standalone provenance: server creation endpoint/revision/time evidence,
+   account-bound order identity, SKU/BUY snapshot and authoritative Google test
+   facts. A test marker does not prove historic server lane; provenance can remain
+   contradictory/unknown. Hash/label identifiers and never infer missing lanes.
+ - Legacy unknown-lane: exact order/payment/entitlement relationships, immutable
+   origin facts if available, provider captured/refunded/consumed status and
+   contradiction categories. Label origin unknown when evidence is insufficient.
+ - Shared effects: related purchase status/snapshot, payment commitment/duplicate,
+   referral qualification/first_order_id, wallet credits pending/available/spent/
+   reversed and linked reservations. Review relationships without granting access
+   or freezing/reclassifying actual balances under read-only authority.
+ - First purchase: identity-record timing/category/hash and discount reservation/
+   prior-success evidence, without exposing email/phone or reversing eligibility.
+ - Duplicate settlement: repeated provider identities, payments, successful versus
+   duplicate purchases, callback/inbox idempotency, consumption versus entitlement.
+ - Refund/void: authoritative full/partial/refund/dispute/void facts, compensation
+   dispatch markers/leases/readback, reversal outcomes and unresolved credit flags.
+   Do not presume a refund event means full refund or send a second refund.
+ - Reporting: aggregates derived from evidence-labelled explicit test, proven
+   production, unknown and contradictory groups; reconcile reported revenue with
+   provider commitments/refunds. Unknown totals remain disclosed as unknown.
+ - Pending/unfulfilled: provider completion versus SQL proof, late receipts,
+   consumed-without-proof, orphan/missing-order conditions, response-loss and
+   age/deadline categories. Missing local data does not prove no charge.
+
+Access/redaction: initially bounded grouped aggregates and schema/operational
+metadata; case drill-down only in a newly approved read-only scope. Use opaque
+case IDs and restricted keyed pseudonyms for cross-system joins; no raw purchase/
+external tokens, credential/JWT/signature/header values, bank/card data, contact
+details, device identifiers or free-form payloads in reports. Provider lookup
+may need private identifiers held only by approved operators, not audit output.
+Financial amounts/categories are customer data too and need the new scope.
+Use reproducible redacted evidence hashes, UTC and source provenance; restrict
+the mapping key/access separately. No customer dumps in this repository.
+
+Read-only findings must receive finance adjudication and a SEPARATE disposition
+approval before refunds, ledger adjustments, account/contact handling, reporting
+correction, eligibility repair, retention/deletion or lane classification. No
+historical deletion, relabel, lane backfill or new isolated Play store is proposed.
+
+15. UPDATED G01-G24 RELEASE GATES
+
+Detailed machine-readable rows retain Phase 8 status, evidence, remaining blocker,
+responsible role, required authorization, next action, dependencies and acceptance
+boundary in phase-9a-evidence/release-gates-g01-g24.json. Roles are proposed
+accountable functions, not named owners' accepted assignments. No gate is promoted
+by unexecuted A1 SQL or prior local mocks. Rows below are the updated statuses.
+
+G01 Source/remediation/freeze — LOCAL IDENTITY VERIFIED; FREEZE PENDING
+ Evidence: 1,939 candidate hashes still match; no source freeze granted.
+ Blocker: No owner-approved source freeze/platform scope.
+ Owner: Engineering/release lead; dependencies: Phase 7 candidate; this audit
+ Next: Approve candidate/platform scope and preserve hashes; reverify changed inputs.
+ Authorization: Explicit exact-manifest source-freeze approval; hosted inspection authorization does not grant this.
+ Acceptance: LOCAL + OWNER
+
+G02 Local SQL integrity — PASS INHERITED FOR UNCHANGED SNAPSHOT
+ Evidence: 103 migration hashes unchanged; no SQL replay in Phase 9A.
+ Blocker: No newly observed local SQL failure; deployment parity and lock rehearsal remain separate.
+ Owner: DBA/backend QA; dependencies: G01; deployment proposal
+ Next: Retain Phase 7 SQL evidence and rehearse the exact approved rollout.
+ Authorization: Separate isolated deployment rehearsal authority if needed.
+ Acceptance: LOCAL DB
+
+G03 Local source/regression — PASS INHERITED; LOCAL CONTRACT CHECK PASS
+ Evidence: Non-writing checker passes 8 bundles/32 backend RPC calls; no build or broad rerun.
+ Blocker: Integration evidence remains outside the local regression pass.
+ Owner: Release QA; dependencies: G01
+ Next: Preserve logs; rerun affected suites after any approved source change.
+ Authorization: Authority for any later build or external acceptance.
+ Acceptance: LOCAL
+
+G04 Hosted migration ledger — DRIFT; BLOCKED
+ Evidence: Fresh ledger 94/local 103, same nine missing; backup metadata PITR=false, backup list empty, no proved recovery point.
+ Blocker: Nine missing migrations; ledger presence does not prove all implementation effects. No demonstrated usable backup/PITR recovery point; exact migration executor not rehearsed.
+ Owner: Backend owner/DBA; dependencies: G01; backup/rehearsal; G12
+ Next: Review exact nine-file plan, unresolved effects and final preflight; do not replay all 103.
+ Authorization: Separate migration/deployment authorization after plan and backup review.
+ Acceptance: HOSTED METADATA + DEPLOYMENT
+
+G05 Hosted schema/RPC/grants — DRIFT; BLOCKED
+ Evidence: All captured public function definitions unchanged from Phase 8; lane absent, sensitive token grants still true.
+ Blocker: Missing/changed contracts and token grants; all real PostgREST acceptance remains unauthorised.
+ Owner: DBA/security; dependencies: G04/G06/G12
+ Next: Review grants/signatures/returns/owners/search paths and coordinated migration; later execute scoped GET acceptance.
+ Authorization: Separate schema changes; separately authorized existing-session synthetic GET checks.
+ Acceptance: HOSTED METADATA; POSTGREST ACCEPTANCE SEPARATE
+
+G06 Hosted Edge parity — DRIFT; BLOCKED
+ Evidence: Eight source drift findings reconfirmed with normalized module hashes and unchanged revisions; upload security adjunct separate.
+ Blocker: Eight stale bundles, additional upload drift and three missing local UCB/choice endpoints.
+ Owner: Backend operations; dependencies: G04/G05/G12
+ Next: Review source/hash matrix and compatible deployment order; retain JWT flags.
+ Authorization: Separate exact-source Edge deployment authorization.
+ Acceptance: HOSTED SOURCE + CONFIG
+
+G07 JWT/MFA/Auth/Storage — SECURITY DRIFT; ACCEPTANCE OPEN
+ Evidence: Explicit require_mfa=false; actual SQL/upload missing-policy fail-open; AAL acceptance not executed.
+ Blocker: Fail-closed changes absent; gateway/MFA enrollment/signed-link runtime acceptance not performed.
+ Owner: Security/backend QA; dependencies: G05/G06; approved accounts
+ Next: Deploy approved fail-closed contracts, decide explicit MFA policy, then perform authorized acceptance without relaxing permissions.
+ Authorization: Separate security deployment; separate runtime browser/device/Auth/Storage acceptance authority.
+ Acceptance: HOSTED METADATA; RUNTIME SECURITY SEPARATE
+
+G08 Schedulers/health — BLOCKED; H05 OPEN
+ Evidence: Four Play jobs inactive; compensation active; fresh Play/compensation queues empty, not runtime acceptance.
+ Blocker: No Play delivery/progress; stale worker/schema fences; no reliable provider latency or secret agreement acceptance.
+ Owner: SRE/backend operations; dependencies: G05-G07/G09/G13; financial owner
+ Next: Review failed catalog work and scopes; verify secrets through an approved safe method and observe correlated outcomes after a separately approved rollout.
+ Authorization: Separate scheduler/provider operational authority; no activation in Phase 8.
+ Acceptance: HOSTED METADATA + OPERATIONS + PROVIDER
+
+G09 Provider configuration — NOT VERIFIED
+ Evidence: Phase 9A: no new acceptance; No live provider calls; only existing environment-name metadata and source contracts inspected.
+ Blocker: Publisher application/product/BUY/IN/INR permission and Razorpay mode/webhook acceptance missing.
+ Owner: Provider account owner; dependencies: Identified provider accounts; G15
+ Next: Inspect intended provider configuration without transacting, then approve isolated acceptance.
+ Authorization: Separate named-account provider read-only scope and later transaction-test scope.
+ Acceptance: PROVIDER
+
+G10 Historical finance — BLOCKED
+ Evidence: No individual financial records inspected. Separate C review plan prepared; provenance never inferred.
+ Blocker: Per-order provenance/contradictions/referrals/wallet/identity/reversal adjudication unavailable.
+ Owner: Finance + DBA; dependencies: G13; finance/legal scope
+ Next: Approve record scope, redaction, evidence sources and case adjudication process.
+ Authorization: Separate expressly scoped historical financial review.
+ Acceptance: FINANCIAL OWNER + HOSTED + PROVIDER
+
+G11 Retention lifecycle — BLOCKED
+ Evidence: Phase 9A: no new acceptance; Hosted review-only tables and RPCs absent. Existing retention jobs inventoried without invocation. Local zero-deletion review controls remain unchanged.
+ Blocker: Review-only deployment and approved class/duration/hold/processor/backup lifecycle missing.
+ Owner: Privacy/legal/finance; dependencies: G04/G10; legal inventory
+ Next: Install approved non-destructive review controls; adjudicate lifecycle before any deletion proposal.
+ Authorization: Separate review-only migration approval; independent legal policy and any later operations approval.
+ Acceptance: OWNER/LEGAL + HOSTED OPERATIONS
+
+G12 Supported older clients — SOURCE COMPATIBILITY RISK; ACCEPTANCE OPEN
+ Evidence: Current projections token-free; v17 history RPC absent; installed-version inventory and real GET/device acceptance unavailable.
+ Blocker: Unknown installed-version population; lane-less Edge incompatibility and unknown older wildcard projections.
+ Owner: Product/release/backend QA; dependencies: G04-G07/G15/G16
+ Next: Name supported binaries and test history/projections/recovery/hold responses before coordinated change; no forced update here.
+ Authorization: Owner-supported-version decision; separate real older-binary acceptance scope.
+ Acceptance: SOURCE + HOSTED + DEVICE
+
+G13 Standalone financial hold — HOSTED HOLD ABSENT; BLOCKED
+ Evidence: Tester settings absent remains a mitigation. A1 only creation suppression; A-HOLD coordinated source/SQL/recovery prerequisites blocked.
+ Blocker: No independent source and SQL hold at hosted layers. Absent tester configuration is not hold parity.
+ Owner: Finance/security/backend owner; dependencies: G05/G06/G10/G14
+ Next: Owner may approve A1 only for creation reduction; resolve A-HOLD drain/recovery/compatibility prerequisites separately.
+ Authorization: Separate approved containment and exact candidate rollout; no hold removal.
+ Acceptance: HOSTED SOURCE + DB METADATA; RUNTIME NEGATIVE ACCEPTANCE LATER
+
+G14 Sales authorization — BLOCKED; SALES STILL ON
+ Evidence: Fresh singleton=true. Exact A1 proposal ready for separate limited approval; no change executed.
+ Blocker: Hosted posture contradicts required closed-sales planning boundary; no production sales sign-off.
+ Owner: Product/financial release owner; dependencies: G05-G13/G15; owner authority
+ Next: Separate approval of exact A1 SQL and read-only verification; no sale or release approval.
+ Authorization: Separate explicit containment write authorization; later sales approval only after mandatory gates.
+ Acceptance: OWNER + HOSTED POLICY
+
+G15 Intended distribution/build policy — NOT APPROVED
+ Evidence: Phase 9A: no new acceptance; Local testing/Razorpay/staging policies unchanged; no reviewed production Play profile approved here.
+ Blocker: Supported provider/distribution/OTA/runtime and effective profile not selected.
+ Owner: Release owner; dependencies: G01/G12-G14
+ Next: Choose approved distribution and effective configuration before any build.
+ Authorization: Explicit distribution/provider/source-scope approval.
+ Acceptance: LOCAL CONFIG + OWNER + PROVIDER POLICY
+
+G16 Final AAB — NOT VERIFIED / NOT BUILT
+ Evidence: Phase 9A: no new acceptance; Retained versionCode 17 checksum matches Phase 7; 44 changed paths and four new runtime paths remain outside that associated source snapshot.
+ Blocker: No final frozen-source artifact or authorized build.
+ Owner: Android release engineer; dependencies: G01/G03/G15/G17-G18
+ Next: After required decisions, build exact approved source and retain checksum/native validation.
+ Authorization: Separate build/version/signing authority.
+ Acceptance: ARTIFACT + EAS
+
+G17 Upload/app signing — NOT VERIFIED
+ Evidence: Phase 9A: no new acceptance; No Console/signing inspection or key access; old artifact freshly hashed only.
+ Blocker: Final upload-certificate match and registered app signer unverified.
+ Owner: Play Console owner; dependencies: G16; Console access
+ Next: Compare registered upload signer and final artifact; document app signer separately.
+ Authorization: Separate secure Console read scope and final artifact.
+ Acceptance: PROVIDER CONSOLE + ARTIFACT
+
+G18 versionCode availability — NOT VERIFIED
+ Evidence: Phase 9A: no new acceptance; Existing artifact remains 17; no remote EAS or Console version inquiry and no increment.
+ Blocker: Track precedence and available new versionCode unknown.
+ Owner: Release/Console owner; dependencies: G15/G16/G17
+ Next: Verify availability and approve a fresh code as part of the future build.
+ Authorization: Separate Console/EAS inspection and build authority.
+ Acceptance: PROVIDER CONSOLE + EAS
+
+G19 Physical Android/accessibility — NOT VERIFIED
+ Evidence: Phase 9A: no new acceptance; No device access or installed final artifact; Phase 7 source/device boundary unchanged.
+ Blocker: Billing/native PDF/process death/offline/a11y/device matrix untested.
+ Owner: Mobile QA; dependencies: G16-G18; hosted readiness
+ Next: Run checksum-bound device matrix including account changes, SDK/16KB, large text and TalkBack.
+ Authorization: Separate final-artifact device acceptance scope.
+ Acceptance: PHYSICAL DEVICE
+
+G20 Licensed Play purchase — BLOCKED; NOT VERIFIED
+ Evidence: Phase 9A: no new acceptance; No provider/function/native purchase invocation. Hosted hold parity fails and no isolated test entitlement store is demonstrated.
+ Blocker: Approved hold-preserving test facility, track/account/provider/device acceptance absent.
+ Owner: Billing QA/Google owner; dependencies: G07-G09/G13/G16-G19
+ Next: Approve isolation/test design and licensed journey only after hold and hosted parity.
+ Authorization: Separate hold-preserving provider/device transaction-test authority.
+ Acceptance: PROVIDER + DEVICE + HOSTED
+
+G21 Razorpay acceptance — NOT VERIFIED
+ Evidence: Phase 9A: no new acceptance; Existing compensation metadata only; no purchase, webhook invocation or provider request.
+ Blocker: Approved distribution/mode/UPI/callback/response-loss/entitlement journey unavailable.
+ Owner: Payment QA/Razorpay owner; dependencies: G07-G09/G14/G19
+ Next: Approve and execute controlled provider acceptance after prerequisites; preserve independent accounting proof.
+ Authorization: Separate provider/device test scope.
+ Acceptance: PROVIDER + DEVICE + HOSTED
+
+G22 Refund/void/recovery operations — BLOCKED; OPERATIONAL ACCEPTANCE OPEN
+ Evidence: Preserved settlement/refund/recovery paths in A1 design; no provider calls/refunds/worker invocation or lease alteration.
+ Blocker: No authoritative reversal/reconciliation/accounting-once or measured recovery latency acceptance.
+ Owner: Finance/QA/SRE; dependencies: G08/G20/G21
+ Next: Observe correlated provider/queue/entitlement outcomes under approved recovery tests.
+ Authorization: Separate provider and scheduler recovery acceptance authority.
+ Acceptance: PROVIDER + HOSTED + DEVICE AS APPLICABLE
+
+G23 Store/privacy/operations/web — NOT VERIFIED
+ Evidence: Phase 9A: no new acceptance; Metadata and source review only; Phase 7 actual browser PDF rendering remains unverified. No store or browser acceptance performed.
+ Blocker: Listings/privacy/deletion/links/support/monitoring and actual PDF/export/full-web journeys pending.
+ Owner: Product/privacy/release/web QA; dependencies: G10-G12/G17-G22
+ Next: Finish exact-artifact store/privacy/operations and supported-browser PDF/navigation acceptance.
+ Authorization: Separate Console/browser/device acceptance authority and supported-web decision.
+ Acceptance: OWNER + CONSOLE + HOSTED + BROWSER/DEVICE
+
+G24 Final production approval — BLOCKED; NO-GO
+ Evidence: Creation-only proposal does not close financial hold, backup, security, historical or release gates.
+ Blocker: Mandatory gates unclosed; no final owner sign-off.
+ Owner: Authorized release owner; dependencies: ALL mandatory G01-G23
+ Next: Resolve blockers and review exact deployment/artifacts/evidence; no release in this phase.
+ Authorization: Explicit exact-candidate release approval after mandatory evidence.
+ Acceptance: OWNER AFTER ALL ACCEPTANCE ENVIRONMENTS
+
+
+G04/A-HOLD/B additionally require a demonstrable recovery point and an exact
+version-preserving migration executor. G13 stays blocked after A1 alone. G14
+remains observed sales ON until a separately approved change is independently
+verified. G24 depends on all mandatory G01-G23 and exact-candidate owner sign-off.
+
+16. EXPLICIT OWNER AUTHORIZATION REQUEST
+
+This phase stops at preparation. No hosted modification is authorized now.
+
+Requested first decision, deliberately limited:
+ "Approve A1 creation-only risk reduction for MedVeda production project
+ xbvenkfmesugrbjuufyw, using exactly the SQL SHA-256 10f1833861851de24fcb645dac92c5246496a8123da0b5a50108d0c543669e25:
+ change public.purchase_settings(id=true).new_orders_enabled true to false and
+ remove service_role EXECUTE from public.create_play_order(uuid,text), with the
+ exact recorded preconditions, two-object maximum scope, 2s lock/15s statement
+ budgets and metadata-only verification. I accept new checkout unavailability,
+ generic old Play error and continuing in-flight/provider obligations. I understand
+ this does not complete financial containment or authorize the hold/deployment,
+ privacy/MFA toggles, historical inspection, provider/worker calls or release."
+
+Name an accountable change owner/operator for that decision. Approval of this
+report as a plan is not execution approval; an explicit approval of the exact A1
+scope is needed. Any changed expected value/hash/scope requires renewed review.
+The user explicitly reserved separate exact change authorization; that restriction
+is the reason no write has been attempted.
+
+Other decisions remain separate, not a single unrestricted production grant:
+ A-HOLD: approve only after recovery/support/drain/subset rehearsal; includes
+  temporary settler denial and exact coordinated privacy/lane/five-bundle scope.
+ A-PRIVACY: explicitly accept supported-client plan; no token access rollback.
+ A-MFA: separately approve fail-closed SQL/upload and, if selected, boolean true
+  with a known enrolled authorized operator. No fallback MFA-off permission.
+ B: full exact nine-migration/eight-bundle review after backup/freeze/executor/
+  lock/old-client/in-flight prerequisites. Upload adjunct is a separate item.
+ C: bounded read-only historical finance authorization with the categories and
+  redaction above. No disposition authority follows from permission to read.
+ D: provider configuration read scope, then separately scheduler/manual worker/
+  cutoff/secret-agreement/lease/latency/recovery and synthetic transaction tests.
+  Source deployment does not authorize any activation/provider call.
+ Sales reopening, build/signing/version/final artifact and production release
+ require further independent approvals after their mandatory acceptance gates.
+
+17. SOURCE PRESERVATION AND REVIEW EVIDENCE
+
+Read both requested Phase 7 and Phase 8 reports, their raw catalog/configuration/
+source/hash/ledger/policy/operational comparisons, Phase 7 local verification and
+replay summaries, source manifests, supported-client evidence and all G01-G24.
+Fresh checks compare actual code/catalogs rather than copying their summary.
+The reviewed-evidence hash inventory and fresh comparisons preserve reference
+identity and distinguish historical evidence from new observations.
+
+HEAD remains dbae295073f6e62a8e4fc3d50e3e8983d34a4bc6. HEAD is not the entire
+candidate: preexisting dirty/untracked remediation remains intact. All 1,939
+candidate paths match Phase 7. Candidate manifest SHA-256
+d96f8cd08f2117f872f5c1d3c91d5b443f449803d0e2fc080ad516be39b907e8;
+release contract SHA-256
+f3d8d984c0b635d4d8a00513595cb92ceca3bb78cfcce727fe80d77588ca3f8a.
+Current non-writing checker passed 8 dependency bundles/JWT policies and 32 named
+backend RPC call contracts; SQL NOT EXECUTED by that checker. No broad regression,
+build, local database, provider test, device/browser or PostgREST test was rerun.
+Existing Phase 7 tests are inherited only for the unchanged exact source.
+
+Before new local output, baseline.json hashed 6,482 existing files, including all
+Git-visible tracked/nonignored untracked inputs and all earlier final-audit files,
+including ignored evidence. Final preservation checks show 6,482 unchanged, zero changed or
+missing baseline files, unchanged HEAD and all original status entries preserved.
+git-before/after and preservation-final.json retain that result. Only this new
+report and phase-9a-evidence/ are permitted additions. No application/test/migration/
+lock/config/report/artifact content or existing user change was modified.
+
+Fresh downloaded sources were treated as data, not executed. Source/configuration
+metadata contains no actual customer receipt, user record or credential value.
+The limited backup/secret fallback retained names/feature booleans and sanitized
+backup metadata, not digests, values, download bodies or raw error responses.
+Initial transport failures, the source-path normalization correction and actual
+connector role are disclosed. No permission-denied Vault decryption retry or
+broader secret-value agreement check was attempted in this phase.
+
+evidence-sha256.json and completion.json bind this final report, proposed SQL,
+manifests and evidence without recursive self-hashing. Final document validation
+checks all 18 sections, 24 unique gates, hashes, proposal scope and preservation.
+Initial validator parsing stopped on the connector inventory's functions wrapper;
+the corrected array parsing passes all checks. The initial preflight evidence's
+abbreviated query is supplemented by connector-sql-preflight-exact-query.json;
+the actual role/result and original response are unchanged.
+No Git commit/push/reset/cleanup or source write, credential creation/rotation,
+AAB/APK/web build, version/signing change or test-enabling switch occurred.
+
+Documentation consulted for inspection/planning mechanics (primary sources):
+ - Supabase changelog, including current CLI targeting/consent changes:
+   https://supabase.com/changelog.md
+   https://supabase.com/changelog/supabase-cli-v3
+ - Backup metadata and recovery limitations:
+   https://supabase.com/docs/reference/api/v1-list-all-backups
+   https://supabase.com/docs/guides/platform/backups
+ - Column privilege behavior alongside RLS:
+   https://supabase.com/docs/guides/database/postgres/column-level-security
+ - Dedicated read-only endpoint reference used to distinguish Phase 8's role:
+   https://supabase.com/docs/reference/api/v1-read-only-query
+These inform method, not claims of hosted/provider runtime acceptance. No CLI
+command was guessed/installed or used as a deployment substitute. Supabase and
+Supabase Postgres best-practices skills were used; no skill authorized a write,
+customer inspection, provider call or message to another person. No subagents.
+
+18. FINAL VERDICTS
+
+IMMEDIATE FINANCIAL CONTAINMENT: BLOCKED
+ A1 creation-only risk reduction is ready for separate exact owner approval;
+ it has not executed and cannot certify full hold/privacy/MFA/receipt safety.
+ Complete hold transition remains blocked on recovery point, compatible staging,
+ in-flight drain, supported-client/support decisions and independent acceptance.
+
+FULL BACKEND DEPLOYMENT: BLOCKED
+ Exact nine-migration/eight-bundle review inputs prepared. Recovery point,
+ source freeze, version-preserving executor/rehearsal, operational/compatibility
+ and security prerequisites remain open. No deployment or activation approval.
+
+PRODUCTION RELEASE: NO-GO
+ Hosted drift and mandatory financial/security/provider/operational/history/
+ retention/client/artifact/device/browser/owner gates remain unclosed.
+
+No hosted write, sales change, migration application, Edge invocation/deployment,
+scheduler/provider call/change, payment/refund/settlement/consume operation,
+customer financial-record inspection, financial deletion/reclassification,
+credential/retention change, build/version/signing/source/Git mutation occurred.
+Stop here. Obtain separate explicit approval of an exact scope before execution.

@@ -1,0 +1,11 @@
+{
+  "baseline_files": 1808,
+  "unchanged": 1808,
+  "changed": [],
+  "missing": [],
+  "new_paths_only_within_authorized_report_evidence": true,
+  "head_unchanged": true,
+  "validated_source_references": 128,
+  "report_sha256": "cc4081fd488c4ec5e32538fd404375fb5be59fa8b5984190b3c96efbe649f055",
+  "disposable_environment_removed": true
+}

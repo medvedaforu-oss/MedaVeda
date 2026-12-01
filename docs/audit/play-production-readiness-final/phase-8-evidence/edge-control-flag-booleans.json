@@ -1,0 +1,32 @@
+[
+  {
+    "name": "PLAY_STANDALONE_TEST_ENABLED",
+    "present": false,
+    "equals_true": false,
+    "equals_false": false
+  },
+  {
+    "name": "RAZORPAY_COMPENSATION_ENABLED",
+    "present": true,
+    "equals_true": true,
+    "equals_false": false
+  },
+  {
+    "name": "RAZORPAY_COMPENSATION_AFTER",
+    "present": true,
+    "equals_true": null,
+    "equals_false": null
+  },
+  {
+    "name": "PLAY_CATALOG_WRITE_APPROVALS",
+    "present": false,
+    "equals_true": null,
+    "equals_false": null
+  },
+  {
+    "name": "PLAY_STANDALONE_TEST_USER_IDS",
+    "present": false,
+    "equals_true": null,
+    "equals_false": null
+  }
+]

@@ -1,0 +1,842 @@
+[
+  {
+    "name": "shared-rpc-reproduction",
+    "command": [
+      "node",
+      "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/final-independent-evidence/shared-rpc-probe.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.954,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/shared-rpc-reproduction.log",
+    "log_sha256": "e47e416eb95b2f5feebff2ae9c3beae586381f5194e05deaab91cdbc299ca0ba"
+  },
+  {
+    "name": "mobile-app-scripts-password-recovery.test.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/password-recovery.test.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.89,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-password-recovery.test.cjs.log",
+    "log_sha256": "5cf09e8e5ccc30f2965cca4ba84a0ccf8a7e5bfbd435d0f7bacb7ec9225ccb51"
+  },
+  {
+    "name": "supabase-tests-razorpay-security-selftest.cjs",
+    "command": [
+      "node",
+      "supabase/tests/razorpay-security-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.539,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/supabase-tests-razorpay-security-selftest.cjs.log",
+    "log_sha256": "16c4afb4ff659e42c541f8377e9c8af96bea81b4c2cb84f65e707dc3fb397942"
+  },
+  {
+    "name": "supabase-tests-razorpay-routing-selftest.cjs",
+    "command": [
+      "node",
+      "supabase/tests/razorpay-routing-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.653,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/supabase-tests-razorpay-routing-selftest.cjs.log",
+    "log_sha256": "2aaef5be1ebfa545ba8cdbc40c91e68453f07db87929d1d500f64be93fd54ef9"
+  },
+  {
+    "name": "supabase-tests-razorpay-compensation-worker-selftest.cjs",
+    "command": [
+      "node",
+      "supabase/tests/razorpay-compensation-worker-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.355,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/supabase-tests-razorpay-compensation-worker-selftest.cjs.log",
+    "log_sha256": "140f71c749d32ff8764c2d5521c5bd9eeadf96f96c6da5522cb41259bb596132"
+  },
+  {
+    "name": "supabase-tests-compensation-worker-selftest.cjs",
+    "command": [
+      "node",
+      "supabase/tests/compensation-worker-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.49,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/supabase-tests-compensation-worker-selftest.cjs.log",
+    "log_sha256": "fb2112fdc70073aa8f62ed4a90133cebd5f761382d65f810d6c5b9bb78631649"
+  },
+  {
+    "name": "supabase-tests-recovery-selftest.cjs",
+    "command": [
+      "node",
+      "supabase/tests/recovery-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.388,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/supabase-tests-recovery-selftest.cjs.log",
+    "log_sha256": "47fd37bc3f36acdbf8bdd9abc9c69a4806289863121ac55a8ce536cee4810a32"
+  },
+  {
+    "name": "supabase-tests-delete-account-rate-limit-selftest.cjs",
+    "command": [
+      "node",
+      "supabase/tests/delete-account-rate-limit-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.358,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/supabase-tests-delete-account-rate-limit-selftest.cjs.log",
+    "log_sha256": "7a02009b46833d113c515b6391a0bf0c4fac59d2725b4fc17649ae7950fc19fe"
+  },
+  {
+    "name": "supabase-tests-identity-retention-selftest.cjs",
+    "command": [
+      "node",
+      "supabase/tests/identity-retention-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.056,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/supabase-tests-identity-retention-selftest.cjs.log",
+    "log_sha256": "d0a15574b5c8913e53b7094fd5fffbd2a2fd182bd55e4c752c2d308cf76d3120"
+  },
+  {
+    "name": "supabase-tests-question-paper-access-selftest.cjs",
+    "command": [
+      "node",
+      "supabase/tests/question-paper-access-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 1.085,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/supabase-tests-question-paper-access-selftest.cjs.log",
+    "log_sha256": "3b94f7cd9a7e4caacd46786ecedbd58ef26efa1c6f8b48e98224629f3a83503e"
+  },
+  {
+    "name": "supabase-tests-audit-login-body-selftest.cjs",
+    "command": [
+      "node",
+      "supabase/tests/audit-login-body-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.517,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/supabase-tests-audit-login-body-selftest.cjs.log",
+    "log_sha256": "2fea63dea75fe007f056a10a0955b71f529d3726caab196f1dc1c48bd9935f6c"
+  },
+  {
+    "name": "supabase-tests-audit-push-policy-selftest.cjs",
+    "command": [
+      "node",
+      "supabase/tests/audit-push-policy-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.695,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/supabase-tests-audit-push-policy-selftest.cjs.log",
+    "log_sha256": "eb019b8cb1727b8894b083295e1200a9192b4ca02a449c5b4add89420d02e6b1"
+  },
+  {
+    "name": "supabase-tests-medium-upload-auth-selftest.cjs",
+    "command": [
+      "node",
+      "supabase/tests/medium-upload-auth-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.995,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/supabase-tests-medium-upload-auth-selftest.cjs.log",
+    "log_sha256": "a1e12b09d95784379a84ff3a274dd6252c0051eef924188a9c9a3f9b1c22e733"
+  },
+  {
+    "name": "mobile-app-scripts-auth-state-race-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/auth-state-race-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.373,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-auth-state-race-selftest.cjs.log",
+    "log_sha256": "651f7be97a55415b03afe094fa50c95d02efa0f9de6e6c61c014865a582bbca4"
+  },
+  {
+    "name": "mobile-app-scripts-auth-recovery-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/auth-recovery-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.578,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-auth-recovery-selftest.cjs.log",
+    "log_sha256": "233a14b2fdcfea8cb037856d1fa90c120d87634b91c30d580775e5451d3e3ca9"
+  },
+  {
+    "name": "mobile-app-scripts-login-submit-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/login-submit-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.389,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-login-submit-selftest.cjs.log",
+    "log_sha256": "5622f043f9362e90332a2fa2d4d278a03351fb7af62092d5b1c2fe3196c2ab25"
+  },
+  {
+    "name": "mobile-app-scripts-login-network-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/login-network-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.387,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-login-network-selftest.cjs.log",
+    "log_sha256": "8218ac72fae36e8658212c1741bb8e0d7a76b21424ee9ba8eecb6367fbb594c7"
+  },
+  {
+    "name": "mobile-app-scripts-final-registration-warning-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/final-registration-warning-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.433,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-final-registration-warning-selftest.cjs.log",
+    "log_sha256": "206bf6db6a1912277b463a170a1fd1b32d7719f42448a18f73d854aa0114b97b"
+  },
+  {
+    "name": "mobile-app-scripts-course-state-race-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/course-state-race-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.428,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-course-state-race-selftest.cjs.log",
+    "log_sha256": "a2c56f013b20374d52deae68ade54865bacfc3cae19bc09b0a85e13908e49ab9"
+  },
+  {
+    "name": "mobile-app-scripts-course-year-confirmation-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/course-year-confirmation-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 7.681,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-course-year-confirmation-selftest.cjs.log",
+    "log_sha256": "f98aa74c0de3aa3380cc35b9913a554862aace07dd6f13eaca88ddab475acc62"
+  },
+  {
+    "name": "mobile-app-scripts-course-year-selection-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/course-year-selection-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.899,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-course-year-selection-selftest.cjs.log",
+    "log_sha256": "25b6cf02dbebd31ae0f005c2ce58bfde5c80cb193ffe656790edcb7eec030260"
+  },
+  {
+    "name": "mobile-app-scripts-route-validation-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/route-validation-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.355,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-route-validation-selftest.cjs.log",
+    "log_sha256": "0436b34c470da7edd1df62f9727795a226e8ad8657ea39940e30dd2dec654570"
+  },
+  {
+    "name": "mobile-app-scripts-audit-navigation-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/audit-navigation-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.443,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-audit-navigation-selftest.cjs.log",
+    "log_sha256": "266a60f1c6581cbd17bdae99f7c603cf3758035adb48252882e8729e8d117817"
+  },
+  {
+    "name": "mobile-app-scripts-deep-link-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/deep-link-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.332,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-deep-link-selftest.cjs.log",
+    "log_sha256": "869f1061bfa8273f13c712371188acb1a694cd44e1cc36cfa4b34d06b41109af"
+  },
+  {
+    "name": "mobile-app-scripts-startup-availability-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/startup-availability-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.601,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-startup-availability-selftest.cjs.log",
+    "log_sha256": "c79c912d34c2ce49d8de69bd7aac184ea12a2435c102544068cc7c9b17b2c797"
+  },
+  {
+    "name": "mobile-app-scripts-home-context-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/home-context-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.487,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-home-context-selftest.cjs.log",
+    "log_sha256": "5b57ac29da33bb22bc1c5d21b2a8132d23f527b097830f2b6658954ca5656659"
+  },
+  {
+    "name": "mobile-app-scripts-medium-home-states-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/medium-home-states-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.838,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-medium-home-states-selftest.cjs.log",
+    "log_sha256": "69dc1be4a014cbbe055edc4cc97ff3777d8ccfda8ec9c21623a5a08c10bb9162"
+  },
+  {
+    "name": "mobile-app-scripts-low-recommendations-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/low-recommendations-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.505,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-low-recommendations-selftest.cjs.log",
+    "log_sha256": "a698488bc937d032b331fa14f085d6c478f33f525c578660ccd92fb0d6794489"
+  },
+  {
+    "name": "mobile-app-scripts-search-pagination-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/search-pagination-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.373,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-search-pagination-selftest.cjs.log",
+    "log_sha256": "1a7976b50dde085448b24d2c967658df8ce3949f26034bc355ac09de10ca1668"
+  },
+  {
+    "name": "mobile-app-scripts-search-owner-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/search-owner-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.4,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-search-owner-selftest.cjs.log",
+    "log_sha256": "e8cceb132d5ed191e6268c0a25f00906eb337b73e5f3452fa6ba03d71a73f2f8"
+  },
+  {
+    "name": "mobile-app-scripts-list-states-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/list-states-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.809,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-list-states-selftest.cjs.log",
+    "log_sha256": "ec71973b6e3cf1d855615ad1a2c47b8829243326be66639d1fd98616db5b2e9d"
+  },
+  {
+    "name": "mobile-app-scripts-notes-entitlement-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/notes-entitlement-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.542,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-notes-entitlement-selftest.cjs.log",
+    "log_sha256": "f6f38167beb46c8183e7d078de65c43670f0b0e2bbf90fd8e05d3968f81247cd"
+  },
+  {
+    "name": "mobile-app-scripts-notes-open-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/notes-open-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.411,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-notes-open-selftest.cjs.log",
+    "log_sha256": "3edfd2cfddf10d25dcb6eb0acf542a067d030aa96e3d8501765407204b2b10c6"
+  },
+  {
+    "name": "mobile-app-scripts-final-offline-note-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/final-offline-note-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.666,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-final-offline-note-selftest.cjs.log",
+    "log_sha256": "d4edb04ae5472b66b5ff0c3a2e62a82d10c0496fb0505f3f716ec8caa04660f5"
+  },
+  {
+    "name": "mobile-app-scripts-final-offline-race-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/final-offline-race-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.403,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-final-offline-race-selftest.cjs.log",
+    "log_sha256": "b5713211ee011544266a1ac8e0ae63d5d5f13fd3fe7445ccd737bda5534899d5"
+  },
+  {
+    "name": "mobile-app-scripts-offline-owner-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/offline-owner-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.516,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-offline-owner-selftest.cjs.log",
+    "log_sha256": "d94d07d926f72c881a4b9ccfdc921667cc506f2c697c6dc4c6305dbbbea2eaa0"
+  },
+  {
+    "name": "mobile-app-scripts-offline-license-storage-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/offline-license-storage-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.503,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-offline-license-storage-selftest.cjs.log",
+    "log_sha256": "69651ec6d98153b310fcc3a6989686137ce7d1d560157fdb2f8f0c31dfb5008c"
+  },
+  {
+    "name": "mobile-app-scripts-pdf-lifecycle-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/pdf-lifecycle-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.403,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-pdf-lifecycle-selftest.cjs.log",
+    "log_sha256": "68b35efbbc967d50b490682537d89342a5ca6d8ffac3cf9af372be798c278acb"
+  },
+  {
+    "name": "mobile-app-scripts-pdf-remote-retry-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/pdf-remote-retry-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.375,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-pdf-remote-retry-selftest.cjs.log",
+    "log_sha256": "dae5ee551afe1a72e6fc1cbdcc7b8d8173c775fd3a11bd3f2d40be2b211e3918"
+  },
+  {
+    "name": "mobile-app-scripts-web-notes-document-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/web-notes-document-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.682,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-web-notes-document-selftest.cjs.log",
+    "log_sha256": "f74b3a0a6a14deb66faac70a6548b1d9a10ce27e654eaf9d621568fc5f6bf786"
+  },
+  {
+    "name": "mobile-app-scripts-question-papers-lifecycle-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/question-papers-lifecycle-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.438,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-question-papers-lifecycle-selftest.cjs.log",
+    "log_sha256": "79451ca505b848c77f07666d78cadd7a9ac4e453bc16bb93fb124a363955714b"
+  },
+  {
+    "name": "mobile-app-scripts-question-papers-download-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/question-papers-download-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.381,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-question-papers-download-selftest.cjs.log",
+    "log_sha256": "fe5a54e726e43f62abac877eb5e2a3793bb51c45ce7f17d3678a5f5663d33e87"
+  },
+  {
+    "name": "mobile-app-scripts-question-papers-sessions-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/question-papers-sessions-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.417,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-question-papers-sessions-selftest.cjs.log",
+    "log_sha256": "552142aa4e93b9248be6e1802bbc7624bb734ba17d5347ef268f583e7805545f"
+  },
+  {
+    "name": "mobile-app-scripts-question-papers-ui-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/question-papers-ui-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.527,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-question-papers-ui-selftest.cjs.log",
+    "log_sha256": "3bde4c569670af733fef3592b4964039bc1d36173b4b7befd9c3b114528a7dd5"
+  },
+  {
+    "name": "mobile-app-scripts-medium-paper-deadlines-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/medium-paper-deadlines-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.576,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-medium-paper-deadlines-selftest.cjs.log",
+    "log_sha256": "8bbcc9487e9260b2511127e198b14db21686a7c7d9289d5012f09a427837fa0f"
+  },
+  {
+    "name": "mobile-app-scripts-video-data-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/video-data-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.354,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-video-data-selftest.cjs.log",
+    "log_sha256": "bfe3960dda3f0b93f20c0aef4ffea2816e13c4238ff310895317125a866d2545"
+  },
+  {
+    "name": "mobile-app-scripts-video-link-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/video-link-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.395,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-video-link-selftest.cjs.log",
+    "log_sha256": "ff1ef2285e2fa82f5fa4857a22e7348eeb0de99b54917eb2fe5877f71b61457b"
+  },
+  {
+    "name": "mobile-app-scripts-video-tap-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/video-tap-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.413,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-video-tap-selftest.cjs.log",
+    "log_sha256": "7e8ef499ea9a34633c201b67cb3047ac7ad2a077ba06b40f89af4e78dc15ab42"
+  },
+  {
+    "name": "mobile-app-scripts-quiz-input-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/quiz-input-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.767,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-quiz-input-selftest.cjs.log",
+    "log_sha256": "5865e5431a9ce0404154b7f7368ec1e2976ffe32e04dc847d226a0f079a51f9a"
+  },
+  {
+    "name": "mobile-app-scripts-quiz-timer-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/quiz-timer-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 1.601,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-quiz-timer-selftest.cjs.log",
+    "log_sha256": "a7907831e55f8cce6643d62b6ca435ae717a463f13496281560478a9fc1e927d"
+  },
+  {
+    "name": "mobile-app-scripts-quiz-editing-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/quiz-editing-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.612,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-quiz-editing-selftest.cjs.log",
+    "log_sha256": "8d7ceb64ad952836dab0e469277f0f8ee0cc388e65d1891ac82bf50da23064c2"
+  },
+  {
+    "name": "mobile-app-scripts-quiz-hooks-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/quiz-hooks-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.455,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-quiz-hooks-selftest.cjs.log",
+    "log_sha256": "e8d3ff1bd8ab03a1a4e0dd191508794816d803299b8e4881f543a01384235af1"
+  },
+  {
+    "name": "mobile-app-scripts-payment-request-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/payment-request-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.422,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-payment-request-selftest.cjs.log",
+    "log_sha256": "993e41017fbc447766325e378f0104afaacbdaa165282af096f51c746e01b24d"
+  },
+  {
+    "name": "mobile-app-scripts-payment-poll-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/payment-poll-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.415,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-payment-poll-selftest.cjs.log",
+    "log_sha256": "6e04f010fd62e9c8a3e78fcccada6514dbffa7a48e136dd0597f422b71cb4620"
+  },
+  {
+    "name": "mobile-app-scripts-payment-success-owner-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/payment-success-owner-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.579,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-payment-success-owner-selftest.cjs.log",
+    "log_sha256": "d8c6dd493ae926dd71ed7b3a288e99ccc8f9fddf34b249ff7c57e3f19a58a32d"
+  },
+  {
+    "name": "mobile-app-scripts-payment-summary-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/payment-summary-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.579,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-payment-summary-selftest.cjs.log",
+    "log_sha256": "94b5678c98519f5075daa0426bc7084da9f9f210e85ffabceb5b125ead162d48"
+  },
+  {
+    "name": "mobile-app-scripts-payment-verdict-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/payment-verdict-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.937,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-payment-verdict-selftest.cjs.log",
+    "log_sha256": "25daee6f5f618cdaa7d64f1d84f0d5e2124132b4d5a86d56a2e18f705ee071b3"
+  },
+  {
+    "name": "mobile-app-scripts-purchase-history-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/purchase-history-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.476,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-purchase-history-selftest.cjs.log",
+    "log_sha256": "2eba1fd515da21d44cfddae0abe8fcc84c35569bb8889c68c5ba72c1fc406465"
+  },
+  {
+    "name": "mobile-app-scripts-purchases-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/purchases-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.362,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-purchases-selftest.cjs.log",
+    "log_sha256": "4f6ab261bd65397b0c8342448f1bbf2c19c59746372251b3338ed86092548b14"
+  },
+  {
+    "name": "mobile-app-scripts-medium-purchase-navigation-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/medium-purchase-navigation-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.378,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-medium-purchase-navigation-selftest.cjs.log",
+    "log_sha256": "e7179ca398f7f67f7b227d3962c5684926fb01c2aea7307a079850304bec139a"
+  },
+  {
+    "name": "mobile-app-scripts-medium-purchases-screen-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/medium-purchases-screen-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.637,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-medium-purchases-screen-selftest.cjs.log",
+    "log_sha256": "162574402b40a93eb02a492b253d569029d73affdf046e423ca8a9c17f23e897"
+  },
+  {
+    "name": "mobile-app-scripts-profile-save-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/profile-save-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.536,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-profile-save-selftest.cjs.log",
+    "log_sha256": "485e7d28517e054dfbec6633cae98fcf80aac339d7b78954c7654b7eb75fe8c0"
+  },
+  {
+    "name": "mobile-app-scripts-medium-profile-loading-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/medium-profile-loading-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.345,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-medium-profile-loading-selftest.cjs.log",
+    "log_sha256": "5bd640edbcc95755b82af5930007b8b628fa8222d8371b58c328be88ae14cdd0"
+  },
+  {
+    "name": "mobile-app-scripts-final-referral-persistence-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/final-referral-persistence-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.355,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-final-referral-persistence-selftest.cjs.log",
+    "log_sha256": "549d03e9cfd4f023d170d9d1cd5bdf88be6fcc3293f52c9c873fbdc2cfee6c56"
+  },
+  {
+    "name": "mobile-app-scripts-wallet-expired-ui-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/wallet-expired-ui-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.394,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-wallet-expired-ui-selftest.cjs.log",
+    "log_sha256": "7356935182bbc93f99f4e42d315d19cbd6551a1298057ab3d88b543c88dbecc6"
+  },
+  {
+    "name": "mobile-app-scripts-wallet-terms-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/wallet-terms-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.403,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-wallet-terms-selftest.cjs.log",
+    "log_sha256": "04cacf964445e34d8573cbf7c5ea766ca9542669964469bc3af914c51630d181"
+  },
+  {
+    "name": "mobile-app-scripts-notification-inflight-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/notification-inflight-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.361,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-notification-inflight-selftest.cjs.log",
+    "log_sha256": "e96d3f13cc4efe4d85eb530fe1030e81068ea901fe5b405f0b1fe11dde115198"
+  },
+  {
+    "name": "mobile-app-scripts-notification-owner-screen-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/notification-owner-screen-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.387,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-notification-owner-screen-selftest.cjs.log",
+    "log_sha256": "d422fd84dee920b34209686a4860553a3e0754e87c1214978274812d4bd07d4d"
+  },
+  {
+    "name": "mobile-app-scripts-notification-preferences-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/notification-preferences-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.485,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-notification-preferences-selftest.cjs.log",
+    "log_sha256": "37741b5fbae4d50de80d76cf61a847d044fac400f6d46aae6ad8e73c4870320d"
+  },
+  {
+    "name": "mobile-app-scripts-push-lifecycle-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/push-lifecycle-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.487,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-push-lifecycle-selftest.cjs.log",
+    "log_sha256": "321c613ae821a36859bddc0716c8a4462f4ae4552380dd08da0d94fb97e73b30"
+  },
+  {
+    "name": "mobile-app-scripts-personal-storage-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/personal-storage-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.399,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-personal-storage-selftest.cjs.log",
+    "log_sha256": "220675a4895f8a8797f95309e1d4e2e96973fbbabbf9779a9f348eaf80df4813"
+  },
+  {
+    "name": "mobile-app-scripts-sync-concurrency-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/sync-concurrency-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.352,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-sync-concurrency-selftest.cjs.log",
+    "log_sha256": "5375b9ecd113c3507ec236ce9157e8dccc09a0d38a78ac8f7a29a6ff16f69152"
+  },
+  {
+    "name": "mobile-app-scripts-medium-layout-accessibility-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/medium-layout-accessibility-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.61,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-medium-layout-accessibility-selftest.cjs.log",
+    "log_sha256": "68b6a8bb12386c46d7ce68470044aefb6f543eaeb94e18d0dc1a0565f420bf45"
+  },
+  {
+    "name": "mobile-app-scripts-android-release-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/android-release-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.056,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-android-release-selftest.cjs.log",
+    "log_sha256": "0da18e770ab243f008554a467086bb4035833d2c0263a67bf087ac5d80c6bdb3"
+  },
+  {
+    "name": "mobile-app-scripts-sentry-config-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/sentry-config-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.057,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-app-scripts-sentry-config-selftest.cjs.log",
+    "log_sha256": "9480ce7f79855012604327bdbee76466749734c724bc254c183e65d7e2e0a9cc"
+  },
+  {
+    "name": "mobile-types",
+    "command": [
+      "mobile-app/node_modules/.bin/tsc",
+      "--noEmit",
+      "--incremental",
+      "false",
+      "--project",
+      "mobile-app/tsconfig.json"
+    ],
+    "exit": 0,
+    "seconds": 13.937,
+    "log": "docs/audit/play-production-readiness-final/final-independent-evidence/tests/mobile-types.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

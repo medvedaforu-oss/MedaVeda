@@ -1,0 +1,1935 @@
+mobile-app/src/repositories/ordersRepository.ts:1: import { supabase } from "../config/supabase";
+mobile-app/src/repositories/ordersRepository.ts:2: import { toCamelCase } from "../utils/caseConvert";
+mobile-app/src/repositories/ordersRepository.ts:3: import { Order } from "../types/order";
+mobile-app/src/repositories/ordersRepository.ts:4: import { withDeadline } from "../utils/deadline";
+mobile-app/src/repositories/ordersRepository.ts:5: 
+mobile-app/src/repositories/ordersRepository.ts:6: export interface RecoveryLookupContext {
+mobile-app/src/repositories/ordersRepository.ts:7:   signal: AbortSignal;
+mobile-app/src/repositories/ordersRepository.ts:8:   isCurrent(): boolean;
+mobile-app/src/repositories/ordersRepository.ts:9: }
+mobile-app/src/repositories/ordersRepository.ts:10: 
+mobile-app/src/repositories/ordersRepository.ts:11: // Receipt and external payment tokens stay on the server.
+mobile-app/src/repositories/ordersRepository.ts:12: const ORDER_FIELDS = "id,user_id,product_id,amount,status,provider,play_sku,razorpay_order_id,razorpay_payment_id,created_at,updated_at,scope,chapter_id,subject_id,year_id,year_ids,course_id";
+mobile-app/src/repositories/ordersRepository.ts:13: 
+mobile-app/src/repositories/ordersRepository.ts:14: export async function getOrderById(orderId: string): Promise<Order | null> {
+mobile-app/src/repositories/ordersRepository.ts:15:   const { data, error } = await supabase.from("orders").select(ORDER_FIELDS).eq("id", orderId).maybeSingle();
+mobile-app/src/repositories/ordersRepository.ts:16:   if (error) throw error;
+mobile-app/src/repositories/ordersRepository.ts:17:   if (!data) return null;
+mobile-app/src/repositories/ordersRepository.ts:18:   return toCamelCase<Order>(data);
+mobile-app/src/repositories/ordersRepository.ts:19: }
+mobile-app/src/repositories/ordersRepository.ts:20: 
+mobile-app/src/repositories/ordersRepository.ts:21: export async function getOrdersByUser(uid: string): Promise<Order[]> {
+mobile-app/src/repositories/ordersRepository.ts:22:   const { data, error } = await supabase.from("orders").select(ORDER_FIELDS).eq("user_id", uid);
+mobile-app/src/repositories/ordersRepository.ts:23:   if (error) throw error;
+mobile-app/src/repositories/ordersRepository.ts:24:   return (data ?? []).map((row) => toCamelCase<Order>(row));
+mobile-app/src/repositories/ordersRepository.ts:25: }
+mobile-app/src/repositories/ordersRepository.ts:26: 
+mobile-app/src/repositories/ordersRepository.ts:27: function checkRecovery(context: RecoveryLookupContext): void {
+mobile-app/src/repositories/ordersRepository.ts:28:   if (context.signal.aborted || !context.isCurrent()) throw new Error("Order recovery interrupted. Retry with the purchasing account.");
+mobile-app/src/repositories/ordersRepository.ts:29: }
+mobile-app/src/repositories/ordersRepository.ts:30: 
+mobile-app/src/repositories/ordersRepository.ts:31: function recoveryOrder(row: any, uid: string): Order {
+mobile-app/src/repositories/ordersRepository.ts:32:   if (!row || row.user_id !== uid || row.provider !== "play" || typeof row.id !== "string" || !row.id ||
+mobile-app/src/repositories/ordersRepository.ts:33:       typeof row.product_id !== "string" || !row.product_id || typeof row.status !== "string")
+mobile-app/src/repositories/ordersRepository.ts:34:     throw new Error("Order recovery returned an invalid identity. Retry.");
+mobile-app/src/repositories/ordersRepository.ts:35:   return toCamelCase<Order>(row);
+mobile-app/src/repositories/ordersRepository.ts:36: }
+mobile-app/src/repositories/ordersRepository.ts:37: 
+mobile-app/src/repositories/ordersRepository.ts:38: /** Exact owner/provider lookup; unrelated history and API list caps are irrelevant. */
+mobile-app/src/repositories/ordersRepository.ts:39: export async function getPlayOrderById(uid: string, id: string, context: RecoveryLookupContext): Promise<Order | null> {
+mobile-app/src/repositories/ordersRepository.ts:40:   checkRecovery(context);
+mobile-app/src/repositories/ordersRepository.ts:41:   if (!uid || !id || id.length > 256) throw new Error("Invalid order recovery request.");
+mobile-app/src/repositories/ordersRepository.ts:42:   const { data, error } = await supabase.from("orders").select(ORDER_FIELDS)
+mobile-app/src/repositories/ordersRepository.ts:43:     .eq("user_id", uid).eq("provider", "play").eq("id", id).abortSignal(context.signal).maybeSingle();
+mobile-app/src/repositories/ordersRepository.ts:44:   checkRecovery(context);
+mobile-app/src/repositories/ordersRepository.ts:45:   if (error) throw error;
+mobile-app/src/repositories/ordersRepository.ts:46:   if (!data) return null;
+mobile-app/src/repositories/ordersRepository.ts:47:   const order = recoveryOrder(data, uid);
+mobile-app/src/repositories/ordersRepository.ts:48:   if (order.id !== id) throw new Error("Order recovery identity mismatch.");
+mobile-app/src/repositories/ordersRepository.ts:49:   return order;
+mobile-app/src/repositories/ordersRepository.ts:50: }
+mobile-app/src/repositories/ordersRepository.ts:51: 
+mobile-app/src/repositories/ordersRepository.ts:52: /** Immutable unique text IDs provide the seek order (timestamps are not cursors).
+mobile-app/src/repositories/ordersRepository.ts:53:  * Freeze an upper ID to exclude an endlessly growing tail. Continue after EVERY
+mobile-app/src/repositories/ordersRepository.ts:54:  * nonempty page, including server-capped short pages. Inserts behind the cursor
+mobile-app/src/repositories/ordersRepository.ts:55:  * or membership changes can be seen on retry: no match is never proof of absence.
+mobile-app/src/repositories/ordersRepository.ts:56:  * Status updates do not move rows because status is not a membership filter.
+mobile-app/src/repositories/ordersRepository.ts:57:  */
+mobile-app/src/repositories/ordersRepository.ts:58: export async function findPlayOrderForReceipt(uid: string, sku: string, matches: (order: Order) => boolean,
+mobile-app/src/repositories/ordersRepository.ts:59:   context: RecoveryLookupContext): Promise<Order | null> {
+mobile-app/src/repositories/ordersRepository.ts:60:   return withDeadline(async signal => {
+mobile-app/src/repositories/ordersRepository.ts:61:     const scoped = { ...context, signal };
+mobile-app/src/repositories/ordersRepository.ts:62:     const query = () => supabase.from("orders").select(ORDER_FIELDS)
+mobile-app/src/repositories/ordersRepository.ts:63:       .eq("user_id", uid).eq("provider", "play").eq("play_sku", sku);
+mobile-app/src/repositories/ordersRepository.ts:64:     checkRecovery(scoped);
+mobile-app/src/repositories/ordersRepository.ts:65:     if (!uid || !sku) throw new Error("Invalid receipt recovery request.");
+mobile-app/src/repositories/ordersRepository.ts:66:     const top = await query().order("id", { ascending: false }).limit(1).abortSignal(signal);
+mobile-app/src/repositories/ordersRepository.ts:67:     checkRecovery(scoped);
+mobile-app/src/repositories/ordersRepository.ts:68:     if (top.error) throw top.error;
+mobile-app/src/repositories/ordersRepository.ts:69:     if (!Array.isArray(top.data) || top.data.length > 1) throw new Error("Invalid recovery boundary.");
+mobile-app/src/repositories/ordersRepository.ts:70:     if (!top.data.length) return null;
+mobile-app/src/repositories/ordersRepository.ts:71:     const boundary = recoveryOrder(top.data[0], uid);
+mobile-app/src/repositories/ordersRepository.ts:72:     if (boundary.playSku !== sku) throw new Error("Invalid receipt recovery boundary.");
+mobile-app/src/repositories/ordersRepository.ts:73:     const upper = boundary.id;
+mobile-app/src/repositories/ordersRepository.ts:74:     let cursor: string | undefined, scanned = 0;
+mobile-app/src/repositories/ordersRepository.ts:75:     const seen = new Set<string>();
+mobile-app/src/repositories/ordersRepository.ts:76:     for (let page = 0; page < 2048; page++) {
+mobile-app/src/repositories/ordersRepository.ts:77:       checkRecovery(scoped);
+mobile-app/src/repositories/ordersRepository.ts:78:       let request = query().lte("id", upper).order("id", { ascending: true }).limit(200);
+mobile-app/src/repositories/ordersRepository.ts:79:       if (cursor !== undefined) request = request.gt("id", cursor);
+mobile-app/src/repositories/ordersRepository.ts:80:       const { data, error } = await request.abortSignal(signal);
+mobile-app/src/repositories/ordersRepository.ts:81:       checkRecovery(scoped);
+mobile-app/src/repositories/ordersRepository.ts:82:       if (error) throw error;
+mobile-app/src/repositories/ordersRepository.ts:83:       if (!Array.isArray(data) || data.length > 200) throw new Error("Invalid recovery page.");
+mobile-app/src/repositories/ordersRepository.ts:84:       if (!data.length) return null;
+mobile-app/src/repositories/ordersRepository.ts:85:       const orders = data.map(row => recoveryOrder(row, uid));
+mobile-app/src/repositories/ordersRepository.ts:86:       // PostgreSQL's collation defines text ordering. Do not compare legacy
+mobile-app/src/repositories/ordersRepository.ts:87:       // text IDs with JavaScript locale/code-point ordering; SQL gt/lte seek.
+mobile-app/src/repositories/ordersRepository.ts:88:       for (const order of orders) {
+mobile-app/src/repositories/ordersRepository.ts:89:         if (order.playSku !== sku || seen.has(order.id))
+mobile-app/src/repositories/ordersRepository.ts:90:           throw new Error("Order recovery did not advance safely. Retry.");
+mobile-app/src/repositories/ordersRepository.ts:91:         seen.add(order.id);
+mobile-app/src/repositories/ordersRepository.ts:92:       }
+mobile-app/src/repositories/ordersRepository.ts:93:       scanned += orders.length;
+mobile-app/src/repositories/ordersRepository.ts:94:       if (scanned > 20000) throw new Error("Order recovery limit reached. Retry or contact support.");
+mobile-app/src/repositories/ordersRepository.ts:95:       const match = orders.find(matches);
+mobile-app/src/repositories/ordersRepository.ts:96:       checkRecovery(scoped);
+mobile-app/src/repositories/ordersRepository.ts:97:       if (match) return match;
+mobile-app/src/repositories/ordersRepository.ts:98:       cursor = orders[orders.length - 1].id;
+mobile-app/src/repositories/ordersRepository.ts:99:     }
+mobile-app/src/repositories/ordersRepository.ts:100:     throw new Error("Order recovery is incomplete. Retry or contact support.");
+mobile-app/src/repositories/ordersRepository.ts:101:   }, 15000, "Order recovery timed out. Retry; do not pay again.", context.signal);
+mobile-app/src/repositories/ordersRepository.ts:102: }
+mobile-app/src/services/playBillingCore.ts:1: import type { PlayBillingPorts, NativeBilling, Purchase, PurchaseAndroid, Order } from "./ports";
+mobile-app/src/services/playBillingCore.ts:2: import { selectStandardPlayOffer } from "./playOfferSelection";
+mobile-app/src/services/playBillingCore.ts:3: 
+mobile-app/src/services/playBillingCore.ts:4: /** Recovered lifecycle protections, adapted for standalone Play. Native and HTTP ports allow focused tests. */
+mobile-app/src/services/playBillingCore.ts:5: export function createStandalonePlayBilling(ports: PlayBillingPorts) {
+mobile-app/src/services/playBillingCore.ts:6:   const url = new URL(ports.projectUrl);
+mobile-app/src/services/playBillingCore.ts:7:   if (url.protocol !== "https:" || url.username || url.password || url.pathname !== "/" || url.search || url.hash)
+mobile-app/src/services/playBillingCore.ts:8:     throw new Error("Invalid billing endpoint.");
+mobile-app/src/services/playBillingCore.ts:9:   const { AsyncStorage, Platform, Application, sha256, supabase, getPlayOrderById, findPlayOrderForReceipt, purchasesEnabled, getAuthEpoch, fetch } = ports;
+mobile-app/src/services/playBillingCore.ts:10:   const setTimeout = ports.setTimeout ?? globalThis.setTimeout;
+mobile-app/src/services/playBillingCore.ts:11:   const clearTimeout = ports.clearTimeout ?? globalThis.clearTimeout;
+mobile-app/src/services/playBillingCore.ts:12: const projectUrl = ports.projectUrl;
+mobile-app/src/services/playBillingCore.ts:13: const attemptKey = (userId: string) => `medveda:play-attempt:${userId}`;
+mobile-app/src/services/playBillingCore.ts:14: 
+mobile-app/src/services/playBillingCore.ts:15: const BILLING_HTTP_TIMEOUT_MS = 15000;
+mobile-app/src/services/playBillingCore.ts:16: class BillingTimeoutError extends Error {}
+mobile-app/src/services/playBillingCore.ts:17: 
+mobile-app/src/services/playBillingCore.ts:18: // Only the standalone testing distribution can create new orders.
+mobile-app/src/services/playBillingCore.ts:19: function assertStandalonePurchase(): void {
+mobile-app/src/services/playBillingCore.ts:20:   if (!purchasesEnabled) throw new Error("Standalone Google Play purchases are unavailable in this build.");
+mobile-app/src/services/playBillingCore.ts:21: }
+mobile-app/src/services/playBillingCore.ts:22: 
+mobile-app/src/services/playBillingCore.ts:23: // Native billing calls cannot be cancelled. Stop awaiting them so a later
+mobile-app/src/services/playBillingCore.ts:24: // restore can retry; no continuation after a timed-out read processes receipts.
+mobile-app/src/services/playBillingCore.ts:25: async function withBillingDeadline<T>(operation: PromiseLike<T>, message = "Purchase recovery timed out. Please retry."): Promise<T> {
+mobile-app/src/services/playBillingCore.ts:26:   let timer: ReturnType<typeof setTimeout> | undefined;
+mobile-app/src/services/playBillingCore.ts:27:   try {
+mobile-app/src/services/playBillingCore.ts:28:     return await Promise.race([operation, new Promise<never>((_resolve, reject) => {
+mobile-app/src/services/playBillingCore.ts:29:       timer = setTimeout(() => reject(new BillingTimeoutError(
+mobile-app/src/services/playBillingCore.ts:30:         message
+mobile-app/src/services/playBillingCore.ts:31:       )), BILLING_HTTP_TIMEOUT_MS);
+mobile-app/src/services/playBillingCore.ts:32:     })]);
+mobile-app/src/services/playBillingCore.ts:33:   } finally {
+mobile-app/src/services/playBillingCore.ts:34:     clearTimeout(timer);
+mobile-app/src/services/playBillingCore.ts:35:   }
+mobile-app/src/services/playBillingCore.ts:36: }
+mobile-app/src/services/playBillingCore.ts:37: 
+mobile-app/src/services/playBillingCore.ts:38: async function recoveryLookup<T>(userId: string, epoch: number,
+mobile-app/src/services/playBillingCore.ts:39:   lookup: (context: import('../repositories/ordersRepository').RecoveryLookupContext) => Promise<T>): Promise<T> {
+mobile-app/src/services/playBillingCore.ts:40:   const controller = new AbortController();
+mobile-app/src/services/playBillingCore.ts:41:   const context = { signal: controller.signal, isCurrent: () => getAuthEpoch() === epoch };
+mobile-app/src/services/playBillingCore.ts:42:   try {
+mobile-app/src/services/playBillingCore.ts:43:     if (!context.isCurrent()) throw new Error("Account changed");
+mobile-app/src/services/playBillingCore.ts:44:     const value = await withBillingDeadline(lookup(context));
+mobile-app/src/services/playBillingCore.ts:45:     const { data } = await withBillingDeadline(supabase.auth.getSession());
+mobile-app/src/services/playBillingCore.ts:46:     if (!context.isCurrent() || data.session?.user.id !== userId) throw new Error("Account changed");
+mobile-app/src/services/playBillingCore.ts:47:     return value;
+mobile-app/src/services/playBillingCore.ts:48:   } catch {
+mobile-app/src/services/playBillingCore.ts:49:     // A transport failure, incomplete scan or owner change never proves absence.
+mobile-app/src/services/playBillingCore.ts:50:     throw new BillingTimeoutError("Order recovery is incomplete. Retry with the purchasing account; do not pay again.");
+mobile-app/src/services/playBillingCore.ts:51:   } finally { controller.abort(); }
+mobile-app/src/services/playBillingCore.ts:52: }
+mobile-app/src/services/playBillingCore.ts:53: 
+mobile-app/src/services/playBillingCore.ts:54: class BillingApiError extends Error {
+mobile-app/src/services/playBillingCore.ts:55:   constructor(message: string, readonly status: number, readonly pending = false) {
+mobile-app/src/services/playBillingCore.ts:56:     super(message);
+mobile-app/src/services/playBillingCore.ts:57:   }
+mobile-app/src/services/playBillingCore.ts:58: }
+mobile-app/src/services/playBillingCore.ts:59: 
+mobile-app/src/services/playBillingCore.ts:60: interface PlayOrder {
+mobile-app/src/services/playBillingCore.ts:61:   internalOrderId: string;
+mobile-app/src/services/playBillingCore.ts:62:   playSku: string;
+mobile-app/src/services/playBillingCore.ts:63:   amountInr: number;
+mobile-app/src/services/playBillingCore.ts:64:   purchaseOptionId: string;
+mobile-app/src/services/playBillingCore.ts:65: }
+mobile-app/src/services/playBillingCore.ts:66: 
+mobile-app/src/services/playBillingCore.ts:67: interface PlayAttempt extends Omit<PlayOrder, "amountInr" | "purchaseOptionId"> {
+mobile-app/src/services/playBillingCore.ts:68:   userId: string;
+mobile-app/src/services/playBillingCore.ts:69:   productId: string;
+mobile-app/src/services/playBillingCore.ts:70:   productTitle: string;
+mobile-app/src/services/playBillingCore.ts:71: }
+mobile-app/src/services/playBillingCore.ts:72: 
+mobile-app/src/services/playBillingCore.ts:73: interface PlayVerifyResult {
+mobile-app/src/services/playBillingCore.ts:74:   success: boolean;
+mobile-app/src/services/playBillingCore.ts:75:   pending?: boolean;
+mobile-app/src/services/playBillingCore.ts:76:   terminal?: boolean;
+mobile-app/src/services/playBillingCore.ts:77:   outcome?: "duplicate" | "refunded";
+mobile-app/src/services/playBillingCore.ts:78:   internalOrderId?: string;
+mobile-app/src/services/playBillingCore.ts:79:   amount?: number;
+mobile-app/src/services/playBillingCore.ts:80:   productTitle?: string;
+mobile-app/src/services/playBillingCore.ts:81:   message?: string;
+mobile-app/src/services/playBillingCore.ts:82: }
+mobile-app/src/services/playBillingCore.ts:83: 
+mobile-app/src/services/playBillingCore.ts:84: type PlayBillingEvent =
+mobile-app/src/services/playBillingCore.ts:85:   | { type: "success"; attempt: PlayAttempt; result: PlayVerifyResult }
+mobile-app/src/services/playBillingCore.ts:86:   | { type: "pending"; attempt: PlayAttempt; message?: string }
+mobile-app/src/services/playBillingCore.ts:87:   | { type: "cancel"; attempt: PlayAttempt }
+mobile-app/src/services/playBillingCore.ts:88:   | { type: "error"; attempt: PlayAttempt; message: string };
+mobile-app/src/services/playBillingCore.ts:89: 
+mobile-app/src/services/playBillingCore.ts:90: type Listener = (event: PlayBillingEvent) => void;
+mobile-app/src/services/playBillingCore.ts:91: function terminalForAttempt(result: PlayVerifyResult, attempt: PlayAttempt): boolean {
+mobile-app/src/services/playBillingCore.ts:92:   return result.success === false && result.pending === false && result.terminal === true &&
+mobile-app/src/services/playBillingCore.ts:93:     result.internalOrderId === attempt.internalOrderId &&
+mobile-app/src/services/playBillingCore.ts:94:     (result.outcome === "duplicate" || result.outcome === "refunded");
+mobile-app/src/services/playBillingCore.ts:95: }
+mobile-app/src/services/playBillingCore.ts:96: const listeners = new Set<Listener>();
+mobile-app/src/services/playBillingCore.ts:97: const inFlightTokens = new Map<string, { epoch: number; state: string; promise: Promise<RestoreOutcome> }>();
+mobile-app/src/services/playBillingCore.ts:98: // Coalesce returned receipts and listener replays in this authenticated epoch.
+mobile-app/src/services/playBillingCore.ts:99: // A process restart still recovers through server verification/idempotency.
+mobile-app/src/services/playBillingCore.ts:100: const completedTokens = new Map<string, number>();
+mobile-app/src/services/playBillingCore.ts:101: function rememberCompleted(token: string, epoch: number): void {
+mobile-app/src/services/playBillingCore.ts:102:   if (completedTokens.size >= 64) completedTokens.delete(completedTokens.keys().next().value!);
+mobile-app/src/services/playBillingCore.ts:103:   completedTokens.set(token, epoch);
+mobile-app/src/services/playBillingCore.ts:104: }
+mobile-app/src/services/playBillingCore.ts:105: // A receipt observed during this launch outranks a later native error. The
+mobile-app/src/services/playBillingCore.ts:106: // durable hint remains across restart; existing hints are never relaunched.
+mobile-app/src/services/playBillingCore.ts:107: const receiptAttempts = new Set<string>();
+mobile-app/src/services/playBillingCore.ts:108: const receiptKey = (attempt: PlayAttempt) => `${attempt.userId}:${attempt.internalOrderId}`;
+mobile-app/src/services/playBillingCore.ts:109: // A cancellation event can precede the receipt returned by requestPurchase.
+mobile-app/src/services/playBillingCore.ts:110: // Keep its provenance until that native result has been inspected, even when
+mobile-app/src/services/playBillingCore.ts:111: // the UI deadline has already expired. A missing result stays recoverable.
+mobile-app/src/services/playBillingCore.ts:112: const nativeDispatches = new Map<string, Promise<void>>();
+mobile-app/src/services/playBillingCore.ts:113: // Pinned expo-iap 3.4.4 / OpenIAP Google 1.3.26 contracts. These preflight
+mobile-app/src/services/playBillingCore.ts:114: // errors occur before launchBillingFlow; BILLING_UNAVAILABLE is a definitive
+mobile-app/src/services/playBillingCore.ts:115: // provider failure. Generic purchase-error/network/service errors are ambiguous.
+mobile-app/src/services/playBillingCore.ts:116: const failedLaunchCodes = new Set([
+mobile-app/src/services/playBillingCore.ts:117:   "billing-unavailable", "not-prepared", "activity-unavailable", "empty-sku-list",
+mobile-app/src/services/playBillingCore.ts:118:   "sku-not-found", "sku-offer-mismatch", "query-product",
+mobile-app/src/services/playBillingCore.ts:119: ]);
+mobile-app/src/services/playBillingCore.ts:120: let activeAttempt: PlayAttempt | null = null;
+mobile-app/src/services/playBillingCore.ts:121: let activeAttemptEpoch = -1;
+mobile-app/src/services/playBillingCore.ts:122: const currentAttempt = (): PlayAttempt | null => activeAttempt;
+mobile-app/src/services/playBillingCore.ts:123: let connection: Promise<NativeBilling> | null = null;
+mobile-app/src/services/playBillingCore.ts:124: let launching = false;
+mobile-app/src/services/playBillingCore.ts:125: let lastEvent: PlayBillingEvent | null = null;
+mobile-app/src/services/playBillingCore.ts:126: 
+mobile-app/src/services/playBillingCore.ts:127: function emit(event: PlayBillingEvent): void {
+mobile-app/src/services/playBillingCore.ts:128:   lastEvent = event;
+mobile-app/src/services/playBillingCore.ts:129:   listeners.forEach((listener) => listener(event));
+mobile-app/src/services/playBillingCore.ts:130: }
+mobile-app/src/services/playBillingCore.ts:131: 
+mobile-app/src/services/playBillingCore.ts:132: function isAndroidPurchase(purchase: Purchase): purchase is PurchaseAndroid {
+mobile-app/src/services/playBillingCore.ts:133:   return purchase.platform === "android";
+mobile-app/src/services/playBillingCore.ts:134: }
+mobile-app/src/services/playBillingCore.ts:135: 
+mobile-app/src/services/playBillingCore.ts:136: function subscribePlayBilling(listener: Listener): () => void {
+mobile-app/src/services/playBillingCore.ts:137:   listeners.add(listener);
+mobile-app/src/services/playBillingCore.ts:138:   return () => listeners.delete(listener);
+mobile-app/src/services/playBillingCore.ts:139: }
+mobile-app/src/services/playBillingCore.ts:140: 
+mobile-app/src/services/playBillingCore.ts:141: function obfuscatedPlayId(value: string): string {
+mobile-app/src/services/playBillingCore.ts:142:   return sha256(value);
+mobile-app/src/services/playBillingCore.ts:143: }
+mobile-app/src/services/playBillingCore.ts:144: 
+mobile-app/src/services/playBillingCore.ts:145: async function authenticatedPost<T>(name: string, payload: Record<string, string>, expectedUserId?: string): Promise<T> {
+mobile-app/src/services/playBillingCore.ts:146:   const epoch = getAuthEpoch();
+mobile-app/src/services/playBillingCore.ts:147:   const { data } = await withBillingDeadline(supabase.auth.getSession());
+mobile-app/src/services/playBillingCore.ts:148:   if (getAuthEpoch() !== epoch) throw new Error("The signed-in account changed. Please check purchases again.");
+mobile-app/src/services/playBillingCore.ts:149:   if (!data.session?.access_token) throw new Error("Please log in before purchasing.");
+mobile-app/src/services/playBillingCore.ts:150:   if (expectedUserId && data.session.user.id !== expectedUserId)
+mobile-app/src/services/playBillingCore.ts:151:     throw new Error("The signed-in account changed. Please check purchases again.");
+mobile-app/src/services/playBillingCore.ts:152:   const accessToken = data.session.access_token;
+mobile-app/src/services/playBillingCore.ts:153:   const controller = new AbortController();
+mobile-app/src/services/playBillingCore.ts:154:   let timer: ReturnType<typeof setTimeout> | undefined;
+mobile-app/src/services/playBillingCore.ts:155:   const deadline = new Promise<never>((_resolve, reject) => {
+mobile-app/src/services/playBillingCore.ts:156:     timer = setTimeout(() => {
+mobile-app/src/services/playBillingCore.ts:157:       // Reject first so even a fetch adapter that reports a generic abort error
+mobile-app/src/services/playBillingCore.ts:158:       // is classified as a recoverable timeout. Cover response body reads too.
+mobile-app/src/services/playBillingCore.ts:159:       reject(new BillingTimeoutError("Purchase confirmation timed out. Please retry."));
+mobile-app/src/services/playBillingCore.ts:160:       controller.abort();
+mobile-app/src/services/playBillingCore.ts:161:     }, BILLING_HTTP_TIMEOUT_MS);
+mobile-app/src/services/playBillingCore.ts:162:   });
+mobile-app/src/services/playBillingCore.ts:163:   try {
+mobile-app/src/services/playBillingCore.ts:164:     return await Promise.race([(async () => {
+mobile-app/src/services/playBillingCore.ts:165:       const response = await fetch(`${projectUrl}/functions/v1/${name}`, {
+mobile-app/src/services/playBillingCore.ts:166:         signal: controller.signal,
+mobile-app/src/services/playBillingCore.ts:167:         method: "POST",
+mobile-app/src/services/playBillingCore.ts:168:         headers: {
+mobile-app/src/services/playBillingCore.ts:169:           "Content-Type": "application/json",
+mobile-app/src/services/playBillingCore.ts:170:           Authorization: `Bearer ${accessToken}`,
+mobile-app/src/services/playBillingCore.ts:171:           "x-medveda-app-version": Application.nativeApplicationVersion ?? "",
+mobile-app/src/services/playBillingCore.ts:172:           "x-medveda-application-id": Application.applicationId ?? "",
+mobile-app/src/services/playBillingCore.ts:173:         },
+mobile-app/src/services/playBillingCore.ts:174:         body: JSON.stringify(payload),
+mobile-app/src/services/playBillingCore.ts:175:       });
+mobile-app/src/services/playBillingCore.ts:176:       const body: unknown = await response.json().catch(() => ({}));
+mobile-app/src/services/playBillingCore.ts:177:       if (!response.ok) {
+mobile-app/src/services/playBillingCore.ts:178:         const message = typeof body === "object" && body !== null && "error" in body
+mobile-app/src/services/playBillingCore.ts:179:           ? String(body.error)
+mobile-app/src/services/playBillingCore.ts:180:           : "Could not confirm the purchase.";
+mobile-app/src/services/playBillingCore.ts:181:         throw new BillingApiError(message, response.status,
+mobile-app/src/services/playBillingCore.ts:182:           typeof body === "object" && body !== null && "pending" in body && body.pending === true);
+mobile-app/src/services/playBillingCore.ts:183:       }
+mobile-app/src/services/playBillingCore.ts:184:       return body as T;
+mobile-app/src/services/playBillingCore.ts:185:     })(), deadline]);
+mobile-app/src/services/playBillingCore.ts:186:   } finally {
+mobile-app/src/services/playBillingCore.ts:187:     clearTimeout(timer);
+mobile-app/src/services/playBillingCore.ts:188:   }
+mobile-app/src/services/playBillingCore.ts:189: }
+mobile-app/src/services/playBillingCore.ts:190: 
+mobile-app/src/services/playBillingCore.ts:191: async function createPlayOrder(productId: string, expectedUserId?: string): Promise<PlayOrder> {
+mobile-app/src/services/playBillingCore.ts:192:   assertStandalonePurchase();
+mobile-app/src/services/playBillingCore.ts:193:   const epoch = getAuthEpoch();
+mobile-app/src/services/playBillingCore.ts:194:   const { data } = await withBillingDeadline(supabase.auth.getSession());
+mobile-app/src/services/playBillingCore.ts:195:   const userId = data.session?.user.id;
+mobile-app/src/services/playBillingCore.ts:196:   if (!userId || (expectedUserId && expectedUserId !== userId) || getAuthEpoch() !== epoch)
+mobile-app/src/services/playBillingCore.ts:197:     throw new Error("The signed-in account changed. Please sign in again.");
+mobile-app/src/services/playBillingCore.ts:198:   if (await withBillingDeadline(AsyncStorage.getItem(attemptKey(userId))))
+mobile-app/src/services/playBillingCore.ts:199:     throw new Error("A Play payment is awaiting confirmation. Check My Purchases before paying again.");
+mobile-app/src/services/playBillingCore.ts:200:   if (getAuthEpoch() !== epoch) throw new Error("The signed-in account changed.");
+mobile-app/src/services/playBillingCore.ts:201:   try {
+mobile-app/src/services/playBillingCore.ts:202:     const order = await authenticatedPost<PlayOrder>("create-standalone-play-order", { productId }, userId);
+mobile-app/src/services/playBillingCore.ts:203:     if (getAuthEpoch() !== epoch) throw new Error("The signed-in account changed.");
+mobile-app/src/services/playBillingCore.ts:204:     if (!order || typeof order.internalOrderId !== "string" || !/^[0-9a-f-]{36}$/i.test(order.internalOrderId) ||
+mobile-app/src/services/playBillingCore.ts:205:         typeof order.playSku !== "string" || !order.playSku ||
+mobile-app/src/services/playBillingCore.ts:206:         typeof order.purchaseOptionId !== "string" || !order.purchaseOptionId ||
+mobile-app/src/services/playBillingCore.ts:207:         typeof order.amountInr !== "number" || !Number.isFinite(order.amountInr) || order.amountInr <= 0)
+mobile-app/src/services/playBillingCore.ts:208:       throw new Error("Invalid Google Play order. Please contact support.");
+mobile-app/src/services/playBillingCore.ts:209:     return order;
+mobile-app/src/services/playBillingCore.ts:210:   } catch (error) {
+mobile-app/src/services/playBillingCore.ts:211:     if (error instanceof BillingApiError && error.message === "price_tier_failed")
+mobile-app/src/services/playBillingCore.ts:212:       throw new Error("Google Play checkout is unavailable for this item. Please contact MedVeda support. No new payment was started.");
+mobile-app/src/services/playBillingCore.ts:213:     if (error instanceof BillingApiError && error.message === "price_tier_pending")
+mobile-app/src/services/playBillingCore.ts:214:       throw new Error("Google Play checkout is being prepared for this price. Please try again shortly.");
+mobile-app/src/services/playBillingCore.ts:215:     throw error;
+mobile-app/src/services/playBillingCore.ts:216:   }
+mobile-app/src/services/playBillingCore.ts:217: }
+mobile-app/src/services/playBillingCore.ts:218: 
+mobile-app/src/services/playBillingCore.ts:219: async function verifyPlayPurchase(
+mobile-app/src/services/playBillingCore.ts:220:   attempt: PlayAttempt,
+mobile-app/src/services/playBillingCore.ts:221:   purchaseToken: string
+mobile-app/src/services/playBillingCore.ts:222: ): Promise<PlayVerifyResult> {
+mobile-app/src/services/playBillingCore.ts:223:   try {
+mobile-app/src/services/playBillingCore.ts:224:     return await authenticatedPost<PlayVerifyResult>("verify-standalone-play-purchase", {
+mobile-app/src/services/playBillingCore.ts:225:       purchaseToken,
+mobile-app/src/services/playBillingCore.ts:226:       productId: attempt.productId,
+mobile-app/src/services/playBillingCore.ts:227:       internalOrderId: attempt.internalOrderId,
+mobile-app/src/services/playBillingCore.ts:228:     }, attempt.userId);
+mobile-app/src/services/playBillingCore.ts:229:   } catch (error) {
+mobile-app/src/services/playBillingCore.ts:230:     if (error instanceof BillingTimeoutError) return { success: false, pending: true };
+mobile-app/src/services/playBillingCore.ts:231:     if (error instanceof BillingApiError && error.pending)
+mobile-app/src/services/playBillingCore.ts:232:       return { success: false, pending: true, message: error.message };
+mobile-app/src/services/playBillingCore.ts:233:     throw error;
+mobile-app/src/services/playBillingCore.ts:234:   }
+mobile-app/src/services/playBillingCore.ts:235: }
+mobile-app/src/services/playBillingCore.ts:236: 
+mobile-app/src/services/playBillingCore.ts:237: async function saveAttempt(attempt: PlayAttempt): Promise<void> {
+mobile-app/src/services/playBillingCore.ts:238:   activeAttempt = attempt;
+mobile-app/src/services/playBillingCore.ts:239:   activeAttemptEpoch = getAuthEpoch();
+mobile-app/src/services/playBillingCore.ts:240:   await withBillingDeadline(AsyncStorage.setItem(attemptKey(attempt.userId), JSON.stringify(attempt)));
+mobile-app/src/services/playBillingCore.ts:241: }
+mobile-app/src/services/playBillingCore.ts:242: 
+mobile-app/src/services/playBillingCore.ts:243: async function clearAttempt(attempt: PlayAttempt, unpaidEpoch?: number): Promise<boolean> {
+mobile-app/src/services/playBillingCore.ts:244:   const mayClear = () => unpaidEpoch === undefined ||
+mobile-app/src/services/playBillingCore.ts:245:     (getAuthEpoch() === unpaidEpoch && !receiptAttempts.has(receiptKey(attempt)));
+mobile-app/src/services/playBillingCore.ts:246:   if (!mayClear()) return false;
+mobile-app/src/services/playBillingCore.ts:247:   const key = attemptKey(attempt.userId);
+mobile-app/src/services/playBillingCore.ts:248:   const stored = await withBillingDeadline(AsyncStorage.getItem(key));
+mobile-app/src/services/playBillingCore.ts:249:   if (!mayClear()) return false;
+mobile-app/src/services/playBillingCore.ts:250:   if (stored) {
+mobile-app/src/services/playBillingCore.ts:251:     try {
+mobile-app/src/services/playBillingCore.ts:252:       const current = JSON.parse(stored) as PlayAttempt;
+mobile-app/src/services/playBillingCore.ts:253:       if (current.internalOrderId === attempt.internalOrderId) await withBillingDeadline(AsyncStorage.removeItem(key));
+mobile-app/src/services/playBillingCore.ts:254:     } catch {
+mobile-app/src/services/playBillingCore.ts:255:       // An unreadable hint may describe a different unresolved checkout.
+mobile-app/src/services/playBillingCore.ts:256:       // Only a matching owner/order binding can be cleared automatically.
+mobile-app/src/services/playBillingCore.ts:257:       return false;
+mobile-app/src/services/playBillingCore.ts:258:     }
+mobile-app/src/services/playBillingCore.ts:259:   }
+mobile-app/src/services/playBillingCore.ts:260:   // Native receipt/account callbacks may run while storage removal awaits.
+mobile-app/src/services/playBillingCore.ts:261:   // Restore the binding if either made this unpaid resolution unsafe.
+mobile-app/src/services/playBillingCore.ts:262:   if (!mayClear()) {
+mobile-app/src/services/playBillingCore.ts:263:     await withBillingDeadline(AsyncStorage.setItem(key, JSON.stringify(attempt)));
+mobile-app/src/services/playBillingCore.ts:264:     return false;
+mobile-app/src/services/playBillingCore.ts:265:   }
+mobile-app/src/services/playBillingCore.ts:266:   if (activeAttempt?.internalOrderId === attempt.internalOrderId) activeAttempt = null;
+mobile-app/src/services/playBillingCore.ts:267:   return true;
+mobile-app/src/services/playBillingCore.ts:268: }
+mobile-app/src/services/playBillingCore.ts:269: 
+mobile-app/src/services/playBillingCore.ts:270: async function lookupAttemptForPurchase(purchase: Purchase): Promise<PlayAttempt | null> {
+mobile-app/src/services/playBillingCore.ts:271:   const epoch = getAuthEpoch();
+mobile-app/src/services/playBillingCore.ts:272:   if (Platform.OS !== "android" || !isAndroidPurchase(purchase)) return null;
+mobile-app/src/services/playBillingCore.ts:273:   const { data } = await withBillingDeadline(supabase.auth.getSession());
+mobile-app/src/services/playBillingCore.ts:274:   const userId = data.session?.user.id;
+mobile-app/src/services/playBillingCore.ts:275:   if (!userId || getAuthEpoch() !== epoch) return null;
+mobile-app/src/services/playBillingCore.ts:276:   const accountHash = obfuscatedPlayId(userId);
+mobile-app/src/services/playBillingCore.ts:277:   if (purchase.obfuscatedAccountIdAndroid !== accountHash) return null;
+mobile-app/src/services/playBillingCore.ts:278: 
+mobile-app/src/services/playBillingCore.ts:279:   const stored = await withBillingDeadline(AsyncStorage.getItem(attemptKey(userId)));
+mobile-app/src/services/playBillingCore.ts:280:   if (getAuthEpoch() !== epoch) return null;
+mobile-app/src/services/playBillingCore.ts:281:   if (stored) {
+mobile-app/src/services/playBillingCore.ts:282:     try {
+mobile-app/src/services/playBillingCore.ts:283:       const attempt = JSON.parse(stored) as PlayAttempt;
+mobile-app/src/services/playBillingCore.ts:284:       if (attempt.userId === userId && attempt.playSku === purchase.productId &&
+mobile-app/src/services/playBillingCore.ts:285:           obfuscatedPlayId(attempt.internalOrderId) === purchase.obfuscatedProfileIdAndroid) {
+mobile-app/src/services/playBillingCore.ts:286:         activeAttempt = attempt;
+mobile-app/src/services/playBillingCore.ts:287:         activeAttemptEpoch = epoch;
+mobile-app/src/services/playBillingCore.ts:288:         return attempt;
+mobile-app/src/services/playBillingCore.ts:289:       }
+mobile-app/src/services/playBillingCore.ts:290:     } catch {
+mobile-app/src/services/playBillingCore.ts:291:       // Preserve ambiguous local provenance for support. A real receipt can
+mobile-app/src/services/playBillingCore.ts:292:       // still be matched against this owner's server orders below.
+mobile-app/src/services/playBillingCore.ts:293:     }
+mobile-app/src/services/playBillingCore.ts:294:   }
+mobile-app/src/services/playBillingCore.ts:295: 
+mobile-app/src/services/playBillingCore.ts:296:   // A process death may remove local state. The order ID hash in the Play
+mobile-app/src/services/playBillingCore.ts:297:   // receipt still identifies the server-created order without trusting the client.
+mobile-app/src/services/playBillingCore.ts:298:   const order = await recoveryLookup(userId, epoch, context => findPlayOrderForReceipt(userId, purchase.productId,
+mobile-app/src/services/playBillingCore.ts:299:     candidate => candidate.userId === userId && candidate.provider === "play" && candidate.playSku === purchase.productId &&
+mobile-app/src/services/playBillingCore.ts:300:       obfuscatedPlayId(candidate.id) === purchase.obfuscatedProfileIdAndroid, context));
+mobile-app/src/services/playBillingCore.ts:301:   if (getAuthEpoch() !== epoch) return null;
+mobile-app/src/services/playBillingCore.ts:302:   if (!order || order.userId !== userId || order.provider !== "play" || order.playSku !== purchase.productId ||
+mobile-app/src/services/playBillingCore.ts:303:       obfuscatedPlayId(order.id) !== purchase.obfuscatedProfileIdAndroid)
+mobile-app/src/services/playBillingCore.ts:304:     throw new BillingTimeoutError("Receipt order is not yet available. Retry recovery; do not pay again.");
+mobile-app/src/services/playBillingCore.ts:305:   return {
+mobile-app/src/services/playBillingCore.ts:306:     userId,
+mobile-app/src/services/playBillingCore.ts:307:     internalOrderId: order.id,
+mobile-app/src/services/playBillingCore.ts:308:     productId: order.productId,
+mobile-app/src/services/playBillingCore.ts:309:     productTitle: order.productTitle ?? "MedVeda purchase",
+mobile-app/src/services/playBillingCore.ts:310:     playSku: order.playSku!,
+mobile-app/src/services/playBillingCore.ts:311:   };
+mobile-app/src/services/playBillingCore.ts:312: }
+mobile-app/src/services/playBillingCore.ts:313: 
+mobile-app/src/services/playBillingCore.ts:314: function observeActiveReceipt(purchase: Purchase): void {
+mobile-app/src/services/playBillingCore.ts:315:   const epoch = getAuthEpoch();
+mobile-app/src/services/playBillingCore.ts:316:   const observed = activeAttempt;
+mobile-app/src/services/playBillingCore.ts:317:   if (purchase.platform === "android" && purchase.purchaseToken && observed && activeAttemptEpoch === epoch &&
+mobile-app/src/services/playBillingCore.ts:318:       (purchase.purchaseState === "pending" || purchase.purchaseState === "purchased") &&
+mobile-app/src/services/playBillingCore.ts:319:       purchase.productId === observed.playSku &&
+mobile-app/src/services/playBillingCore.ts:320:       purchase.obfuscatedAccountIdAndroid === obfuscatedPlayId(observed.userId) &&
+mobile-app/src/services/playBillingCore.ts:321:       purchase.obfuscatedProfileIdAndroid === obfuscatedPlayId(observed.internalOrderId)) {
+mobile-app/src/services/playBillingCore.ts:322:     receiptAttempts.add(receiptKey(observed));
+mobile-app/src/services/playBillingCore.ts:323:   }
+mobile-app/src/services/playBillingCore.ts:324: }
+mobile-app/src/services/playBillingCore.ts:325: 
+mobile-app/src/services/playBillingCore.ts:326: type RestoreOutcome = "confirmed" | "pending" | "failed" | "skipped";
+mobile-app/src/services/playBillingCore.ts:327: async function handlePurchase(purchase: Purchase): Promise<RestoreOutcome> {
+mobile-app/src/services/playBillingCore.ts:328:   const epoch = getAuthEpoch();
+mobile-app/src/services/playBillingCore.ts:329:   if (Platform.OS !== "android" || !purchase.purchaseToken) return "skipped";
+mobile-app/src/services/playBillingCore.ts:330:   observeActiveReceipt(purchase);
+mobile-app/src/services/playBillingCore.ts:331:   const token = purchase.purchaseToken;
+mobile-app/src/services/playBillingCore.ts:332:   if (completedTokens.get(token) === epoch) return "skipped";
+mobile-app/src/services/playBillingCore.ts:333:   const existing = inFlightTokens.get(token);
+mobile-app/src/services/playBillingCore.ts:334:   if (existing) {
+mobile-app/src/services/playBillingCore.ts:335:     // Do not lose a pending -> purchased transition while the pending receipt
+mobile-app/src/services/playBillingCore.ts:336:     // is awaiting owner/storage lookup. Other replays coalesce without a grant.
+mobile-app/src/services/playBillingCore.ts:337:     await existing.promise.catch(() => "failed" as const);
+mobile-app/src/services/playBillingCore.ts:338:     if (getAuthEpoch() !== epoch) return "skipped";
+mobile-app/src/services/playBillingCore.ts:339:     if (existing.epoch !== epoch || (existing.state === "pending" && purchase.purchaseState === "purchased"))
+mobile-app/src/services/playBillingCore.ts:340:       return handlePurchase(purchase);
+mobile-app/src/services/playBillingCore.ts:341:     return "skipped";
+mobile-app/src/services/playBillingCore.ts:342:   }
+mobile-app/src/services/playBillingCore.ts:343:   const promise = processPurchase(purchase, epoch);
+mobile-app/src/services/playBillingCore.ts:344:   inFlightTokens.set(token, { epoch, state: purchase.purchaseState, promise });
+mobile-app/src/services/playBillingCore.ts:345:   try { return await promise; }
+mobile-app/src/services/playBillingCore.ts:346:   finally { if (inFlightTokens.get(token)?.promise === promise) inFlightTokens.delete(token); }
+mobile-app/src/services/playBillingCore.ts:347: }
+mobile-app/src/services/playBillingCore.ts:348: 
+mobile-app/src/services/playBillingCore.ts:349: async function processPurchase(purchase: Purchase, epoch: number): Promise<RestoreOutcome> {
+mobile-app/src/services/playBillingCore.ts:350:   const token = purchase.purchaseToken!;
+mobile-app/src/services/playBillingCore.ts:351:   const attempt = await lookupAttemptForPurchase(purchase);
+mobile-app/src/services/playBillingCore.ts:352:   if (!attempt || getAuthEpoch() !== epoch) return "skipped";
+mobile-app/src/services/playBillingCore.ts:353:   if (purchase.purchaseState === "pending" || purchase.purchaseState === "purchased")
+mobile-app/src/services/playBillingCore.ts:354:     receiptAttempts.add(receiptKey(attempt));
+mobile-app/src/services/playBillingCore.ts:355:   if (purchase.purchaseState === "pending") {
+mobile-app/src/services/playBillingCore.ts:356:     emit({ type: "pending", attempt });
+mobile-app/src/services/playBillingCore.ts:357:     return "pending";
+mobile-app/src/services/playBillingCore.ts:358:   }
+mobile-app/src/services/playBillingCore.ts:359:   if (purchase.purchaseState !== "purchased") return "skipped";
+mobile-app/src/services/playBillingCore.ts:360:   try {
+mobile-app/src/services/playBillingCore.ts:361:     const result = await verifyPlayPurchase(attempt, token);
+mobile-app/src/services/playBillingCore.ts:362:     if ((await withBillingDeadline(supabase.auth.getSession())).data.session?.user.id !== attempt.userId || getAuthEpoch() !== epoch) return "skipped";
+mobile-app/src/services/playBillingCore.ts:363:     if (result.success === true) {
+mobile-app/src/services/playBillingCore.ts:364:       // Server consumes the reusable price-tier SKU only after its atomic
+mobile-app/src/services/playBillingCore.ts:365:       // grant. Do not also call finishTransaction on the client.
+mobile-app/src/services/playBillingCore.ts:366:       await clearAttempt(attempt);
+mobile-app/src/services/playBillingCore.ts:367:       if (getAuthEpoch() !== epoch) return "skipped";
+mobile-app/src/services/playBillingCore.ts:368:       rememberCompleted(token, epoch);
+mobile-app/src/services/playBillingCore.ts:369:       emit({ type: "success", attempt, result });
+mobile-app/src/services/playBillingCore.ts:370:       return "confirmed";
+mobile-app/src/services/playBillingCore.ts:371:     } else if (result.pending === true) {
+mobile-app/src/services/playBillingCore.ts:372:       emit({ type: "pending", attempt, message: result.message });
+mobile-app/src/services/playBillingCore.ts:373:       return "pending";
+mobile-app/src/services/playBillingCore.ts:374:     } else {
+mobile-app/src/services/playBillingCore.ts:375:       if (terminalForAttempt(result, attempt)) {
+mobile-app/src/services/playBillingCore.ts:376:         await clearAttempt(attempt);
+mobile-app/src/services/playBillingCore.ts:377:         if (getAuthEpoch() !== epoch) return "skipped";
+mobile-app/src/services/playBillingCore.ts:378:         rememberCompleted(token, epoch);
+mobile-app/src/services/playBillingCore.ts:379:       }
+mobile-app/src/services/playBillingCore.ts:380:       emit({ type: "error", attempt, message: result.message ?? "Payment verification failed." });
+mobile-app/src/services/playBillingCore.ts:381:       return "failed";
+mobile-app/src/services/playBillingCore.ts:382:     }
+mobile-app/src/services/playBillingCore.ts:383:   } catch (error) {
+mobile-app/src/services/playBillingCore.ts:384:     if ((await withBillingDeadline(supabase.auth.getSession())).data.session?.user.id !== attempt.userId || getAuthEpoch() !== epoch) return "skipped";
+mobile-app/src/services/playBillingCore.ts:385:     if (error instanceof BillingApiError && error.status >= 400 &&
+mobile-app/src/services/playBillingCore.ts:386:         error.status < 500 && error.status !== 401 && error.status !== 429) {
+mobile-app/src/services/playBillingCore.ts:387:       emit({ type: "error", attempt, message: error.message });
+mobile-app/src/services/playBillingCore.ts:388:       return "failed";
+mobile-app/src/services/playBillingCore.ts:389:     } else {
+mobile-app/src/services/playBillingCore.ts:390:       // The purchase may already be paid. Keep it available for another
+mobile-app/src/services/playBillingCore.ts:391:       // server verification on resume instead of showing a hard failure.
+mobile-app/src/services/playBillingCore.ts:392:       emit({ type: "pending", attempt });
+mobile-app/src/services/playBillingCore.ts:393:       return "pending";
+mobile-app/src/services/playBillingCore.ts:394:     }
+mobile-app/src/services/playBillingCore.ts:395:   }
+mobile-app/src/services/playBillingCore.ts:396: }
+mobile-app/src/services/playBillingCore.ts:397: 
+mobile-app/src/services/playBillingCore.ts:398: async function ensurePlayBilling(): Promise<NativeBilling> {
+mobile-app/src/services/playBillingCore.ts:399:   if (Platform.OS !== "android") throw new Error("Play Billing is available on Android only.");
+mobile-app/src/services/playBillingCore.ts:400:   if (!connection) {
+mobile-app/src/services/playBillingCore.ts:401:     connection = (async () => {
+mobile-app/src/services/playBillingCore.ts:402:       const iap = await withBillingDeadline(ports.getNativeBilling());
+mobile-app/src/services/playBillingCore.ts:403:       const subscriptions: { remove(): void }[] = [];
+mobile-app/src/services/playBillingCore.ts:404:       try {
+mobile-app/src/services/playBillingCore.ts:405:         subscriptions.push(iap.purchaseUpdatedListener((purchase) => {
+mobile-app/src/services/playBillingCore.ts:406:           void handlePurchase(purchase).catch(() => {
+mobile-app/src/services/playBillingCore.ts:407:             const attempt = activeAttempt;
+mobile-app/src/services/playBillingCore.ts:408:             if (attempt && activeAttemptEpoch === getAuthEpoch() && receiptAttempts.has(receiptKey(attempt)))
+mobile-app/src/services/playBillingCore.ts:409:               emit({ type: "pending", attempt });
+mobile-app/src/services/playBillingCore.ts:410:           });
+mobile-app/src/services/playBillingCore.ts:411:         }));
+mobile-app/src/services/playBillingCore.ts:412:         subscriptions.push(iap.purchaseErrorListener((error) => {
+mobile-app/src/services/playBillingCore.ts:413:           const attempt = activeAttempt;
+mobile-app/src/services/playBillingCore.ts:414:           if (!attempt || activeAttemptEpoch !== getAuthEpoch()) return;
+mobile-app/src/services/playBillingCore.ts:415:           const epoch = getAuthEpoch();
+mobile-app/src/services/playBillingCore.ts:416:           if (error.code === "user-cancelled" || failedLaunchCodes.has(error.code ?? "")) {
+mobile-app/src/services/playBillingCore.ts:417:             void (async () => {
+mobile-app/src/services/playBillingCore.ts:418:               await nativeDispatches.get(receiptKey(attempt));
+mobile-app/src/services/playBillingCore.ts:419:               if (getAuthEpoch() !== epoch || activeAttempt !== attempt) return;
+mobile-app/src/services/playBillingCore.ts:420:               const cleared = await clearAttempt(attempt, epoch);
+mobile-app/src/services/playBillingCore.ts:421:               if (getAuthEpoch() !== epoch) return;
+mobile-app/src/services/playBillingCore.ts:422:               if (!cleared) { emit({ type: "pending", attempt }); return; }
+mobile-app/src/services/playBillingCore.ts:423:               emit(error.code === "user-cancelled" ? { type: "cancel", attempt } :
+mobile-app/src/services/playBillingCore.ts:424:                 { type: "error", attempt, message: error.message || "Could not start Play payment. Please retry." });
+mobile-app/src/services/playBillingCore.ts:425:             })().catch(() => {
+mobile-app/src/services/playBillingCore.ts:426:               if (getAuthEpoch() === epoch) emit({ type: "pending", attempt });
+mobile-app/src/services/playBillingCore.ts:427:             });
+mobile-app/src/services/playBillingCore.ts:428:           } else {
+mobile-app/src/services/playBillingCore.ts:429:             emit({ type: "pending", attempt });
+mobile-app/src/services/playBillingCore.ts:430:           }
+mobile-app/src/services/playBillingCore.ts:431:         }));
+mobile-app/src/services/playBillingCore.ts:432:         const ready = await withBillingDeadline(iap.initConnection({}));
+mobile-app/src/services/playBillingCore.ts:433:         if (!ready) throw new Error("Could not connect to Google Play Billing.");
+mobile-app/src/services/playBillingCore.ts:434:       } catch (error) {
+mobile-app/src/services/playBillingCore.ts:435:         subscriptions.forEach((subscription) => subscription.remove());
+mobile-app/src/services/playBillingCore.ts:436:         throw error;
+mobile-app/src/services/playBillingCore.ts:437:       }
+mobile-app/src/services/playBillingCore.ts:438:       return iap;
+mobile-app/src/services/playBillingCore.ts:439:     })().catch((error) => {
+mobile-app/src/services/playBillingCore.ts:440:       connection = null;
+mobile-app/src/services/playBillingCore.ts:441:       throw error;
+mobile-app/src/services/playBillingCore.ts:442:     });
+mobile-app/src/services/playBillingCore.ts:443:   }
+mobile-app/src/services/playBillingCore.ts:444:   return connection;
+mobile-app/src/services/playBillingCore.ts:445: }
+mobile-app/src/services/playBillingCore.ts:446: 
+mobile-app/src/services/playBillingCore.ts:447: async function startPlayPurchase(attempt: PlayAttempt, offerToken: string, isCurrent: () => boolean = () => true): Promise<void> {
+mobile-app/src/services/playBillingCore.ts:448:   const epoch = getAuthEpoch();
+mobile-app/src/services/playBillingCore.ts:449:   const assertCurrent = () => {
+mobile-app/src/services/playBillingCore.ts:450:     if (getAuthEpoch() !== epoch || !isCurrent())
+mobile-app/src/services/playBillingCore.ts:451:       throw new Error("The checkout session changed. Check My Purchases before paying again.");
+mobile-app/src/services/playBillingCore.ts:452:   };
+mobile-app/src/services/playBillingCore.ts:453:   assertCurrent();
+mobile-app/src/services/playBillingCore.ts:454:   assertStandalonePurchase();
+mobile-app/src/services/playBillingCore.ts:455:   // Durable hints stay scoped to their original account. A stale in-memory
+mobile-app/src/services/playBillingCore.ts:456:   // attempt must not prevent a different authenticated session from checking out.
+mobile-app/src/services/playBillingCore.ts:457:   if (activeAttemptEpoch !== epoch) activeAttempt = null;
+mobile-app/src/services/playBillingCore.ts:458:   if (launching || currentAttempt())
+mobile-app/src/services/playBillingCore.ts:459:     throw new Error("Another Play purchase is awaiting confirmation. Check My Purchases first.");
+mobile-app/src/services/playBillingCore.ts:460:   launching = true;
+mobile-app/src/services/playBillingCore.ts:461:   let dispatched = false;
+mobile-app/src/services/playBillingCore.ts:462:   try {
+mobile-app/src/services/playBillingCore.ts:463:     // Persisted attempts survive process death. Never replace an unresolved
+mobile-app/src/services/playBillingCore.ts:464:     // native checkout merely because its in-memory listener was lost.
+mobile-app/src/services/playBillingCore.ts:465:     if (await withBillingDeadline(AsyncStorage.getItem(attemptKey(attempt.userId))))
+mobile-app/src/services/playBillingCore.ts:466:       throw new Error("A Play payment is awaiting confirmation. Check My Purchases before paying again.");
+mobile-app/src/services/playBillingCore.ts:467:     assertCurrent();
+mobile-app/src/services/playBillingCore.ts:468:     const iap = await ensurePlayBilling();
+mobile-app/src/services/playBillingCore.ts:469:     assertCurrent();
+mobile-app/src/services/playBillingCore.ts:470:     const { data } = await withBillingDeadline(supabase.auth.getSession());
+mobile-app/src/services/playBillingCore.ts:471:     assertCurrent();
+mobile-app/src/services/playBillingCore.ts:472:     if (data.session?.user.id !== attempt.userId) throw new Error("The signed-in account changed.");
+mobile-app/src/services/playBillingCore.ts:473:     await saveAttempt(attempt);
+mobile-app/src/services/playBillingCore.ts:474:     assertCurrent();
+mobile-app/src/services/playBillingCore.ts:475:     const current = await withBillingDeadline(supabase.auth.getSession());
+mobile-app/src/services/playBillingCore.ts:476:     assertCurrent();
+mobile-app/src/services/playBillingCore.ts:477:     if (current.data.session?.user.id !== attempt.userId || currentAttempt() !== attempt)
+mobile-app/src/services/playBillingCore.ts:478:       throw new Error("The signed-in account changed.");
+mobile-app/src/services/playBillingCore.ts:479:     dispatched = true;
+mobile-app/src/services/playBillingCore.ts:480:     const eventBeforeDispatch = lastEvent;
+mobile-app/src/services/playBillingCore.ts:481:     const key = receiptKey(attempt);
+mobile-app/src/services/playBillingCore.ts:482:     let releaseDispatch!: () => void;
+mobile-app/src/services/playBillingCore.ts:483:     const dispatchDone = new Promise<void>(resolve => { releaseDispatch = resolve; });
+mobile-app/src/services/playBillingCore.ts:484:     nativeDispatches.set(key, dispatchDone);
+mobile-app/src/services/playBillingCore.ts:485:     const dispatch = (async () => iap.requestPurchase({
+mobile-app/src/services/playBillingCore.ts:486:       request: {
+mobile-app/src/services/playBillingCore.ts:487:         google: {
+mobile-app/src/services/playBillingCore.ts:488:           skus: [attempt.playSku],
+mobile-app/src/services/playBillingCore.ts:489:           offerToken,
+mobile-app/src/services/playBillingCore.ts:490:           obfuscatedAccountId: obfuscatedPlayId(attempt.userId),
+mobile-app/src/services/playBillingCore.ts:491:           obfuscatedProfileId: obfuscatedPlayId(attempt.internalOrderId),
+mobile-app/src/services/playBillingCore.ts:492:         },
+mobile-app/src/services/playBillingCore.ts:493:       },
+mobile-app/src/services/playBillingCore.ts:494:       type: "in-app",
+mobile-app/src/services/playBillingCore.ts:495:     }))().then(async result => {
+mobile-app/src/services/playBillingCore.ts:496:       // Inspect late results as well as on-time results. The UI deadline does
+mobile-app/src/services/playBillingCore.ts:497:       // not cancel a native payment; verification still requires this epoch's
+mobile-app/src/services/playBillingCore.ts:498:       // account/order/SKU binding and the authoritative server verdict.
+mobile-app/src/services/playBillingCore.ts:499:       const seen = new Set<string>();
+mobile-app/src/services/playBillingCore.ts:500:       for (const returned of Array.isArray(result) ? result : [result]) {
+mobile-app/src/services/playBillingCore.ts:501:         if (getAuthEpoch() !== epoch) return;
+mobile-app/src/services/playBillingCore.ts:502:         if (returned && typeof returned === "object") {
+mobile-app/src/services/playBillingCore.ts:503:           const purchase = returned as Purchase;
+mobile-app/src/services/playBillingCore.ts:504:           const identity = JSON.stringify([purchase.purchaseToken, purchase.purchaseState]);
+mobile-app/src/services/playBillingCore.ts:505:           if (seen.has(identity)) continue;
+mobile-app/src/services/playBillingCore.ts:506:           seen.add(identity);
+mobile-app/src/services/playBillingCore.ts:507:           await handlePurchase(purchase);
+mobile-app/src/services/playBillingCore.ts:508:         }
+mobile-app/src/services/playBillingCore.ts:509:       }
+mobile-app/src/services/playBillingCore.ts:510:     }).finally(() => {
+mobile-app/src/services/playBillingCore.ts:511:       releaseDispatch();
+mobile-app/src/services/playBillingCore.ts:512:       if (nativeDispatches.get(key) === dispatchDone) nativeDispatches.delete(key);
+mobile-app/src/services/playBillingCore.ts:513:     });
+mobile-app/src/services/playBillingCore.ts:514:     await withBillingDeadline(dispatch,
+mobile-app/src/services/playBillingCore.ts:515:       "Google Play confirmation timed out. Check My Purchases before paying again.");
+mobile-app/src/services/playBillingCore.ts:516:     // An empty native return or a lost callback never leaves the checkout busy.
+mobile-app/src/services/playBillingCore.ts:517:     // Keep the owner/order hint: absence of a receipt is not proof of no charge.
+mobile-app/src/services/playBillingCore.ts:518:     if (getAuthEpoch() === epoch && currentAttempt()?.internalOrderId === attempt.internalOrderId &&
+mobile-app/src/services/playBillingCore.ts:519:         lastEvent === eventBeforeDispatch)
+mobile-app/src/services/playBillingCore.ts:520:       emit({ type: "pending", attempt });
+mobile-app/src/services/playBillingCore.ts:521:   } catch (error) {
+mobile-app/src/services/playBillingCore.ts:522:     // Before requestPurchase is called, no native payment can exist for this
+mobile-app/src/services/playBillingCore.ts:523:     // attempt. Even a session-read timeout after save must release that hint.
+mobile-app/src/services/playBillingCore.ts:524:     if (!dispatched) {
+mobile-app/src/services/playBillingCore.ts:525:       if (activeAttempt === attempt) await clearAttempt(attempt);
+mobile-app/src/services/playBillingCore.ts:526:       throw error;
+mobile-app/src/services/playBillingCore.ts:527:     }
+mobile-app/src/services/playBillingCore.ts:528:     if (getAuthEpoch() !== epoch) return;
+mobile-app/src/services/playBillingCore.ts:529:     if (currentAttempt()?.internalOrderId !== attempt.internalOrderId) return;
+mobile-app/src/services/playBillingCore.ts:530:     const code = typeof error === "object" && error !== null && "code" in error
+mobile-app/src/services/playBillingCore.ts:531:       ? String(error.code) : "";
+mobile-app/src/services/playBillingCore.ts:532:     if (code === "user-cancelled" || failedLaunchCodes.has(code)) {
+mobile-app/src/services/playBillingCore.ts:533:       const cleared = await clearAttempt(attempt, epoch);
+mobile-app/src/services/playBillingCore.ts:534:       if (getAuthEpoch() !== epoch) return;
+mobile-app/src/services/playBillingCore.ts:535:       if (cleared) {
+mobile-app/src/services/playBillingCore.ts:536:         emit(code === "user-cancelled" ? { type: "cancel", attempt } :
+mobile-app/src/services/playBillingCore.ts:537:           { type: "error", attempt, message: error instanceof Error ? error.message : "Could not start Play payment. Please retry." });
+mobile-app/src/services/playBillingCore.ts:538:         return;
+mobile-app/src/services/playBillingCore.ts:539:       }
+mobile-app/src/services/playBillingCore.ts:540:     }
+mobile-app/src/services/playBillingCore.ts:541:     // Timeouts, generic provider failures, empty native results and any
+mobile-app/src/services/playBillingCore.ts:542:     // observed pending/paid receipt retain the original owner/order binding.
+mobile-app/src/services/playBillingCore.ts:543:     emit({ type: "pending", attempt });
+mobile-app/src/services/playBillingCore.ts:544:   } finally { launching = false; }
+mobile-app/src/services/playBillingCore.ts:545: }
+mobile-app/src/services/playBillingCore.ts:546: 
+mobile-app/src/services/playBillingCore.ts:547: async function fetchMatchingPlayProduct(sku: string, priceInr: number): Promise<{ offerToken: string; formattedPrice: string }> {
+mobile-app/src/services/playBillingCore.ts:548:   assertStandalonePurchase();
+mobile-app/src/services/playBillingCore.ts:549:   const iap = await ensurePlayBilling();
+mobile-app/src/services/playBillingCore.ts:550:   const products = await withBillingDeadline(iap.fetchProducts({ skus: [sku], type: "in-app" }),
+mobile-app/src/services/playBillingCore.ts:551:     "Google Play prices took too long to load. Check your connection and tap Try again.");
+mobile-app/src/services/playBillingCore.ts:552:   const item = products?.find((product) => product.id === sku && product.platform === "android");
+mobile-app/src/services/playBillingCore.ts:553:   if (!item || item.platform !== "android" ||
+mobile-app/src/services/playBillingCore.ts:554:       !("oneTimePurchaseOfferDetailsAndroid" in item) || item.currency !== "INR") {
+mobile-app/src/services/playBillingCore.ts:555:     throw new Error("The Play price does not match this product. Please contact support.");
+mobile-app/src/services/playBillingCore.ts:556:   }
+mobile-app/src/services/playBillingCore.ts:557:   const offer = selectStandardPlayOffer(item.oneTimePurchaseOfferDetailsAndroid, priceInr);
+mobile-app/src/services/playBillingCore.ts:558:   if (!offer.formattedPrice) throw new Error("Google Play did not provide a display price.");
+mobile-app/src/services/playBillingCore.ts:559:   return { offerToken: offer.offerToken, formattedPrice: offer.formattedPrice };
+mobile-app/src/services/playBillingCore.ts:560: }
+mobile-app/src/services/playBillingCore.ts:561: 
+mobile-app/src/services/playBillingCore.ts:562: type PlayRestoreSummary = Record<RestoreOutcome, number> & { recoverableErrors: number };
+mobile-app/src/services/playBillingCore.ts:563: const restores = new Map<string, { epoch: number; promise: Promise<PlayRestoreSummary> }>();
+mobile-app/src/services/playBillingCore.ts:564: async function restorePlayPurchases(): Promise<PlayRestoreSummary> {
+mobile-app/src/services/playBillingCore.ts:565:   const epoch = getAuthEpoch();
+mobile-app/src/services/playBillingCore.ts:566:   const summary: PlayRestoreSummary = { confirmed: 0, pending: 0, failed: 0, skipped: 0, recoverableErrors: 0 };
+mobile-app/src/services/playBillingCore.ts:567:   if (Platform.OS !== "android") return summary;
+mobile-app/src/services/playBillingCore.ts:568:   let userId: string | undefined;
+mobile-app/src/services/playBillingCore.ts:569:   try {
+mobile-app/src/services/playBillingCore.ts:570:     const { data } = await withBillingDeadline(supabase.auth.getSession());
+mobile-app/src/services/playBillingCore.ts:571:     userId = data.session?.user.id;
+mobile-app/src/services/playBillingCore.ts:572:   } catch {
+mobile-app/src/services/playBillingCore.ts:573:     return { ...summary, pending: 1, recoverableErrors: 1 };
+mobile-app/src/services/playBillingCore.ts:574:   }
+mobile-app/src/services/playBillingCore.ts:575:   if (!userId || getAuthEpoch() !== epoch) return summary;
+mobile-app/src/services/playBillingCore.ts:576:   const existing = restores.get(userId);
+mobile-app/src/services/playBillingCore.ts:577:   if (existing) {
+mobile-app/src/services/playBillingCore.ts:578:     if (existing.epoch === epoch) return existing.promise;
+mobile-app/src/services/playBillingCore.ts:579:     // Let old token processing release its in-flight guard before retrying.
+mobile-app/src/services/playBillingCore.ts:580:     await existing.promise;
+mobile-app/src/services/playBillingCore.ts:581:     if (getAuthEpoch() !== epoch) return summary;
+mobile-app/src/services/playBillingCore.ts:582:     if (restores.get(userId) === existing) restores.delete(userId);
+mobile-app/src/services/playBillingCore.ts:583:     return restorePlayPurchases();
+mobile-app/src/services/playBillingCore.ts:584:   }
+mobile-app/src/services/playBillingCore.ts:585:   const restore = (async () => {
+mobile-app/src/services/playBillingCore.ts:586:     try {
+mobile-app/src/services/playBillingCore.ts:587:       // Google may have consumed a verified purchase while the response was lost.
+mobile-app/src/services/playBillingCore.ts:588:       // A missing native receipt does not mean that order failed. Require the
+mobile-app/src/services/playBillingCore.ts:589:       // owner-scoped committed-entitlement RPC before clearing its durable hint.
+mobile-app/src/services/playBillingCore.ts:590:       const stored = await withBillingDeadline(AsyncStorage.getItem(attemptKey(userId!)));
+mobile-app/src/services/playBillingCore.ts:591:       if (getAuthEpoch() !== epoch) return summary;
+mobile-app/src/services/playBillingCore.ts:592:       if (stored) {
+mobile-app/src/services/playBillingCore.ts:593:         let attempt: PlayAttempt | null = null;
+mobile-app/src/services/playBillingCore.ts:594:         try { attempt = JSON.parse(stored) as PlayAttempt; } catch { /* preserve for support */ }
+mobile-app/src/services/playBillingCore.ts:595:         if (attempt?.userId === userId) {
+mobile-app/src/services/playBillingCore.ts:596:           const order = await recoveryLookup(userId!, epoch, context => getPlayOrderById(userId!, attempt!.internalOrderId, context));
+mobile-app/src/services/playBillingCore.ts:597:           if (getAuthEpoch() !== epoch) return summary;
+mobile-app/src/services/playBillingCore.ts:598:           if (order?.userId === userId && order.id === attempt.internalOrderId && order.provider === "play" &&
+mobile-app/src/services/playBillingCore.ts:599:               (order.status === "paid" || order.status === "refunded")) {
+mobile-app/src/services/playBillingCore.ts:600:             const result = await recheckPlayOrder(attempt.internalOrderId);
+mobile-app/src/services/playBillingCore.ts:601:             if (getAuthEpoch() !== epoch) return summary;
+mobile-app/src/services/playBillingCore.ts:602:             if (result?.success === true) {
+mobile-app/src/services/playBillingCore.ts:603:               await clearAttempt(attempt);
+mobile-app/src/services/playBillingCore.ts:604:               if (getAuthEpoch() !== epoch) return summary;
+mobile-app/src/services/playBillingCore.ts:605:               emit({ type: "success", attempt, result });
+mobile-app/src/services/playBillingCore.ts:606:               summary.confirmed++;
+mobile-app/src/services/playBillingCore.ts:607:             } else if (terminalForAttempt(result, attempt)) {
+mobile-app/src/services/playBillingCore.ts:608:               await clearAttempt(attempt);
+mobile-app/src/services/playBillingCore.ts:609:               if (getAuthEpoch() !== epoch) return summary;
+mobile-app/src/services/playBillingCore.ts:610:               emit({ type: "error", attempt, message: result.message ?? "Contact MedVeda support about this payment." });
+mobile-app/src/services/playBillingCore.ts:611:               summary.failed++;
+mobile-app/src/services/playBillingCore.ts:612:             }
+mobile-app/src/services/playBillingCore.ts:613:           }
+mobile-app/src/services/playBillingCore.ts:614:         }
+mobile-app/src/services/playBillingCore.ts:615:       }
+mobile-app/src/services/playBillingCore.ts:616:       const iap = await ensurePlayBilling();
+mobile-app/src/services/playBillingCore.ts:617:       const purchases = await withBillingDeadline(iap.getAvailablePurchases());
+mobile-app/src/services/playBillingCore.ts:618:       for (const purchase of purchases) {
+mobile-app/src/services/playBillingCore.ts:619:         if ((await withBillingDeadline(supabase.auth.getSession())).data.session?.user.id !== userId || getAuthEpoch() !== epoch) break;
+mobile-app/src/services/playBillingCore.ts:620:         try { summary[await handlePurchase(purchase)]++; }
+mobile-app/src/services/playBillingCore.ts:621:         catch (error) {
+mobile-app/src/services/playBillingCore.ts:622:           // Leave timed-out receipts and persisted attempts available for retry.
+mobile-app/src/services/playBillingCore.ts:623:           if (error instanceof BillingTimeoutError) { summary.pending++; summary.recoverableErrors++; }
+mobile-app/src/services/playBillingCore.ts:624:           else summary.failed++;
+mobile-app/src/services/playBillingCore.ts:625:         }
+mobile-app/src/services/playBillingCore.ts:626:       }
+mobile-app/src/services/playBillingCore.ts:627:       if (stored && getAuthEpoch() === epoch && summary.pending === 0 && summary.failed === 0 &&
+mobile-app/src/services/playBillingCore.ts:628:           await withBillingDeadline(AsyncStorage.getItem(attemptKey(userId!)))) {
+mobile-app/src/services/playBillingCore.ts:629:         if (getAuthEpoch() !== epoch) return summary;
+mobile-app/src/services/playBillingCore.ts:630:         summary.pending++;
+mobile-app/src/services/playBillingCore.ts:631:         let unresolved: PlayAttempt | null = null;
+mobile-app/src/services/playBillingCore.ts:632:         try { unresolved = JSON.parse(stored) as PlayAttempt; } catch { /* preserve for support */ }
+mobile-app/src/services/playBillingCore.ts:633:         if (unresolved?.userId === userId && typeof unresolved.internalOrderId === "string" &&
+mobile-app/src/services/playBillingCore.ts:634:             typeof unresolved.productId === "string" && typeof unresolved.playSku === "string")
+mobile-app/src/services/playBillingCore.ts:635:           emit({ type: "pending", attempt: unresolved });
+mobile-app/src/services/playBillingCore.ts:636:         else summary.recoverableErrors++;
+mobile-app/src/services/playBillingCore.ts:637:       }
+mobile-app/src/services/playBillingCore.ts:638:     } catch {
+mobile-app/src/services/playBillingCore.ts:639:       // Native/session failures do not establish that a payment failed.
+mobile-app/src/services/playBillingCore.ts:640:       if (getAuthEpoch() === epoch) { summary.pending++; summary.recoverableErrors++; }
+mobile-app/src/services/playBillingCore.ts:641:     }
+mobile-app/src/services/playBillingCore.ts:642:     return summary;
+mobile-app/src/services/playBillingCore.ts:643:   })();
+mobile-app/src/services/playBillingCore.ts:644:   restores.set(userId, { epoch, promise: restore });
+mobile-app/src/services/playBillingCore.ts:645:   try { return await restore; } finally { if (restores.get(userId)?.promise === restore) restores.delete(userId); }
+mobile-app/src/services/playBillingCore.ts:646: }
+mobile-app/src/services/playBillingCore.ts:647: 
+mobile-app/src/services/playBillingCore.ts:648: async function recheckPlayOrder(internalOrderId: string): Promise<PlayVerifyResult> {
+mobile-app/src/services/playBillingCore.ts:649:   const epoch = getAuthEpoch();
+mobile-app/src/services/playBillingCore.ts:650:   const { data } = await withBillingDeadline(supabase.auth.getSession());
+mobile-app/src/services/playBillingCore.ts:651:   const userId = data.session?.user.id;
+mobile-app/src/services/playBillingCore.ts:652:   if (!userId || getAuthEpoch() !== epoch) return { success: false, pending: true };
+mobile-app/src/services/playBillingCore.ts:653:   let order: Order | null;
+mobile-app/src/services/playBillingCore.ts:654:   try { order = await recoveryLookup(userId, epoch, context => getPlayOrderById(userId, internalOrderId, context)); }
+mobile-app/src/services/playBillingCore.ts:655:   catch { return { success: false, pending: true, message: "Order recovery is incomplete. Retry; do not pay again." }; }
+mobile-app/src/services/playBillingCore.ts:656:   if ((await withBillingDeadline(supabase.auth.getSession())).data.session?.user.id !== userId || getAuthEpoch() !== epoch)
+mobile-app/src/services/playBillingCore.ts:657:     return { success: false, pending: true };
+mobile-app/src/services/playBillingCore.ts:658:   if (!order || order.id !== internalOrderId || order.userId !== userId || order.provider !== "play")
+mobile-app/src/services/playBillingCore.ts:659:     return { success: false, pending: true };
+mobile-app/src/services/playBillingCore.ts:660:   if (order.status === "paid") {
+mobile-app/src/services/playBillingCore.ts:661:     const { data: fulfillment, error } = await withBillingDeadline(supabase.rpc("get_my_play_fulfillment", {
+mobile-app/src/services/playBillingCore.ts:662:       p_order_id: internalOrderId,
+mobile-app/src/services/playBillingCore.ts:663:     }));
+mobile-app/src/services/playBillingCore.ts:664:     if (error || (await withBillingDeadline(supabase.auth.getSession())).data.session?.user.id !== userId || getAuthEpoch() !== epoch)
+mobile-app/src/services/playBillingCore.ts:665:       return { success: false, pending: true };
+mobile-app/src/services/playBillingCore.ts:666:     return fulfillment as PlayVerifyResult;
+mobile-app/src/services/playBillingCore.ts:667:   }
+mobile-app/src/services/playBillingCore.ts:668:   if (order.status === "refunded") {
+mobile-app/src/services/playBillingCore.ts:669:     return { success: false, pending: false, terminal: true, outcome: "refunded",
+mobile-app/src/services/playBillingCore.ts:670:       internalOrderId, message: "This payment was refunded." };
+mobile-app/src/services/playBillingCore.ts:671:   }
+mobile-app/src/services/playBillingCore.ts:672:   if (order.status === "failed") {
+mobile-app/src/services/playBillingCore.ts:673:     return { success: false, pending: false, message: "Payment was not completed." };
+mobile-app/src/services/playBillingCore.ts:674:   }
+mobile-app/src/services/playBillingCore.ts:675:   const iap = await ensurePlayBilling();
+mobile-app/src/services/playBillingCore.ts:676:   const purchases = await withBillingDeadline(iap.getAvailablePurchases());
+mobile-app/src/services/playBillingCore.ts:677:   if (getAuthEpoch() !== epoch) return { success: false, pending: true };
+mobile-app/src/services/playBillingCore.ts:678:   const purchase = purchases.find((candidate): candidate is PurchaseAndroid => isAndroidPurchase(candidate) &&
+mobile-app/src/services/playBillingCore.ts:679:     candidate.productId === order.playSku &&
+mobile-app/src/services/playBillingCore.ts:680:     candidate.obfuscatedAccountIdAndroid === obfuscatedPlayId(userId) &&
+mobile-app/src/services/playBillingCore.ts:681:     candidate.obfuscatedProfileIdAndroid === obfuscatedPlayId(internalOrderId));
+mobile-app/src/services/playBillingCore.ts:682:   // Opening another checkout cancels old local orders. A delayed Google
+mobile-app/src/services/playBillingCore.ts:683:   // payment can still be valid and the settlement RPC intentionally accepts it.
+mobile-app/src/services/playBillingCore.ts:684:   if (!purchase?.purchaseToken) return order.status === "cancelled"
+mobile-app/src/services/playBillingCore.ts:685:     ? { success: false, pending: false, message: "Payment was not completed." }
+mobile-app/src/services/playBillingCore.ts:686:     : { success: false, pending: true };
+mobile-app/src/services/playBillingCore.ts:687:   const attempt = await lookupAttemptForPurchase(purchase);
+mobile-app/src/services/playBillingCore.ts:688:   if (!attempt || getAuthEpoch() !== epoch || attempt.internalOrderId !== internalOrderId ||
+mobile-app/src/services/playBillingCore.ts:689:       attempt.productId !== order.productId || attempt.playSku !== order.playSku) return { success: false, pending: true };
+mobile-app/src/services/playBillingCore.ts:690:   const result = await verifyPlayPurchase(attempt, purchase.purchaseToken);
+mobile-app/src/services/playBillingCore.ts:691:   return getAuthEpoch() === epoch ? result : { success: false, pending: true };
+mobile-app/src/services/playBillingCore.ts:692: }
+mobile-app/src/services/playBillingCore.ts:693: 
+mobile-app/src/services/playBillingCore.ts:694: return { subscribePlayBilling, obfuscatedPlayId, createPlayOrder, verifyPlayPurchase, ensurePlayBilling, startPlayPurchase, fetchMatchingPlayProduct, restorePlayPurchases, recheckPlayOrder };
+mobile-app/src/services/playBillingCore.ts:695: }
+mobile-app/src/services/playBillingService.ts:1: import AsyncStorage from '@react-native-async-storage/async-storage';
+mobile-app/src/services/playBillingService.ts:2: import { Platform } from 'react-native';
+mobile-app/src/services/playBillingService.ts:3: import * as Application from 'expo-application';
+mobile-app/src/services/playBillingService.ts:4: import { sha256 } from 'js-sha256';
+mobile-app/src/services/playBillingService.ts:5: import { supabase } from '../config/supabase';
+mobile-app/src/services/playBillingService.ts:6: import { paymentProvider, playRestorationEnabled } from '../config/paymentProvider';
+mobile-app/src/services/playBillingService.ts:7: import { getAuthEpoch } from './authState';
+mobile-app/src/services/playBillingService.ts:8: import { getPlayOrderById, findPlayOrderForReceipt } from '../repositories/ordersRepository';
+mobile-app/src/services/playBillingService.ts:9: import { createStandalonePlayBilling } from './playBillingCore';
+mobile-app/src/services/playBillingService.ts:10: 
+mobile-app/src/services/playBillingService.ts:11: // Lazy native import: Razorpay distributions never initialize the IAP module.
+mobile-app/src/services/playBillingService.ts:12: const billing = createStandalonePlayBilling({
+mobile-app/src/services/playBillingService.ts:13:   projectUrl: process.env.EXPO_PUBLIC_SUPABASE_URL || 'https://billing.invalid',
+mobile-app/src/services/playBillingService.ts:14:   AsyncStorage, Platform, Application, sha256, supabase, getPlayOrderById, findPlayOrderForReceipt, getAuthEpoch,
+mobile-app/src/services/playBillingService.ts:15:   purchasesEnabled: paymentProvider === 'play',
+mobile-app/src/services/playBillingService.ts:16:   getNativeBilling: async () => {
+mobile-app/src/services/playBillingService.ts:17:     if (!playRestorationEnabled) throw new Error('Play Billing is unavailable in this distribution.');
+mobile-app/src/services/playBillingService.ts:18:     return import('expo-iap');
+mobile-app/src/services/playBillingService.ts:19:   },
+mobile-app/src/services/playBillingService.ts:20:   fetch: (...args) => fetch(...args),
+mobile-app/src/services/playBillingService.ts:21: });
+mobile-app/src/services/playBillingService.ts:22: 
+mobile-app/src/services/playBillingService.ts:23: export const { createPlayOrder, fetchMatchingPlayProduct, startPlayPurchase,
+mobile-app/src/services/playBillingService.ts:24:   subscribePlayBilling, restorePlayPurchases, recheckPlayOrder } = billing;
+mobile-app/src/services/ports.ts:1: /** Structural ports compatible with the recovered expo-iap 3.4.4 API. Native compilation is cloud-only. */
+mobile-app/src/services/ports.ts:2: export interface Purchase { platform: string; productId: string; purchaseToken?: string | null; purchaseState: string; obfuscatedAccountIdAndroid?: string | null; obfuscatedProfileIdAndroid?: string | null }
+mobile-app/src/services/ports.ts:3: export interface PurchaseAndroid extends Purchase { platform: "android" }
+mobile-app/src/services/ports.ts:4: export interface Order { id: string; userId: string; provider?: string; playSku?: string; productId: string; productTitle?: string; status?: string }
+mobile-app/src/services/ports.ts:5: export interface NativeBilling {
+mobile-app/src/services/ports.ts:6:  initConnection(options: Record<string, never>): Promise<boolean>;
+mobile-app/src/services/ports.ts:7:  purchaseUpdatedListener(listener:(purchase:Purchase)=>void): {remove():void};
+mobile-app/src/services/ports.ts:8:  purchaseErrorListener(listener:(error:{code?:string;message?:string})=>void): {remove():void};
+mobile-app/src/services/ports.ts:9:  requestPurchase(options:{request:{google:{skus:string[];offerToken:string;obfuscatedAccountId:string;obfuscatedProfileId:string}};type:"in-app"}): Promise<unknown>;
+mobile-app/src/services/ports.ts:10:  fetchProducts(options:{skus:string[];type:"in-app"}): Promise<Array<{id:string;platform:string;currency:string;oneTimePurchaseOfferDetailsAndroid?:import("./playOfferSelection").StandardPlayOffer[] | null}> | null>;
+mobile-app/src/services/ports.ts:11:  getAvailablePurchases(): Promise<Purchase[]>;
+mobile-app/src/services/ports.ts:12: }
+mobile-app/src/services/ports.ts:13: export interface PlayBillingPorts {
+mobile-app/src/services/ports.ts:14:  /** Fixed deployment origin, supplied by the application adapter. */
+mobile-app/src/services/ports.ts:15:  projectUrl: string;
+mobile-app/src/services/ports.ts:16:  AsyncStorage: {getItem(key:string):Promise<string|null>;setItem(key:string,value:string):Promise<void>;removeItem(key:string):Promise<unknown>};
+mobile-app/src/services/ports.ts:17:  Platform: {OS:string};
+mobile-app/src/services/ports.ts:18:  Application: {nativeApplicationVersion:string|null;applicationId:string|null};
+mobile-app/src/services/ports.ts:19:  sha256(value:string):string;
+mobile-app/src/services/ports.ts:20:  purchasesEnabled:boolean;
+mobile-app/src/services/ports.ts:21:  getAuthEpoch():number;
+mobile-app/src/services/ports.ts:22:  getPlayOrderById(userId:string,orderId:string,context:import('../repositories/ordersRepository').RecoveryLookupContext):Promise<Order|null>;
+mobile-app/src/services/ports.ts:23:  findPlayOrderForReceipt(userId:string,sku:string,matches:(order:Order)=>boolean,context:import('../repositories/ordersRepository').RecoveryLookupContext):Promise<Order|null>;
+mobile-app/src/services/ports.ts:24:  supabase: {auth:{getSession():Promise<{data:{session:{user:{id:string};access_token:string}|null}}>};rpc(name:string,args:Record<string,string>):PromiseLike<{data:unknown;error:unknown}>};
+mobile-app/src/services/ports.ts:25:  getNativeBilling():Promise<NativeBilling>;
+mobile-app/src/services/ports.ts:26:  fetch:typeof fetch;
+mobile-app/src/services/ports.ts:27:  setTimeout?:typeof setTimeout;
+mobile-app/src/services/ports.ts:28:  clearTimeout?:typeof clearTimeout;
+mobile-app/src/services/ports.ts:29: }
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:1: import React, { useEffect, useRef, useState } from "react";
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:2: import { View, StyleSheet, TouchableOpacity, Text } from "react-native";
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:3: import { useNavigation, useRoute } from "@react-navigation/native";
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:4: import ContentShareButton from "../../features/sharing/ContentShareButton";
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:5: import ErrorState from "../../components/ErrorState";
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:6: import { supabase } from "../../config/supabase";
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:7: import { getAuthEpoch, getCurrentUser } from "../../services/authState";
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:8: import { getSecureNoteUrl } from "../../services/secureNotesService";
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:9: 
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:10: export default function PdfViewerScreen() {
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:11:   const route = useRoute<any>();
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:12:   const { pdfUrl, noteId, title } = route.params ?? {};
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:13:   return <PdfViewerSession key={JSON.stringify([noteId, pdfUrl])} pdfUrl={pdfUrl} noteId={noteId} title={title} />;
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:14: }
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:15: 
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:16: export function PdfViewerSession({ pdfUrl, noteId, title }: { pdfUrl?: string; noteId?: string; title?: string }) {
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:17:   const navigation = useNavigation<any>();
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:18:   const owner = useRef(getCurrentUser()?.id);
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:19:   const epoch = useRef(getAuthEpoch());
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:20:   const alive = useRef(true);
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:21:   const generation = useRef(0);
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:22:   const [source, setSource] = useState(pdfUrl);
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:23:   const [failed, setFailed] = useState(false);
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:24:   const [busy, setBusy] = useState(false);
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:25:   const pending = useRef(false);
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:26:   useEffect(() => {
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:27:     alive.current = true;
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:28:     const invalidate = () => { generation.current++; };
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:29:     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:30:       if (session?.user?.id === owner.current && getAuthEpoch() === epoch.current) return;
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:31:       invalidate();
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:32:       pending.current = false;
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:33:       setBusy(false);
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:34:       setSource(undefined);
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:35:       setFailed(true);
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:36:     });
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:37:     return () => { alive.current = false; invalidate(); data.subscription.unsubscribe(); };
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:38:   }, []);
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:39:   const current = () => !!owner.current && alive.current && getAuthEpoch() === epoch.current && getCurrentUser()?.id === owner.current;
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:40:   const retry = async () => {
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:41:     if (pending.current || !current()) return;
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:42:     if (!noteId || !owner.current) {
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:43:       navigation.goBack();
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:44:       return;
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:45:     }
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:46:     pending.current = true;
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:47:     setBusy(true);
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:48:     setSource(undefined);
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:49:     const run = ++generation.current;
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:50:     try {
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:51:       const url = await getSecureNoteUrl(noteId);
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:52:       if (run !== generation.current || !current()) return;
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:53:       setSource(url);
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:54:       setFailed(false);
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:55:     } catch {
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:56:       if (run === generation.current && current()) setFailed(true);
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:57:     } finally {
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:58:       if (run === generation.current && current()) { pending.current = false; setBusy(false); }
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:59:     }
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:60:   };
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:61:   if (!current() || failed || typeof source !== "string" || !/^https:\/\//i.test(source)) {
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:62:     return <View style={styles.container}><ErrorState
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:63:       message="Could not open this note. Connect to the internet and tap Retry. Paid Notes are online-only."
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:64:       onRetry={() => void retry()} busy={busy} /></View>;
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:65:   }
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:66:   const renderGeneration = generation.current;
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:67:   return <View style={styles.container}>
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:68:     {!!noteId && <ContentShareButton type="note" id={noteId} title={title} />}
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:69:     <TouchableOpacity accessibilityRole="button" accessibilityLabel="Reload PDF with a fresh link"
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:70:       disabled={busy} onPress={() => void retry()} style={styles.reload}>
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:71:       <Text>{busy ? "Refreshing PDF…" : "Reload PDF with a fresh link"}</Text>
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:72:     </TouchableOpacity>
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:73:     {React.createElement("iframe", {
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:74:     src: source, title: title || "PDF Viewer", onError: () => { if (current() && generation.current === renderGeneration) setFailed(true); },
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:75:     style: { flex: 1, width: "100%", height: "100%", border: "none" },
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:76:   })}</View>;
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:77: }
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:78: const styles = StyleSheet.create({ container: { flex: 1, backgroundColor: "#fff" },
+mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx:79:   reload: { minHeight: 48, padding: 12, alignItems: "center", justifyContent: "center" } });
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:1: import { useSafeAreaInsets } from 'react-native-safe-area-context';
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:2: import usePurchaseResource from "../../hooks/usePurchaseResource";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:3: import { getAuthEpoch, getCurrentUser } from "../../services/authState";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:4: import React, { useCallback, useEffect, useRef, useState } from "react";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:5: import {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:6:   View,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:7:   Text,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:8:   StyleSheet,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:9:   FlatList,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:10:   ActivityIndicator,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:11:   RefreshControl,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:12: } from "react-native";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:13: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:14: import { useFocusEffect, useNavigation } from "@react-navigation/native";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:15: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:16: import EmptyState from "../../components/EmptyState";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:17: import ErrorState from "../../components/ErrorState";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:18: import BottomNav from "../../components/BottomNav";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:19: import CustomButton from "../../components/CustomButton";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:20: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:21: import { fetchPurchaseDestinations, PurchaseDestination } from "../../services/purchaseNavigation";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:22: import { fetchMyPurchases } from "../../services/purchasesService";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:23: import { ProductScope } from "../../services/productsService";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:24: import { paymentProvider } from "../../config/paymentProvider";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:25: import { recoverMyPendingPayments } from "../../services/paymentService";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:26: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:27: import { COLORS } from "../../theme/colors";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:28: import { FONT } from "../../theme/fonts";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:29: import { SPACING } from "../../theme/spacing";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:30: import { RADIUS } from "../../theme/radius";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:31: import { SHADOW } from "../../theme/shadows";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:32: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:33: // SRS Part 4, section 4 - Orders & Purchase History:
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:34: // Order ID, Package Name, Amount, Payment Date, Payment Status.
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:35: // (Download Invoice is explicitly listed there as a future item.)
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:36: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:37: const SCOPE_LABEL: Record<ProductScope, string> = {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:38:   chapter: "Chapter Pack",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:39:   subject: "Subject Pack",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:40:   year: "Year Pack",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:41:   bundle: "Lifetime / Multi-Year Bundle",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:42: };
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:43: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:44: const STATUS_STYLE: Record<string, { label: string; color: string }> = {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:45:   success: { label: "✅ Paid", color: COLORS.success },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:46:   paid: { label: "✅ Paid", color: COLORS.success },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:47:   completed: { label: "✅ Paid", color: COLORS.success },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:48:   pending: { label: "⏳ Pending", color: COLORS.warning },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:49:   failed: { label: "❌ Failed", color: COLORS.error },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:50:   created: { label: "⏳ Awaiting payment", color: COLORS.warning },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:51:   cancelled: { label: "Cancelled", color: COLORS.subtitle },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:52:   refunded: { label: "Refunded", color: COLORS.subtitle },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:53:   duplicate: { label: "Payment review required", color: COLORS.warning },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:54:   chargeback: { label: "Reversed", color: COLORS.error },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:55: };
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:56: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:57: function statusFor(status?: string) {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:58:   if (!status) return { label: "Status unavailable", color: COLORS.subtitle };
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:59:   return STATUS_STYLE[status.toLowerCase()] ?? { label: "Status unavailable", color: COLORS.subtitle };
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:60: }
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:61: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:62: function formatDate(ms?: number) {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:63:   if (ms === undefined || !Number.isFinite(ms)) return "—";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:64:   return new Date(ms).toLocaleDateString("en-IN", {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:65:     day: "2-digit",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:66:     month: "short",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:67:     year: "numeric",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:68:   });
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:69: }
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:70: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:71: export default function MyPurchasesScreen() {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:72:   const insets = useSafeAreaInsets();
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:73:   const navigation = useNavigation<any>();
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:74:   const { value: purchases, loading, error, refresh: load } = usePurchaseResource(fetchMyPurchases);
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:75:   const [restoreRun, setRestoreRun] = useState(0);
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:76:   const [restore, setRestore] = useState({ message: "", retry: false, running: false });
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:77: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:78:   const opening = useRef(false), mounted = useRef(true), openRun = useRef({generation:0});
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:79:   const [openingId, setOpeningId] = useState<string | null>(null);
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:80:   const [accessError, setAccessError] = useState('');
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:81:   const [choices, setChoices] = useState<{id: string; destinations: PurchaseDestination[]} | null>(null);
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:82:   useEffect(() => { const run = openRun.current; mounted.current=true; return () => { mounted.current=false; run.generation++; }; }, []);
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:83:   useFocusEffect(useCallback(() => { setAccessError(''); setChoices(null); return () => { openRun.current.generation++; }; }, []));
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:84:   async function openContent(id: string, yearId?: string) {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:85:     if (opening.current) return;
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:86:     const owner = getCurrentUser()?.id, epoch = getAuthEpoch(), run = ++openRun.current.generation;
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:87:     const current = () => mounted.current && run === openRun.current.generation && getCurrentUser()?.id === owner && getAuthEpoch() === epoch && navigation.isFocused();
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:88:     opening.current=true; setOpeningId(id); setAccessError('');
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:89:     try {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:90:       const destinations = await fetchPurchaseDestinations(id);
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:91:       if (!current()) return;
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:92:       const selected = yearId ? destinations.find(d => d.params.yearId === yearId) : destinations.length === 1 ? destinations[0] : undefined;
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:93:       if (selected) navigation.navigate(selected.route, selected.params);
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:94:       else if (yearId) setAccessError('This year is unavailable. Restore or contact support.');
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:95:       else setChoices({id, destinations});
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:96:     } catch (error) { if (current()) setAccessError(error instanceof Error ? error.message : 'Content unavailable. Restore or contact support.'); }
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:97:     finally { opening.current=false; if(mounted.current) setOpeningId(null); }
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:98:   }
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:99: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:100:   // Refresh every time the screen is focused, so a purchase made just now
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:101:   // (via the external Razorpay checkout page) shows up on return.
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:102:   useFocusEffect(
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:103:     useCallback(() => {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:104:       let active = true;
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:105:       const owner = getCurrentUser()?.id;
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:106:       const epoch = getAuthEpoch();
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:107:       const current = () => active && getCurrentUser()?.id === owner && getAuthEpoch() === epoch;
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:108:       load();
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:109:       if (paymentProvider === "play" || paymentProvider === "razorpay") setRestore({
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:110:         message: paymentProvider === "play" ? (restoreRun > 0 ? "Retrying Google Play recovery…" : "Checking Google Play purchases…") : "Checking recent payment recovery…", retry: false, running: true,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:111:       });
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:112:       // History renders immediately; bounded recovery refreshes it if a recent
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:113:       // provider-captured attempt was lost when the app process ended.
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:114:       const recovery = paymentProvider === "play"
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:115:         ? import("../../services/playBillingService").then(service => service.restorePlayPurchases()).then(summary => {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:116:           if (current()) {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:117:             const retry = summary.pending > 0 || summary.failed > 0 || summary.recoverableErrors > 0;
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:118:             const message = summary.recoverableErrors > 0
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:119:               ? "Google Play recovery is unavailable. Retry or contact MedVeda support; do not pay again."
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:120:               : summary.pending > 0 ? "A purchase is awaiting confirmation. Retry restore or contact MedVeda support; do not pay again."
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:121:               : summary.failed > 0 ? "A purchase needs review. Contact MedVeda support before paying again."
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:122:               : summary.confirmed > 0 ? "Purchase verified. Your history has been refreshed."
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:123:               : "No Google Play purchases waiting for restore.";
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:124:             setRestore({ message, retry, running: false });
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:125:           }
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:126:           return true; // Pending/failed status can change even without a grant.
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:127:         })
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:128:         : recoverMyPendingPayments();
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:129:       void recovery.then((recovered) => {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:130:         if (!current()) return;
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:131:         if (paymentProvider === "razorpay") {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:132:           setRestore({message: recovered ? "Purchase confirmed. Your history has been refreshed." : "No additional purchase was confirmed. Refresh your history; unresolved or older transactions may need support. Do not pay again.", retry: true, running: false});
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:133:           void load();
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:134:         } else if (recovered) load();
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:135:       }).catch(() => {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:136:         if (current() && (paymentProvider === "play" || paymentProvider === "razorpay")) setRestore({
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:137:           message: paymentProvider === "play" ? "Google Play recovery is unavailable. Retry or contact MedVeda support; do not pay again." : "Purchase recovery is unavailable. Retry or contact MedVeda support; do not pay again.", retry: true, running: false,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:138:         });
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:139:       });
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:140:       return () => { active = false; };
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:141:     }, [load, restoreRun])
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:142:   );
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:143: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:144:   const header = <View>        <Text style={styles.title}>My Purchases</Text>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:145:         <Text style={styles.subtitle}>Your order & payment history</Text>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:146:         {!!restore.message && <Text accessibilityLiveRegion="polite" style={styles.subtitle}>{restore.message}</Text>}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:147:         {paymentProvider === "play" && <CustomButton title={restore.retry ? "Retry Play restore" : "Restore Google Play purchases"} disabled={restore.running}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:148:           onPress={() => setRestoreRun(value => value + 1)} />}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:149:         {paymentProvider === "razorpay" && <CustomButton title="Check recent payment status" disabled={restore.running} onPress={() => setRestoreRun(value => value + 1)} />}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:150:         <Text style={styles.subtitle}>Pending or charged without access? Restore and refresh. Contact support with your order ID before paying again.</Text>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:151:         <CustomButton title="Contact support" onPress={() => navigation.navigate("Contact")} />
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:152:         {!!accessError && <ErrorState message={accessError} onRetry={() => { setAccessError(''); void load(); }} />}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:153: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:154: </View>;
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:155: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:156:   return (
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:157:     <View style={styles.screen}>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:158:       <View style={[styles.container, {paddingTop: insets.top + SPACING.md}]}>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:159: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:160:           <FlatList
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:161:             data={purchases}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:162:             refreshControl={<RefreshControl refreshing={loading && purchases.length > 0} onRefresh={load} tintColor={COLORS.accent} />}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:163:             ListHeaderComponent={<>{header}{error && <ErrorState message={error} onRetry={load} />}</>}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:164:             keyExtractor={(item) => item.id}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:165:             showsVerticalScrollIndicator={false}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:166:             contentContainerStyle={{ paddingBottom: SPACING.xl }}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:167:             renderItem={({ item }) => {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:168:               const status = statusFor(item.status);
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:169: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:170:               return (
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:171:                 <View style={styles.card}>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:172:                   <View style={styles.cardHeader}>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:173:                     <Text style={styles.cardTitle} >
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:174:                       {item.title}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:175:                     </Text>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:176: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:177:                     {typeof item.amount === "number" && (
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:178:                       <Text style={styles.amount}>₹{item.amount}</Text>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:179:                     )}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:180:                   </View>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:181: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:182:                   <Text style={styles.cardScope}>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:183:                     {SCOPE_LABEL[item.scope] ?? item.scope}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:184:                   </Text>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:185: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:186:                   <View style={styles.cardFooter}>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:187:                     <Text style={styles.orderId} >
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:188:                       Order ID: {item.orderId ?? item.id}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:189:                     </Text>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:190:                     <Text style={styles.date}>{formatDate(item.purchasedAt)}</Text>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:191:                   </View>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:192: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:193:                   {item.status === 'success' && <CustomButton title={openingId === item.id ? 'Checking access…' : 'Open purchased content'}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:194:                     disabled={!!openingId} onPress={() => void openContent(item.id)} />}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:195:                   {choices?.id === item.id && choices.destinations.map(destination => <CustomButton key={destination.params.yearId}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:196:                     title={`Open ${destination.label}`} disabled={!!openingId} onPress={() => void openContent(item.id, destination.params.yearId)} />)}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:197:                   {['created','pending','failed','cancelled','duplicate'].includes(item.status || '') && <Text style={styles.cardScope}>Refresh or restore to check this transaction. Do not pay again while it is unresolved.</Text>}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:198:                   <Text style={[styles.statusBadge, { color: status.color }]}>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:199:                     {status.label}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:200:                   </Text>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:201:                 </View>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:202:               );
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:203:             }}
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:204:             ListEmptyComponent={
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:205:               loading ? <ActivityIndicator accessibilityLabel="Loading purchases" color={COLORS.accent} /> : error ? null : <EmptyState title="🧾 No purchases yet. Your confirmed purchases will appear here." />
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:206:             }
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:207:           />
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:208:       </View>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:209: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:210:       <BottomNav active="MyPurchases" />
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:211:     </View>
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:212:   );
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:213: }
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:214: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:215: const styles = StyleSheet.create({
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:216:   screen: {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:217:     flex: 1,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:218:     backgroundColor: COLORS.background,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:219:   },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:220: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:221:   container: {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:222:     flex: 1,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:223:     backgroundColor: COLORS.background,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:224:     padding: SPACING.lg,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:225:     paddingTop: 60,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:226:   },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:227: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:228:   title: {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:229:     fontSize: FONT.title,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:230:     fontWeight: "bold",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:231:     color: COLORS.text,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:232:   },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:233: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:234:   subtitle: {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:235:     fontSize: FONT.body,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:236:     color: COLORS.subtitle,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:237:     marginTop: 6,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:238:     marginBottom: SPACING.lg,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:239:   },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:240: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:241:   loader: {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:242:     marginTop: 40,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:243:   },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:244: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:245:   card: {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:246:     backgroundColor: COLORS.card,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:247:     borderWidth: 1,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:248:     borderColor: COLORS.border,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:249:     borderRadius: RADIUS.lg,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:250:     padding: SPACING.md,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:251:     marginBottom: SPACING.md,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:252:     ...SHADOW.card,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:253:   },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:254: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:255:   cardHeader: {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:256:     flexDirection: "row",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:257:     flexWrap: "wrap",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:258:     justifyContent: "space-between",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:259:     alignItems: "flex-start",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:260:   },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:261: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:262:   cardTitle: {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:263:     flex: 1,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:264:     fontSize: FONT.body,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:265:     fontWeight: "700",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:266:     color: COLORS.text,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:267:     paddingRight: SPACING.sm,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:268:   },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:269: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:270:   amount: {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:271:     fontSize: FONT.body,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:272:     fontWeight: "700",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:273:     color: COLORS.accent,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:274:   },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:275: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:276:   cardScope: {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:277:     marginTop: 4,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:278:     fontSize: FONT.small,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:279:     color: COLORS.subtitle,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:280:   },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:281: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:282:   cardFooter: {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:283:     flexDirection: "row",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:284:     flexWrap: "wrap",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:285:     justifyContent: "space-between",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:286:     alignItems: "center",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:287:     marginTop: SPACING.sm,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:288:   },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:289: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:290:   orderId: {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:291:     flex: 1,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:292:     fontSize: FONT.tiny,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:293:     color: COLORS.subtitle,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:294:     paddingRight: SPACING.sm,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:295:   },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:296: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:297:   date: {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:298:     fontSize: FONT.tiny,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:299:     color: COLORS.subtitle,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:300:   },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:301: 
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:302:   statusBadge: {
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:303:     marginTop: SPACING.xs,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:304:     fontSize: FONT.small,
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:305:     fontWeight: "700",
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:306:   },
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:307: });
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:1: import { useSafeAreaInsets } from 'react-native-safe-area-context';
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:2: import React, { useCallback, useEffect, useRef, useState } from "react";
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:3: import { ScrollView, View, Text, StyleSheet, TouchableOpacity, AppState } from "react-native";
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:4: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:5: import { useRoute, useNavigation, useFocusEffect, CommonActions } from "@react-navigation/native";
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:6: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:7: import { COLORS } from "../../theme/colors";
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:8: import { FONT } from "../../theme/fonts";
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:9: import { SPACING } from "../../theme/spacing";
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:10: import { RADIUS } from "../../theme/radius";
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:11: import { SHADOW } from "../../theme/shadows";
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:12: import { getCurrentUser } from "../../services/authState";
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:13: import { recoverPayment } from "../../services/paymentService";
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:14: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:15: // Shared recovery route. Current Razorpay checkout supplies explicit state hints;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:16: // historical Play routes use My Purchases and its build-gated restoration flow.
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:17: // Navigation parameters select presentation only, never payment/access authority.
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:18: //
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:19: // PENDING/CONFIRMING MODE: when PaymentCheckoutScreen couldn't get a
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:20: // definite verdict in time (verify-payment call dropped, e.g. from the
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:21: // WebView being backgrounded for a UPI app switch, and the ~24s recovery
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:22: // window ran out before Razorpay's autocapture actually finished), it
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:23: // routes here with `pending: true` instead of a hard failure - the
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:24: // payment genuinely might still be going through, so this screen keeps
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:25: // checking in the background (on an interval, and every time the app
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:26: // comes back to the foreground) and auto-redirects to PaymentSuccess the
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:27: // instant verify-payment's recovery path confirms it. This is what stops
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:28: // "payment actually succeeded, webhook granted it, but the app still
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:29: // shows a failure" - the old code gave up after 24s with no way to ever
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:30: // find out it was wrong.
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:31: const POLL_INTERVAL_MS = 8000;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:32: const MAX_POLL_MINUTES = 10;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:33: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:34: export type PaymentFailureState = "cancelled" | "pending" | "verification_timeout" |
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:35:   "network_interruption" | "provider_failure" | "uncertain" | "completed" |
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:36:   "recoverable" | "support_required";
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:37: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:38: // Navigation hints select copy only. They never establish payment or access.
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:39: export function describePaymentState(input: { state?: PaymentFailureState; pending?: boolean; authRequired?: boolean }) {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:40:   const state = input.pending ? (input.state === "network_interruption" ? "network_interruption" :
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:41:     input.state === "verification_timeout" ? "verification_timeout" : "pending") : input.state ?? "uncertain";
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:42:   const copy: Record<PaymentFailureState, { title: string; message: string }> = {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:43:     cancelled: { title: "Checkout cancelled", message: "Checkout was closed. If you approved a payment or money was deducted, check My Purchases before starting another checkout." },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:44:     pending: { title: "Confirming Your Payment", message: "Your payment is still being confirmed. Notes unlock only after the server confirms your purchase and access." },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:45:     verification_timeout: { title: "Payment confirmation delayed", message: "The verification wait ended before payment could be confirmed. Payment may still complete." },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:46:     network_interruption: { title: "Payment status unavailable", message: "The connection was interrupted. Payment may have completed even though its confirmation did not reach this app." },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:47:     provider_failure: { title: "Payment provider reported a problem", message: "The provider could not complete this checkout attempt. Check My Purchases and contact support if money was deducted." },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:48:     uncertain: { title: "Payment status needs checking", message: "We cannot confirm the payment outcome yet. Check your existing purchase before making another payment." },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:49:     completed: { title: "Check your completed purchase", message: "This purchase was reported as completed or already owned. Open My Purchases to confirm access. Contact support about any extra charge." },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:50:     recoverable: { title: "Recover your purchase", message: "Your existing purchase needs another status check. Use My Purchases to recover access without starting a new payment." },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:51:     support_required: { title: "Payment update", message: "This payment has not confirmed Notes access. Contact support with the order ID to review the payment or refund before paying again." },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:52:   };
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:53:   const selected = Object.prototype.hasOwnProperty.call(copy, state) ? copy[state] : copy.uncertain;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:54:   return { ...selected, title: input.authRequired ? "Sign in to Check Payment" : selected.title };
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:55: }
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:56: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:57: export default function PaymentFailedScreen() {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:58:   const insets = useSafeAreaInsets();
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:59:   const route = useRoute<any>();
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:60:   const navigation = useNavigation<any>();
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:61: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:62:   const { title, reason, pending, verifyUrl, internalOrderId, paymentId, provider, authRequired, state } = route.params ?? {};
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:63: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:64:   const recoveryOwner = useRef(getCurrentUser()?.id);
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:65:   const authPaused = useRef(!!authRequired);
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:66:   const [authMessage, setAuthMessage] = useState<string | null>(authRequired ? reason || "Sign in to the account used for this payment, then check My Purchases. Do not pay again." : null);
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:67:   const [terminalReason, setTerminalReason] = useState<string | null>(null);
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:68:   const resolvedRef = useRef(false);
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:69:   const pollCountRef = useRef(0);
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:70:   const focused = useRef(false);
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:71:   const focusGeneration = useRef(0);
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:72:   const checking = useRef(false);
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:73:   const statusReason = terminalReason ?? reason;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:74: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:75:   function goTo(screenName: string) {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:76:     navigation.dispatch(
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:77:       CommonActions.reset({
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:78:         index: 1,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:79:         routes: [{ name: "Home" }, { name: screenName }],
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:80:       })
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:81:     );
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:82:   }
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:83: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:84:   const checkStatus = useCallback(async () => {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:85:     if (authPaused.current || !focused.current || checking.current || resolvedRef.current || !pending || !internalOrderId ||
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:86:         (provider === "play" || !verifyUrl)) return;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:87:     // Give up quietly after MAX_POLL_MINUTES - the student can still see
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:88:     // it unlock on its own via My Purchases, or reach out to support with
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:89:     // the Payment ID shown below.
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:90:     if (pollCountRef.current * (POLL_INTERVAL_MS / 1000) > MAX_POLL_MINUTES * 60) return;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:91:     pollCountRef.current += 1;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:92:     checking.current = true;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:93:     const run = focusGeneration.current;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:94:     try {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:95:       if (getCurrentUser()?.id !== recoveryOwner.current) {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:96:         authPaused.current = true;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:97:         setAuthMessage("Sign in to the account used for this payment, then check My Purchases. Do not pay again.");
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:98:         return;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:99:       }
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:100:       const result = await recoverPayment(verifyUrl, internalOrderId, recoveryOwner.current);
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:101:       if (!focused.current || resolvedRef.current || run !== focusGeneration.current) return;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:102:       if (("authRequired" in result && result.authRequired) || getCurrentUser()?.id !== recoveryOwner.current) {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:103:         authPaused.current = true;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:104:         setAuthMessage(result.message || "Sign in to the account used for this payment, then check My Purchases. Do not pay again.");
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:105:         return;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:106:       }
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:107:       if (!result.success && result.pending === false) {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:108:         resolvedRef.current = true;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:109:         setTerminalReason(result.message || "This payment could not unlock the Notes. Contact support before paying again.");
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:110:         return;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:111:       }
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:112:       if (result.success) {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:113:         resolvedRef.current = true;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:114:         navigation.dispatch(
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:115:           CommonActions.reset({
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:116:             index: 1,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:117:             routes: [
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:118:               { name: "Home" },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:119:               {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:120:                 name: "PaymentSuccess",
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:121:                 params: { title, amount: result.amount, orderId: internalOrderId },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:122:               },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:123:             ],
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:124:           })
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:125:         );
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:126:       }
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:127:     } catch {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:128:       // Transient - the next interval tick or app-resume will try again.
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:129:     } finally { checking.current = false; }
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:130:   }, [pending, verifyUrl, internalOrderId, title, navigation, provider]);
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:131: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:132:   // Poll on an interval while this screen is focused.
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:133:   useFocusEffect(
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:134:     useCallback(() => {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:135:       focused.current = true;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:136:       if (!pending || provider === "play") return () => { focused.current = false; };
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:137:       void checkStatus();
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:138:       const interval = setInterval(checkStatus, POLL_INTERVAL_MS);
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:139:       return () => { focused.current = false; focusGeneration.current++; clearInterval(interval); };
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:140:     }, [pending, provider, checkStatus])
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:141:   );
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:142: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:143:   // Also re-check immediately whenever the app comes back to the
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:144:   // foreground (e.g. student switched away and back), rather than waiting
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:145:   // for the next interval tick.
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:146:   useEffect(() => {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:147:     if (!pending || provider === "play") return;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:148:     const sub = AppState.addEventListener("change", (state) => {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:149:       if (state === "active") checkStatus();
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:150:     });
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:151:     return () => sub.remove();
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:152:   }, [pending, provider, checkStatus]);
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:153: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:154:   const presentation = describePaymentState({ state: terminalReason ? "support_required" : state,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:155:     pending: !!pending && !terminalReason, authRequired: !!authMessage });
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:156:   const play = provider === "play";
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:157:   return (
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:158:     <ScrollView style={styles.screen} contentContainerStyle={[styles.container, {paddingTop: insets.top + SPACING.xl, paddingBottom: insets.bottom + SPACING.xl}]}>
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:159:       <Text accessibilityRole="header" style={styles.title}>{presentation.title}</Text>
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:160:       <Text style={styles.subtitle}>{presentation.message}</Text>
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:161:       {play && <Text style={styles.subtitle}>
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:162:         For a supported Google Play build, use Restore Purchases in My Purchases with the original Google Play and MedVeda accounts. For an earlier order or unavailable restore, contact support. Do not pay again.
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:163:       </Text>}
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:164:       <View style={styles.reasonCard}>
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:165:         <Text style={styles.reasonLabel}>Details</Text>
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:166:         <Text style={styles.reasonText}>
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:167:           {title || "Your purchase"}
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:168:           {authMessage ? `. ${authMessage}` : !play && statusReason ? `. ${statusReason}` : ""}
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:169:           {internalOrderId ? ` Order ID: ${internalOrderId}` : ""}
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:170:           {paymentId ? ` Payment ID: ${paymentId}` : ""}
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:171:         </Text>
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:172:       </View>
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:173:       <Text style={styles.note}>
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:174:         No need to pay again while the outcome is uncertain. Check My Purchases. If access is still unavailable after {MAX_POLL_MINUTES} minutes, contact support with the order or payment ID.
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:175:       </Text>
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:176:       <TouchableOpacity accessibilityRole="button" style={styles.primaryButton} onPress={() => {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:177:         resolvedRef.current = true;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:178:         goTo("MyPurchases");
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:179:       }}>
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:180:         <Text style={styles.primaryButtonText}>Check My Purchases</Text>
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:181:       </TouchableOpacity>
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:182:       <TouchableOpacity accessibilityRole="button" style={styles.secondaryButton} onPress={() => {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:183:         resolvedRef.current = true;
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:184:         goTo("Contact");
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:185:       }}>
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:186:         <Text style={styles.secondaryButtonText}>Contact Support</Text>
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:187:       </TouchableOpacity>
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:188:     </ScrollView>
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:189:   );
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:190: }
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:191: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:192: const styles = StyleSheet.create({
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:193:   screen: {flex:1, backgroundColor:COLORS.background},
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:194:   container: {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:195:     flexGrow: 1,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:196:     backgroundColor: COLORS.background,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:197:     alignItems: "center",
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:198:     justifyContent: "center",
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:199:     padding: SPACING.xl,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:200:   },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:201: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:202:   iconCircle: {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:203:     width: 96,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:204:     height: 96,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:205:     borderRadius: 48,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:206:     backgroundColor: `${COLORS.error}1F`,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:207:     alignItems: "center",
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:208:     justifyContent: "center",
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:209:     marginBottom: SPACING.lg,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:210:   },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:211: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:212:   icon: {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:213:     fontSize: 52,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:214:   },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:215: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:216:   title: {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:217:     fontSize: FONT.heading,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:218:     fontWeight: "800",
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:219:     color: COLORS.text,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:220:     textAlign: "center",
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:221:   },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:222: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:223:   subtitle: {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:224:     fontSize: FONT.body,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:225:     color: COLORS.subtitle,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:226:     textAlign: "center",
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:227:     marginTop: SPACING.sm,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:228:   },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:229: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:230:   reasonCard: {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:231:     width: "100%",
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:232:     backgroundColor: COLORS.card,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:233:     borderWidth: 1,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:234:     borderColor: COLORS.border,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:235:     borderRadius: RADIUS.lg,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:236:     padding: SPACING.lg,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:237:     marginTop: SPACING.lg,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:238:     ...SHADOW.card,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:239:   },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:240: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:241:   reasonLabel: {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:242:     fontSize: FONT.small,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:243:     color: COLORS.subtitle,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:244:     marginBottom: 4,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:245:   },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:246: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:247:   reasonText: {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:248:     fontSize: FONT.small,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:249:     color: COLORS.text,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:250:     fontWeight: "600",
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:251:   },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:252: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:253:   note: {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:254:     fontSize: FONT.tiny,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:255:     color: COLORS.subtitle,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:256:     textAlign: "center",
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:257:     marginTop: SPACING.lg,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:258:     marginBottom: SPACING.xl,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:259:     lineHeight: 18,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:260:   },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:261: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:262:   primaryButton: {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:263:     width: "100%",
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:264:     backgroundColor: COLORS.accent,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:265:     padding: 16,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:266:     borderRadius: RADIUS.md,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:267:     alignItems: "center",
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:268:     marginBottom: SPACING.md,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:269:   },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:270: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:271:   primaryButtonText: {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:272:     color: COLORS.background,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:273:     textAlign: "center",
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:274:     fontSize: FONT.body,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:275:     fontWeight: "700",
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:276:   },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:277: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:278:   secondaryButton: {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:279:     width: "100%",
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:280:     backgroundColor: COLORS.card,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:281:     borderWidth: 1,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:282:     borderColor: COLORS.border,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:283:     padding: 16,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:284:     borderRadius: RADIUS.md,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:285:     alignItems: "center",
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:286:   },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:287: 
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:288:   secondaryButtonText: {
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:289:     color: COLORS.text,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:290:     fontSize: FONT.body,
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:291:     fontWeight: "700",
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:292:   },
+mobile-app/src/screens/payment/PaymentFailedScreen.tsx:293: });
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:1: import React, { useCallback, useEffect, useRef, useState } from 'react';
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:2: import { ScrollView, Text, ActivityIndicator, StyleSheet } from 'react-native';
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:3: import { useNavigation, useRoute } from '@react-navigation/native';
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:4: import { useSafeAreaInsets } from 'react-native-safe-area-context';
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:5: import CustomButton from '../../components/CustomButton';
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:6: import { getAuthEpoch, getCurrentUser, subscribeAuthUser } from '../../services/authState';
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:7: import { createPlayOrder, fetchMatchingPlayProduct, startPlayPurchase, subscribePlayBilling } from '../../services/playBillingService';
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:8: import { COLORS } from '../../theme/colors';
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:9: 
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:10: type Quote = Awaited<ReturnType<typeof createPlayOrder>> & { offerToken: string; formattedPrice: string };
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:11: 
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:12: export default function PlayOrderSummaryScreen() {
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:13:   const insets = useSafeAreaInsets();
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:14:   const navigation = useNavigation<any>();
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:15:   const { params } = useRoute<any>();
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:16:   const { productId, productTitle } = params ?? {};
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:17:   const epoch = useRef(getAuthEpoch());
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:18:   const owner = useRef(getCurrentUser()?.id);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:19:   const mounted = useRef(true);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:20:   const inFlight = useRef(false);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:21:   const checkoutOutcome = useRef(false);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:22:   const checkoutOrder = useRef<string | null>(null);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:23:   const [quote, setQuote] = useState<Quote | null>(null);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:24:   const [loading, setLoading] = useState(true);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:25:   const [busy, setBusy] = useState(false);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:26:   const [message, setMessage] = useState('');
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:27:   const [unresolved, setUnresolved] = useState(false);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:28:   const current = useCallback(() => mounted.current && getAuthEpoch() === epoch.current &&
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:29:     getCurrentUser()?.id === owner.current, []);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:30: 
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:31:   const load = useCallback(async () => {
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:32:     if (!current() || !productId || inFlight.current) return;
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:33:     inFlight.current = true;
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:34:     setLoading(true); setMessage(''); setQuote(null);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:35:     try {
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:36:       const order = await createPlayOrder(productId, owner.current);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:37:       if (!current()) return;
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:38:       checkoutOrder.current = order.internalOrderId;
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:39:       const item = await fetchMatchingPlayProduct(order.playSku, order.amountInr);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:40:       if (current()) setQuote({ ...order, ...item });
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:41:     } catch (error) {
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:42:       if (current()) setMessage(error instanceof Error ? error.message : 'Could not load Google Play checkout.');
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:43:     } finally {
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:44:       inFlight.current = false;
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:45:       if (current()) setLoading(false);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:46:     }
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:47:   }, [current, productId]);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:48: 
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:49:   useEffect(() => {
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:50:     mounted.current = true;
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:51:     const auth = subscribeAuthUser(() => {
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:52:       if (!current() && mounted.current) {
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:53:         setQuote(null); setBusy(false); setLoading(false); setUnresolved(true);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:54:         setMessage('The signed-in account changed. Check My Purchases using the account that started this purchase.');
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:55:       }
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:56:     });
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:57:     const unsubscribe = subscribePlayBilling(event => {
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:58:       if (!current() || event.attempt.productId !== productId || event.attempt.userId !== owner.current ||
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:59:           event.attempt.internalOrderId !== checkoutOrder.current) return;
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:60:       checkoutOutcome.current = true;
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:61:       setBusy(false);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:62:       if (event.type === 'success') {
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:63:         setUnresolved(true);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:64:         setMessage('Purchase verified. Open My Purchases to access your content.');
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:65:       } else if (event.type === 'cancel') {
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:66:         setUnresolved(false); setMessage('Purchase cancelled.');
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:67:       } else {
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:68:         setUnresolved(true);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:69:         setMessage(event.type === 'pending' ? event.message ?? 'Purchase is pending confirmation. Check My Purchases before paying again.' : event.message);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:70:       }
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:71:     });
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:72:     void load();
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:73:     return () => { mounted.current = false; auth(); unsubscribe(); };
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:74:   }, [current, load, productId]);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:75: 
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:76:   const pay = async () => {
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:77:     if (!quote || busy || unresolved || inFlight.current || !current() || !navigation.isFocused()) return;
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:78:     inFlight.current = true; checkoutOutcome.current = false; setBusy(true); setMessage('');
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:79:     try {
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:80:       await startPlayPurchase({ userId: owner.current!, productId, productTitle: productTitle || 'MedVeda Notes',
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:81:         internalOrderId: quote.internalOrderId, playSku: quote.playSku }, quote.offerToken,
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:82:         () => current() && navigation.isFocused());
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:83:       // Defensive fallback if a bridge implementation returns without an event.
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:84:       if (current() && !checkoutOutcome.current) {
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:85:         setBusy(false); setUnresolved(true);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:86:         setMessage('Purchase is pending confirmation. Check My Purchases before paying again.');
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:87:       }
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:88:     } catch (error) {
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:89:       if (current()) {
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:90:         setBusy(false);
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:91:         setMessage(error instanceof Error ? error.message : 'Could not start Google Play checkout.');
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:92:       }
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:93:     } finally { inFlight.current = false; }
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:94:   };
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:95: 
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:96:   return <ScrollView style={styles.screen} contentContainerStyle={[styles.container, { paddingTop: insets.top + 24, paddingBottom: 24 }]} keyboardShouldPersistTaps="handled">
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:97:     <Text style={styles.title}>{productTitle || 'MedVeda Notes'}</Text>
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:98:     {loading ? <ActivityIndicator color={COLORS.accent} /> : <>
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:99:       {quote && <Text style={styles.text}>Google Play · {quote.formattedPrice}</Text>}
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:100:       {!!message && <Text accessibilityLiveRegion="polite" style={styles.text}>{message}</Text>}
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:101:       <CustomButton title={busy ? 'Awaiting Google Play…' : quote ? `Pay ${quote.formattedPrice}` : 'Try again'}
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:102:         disabled={busy || unresolved} onPress={quote ? pay : load} />
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:103:     </>}
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:104:     <CustomButton title="My Purchases / Restore" onPress={() => navigation.navigate('MyPurchases')} />
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:105:   </ScrollView>;
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:106: }
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:107: 
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:108: const styles = StyleSheet.create({
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:109:   screen: { flex: 1, backgroundColor: COLORS.background },
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:110:   container: { flexGrow: 1, padding: 24, gap: 20 },
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:111:   title: { color: COLORS.text, fontSize: 24, fontWeight: '700' },
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:112:   text: { color: COLORS.text, fontSize: 16 },
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:113: });
+mobile-app/src/navigation/AppNavigator.tsx:1: // Imported first, before anything else, so Sentry is initialized as early
+mobile-app/src/navigation/AppNavigator.tsx:2: // as possible in the app's lifecycle and can catch errors thrown by any
+mobile-app/src/navigation/AppNavigator.tsx:3: // later import/render in this file.
+mobile-app/src/navigation/AppNavigator.tsx:4: import "../config/sentry";
+mobile-app/src/navigation/AppNavigator.tsx:5: 
+mobile-app/src/navigation/AppNavigator.tsx:6: import { NavigationContainer, DefaultTheme, useNavigationContainerRef, type ParamListBase } from "@react-navigation/native";
+mobile-app/src/navigation/AppNavigator.tsx:7: import { createNativeStackNavigator } from "@react-navigation/native-stack";
+mobile-app/src/navigation/AppNavigator.tsx:8: import { useEffect, useState } from "react";
+mobile-app/src/navigation/AppNavigator.tsx:9: import { AppState } from "react-native";
+mobile-app/src/navigation/AppNavigator.tsx:10: import useNotificationRouting from "../hooks/useNotificationRouting";
+mobile-app/src/navigation/AppNavigator.tsx:11: import useQuestionPaperRouting from "../features/question-papers/useQuestionPaperRouting";
+mobile-app/src/navigation/AppNavigator.tsx:12: import { parseContentLink } from "../features/question-papers/questionPaperLinks";
+mobile-app/src/navigation/AppNavigator.tsx:13: 
+mobile-app/src/navigation/AppNavigator.tsx:14: import { getCurrentUser, subscribeAuthUser } from "../services/authState";
+mobile-app/src/navigation/AppNavigator.tsx:15: import { logError } from "../utils/logger";
+mobile-app/src/navigation/AppNavigator.tsx:16: 
+mobile-app/src/navigation/AppNavigator.tsx:17: import { COLORS } from "../theme/colors";
+mobile-app/src/navigation/AppNavigator.tsx:18: import { FONT } from "../theme/fonts";
+mobile-app/src/navigation/AppNavigator.tsx:19: import type { RootStackParamList } from "../types/navigation";
+mobile-app/src/navigation/AppNavigator.tsx:20: import {
+mobile-app/src/navigation/AppNavigator.tsx:21:   setupNotificationChannel,
+mobile-app/src/navigation/AppNavigator.tsx:22:   restoreStudyReminderOnLaunch,
+mobile-app/src/navigation/AppNavigator.tsx:23: } from "../services/studyReminderService";
+mobile-app/src/navigation/AppNavigator.tsx:24: import usePreventScreenshot from "../hooks/usePreventScreenshot";
+mobile-app/src/navigation/AppNavigator.tsx:25: import ErrorBoundary from "../components/ErrorBoundary";
+mobile-app/src/navigation/AppNavigator.tsx:26: import { getInitialDeepLinkUrl, subscribeDeepLinks, recoveryLinkPrefix } from "../features/auth/deepLinkStore";
+mobile-app/src/navigation/AppNavigator.tsx:27: 
+mobile-app/src/navigation/AppNavigator.tsx:28: import SplashScreen from "../screens/auth/SplashScreen";
+mobile-app/src/navigation/AppNavigator.tsx:29: import LoginScreen from "../screens/auth/LoginScreen";
+mobile-app/src/navigation/AppNavigator.tsx:30: import RegisterScreen from "../screens/auth/RegisterScreen";
+mobile-app/src/navigation/AppNavigator.tsx:31: import ForgotPasswordScreen from "../screens/auth/ForgotPasswordScreen";
+mobile-app/src/navigation/AppNavigator.tsx:32: import ResetPasswordScreen from "../screens/auth/ResetPasswordScreen";
+mobile-app/src/navigation/AppNavigator.tsx:33: 
+mobile-app/src/navigation/AppNavigator.tsx:34: import HomeScreen from "../screens/home/HomeScreen";
+mobile-app/src/navigation/AppNavigator.tsx:35: import SelectCourseYearScreen from "../screens/onboarding/SelectCourseYearScreen";
+mobile-app/src/navigation/AppNavigator.tsx:36: 
+mobile-app/src/navigation/AppNavigator.tsx:37: import { paymentProvider } from "../config/paymentProvider";
+mobile-app/src/navigation/AppNavigator.tsx:38: 
+mobile-app/src/navigation/AppNavigator.tsx:39: // Metro includes every literal module in the installed bundle. React Navigation
+mobile-app/src/navigation/AppNavigator.tsx:40: // evaluates these synchronous loaders only when a route is rendered, so native
+mobile-app/src/navigation/AppNavigator.tsx:41: // viewers and non-visible screens do not initialize during startup. Keeping the
+mobile-app/src/navigation/AppNavigator.tsx:42: // same component export preserves screen identity and the existing ErrorBoundary.
+mobile-app/src/navigation/AppNavigator.tsx:43: // Auth, recovery, Home, onboarding and Sentry retain their eager ordering.
+mobile-app/src/navigation/AppNavigator.tsx:44: declare const require: (path: string) => { default: import("react").ComponentType<any> };
+mobile-app/src/navigation/AppNavigator.tsx:45: const deferredScreens = {
+mobile-app/src/navigation/AppNavigator.tsx:46:   QuestionPaperYearsScreen: () => require("../features/question-papers/screens/QuestionPaperYearsScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:47:   QuestionPaperSubjectsScreen: () => require("../features/question-papers/screens/QuestionPaperSubjectsScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:48:   QuestionPaperSessionsScreen: () => require("../features/question-papers/screens/QuestionPaperSessionsScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:49:   QuestionPaperPdfScreen: () => require("../features/question-papers/screens/QuestionPaperPdfScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:50:   YearsScreen: () => require("../screens/years/YearsScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:51:   SubjectsScreen: () => require("../screens/subjects/SubjectsScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:52:   ChaptersScreen: () => require("../screens/chapters/ChaptersScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:53:   ChapterDetailsScreen: () => require("../screens/details/ChapterDetailsScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:54:   StoreScreen: () => require("../screens/store/StoreScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:55:   NotesScreen: () => require("../screens/notes/NotesScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:56:   VideosScreen: () => require("../screens/videos/VideosScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:57:   TestListScreen: () => require("../screens/quiz/TestListScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:58:   QuizInfoScreen: () => require("../screens/quiz/QuizInfoScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:59:   QuizScreen: () => require("../screens/quiz/QuizScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:60:   ProfileScreen: () => require("../screens/profile/ProfileScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:61:   EditProfileScreen: () => require("../screens/profile/EditProfileScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:62:   ReferralScreen: () => require("../screens/referral/ReferralScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:63:   ReferralTermsScreen: () => require("../screens/referral/ReferralTermsScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:64:   OrderSummaryScreen: () => paymentProvider === "play"
+mobile-app/src/navigation/AppNavigator.tsx:65:     ? require("../screens/payment/PlayOrderSummaryScreen").default
+mobile-app/src/navigation/AppNavigator.tsx:66:     : require("../screens/payment/OrderSummaryScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:67:   ChangePasswordScreen: () => require("../screens/profile/ChangePasswordScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:68:   MyPurchasesScreen: () => require("../screens/purchases/MyPurchasesScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:69:   DownloadsScreen: () => require("../screens/downloads/DownloadsScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:70:   PdfViewerScreen: () => require("../screens/pdf/PdfViewerScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:71:   SearchScreen: () => require("../screens/search/SearchScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:72:   SettingsScreen: () => require("../screens/settings/SettingsScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:73:   StudyReminderScreen: () => require("../screens/reminder/StudyReminderScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:74:   NotificationsScreen: () => require("../screens/notifications/NotificationsScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:75:   NotificationPreferencesScreen: () => require("../screens/notifications/NotificationPreferencesScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:76:   PaymentSuccessScreen: () => require("../screens/payment/PaymentSuccessScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:77:   PaymentFailedScreen: () => require("../screens/payment/PaymentFailedScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:78:   PaymentCheckoutScreen: () => require("../screens/payment/PaymentCheckoutScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:79:   AboutScreen: () => require("../screens/about/AboutScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:80:   ContactScreen: () => require("../screens/contact/ContactScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:81:   PrivacyScreen: () => require("../screens/privacy/PrivacyScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:82:   TermsScreen: () => require("../screens/terms/TermsScreen").default,
+mobile-app/src/navigation/AppNavigator.tsx:83: };
+mobile-app/src/navigation/AppNavigator.tsx:84: 
+mobile-app/src/navigation/AppNavigator.tsx:85: const Stack = createNativeStackNavigator();
+mobile-app/src/navigation/AppNavigator.tsx:86: 
+mobile-app/src/navigation/AppNavigator.tsx:87: const studyOptions = (title: string) => ({
+mobile-app/src/navigation/AppNavigator.tsx:88:   headerShown: true,
+mobile-app/src/navigation/AppNavigator.tsx:89:   title,
+mobile-app/src/navigation/AppNavigator.tsx:90:   headerStyle: { backgroundColor: COLORS.background },
+mobile-app/src/navigation/AppNavigator.tsx:91:   headerTintColor: COLORS.text,
+mobile-app/src/navigation/AppNavigator.tsx:92:   headerTitleStyle: { fontSize: FONT.subHeading, fontWeight: "700" as const },
+mobile-app/src/navigation/AppNavigator.tsx:93:   headerTitleAlign: "left" as const,
+mobile-app/src/navigation/AppNavigator.tsx:94:   headerShadowVisible: false,
+mobile-app/src/navigation/AppNavigator.tsx:95:   headerBackButtonDisplayMode: "minimal" as const,
+mobile-app/src/navigation/AppNavigator.tsx:96: });
+mobile-app/src/navigation/AppNavigator.tsx:97: 
+mobile-app/src/navigation/AppNavigator.tsx:98: const navigationTheme = {
+mobile-app/src/navigation/AppNavigator.tsx:99:   ...DefaultTheme,
+mobile-app/src/navigation/AppNavigator.tsx:100:   dark: true,
+mobile-app/src/navigation/AppNavigator.tsx:101:   colors: {
+mobile-app/src/navigation/AppNavigator.tsx:102:     ...DefaultTheme.colors,
+mobile-app/src/navigation/AppNavigator.tsx:103:     background: COLORS.background,
+mobile-app/src/navigation/AppNavigator.tsx:104:     card: COLORS.card,
+mobile-app/src/navigation/AppNavigator.tsx:105:     text: COLORS.text,
+mobile-app/src/navigation/AppNavigator.tsx:106:     border: COLORS.border,
+mobile-app/src/navigation/AppNavigator.tsx:107:     primary: COLORS.accent,
+mobile-app/src/navigation/AppNavigator.tsx:108:   },
+mobile-app/src/navigation/AppNavigator.tsx:109: };
+mobile-app/src/navigation/AppNavigator.tsx:110: 
+mobile-app/src/navigation/AppNavigator.tsx:111: // Use the recovery scheme declared by this installed native build.
+mobile-app/src/navigation/AppNavigator.tsx:112: const linking = {
+mobile-app/src/navigation/AppNavigator.tsx:113:   prefixes: [...(recoveryLinkPrefix ? [recoveryLinkPrefix] : []), "https://www.medveda.in"],
+mobile-app/src/navigation/AppNavigator.tsx:114:   // Content links are captured above startup gates and routed only after auth/course readiness.
+mobile-app/src/navigation/AppNavigator.tsx:115:   // Keeping them out of automatic state restoration avoids creating protected screens during Splash/Login.
+mobile-app/src/navigation/AppNavigator.tsx:116:   getInitialURL: async () => {
+mobile-app/src/navigation/AppNavigator.tsx:117:     const url = await getInitialDeepLinkUrl();
+mobile-app/src/navigation/AppNavigator.tsx:118:     return parseContentLink(url) ? null : url;
+mobile-app/src/navigation/AppNavigator.tsx:119:   },
+mobile-app/src/navigation/AppNavigator.tsx:120:   subscribe: (listener: (url: string) => void) => subscribeDeepLinks(url => {
+mobile-app/src/navigation/AppNavigator.tsx:121:     if (!parseContentLink(url)) listener(url);
+mobile-app/src/navigation/AppNavigator.tsx:122:   }),
+mobile-app/src/navigation/AppNavigator.tsx:123:   config: {
+mobile-app/src/navigation/AppNavigator.tsx:124:     screens: {
+mobile-app/src/navigation/AppNavigator.tsx:125:       ResetPassword: "reset-password",
+mobile-app/src/navigation/AppNavigator.tsx:126:     },
+mobile-app/src/navigation/AppNavigator.tsx:127:   },
+mobile-app/src/navigation/AppNavigator.tsx:128: };
+mobile-app/src/navigation/AppNavigator.tsx:129: 
+mobile-app/src/navigation/AppNavigator.tsx:130: export default function AppNavigator() {
+mobile-app/src/navigation/AppNavigator.tsx:131:   const [ownerId, setOwnerId] = useState(() => getCurrentUser()?.id ?? null);
+mobile-app/src/navigation/AppNavigator.tsx:132:   useEffect(() => {
+mobile-app/src/navigation/AppNavigator.tsx:133:     const update = () => setOwnerId(getCurrentUser()?.id ?? null);
+mobile-app/src/navigation/AppNavigator.tsx:134:     const unsubscribe = subscribeAuthUser(update);
+mobile-app/src/navigation/AppNavigator.tsx:135:     update();
+mobile-app/src/navigation/AppNavigator.tsx:136:     return unsubscribe;
+mobile-app/src/navigation/AppNavigator.tsx:137:   }, []);
+mobile-app/src/navigation/AppNavigator.tsx:138:   const navigation = useNavigationContainerRef<ParamListBase>();
+mobile-app/src/navigation/AppNavigator.tsx:139:   const [navigationReady, setNavigationReady] = useState(false);
+mobile-app/src/navigation/AppNavigator.tsx:140:   const [route, setRoute] = useState<string>();
+mobile-app/src/navigation/AppNavigator.tsx:141:   useNotificationRouting(navigation, navigationReady, route);
+mobile-app/src/navigation/AppNavigator.tsx:142:   useQuestionPaperRouting(navigation, navigationReady, route);
+mobile-app/src/navigation/AppNavigator.tsx:143:   // Runs once per app launch: makes sure the Android notification channel
+mobile-app/src/navigation/AppNavigator.tsx:144:   // exists, and re-applies the daily reminder if it was left "on" (mainly
+mobile-app/src/navigation/AppNavigator.tsx:145:   // a safety net for Android dropping exact alarms after a device
+mobile-app/src/navigation/AppNavigator.tsx:146:   // reboot - the OS otherwise keeps firing the schedule on its own).
+mobile-app/src/navigation/AppNavigator.tsx:147:   useEffect(() => {
+mobile-app/src/navigation/AppNavigator.tsx:148:     void setupNotificationChannel().then(restoreStudyReminderOnLaunch)
+mobile-app/src/navigation/AppNavigator.tsx:149:       .catch(error => logError("Reminder restoration failed", error));
+mobile-app/src/navigation/AppNavigator.tsx:150:   }, []);
+mobile-app/src/navigation/AppNavigator.tsx:151: 
+mobile-app/src/navigation/AppNavigator.tsx:152:   useEffect(() => {
+mobile-app/src/navigation/AppNavigator.tsx:153:     if (paymentProvider !== "play" || !ownerId) return;
+mobile-app/src/navigation/AppNavigator.tsx:154:     const restore = () => {
+mobile-app/src/navigation/AppNavigator.tsx:155:       void import("../services/playBillingService").then(service => service.restorePlayPurchases()).catch(() => {});
+mobile-app/src/navigation/AppNavigator.tsx:156:     };
+mobile-app/src/navigation/AppNavigator.tsx:157:     restore();
+mobile-app/src/navigation/AppNavigator.tsx:158:     const subscription = AppState.addEventListener("change", state => { if (state === "active") restore(); });
+mobile-app/src/navigation/AppNavigator.tsx:159:     return () => subscription.remove();
+mobile-app/src/navigation/AppNavigator.tsx:160:   }, [ownerId]);
+mobile-app/src/navigation/AppNavigator.tsx:161: 
+mobile-app/src/navigation/AppNavigator.tsx:162:   // Blocks screenshots/screen recording for the whole app (paid Notes PDF
+mobile-app/src/navigation/AppNavigator.tsx:163:   // content is the reason, but it's applied globally, not just on the
+mobile-app/src/navigation/AppNavigator.tsx:164:   // PDF viewer - see hooks/usePreventScreenshot.ts for exact platform
+mobile-app/src/navigation/AppNavigator.tsx:165:   // behavior/limits).
+mobile-app/src/navigation/AppNavigator.tsx:166:   usePreventScreenshot();
+mobile-app/src/navigation/AppNavigator.tsx:167: 
+mobile-app/src/navigation/AppNavigator.tsx:168:   return (
+mobile-app/src/navigation/AppNavigator.tsx:169:     <ErrorBoundary>
+mobile-app/src/navigation/AppNavigator.tsx:170:       <NavigationContainer theme={navigationTheme} linking={linking} ref={navigation}
+mobile-app/src/navigation/AppNavigator.tsx:171:         onReady={() => { setNavigationReady(true); setRoute(navigation.getCurrentRoute()?.name); }}
+mobile-app/src/navigation/AppNavigator.tsx:172:         onStateChange={() => setRoute(navigation.getCurrentRoute()?.name)}>
+mobile-app/src/navigation/AppNavigator.tsx:173:         <Stack.Navigator
+mobile-app/src/navigation/AppNavigator.tsx:174:           initialRouteName="Splash"
+mobile-app/src/navigation/AppNavigator.tsx:175:           screenOptions={{ headerShown: false }}
+mobile-app/src/navigation/AppNavigator.tsx:176:         >
+mobile-app/src/navigation/AppNavigator.tsx:177:         <Stack.Group navigationKey="auth-recovery">
+mobile-app/src/navigation/AppNavigator.tsx:178:         <Stack.Screen name="Splash" component={SplashScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:179:         <Stack.Screen name="Login" component={LoginScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:180:         <Stack.Screen name="Register" component={RegisterScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:181:         <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:182:         <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:183:         </Stack.Group>
+mobile-app/src/navigation/AppNavigator.tsx:184:         <Stack.Group navigationKey={ownerId ?? "signed-out"}>
+mobile-app/src/navigation/AppNavigator.tsx:185:         {ownerId && <>
+mobile-app/src/navigation/AppNavigator.tsx:186:         <Stack.Screen name="Home" component={HomeScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:187:         <Stack.Screen name="QuestionPaperYears" getComponent={deferredScreens.QuestionPaperYearsScreen} options={studyOptions("Question Papers")} />
+mobile-app/src/navigation/AppNavigator.tsx:188:         <Stack.Screen name="QuestionPaperSubjects" getComponent={deferredScreens.QuestionPaperSubjectsScreen} options={studyOptions("Choose subject")} />
+mobile-app/src/navigation/AppNavigator.tsx:189:         <Stack.Screen name="QuestionPaperSessions" getComponent={deferredScreens.QuestionPaperSessionsScreen} options={studyOptions("Exam sessions")} />
+mobile-app/src/navigation/AppNavigator.tsx:190:         <Stack.Screen name="QuestionPaperPdf" getComponent={deferredScreens.QuestionPaperPdfScreen} options={({ route }) => studyOptions((route.params as RootStackParamList["QuestionPaperPdf"] | undefined)?.title || "Question paper")} />
+mobile-app/src/navigation/AppNavigator.tsx:191:         <Stack.Screen
+mobile-app/src/navigation/AppNavigator.tsx:192:           name="SelectCourseYear"
+mobile-app/src/navigation/AppNavigator.tsx:193:           component={SelectCourseYearScreen}
+mobile-app/src/navigation/AppNavigator.tsx:194:           options={{ gestureEnabled: false }}
+mobile-app/src/navigation/AppNavigator.tsx:195:         />
+mobile-app/src/navigation/AppNavigator.tsx:196:         <Stack.Screen name="Years" getComponent={deferredScreens.YearsScreen} options={studyOptions("Choose year")} />
+mobile-app/src/navigation/AppNavigator.tsx:197:         <Stack.Screen name="Subjects" getComponent={deferredScreens.SubjectsScreen} options={studyOptions("Choose subject")} />
+mobile-app/src/navigation/AppNavigator.tsx:198:         <Stack.Screen name="Chapters" getComponent={deferredScreens.ChaptersScreen} options={studyOptions("Choose chapter")} />
+mobile-app/src/navigation/AppNavigator.tsx:199:         <Stack.Screen name="ChapterDetails" getComponent={deferredScreens.ChapterDetailsScreen} options={studyOptions("Study materials")} />
+mobile-app/src/navigation/AppNavigator.tsx:200:         <Stack.Screen name="Store" getComponent={deferredScreens.StoreScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:201:         <Stack.Screen name="Notes" getComponent={deferredScreens.NotesScreen} options={studyOptions("Notes")} />
+mobile-app/src/navigation/AppNavigator.tsx:202:         <Stack.Screen name="Videos" getComponent={deferredScreens.VideosScreen} options={studyOptions("Free lectures")} />
+mobile-app/src/navigation/AppNavigator.tsx:203:         <Stack.Screen name="QuizTests" getComponent={deferredScreens.TestListScreen} options={studyOptions("Free MCQ tests")} />
+mobile-app/src/navigation/AppNavigator.tsx:204:         <Stack.Screen name="QuizInfo" getComponent={deferredScreens.QuizInfoScreen} options={studyOptions("Quiz information")} />
+mobile-app/src/navigation/AppNavigator.tsx:205:         <Stack.Screen name="Quiz" getComponent={deferredScreens.QuizScreen} options={studyOptions("MCQ test")} />
+mobile-app/src/navigation/AppNavigator.tsx:206:         <Stack.Screen name="Profile" getComponent={deferredScreens.ProfileScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:207:         <Stack.Screen name="EditProfile" getComponent={deferredScreens.EditProfileScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:208:         <Stack.Screen name="Referral" getComponent={deferredScreens.ReferralScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:209:         <Stack.Screen name="ReferralTerms" getComponent={deferredScreens.ReferralTermsScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:210:         <Stack.Screen name="ChangePassword" getComponent={deferredScreens.ChangePasswordScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:211:         <Stack.Screen name="MyPurchases" getComponent={deferredScreens.MyPurchasesScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:212:         <Stack.Screen name="Downloads" getComponent={deferredScreens.DownloadsScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:213:         <Stack.Screen name="PdfViewer" getComponent={deferredScreens.PdfViewerScreen} options={studyOptions("Note reader")} />
+mobile-app/src/navigation/AppNavigator.tsx:214:         <Stack.Screen name="Search" getComponent={deferredScreens.SearchScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:215:         <Stack.Screen name="Settings" getComponent={deferredScreens.SettingsScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:216:         <Stack.Screen name="StudyReminder" getComponent={deferredScreens.StudyReminderScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:217:         <Stack.Screen name="Notifications" getComponent={deferredScreens.NotificationsScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:218:         <Stack.Screen name="NotificationPreferences" getComponent={deferredScreens.NotificationPreferencesScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:219:         <Stack.Screen name="PaymentSuccess" getComponent={deferredScreens.PaymentSuccessScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:220:         <Stack.Screen name="PaymentFailed" getComponent={deferredScreens.PaymentFailedScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:221:         {paymentProvider !== "disabled" && (
+mobile-app/src/navigation/AppNavigator.tsx:222:           <Stack.Screen name="OrderSummary" getComponent={deferredScreens.OrderSummaryScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:223:         )}
+mobile-app/src/navigation/AppNavigator.tsx:224:         {paymentProvider === "razorpay" && (
+mobile-app/src/navigation/AppNavigator.tsx:225:           <Stack.Screen name="PaymentCheckout" getComponent={deferredScreens.PaymentCheckoutScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:226:         )}
+mobile-app/src/navigation/AppNavigator.tsx:227:         <Stack.Screen name="About" getComponent={deferredScreens.AboutScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:228:         <Stack.Screen name="Contact" getComponent={deferredScreens.ContactScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:229:         <Stack.Screen name="Privacy" getComponent={deferredScreens.PrivacyScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:230:         <Stack.Screen name="Terms" getComponent={deferredScreens.TermsScreen} />
+mobile-app/src/navigation/AppNavigator.tsx:231:         </>}
+mobile-app/src/navigation/AppNavigator.tsx:232:         </Stack.Group>
+mobile-app/src/navigation/AppNavigator.tsx:233:       </Stack.Navigator>
+mobile-app/src/navigation/AppNavigator.tsx:234:     </NavigationContainer>
+mobile-app/src/navigation/AppNavigator.tsx:235:     </ErrorBoundary>
+mobile-app/src/navigation/AppNavigator.tsx:236:   );
+mobile-app/src/navigation/AppNavigator.tsx:237: }
+mobile-app/src/services/secureNotesService.ts:1: import { supabase } from "../config/supabase";
+mobile-app/src/services/secureNotesService.ts:2: import { isNonplayTestBuild } from "../config/paymentProvider";
+mobile-app/src/services/secureNotesService.ts:3: 
+mobile-app/src/services/secureNotesService.ts:4: // The `notes` storage bucket is PRIVATE. The only way to read a PDF is the
+mobile-app/src/services/secureNotesService.ts:5: // get-note-url Edge Function, which checks the caller's entitlement (free
+mobile-app/src/services/secureNotesService.ts:6: // preview flag, or a purchase covering the chapter) and returns a signed URL
+mobile-app/src/services/secureNotesService.ts:7: // that expires after ~2 minutes. Never cache the result and never build a
+mobile-app/src/services/secureNotesService.ts:8: // storage URL from note.pdfUrl on the client - that URL no longer resolves.
+mobile-app/src/services/secureNotesService.ts:9: 
+mobile-app/src/services/secureNotesService.ts:10: export const PAID_NOTES_OFFLINE_ALLOWED = false;
+mobile-app/src/services/secureNotesService.ts:11: export const ONLINE_ONLY_MESSAGE = "Paid notes are online-only in this release. Connect to open this note.";
+mobile-app/src/services/secureNotesService.ts:12: 
+mobile-app/src/services/secureNotesService.ts:13: export class NoteOfflineError extends Error {
+mobile-app/src/services/secureNotesService.ts:14:   readonly status = 409;
+mobile-app/src/services/secureNotesService.ts:15:   constructor() { super(ONLINE_ONLY_MESSAGE); }
+mobile-app/src/services/secureNotesService.ts:16: }
+mobile-app/src/services/secureNotesService.ts:17: 
+mobile-app/src/services/secureNotesService.ts:18: /** Metadata only; an unavailable lookup never grants offline permission. */
+mobile-app/src/services/secureNotesService.ts:19: export async function isFreePreviewNote(noteId: string): Promise<boolean> {
+mobile-app/src/services/secureNotesService.ts:20:   const { data, error } = await supabase.from("notes").select("is_free_preview").eq("id", noteId).maybeSingle();
+mobile-app/src/services/secureNotesService.ts:21:   if (error || !data || typeof data.is_free_preview !== "boolean") throw new Error("Preview metadata is unavailable. Try again online.");
+mobile-app/src/services/secureNotesService.ts:22:   return data.is_free_preview;
+mobile-app/src/services/secureNotesService.ts:23: }
+mobile-app/src/services/secureNotesService.ts:24: 
+mobile-app/src/services/secureNotesService.ts:25: export class NoteAccessError extends Error {
+mobile-app/src/services/secureNotesService.ts:26:   constructor(public readonly status?: number) {
+mobile-app/src/services/secureNotesService.ts:27:     super("This note is unavailable. Check your connection and access, then retry.");
+mobile-app/src/services/secureNotesService.ts:28:   }
+mobile-app/src/services/secureNotesService.ts:29: }
+mobile-app/src/services/secureNotesService.ts:30: 
+mobile-app/src/services/secureNotesService.ts:31: /**
+mobile-app/src/services/secureNotesService.ts:32:  * Resolves a note into a fresh, short-lived signed URL. Call it right before
+mobile-app/src/services/secureNotesService.ts:33:  * opening the viewer or starting a download.
+mobile-app/src/services/secureNotesService.ts:34:  *
+mobile-app/src/services/secureNotesService.ts:35:  * Throws when the user is not signed in, not entitled, or the file is missing -
+mobile-app/src/services/secureNotesService.ts:36:  * callers show a locked / unavailable message.
+mobile-app/src/services/secureNotesService.ts:37:  */
+mobile-app/src/services/secureNotesService.ts:38: export async function getSecureNoteUrl(noteId: string, purpose: "online" | "offline" = "online", freePreview = false): Promise<string> {
+mobile-app/src/services/secureNotesService.ts:39:   if (purpose === "offline" && !PAID_NOTES_OFFLINE_ALLOWED) {
+mobile-app/src/services/secureNotesService.ts:40:     if (!freePreview || !await isFreePreviewNote(noteId)) throw new NoteOfflineError();
+mobile-app/src/services/secureNotesService.ts:41:   }
+mobile-app/src/services/secureNotesService.ts:42:   if (noteId.startsWith("npt_")) {
+mobile-app/src/services/secureNotesService.ts:43:     if (!isNonplayTestBuild) throw new NoteAccessError(403);
+mobile-app/src/services/secureNotesService.ts:44:     return (await import("./nonplayTestService")).testNoteUrl(noteId);
+mobile-app/src/services/secureNotesService.ts:45:   }
+mobile-app/src/services/secureNotesService.ts:46:   const { data, error } = await supabase.functions.invoke("get-note-url", {
+mobile-app/src/services/secureNotesService.ts:47:     body: { noteId },
+mobile-app/src/services/secureNotesService.ts:48:     signal: AbortSignal.timeout(10_000),
+mobile-app/src/services/secureNotesService.ts:49:   });
+mobile-app/src/services/secureNotesService.ts:50: 
+mobile-app/src/services/secureNotesService.ts:51:   if (error || !data?.url) {
+mobile-app/src/services/secureNotesService.ts:52:     throw new NoteAccessError(error?.context?.status);
+mobile-app/src/services/secureNotesService.ts:53:   }
+mobile-app/src/services/secureNotesService.ts:54: 
+mobile-app/src/services/secureNotesService.ts:55:   return data.url as string;
+mobile-app/src/services/secureNotesService.ts:56: }

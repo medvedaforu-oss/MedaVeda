@@ -1,0 +1,37 @@
+-- PROPOSED A1 ONLY. NOT EXECUTED. Exact owner approval required.
+-- Target is selected externally by project_id=xbvenkfmesugrbjuufyw.
+BEGIN;
+SET LOCAL lock_timeout='2s';
+SET LOCAL statement_timeout='15s';
+SET LOCAL idle_in_transaction_session_timeout='15s';
+DO $containment$
+DECLARE changed integer; f oid;
+BEGIN
+  IF current_database()<>'postgres' THEN RAISE EXCEPTION 'Unexpected database'; END IF;
+  IF (SELECT count(*) FROM public.purchase_settings WHERE id=true)<>1
+     OR (SELECT new_orders_enabled FROM public.purchase_settings WHERE id=true) IS DISTINCT FROM true
+  THEN RAISE EXCEPTION 'Sales snapshot changed; stop for review'; END IF;
+  f:=to_regprocedure('public.create_play_order(uuid,text)');
+  IF f IS NULL THEN RAISE EXCEPTION 'Legacy creator absent'; END IF;
+  IF encode(extensions.digest(pg_get_functiondef(f),'sha256'),'hex')<>
+     'c6aa065dbd759cfbb65e8936bde96ef573d61016b12938b3fe1d762900d0ced6'
+     OR (SELECT pg_get_userbyid(proowner) FROM pg_proc WHERE oid=f)<>'postgres'
+     OR (SELECT proacl::text FROM pg_proc WHERE oid=f)<>'{postgres=X/postgres,service_role=X/postgres}'
+     OR NOT has_function_privilege('service_role',f,'EXECUTE')
+     OR has_function_privilege('anon',f,'EXECUTE')
+     OR has_function_privilege('authenticated',f,'EXECUTE')
+  THEN RAISE EXCEPTION 'Creator source/ACL snapshot changed'; END IF;
+  UPDATE public.purchase_settings SET new_orders_enabled=false WHERE id=true AND new_orders_enabled=true;
+  GET DIAGNOSTICS changed=ROW_COUNT;
+  IF changed<>1 THEN RAISE EXCEPTION 'Expected exactly one setting update'; END IF;
+END $containment$;
+REVOKE EXECUTE ON FUNCTION public.create_play_order(uuid,text) FROM service_role;
+DO $verify$
+BEGIN
+  IF (SELECT new_orders_enabled FROM public.purchase_settings WHERE id=true) IS DISTINCT FROM false
+     OR has_function_privilege('service_role','public.create_play_order(uuid,text)','EXECUTE')
+     OR has_function_privilege('anon','public.create_play_order(uuid,text)','EXECUTE')
+     OR has_function_privilege('authenticated','public.create_play_order(uuid,text)','EXECUTE')
+  THEN RAISE EXCEPTION 'Containment postcondition failed'; END IF;
+END $verify$;
+COMMIT;

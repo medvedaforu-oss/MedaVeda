@@ -1,0 +1,37 @@
+{
+  "status": "PREPARED_NOT_AUTHORIZED_NOT_DEPLOYED",
+  "target": "xbvenkfmesugrbjuufyw",
+  "records": [
+    {
+      "version": "20261126190200",
+      "name": "play_token_digest_indexes",
+      "migration": "supabase/migrations/20261126190200_play_token_digest_indexes.sql",
+      "migration_sha256": "0c5b045228e1cc4cb57c68aeb5667b5e16db580da459bd64fba9b9cedc3d5aa5",
+      "envelope": "docs/audit/medveda-master-production-release/continuation/local-release/remaining-play-deployment/deploy-20261126190200_play_token_digest_indexes.sql",
+      "envelope_sha256": "8bcfbe101e87906685874d0bdf939fa6e40ca86f042f3c632c857a55f82f72c2",
+      "expected_ledger_before": 96,
+      "lock_timeout_seconds": 5,
+      "statement_timeout_seconds": 30,
+      "idle_transaction_timeout_seconds": 15,
+      "operator_elapsed_abort_seconds": 180
+    },
+    {
+      "version": "20261127090000",
+      "name": "play_order_lane_isolation",
+      "migration": "supabase/migrations/20261127090000_play_order_lane_isolation.sql",
+      "migration_sha256": "bb2ffdcfc206cee2ef2879d26b9378775b8da9df7c0af26173590ccc07862451",
+      "envelope": "docs/audit/medveda-master-production-release/continuation/local-release/remaining-play-deployment/deploy-20261127090000_play_order_lane_isolation.sql",
+      "envelope_sha256": "9f35cb49b5d30d9ae9f2d1d9296832689927ac30fe785b6a03c66a13ccc7c77e",
+      "expected_ledger_before": 97,
+      "lock_timeout_seconds": 5,
+      "statement_timeout_seconds": 120,
+      "idle_transaction_timeout_seconds": 15,
+      "operator_elapsed_abort_seconds": 180
+    }
+  ],
+  "existing_testing_client_transition_required": true,
+  "blanket_push": false,
+  "shared_migrations_excluded": true,
+  "worker_activation_excluded": true,
+  "build_signing_submission_excluded": true
+}

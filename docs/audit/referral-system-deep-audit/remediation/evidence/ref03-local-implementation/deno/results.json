@@ -1,0 +1,57 @@
+[
+  {
+    "command": [
+      "deno",
+      "run",
+      "--cached-only",
+      "--allow-env",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/razorpay-env-selftest.ts"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-local-implementation/deno/razorpay-env-selftest.ts.log"
+  },
+  {
+    "command": [
+      "deno",
+      "run",
+      "--cached-only",
+      "--allow-env",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/razorpay-refund-selftest.ts"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-local-implementation/deno/razorpay-refund-selftest.ts.log"
+  },
+  {
+    "command": [
+      "deno",
+      "run",
+      "--cached-only",
+      "--allow-env",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/razorpay-order-recovery-selftest.ts"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-local-implementation/deno/razorpay-order-recovery-selftest.ts.log"
+  },
+  {
+    "command": [
+      "deno",
+      "run",
+      "--cached-only",
+      "--allow-env",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/payment-gate-selftest.ts"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-local-implementation/deno/payment-gate-selftest.ts.log"
+  },
+  {
+    "command": [
+      "deno",
+      "test",
+      "--cached-only",
+      "--allow-env",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/razorpay-compensation-refund-test.ts"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-local-implementation/deno/razorpay-compensation-refund-test.ts.log"
+  }
+]

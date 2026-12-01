@@ -1,0 +1,20 @@
+{
+  "command": [
+    "java",
+    "-Xmx512m",
+    "-Duser.home=/tmp/medveda-code18-aab-inspection-user",
+    "-jar",
+    "/tmp/medveda-code18-aab-inspection-tools/bundletool-all-1.18.3.jar",
+    "build-apks",
+    "--bundle=/home/ganeshp8545/AyurPulse/build/final-production/MedVeda-v1.3.0-18-production.aab",
+    "--output=/tmp/medveda-code18-aab-inspection-tools/code18-universal.apks",
+    "--mode=universal",
+    "--max-threads=1",
+    "--aapt2=/tmp/medveda-code18-aab-inspection-tools/android-build-tools-35/android-15/aapt2"
+  ],
+  "started_at": "2026-11-30T20:43:44.203908+00:00",
+  "exit_code": 0,
+  "inspection_only": true,
+  "production_signing_credentials_accessed": false,
+  "note": "Unsigned local inspection APK generation; no installation/submission"
+}

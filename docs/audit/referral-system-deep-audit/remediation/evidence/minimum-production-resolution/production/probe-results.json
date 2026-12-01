@@ -1,0 +1,2070 @@
+[
+  {
+    "scenario_id": "original_razorpay_cap_attribution_first_1",
+    "result": "PASS",
+    "candidate": "original",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 1,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-326e8cda7737\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "original_razorpay_cap_attribution_first_2",
+    "result": "PASS",
+    "candidate": "original",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 1,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-599832e57fc8\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "original_razorpay_table_attribution_first_1",
+    "result": "PASS",
+    "candidate": "original",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 1,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-b0d36e843893\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "original_razorpay_table_attribution_first_2",
+    "result": "PASS",
+    "candidate": "original",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 1,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-4f1befc0b928\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "original_play_cap_attribution_first_1",
+    "result": "PASS",
+    "candidate": "original",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 1,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-742088b7a843\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "original_play_cap_attribution_first_2",
+    "result": "PASS",
+    "candidate": "original",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 1,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-0e3647e703bd\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "original_play_table_attribution_first_1",
+    "result": "PASS",
+    "candidate": "original",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 1,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-1266d069c64f\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "original_play_table_attribution_first_2",
+    "result": "PASS",
+    "candidate": "original",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 1,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-cf9238b628a5\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_cap_attribution_first_1",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-ff4007efe718\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_table_attribution_first_1",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-2ff541435709\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_row_settlement_first_1",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-7e977ed15401\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_razorpay_1",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_razorpay_1",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_razorpay_1",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_razorpay_cap_attribution_first_2",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-5e27c41ab18a\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_table_attribution_first_2",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-9b26cc26459b\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_row_settlement_first_2",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-cf6395ff9925\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_razorpay_2",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_razorpay_2",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_razorpay_2",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_razorpay_cap_attribution_first_3",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-20bd2df0acee\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_table_attribution_first_3",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-359f145fe2cb\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_row_settlement_first_3",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-b42f4b401ae7\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_razorpay_3",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_razorpay_3",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_razorpay_3",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_razorpay_cap_attribution_first_4",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-accc5b8bc57a\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_table_attribution_first_4",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-96b0e49c7a49\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_row_settlement_first_4",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-2139f0e59a59\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_razorpay_4",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_razorpay_4",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_razorpay_4",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_razorpay_cap_attribution_first_5",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-bc7739b58e5e\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_table_attribution_first_5",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-f87a7c856e12\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_row_settlement_first_5",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-dc0bb8d73180\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_razorpay_5",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_razorpay_5",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_razorpay_5",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_razorpay_cap_attribution_first_6",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-06d7380de234\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_table_attribution_first_6",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-dc7798ee9d8b\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_row_settlement_first_6",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-54a0d3074e46\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_razorpay_6",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_razorpay_6",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_razorpay_6",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_razorpay_cap_attribution_first_7",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-8fe48d38757c\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_table_attribution_first_7",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-3d581afa7ba8\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_row_settlement_first_7",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-c8e6412dc3a6\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_razorpay_7",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_razorpay_7",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_razorpay_7",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_razorpay_cap_attribution_first_8",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-1acae120f5f0\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_table_attribution_first_8",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-739f0d118f87\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_row_settlement_first_8",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-f22018df8599\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_razorpay_8",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_razorpay_8",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_razorpay_8",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_razorpay_cap_attribution_first_9",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-1457d4f9808e\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_table_attribution_first_9",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-e35224f176c4\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_row_settlement_first_9",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-d4b2368615c7\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_razorpay_9",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_razorpay_9",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_razorpay_9",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_razorpay_cap_attribution_first_10",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-15a83eae93d7\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_table_attribution_first_10",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-75c4e20d92eb\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_razorpay_row_settlement_first_10",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "razorpay",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-5cfb320bb657\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_razorpay_10",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_razorpay_10",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_razorpay_10",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_rollback_razorpay",
+    "result": "PASS",
+    "actual": {
+      "purchases": 0,
+      "payments": 0,
+      "rewards": 0,
+      "referrals": 1,
+      "first_order": false,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_settlement_timeout_razorpay",
+    "result": "PASS",
+    "worker": {
+      "exit": 3,
+      "stdout": "",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\nERROR:  canceling statement due to lock timeout\nCONTEXT:  SQL statement \"SELECT pg_advisory_xact_lock(hashtextextended('referral-eligibility:' || v_buyer::text, 0))\"\nPL/pgSQL function wallet_lock_order_parties(text) line 6 at PERFORM\nSQL statement \"SELECT public.wallet_lock_order_parties((select id from public.orders where razorpay_order_id=p_razorpay_order_id))\"\nPL/pgSQL function settle_razorpay_payment(text,text,text,bigint,timestamp with time zone) line 5 at PERFORM\n"
+    },
+    "actual": {
+      "purchases": 0,
+      "payments": 0,
+      "rewards": 0,
+      "referrals": 1,
+      "first_order": false,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_unrelated_independence_razorpay",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_attribution_timeout_razorpay",
+    "result": "PASS",
+    "worker": {
+      "exit": 3,
+      "stdout": "{\"sub\":\"f0000000-0000-0000-0000-b5e38e9311ee\",\"role\":\"authenticated\"}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\nERROR:  canceling statement due to lock timeout\nCONTEXT:  SQL statement \"SELECT pg_advisory_xact_lock(hashtextextended('referral-eligibility:' || v_uid::text, 0))\"\nPL/pgSQL function apply_referral_code(text) line 28 at PERFORM\n"
+    }
+  },
+  {
+    "scenario_id": "guard_play_cap_attribution_first_1",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-2f4d4e70954e\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_table_attribution_first_1",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-1438e5bf5131\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_row_settlement_first_1",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-6db6218e4439\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_play_1",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": false}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": true}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_play_1",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_play_1",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_play_cap_attribution_first_2",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-ee5c4b8f4a87\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_table_attribution_first_2",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-27a9997e3d86\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_row_settlement_first_2",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-9b938cbb34f3\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_play_2",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": false}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": true}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_play_2",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_play_2",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_play_cap_attribution_first_3",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-4ffb04a2b1ad\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_table_attribution_first_3",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-a3e4acf2f4b1\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_row_settlement_first_3",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-9f9af8c33abc\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_play_3",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": false}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": true}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_play_3",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_play_3",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_play_cap_attribution_first_4",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-08dc1124686f\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_table_attribution_first_4",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-781a6b13affd\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_row_settlement_first_4",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-24d7b8b27701\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_play_4",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": false}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": true}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_play_4",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_play_4",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_play_cap_attribution_first_5",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-7a677778dedb\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_table_attribution_first_5",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-aa438c0bd96f\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_row_settlement_first_5",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-08a622cac996\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_play_5",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": false}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": true}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_play_5",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_play_5",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_play_cap_attribution_first_6",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-031ed27264be\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_table_attribution_first_6",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-c06811bbc74b\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_row_settlement_first_6",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-8c4dae57e01b\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_play_6",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": false}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": true}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_play_6",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_play_6",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_play_cap_attribution_first_7",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-b422923a9479\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_table_attribution_first_7",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-1a4345b9506d\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_row_settlement_first_7",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-44e27f609f2d\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_play_7",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": false}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": true}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_play_7",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_play_7",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_play_cap_attribution_first_8",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-3b004202bf1a\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_table_attribution_first_8",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-7fce86d70062\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_row_settlement_first_8",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-eea0fd2e1d31\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_play_8",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": false}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": true}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_play_8",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_play_8",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_play_cap_attribution_first_9",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-4a1b483a4f50\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_table_attribution_first_9",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-61d2ee05cc98\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_row_settlement_first_9",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-62cc0fe2a0a6\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_play_9",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": false}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": true}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_play_9",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_play_9",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_play_cap_attribution_first_10",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-6dcf928d94b4\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_table_attribution_first_10",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "attribution_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-522bcbc85bd9\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+  },
+  {
+    "scenario_id": "guard_play_row_settlement_first_10",
+    "result": "PASS",
+    "candidate": "guard",
+    "provider": "play",
+    "order": "settlement_first",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 0,
+      "referrals": 0,
+      "first_order": false,
+      "discount": 0.0
+    },
+    "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-860b1041c179\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+  },
+  {
+    "scenario_id": "guard_stale_prevention_play_10",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "S": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": false}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "T": {
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": true}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    },
+    "deadlocks": 0
+  },
+  {
+    "scenario_id": "guard_duplicate_play_10",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "callbacks": 8
+  },
+  {
+    "scenario_id": "guard_mixed_play_10",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1
+    }
+  },
+  {
+    "scenario_id": "guard_rollback_play",
+    "result": "PASS",
+    "actual": {
+      "purchases": 0,
+      "payments": 0,
+      "rewards": 0,
+      "referrals": 1,
+      "first_order": false,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_settlement_timeout_play",
+    "result": "PASS",
+    "worker": {
+      "exit": 3,
+      "stdout": "",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\nERROR:  canceling statement due to lock timeout\nCONTEXT:  SQL statement \"SELECT pg_advisory_xact_lock(hashtextextended('referral-eligibility:' || v_buyer::text, 0))\"\nPL/pgSQL function wallet_lock_order_parties(text) line 6 at PERFORM\nSQL statement \"SELECT public.wallet_lock_order_parties((select id from public.orders where id=p_order_id))\"\nPL/pgSQL function settle_play_purchase(uuid,text,text,text,text,timestamp with time zone) line 6 at PERFORM\n"
+    },
+    "actual": {
+      "purchases": 0,
+      "payments": 0,
+      "rewards": 0,
+      "referrals": 1,
+      "first_order": false,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_unrelated_independence_play",
+    "result": "PASS",
+    "actual": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_attribution_timeout_play",
+    "result": "PASS",
+    "worker": {
+      "exit": 3,
+      "stdout": "{\"sub\":\"f0000000-0000-0000-0000-902e337dd9b0\",\"role\":\"authenticated\"}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\nERROR:  canceling statement due to lock timeout\nCONTEXT:  SQL statement \"SELECT pg_advisory_xact_lock(hashtextextended('referral-eligibility:' || v_uid::text, 0))\"\nPL/pgSQL function apply_referral_code(text) line 28 at PERFORM\n"
+    }
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "phase": "Play security implementation",
+  "changed": [
+    "supabase/functions/create-play-order/index.ts",
+    "supabase/functions/create-standalone-play-order/index.ts",
+    "supabase/functions/play-payment-worker/index.ts",
+    "supabase/functions/sync-play-catalog/index.ts",
+    "supabase/functions/verify-play-purchase/index.ts",
+    "supabase/functions/verify-standalone-play-purchase/index.ts",
+    "supabase/tests/play-catalog-creation-selftest.cjs"
+  ],
+  "razorpay_reference_files_checked": 415,
+  "razorpay_reference_files_changed": []
+}

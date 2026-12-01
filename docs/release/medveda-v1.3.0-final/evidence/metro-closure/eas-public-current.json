@@ -1,0 +1,49 @@
+{
+  "observed_at": "2026-11-30T18:00:29.901Z",
+  "private_fields_requested": false,
+  "remote_writes": 0,
+  "app": {
+    "id": "2d642c70-8ec1-4d7b-a388-2f2f99e8a8df",
+    "fullName": "@ganeshp0305/ayurpulse",
+    "latestAppVersionByPlatformAndApplicationIdentifier": {
+      "id": "e7aee8a6-0ffe-4d79-adc4-270ad551641f",
+      "storeVersion": "1.2.3",
+      "buildVersion": "17",
+      "__typename": "AppVersion"
+    },
+    "androidAppCredentials": [
+      {
+        "id": "d0f90de1-e224-41db-aeef-08466c480726",
+        "applicationIdentifier": "in.medveda.app",
+        "isLegacy": false,
+        "androidAppBuildCredentialsList": [
+          {
+            "id": "6bfa0f0c-f14c-4836-8d15-9d903f6db7db",
+            "name": "Build Credentials rEPhFBfQj8",
+            "isDefault": true,
+            "isLegacy": false,
+            "androidKeystore": {
+              "id": "a0db523b-1681-4581-8321-2a024cd82e99",
+              "type": "JKS",
+              "keyAlias": "a16ef7510168163580dbb9c73a073877",
+              "sha1CertificateFingerprint": "150238fbe37b8c976b6926e2c7fc1cda18b6e63d",
+              "sha256CertificateFingerprint": "8c9598e4ea0722bcd6f2690b1060b001d9fff619f7c18b4b3bb5b092a4cbf300",
+              "createdAt": "2026-10-15T20:02:23.890Z",
+              "updatedAt": "2026-10-15T20:02:23.890Z",
+              "__typename": "AndroidKeystore"
+            },
+            "__typename": "AndroidAppBuildCredentials"
+          }
+        ],
+        "__typename": "AndroidAppCredentials"
+      }
+    ],
+    "production": [],
+    "ownerAccount": {
+      "name": "ganeshp0305",
+      "production": [],
+      "__typename": "Account"
+    },
+    "__typename": "App"
+  }
+}

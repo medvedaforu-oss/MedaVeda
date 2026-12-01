@@ -71,12 +71,13 @@ test('Notification Center can distinguish network failure from genuinely empty d
 });
 test('Web PDF hides signed content on owner switch and retries through server authorization',async()=>{
  const h=harness();let auth,owner='a',requests=0;
- const m=mobileMocks(h);Object.assign(m,{'@react-navigation/native':{useRoute:()=>({params:{pdfUrl:'https://example.invalid/old',noteId:'n'}}),useNavigation:()=>({goBack(){}})},'../../components/ErrorState':{__esModule:true,default:'Error'},'../../services/authState':{getCurrentUser:()=>({id:owner})},'../../services/secureNotesService':{getSecureNoteUrl:async()=>{requests++;return 'https://example.invalid/fresh'}},'../../config/supabase':{supabase:{auth:{onAuthStateChange:fn=>{auth=fn;return {data:{subscription:{unsubscribe(){}}}}}}}}});
+ const m=mobileMocks(h);Object.assign(m,{'@react-navigation/native':{useRoute:()=>({params:{pdfUrl:'https://example.invalid/old',noteId:'n'}}),useNavigation:()=>({goBack(){}})},'../../components/ErrorState':{__esModule:true,default:'Error'},'../../services/authState':{getCurrentUser:()=>({id:owner}),getAuthEpoch:()=>0},'../../services/secureNotesService':{getSecureNoteUrl:async()=>{requests++;return 'https://example.invalid/fresh'}},'../../config/supabase':{supabase:{auth:{onAuthStateChange:fn=>{auth=fn;return {data:{subscription:{unsubscribe(){}}}}}}}}});
  h.react.createElement=(type,props)=>({type,props});
- const Screen=load('mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx',m).default;
- let tree=h.render(Screen);assert.equal(nodes(tree).find(n=>n.type==='iframe').props.src,'https://example.invalid/old');
- nodes(tree).find(n=>n.type==='iframe').props.onError();tree=h.render(Screen);await nodes(tree).find(n=>n.type==='Error').props.onRetry();await tick();tree=h.render(Screen);assert.equal(requests,1);assert.equal(nodes(tree).find(n=>n.type==='iframe').props.src,'https://example.invalid/fresh');
- owner='b';auth('SIGNED_IN',{user:{id:'b'}});tree=h.render(Screen);assert.equal(nodes(tree).filter(n=>n.type==='iframe').length,0);h.unmount();
+ m['../../features/sharing/ContentShareButton']={__esModule:true,default:'ContentShareButton'};
+ const Screen=load('mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx',m).PdfViewerSession;
+ let tree=h.render(()=>Screen({pdfUrl:'https://example.invalid/old',noteId:'n'}));assert.equal(nodes(tree).find(n=>n.type==='iframe').props.src,'https://example.invalid/old');
+ nodes(tree).find(n=>n.type==='iframe').props.onError();tree=h.render(()=>Screen({pdfUrl:'https://example.invalid/old',noteId:'n'}));await nodes(tree).find(n=>n.type==='Error').props.onRetry();await tick();tree=h.render(()=>Screen({pdfUrl:'https://example.invalid/old',noteId:'n'}));assert.equal(requests,1);assert.equal(nodes(tree).find(n=>n.type==='iframe').props.src,'https://example.invalid/fresh');
+ owner='b';auth('SIGNED_IN',{user:{id:'b'}});tree=h.render(()=>Screen({pdfUrl:'https://example.invalid/old',noteId:'n'}));assert.equal(nodes(tree).filter(n=>n.type==='iframe').length,0);h.unmount();
 });
 test('Admin modal traps keyboard focus, handles Escape, restores trigger and exposes dialog name',()=>{
  const h=harness();h.react.useId=()=>':dialog:';const events={};let focused='trigger';const trigger={focus:()=>focused='trigger'},first={focus:()=>focused='first',getAttribute(){return null}},last={focus:()=>focused='last',getAttribute(){return null}};

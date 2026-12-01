@@ -1,0 +1,7 @@
+{
+  "pass_all": true,
+  "hosted_operations": 0,
+  "ledger_schema_standin": true,
+  "stopped": true,
+  "real_hosted_ledger_schema_requires_preflight": true
+}

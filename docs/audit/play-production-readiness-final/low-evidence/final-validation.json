@@ -1,0 +1,97 @@
+{
+  "baseline_files": 1789,
+  "unchanged": 1773,
+  "modified": [
+    {
+      "path": "docs/audit/play-production-readiness-final/play-remediation-manifest.json",
+      "before": "f0e87c0f5dc4f57ab8862ecab361d17bb90e364d41161a93f7b2c645bb30b69f",
+      "after": "882a46754fbde30e7081782f332c578d8b36424e60d6404bdef0fccd0d280a0e"
+    },
+    {
+      "path": "mobile-app/scripts/home-context-selftest.cjs",
+      "before": "41512097989f4cb4c3f9a40d8fccad8d2a030386fd2b156e3fbb5423c2e0a5ed",
+      "after": "5c0f2c41949215f03e22af23ff63dd0e0e0f81b1636aba8897b905994437fc01"
+    },
+    {
+      "path": "mobile-app/scripts/medium-home-states-selftest.cjs",
+      "before": "4d92bdd5c0db454ec56c020d74a094b53fadf1f3f51dbb6ea1e4bdf4e4805f08",
+      "after": "5d60196a2da789d687caf136b2b06444cc179431d1047a7701092caff1058428"
+    },
+    {
+      "path": "mobile-app/scripts/payment-verdict-selftest.cjs",
+      "before": "90b58ad0c46e0505d345def1c1a2472e73ef4a1b3c19dd581d8db663428cafe2",
+      "after": "94af3fd7ad1c220560501db08a0a639b63339256e69cd3df5dfdd362b6fce0da"
+    },
+    {
+      "path": "mobile-app/src/screens/home/HomeScreen.tsx",
+      "before": "255ded6cd87d08ed9a597adaa7e126eec996d789990a4892fb15383b4d370f77",
+      "after": "b9ea6262b03ebf3b2bc6cdb91390c1d2860a584b0ee93e422b126a9c10f0fd96"
+    },
+    {
+      "path": "mobile-app/src/screens/payment/PaymentCheckoutScreen.tsx",
+      "before": "d5914ebd16c3d558029ebc009c85e1eeacd853c7bb0d2d890327bf7495be47c3",
+      "after": "b78d1580deee3429043f6ed555eaf050b0700c271eb1cd8926cc4a0a2c269a3e"
+    },
+    {
+      "path": "mobile-app/src/screens/payment/PaymentFailedScreen.tsx",
+      "before": "2ff87221bae2cce79d0f000b82f3358cf434e0214cbaea119edf85dabf656513",
+      "after": "e2014471e1274da1e8907e75e138441e5ffb5391c4ff9b1db083fa6eb148f0c2"
+    },
+    {
+      "path": "mobile-app/src/services/chaptersService.ts",
+      "before": "86744d9e16b6419cc1dd1d25591a2b0446cd879d2b25100d79d7255fe18570bd",
+      "after": "59045a6a6f845d23b1f00075f3455adec5db5b8837f02a7ac088a79a4dea3dd2"
+    },
+    {
+      "path": "mobile-app/src/types/navigation.ts",
+      "before": "5d0374af5cd2cd1d9d5123e7f2dfd8012c93f9116ad1eed74b81cbf6e6de404a",
+      "after": "9e1734defad2f636c05cc1623eecbd56476f7b94df234ac0bf04432b9f010d08"
+    },
+    {
+      "path": "scripts/check-play-release-contracts.cjs",
+      "before": "6d5414b4d3242752b932593109412ce8cf0d4ccf642d50cc2e1dacbb78088929",
+      "after": "d7711ccda4a7d4913a39e08f0f9fa9b5d600777ca5251080c3f05ab5685ad017"
+    },
+    {
+      "path": "supabase/config.toml",
+      "before": "5f9cadf521a5b0b525ab6ebb965cf65ae9711c9f5058140756159dd3b4926800",
+      "after": "ab64dff54ae58f7a14d7dcf702ac43068be2ccd3b11b9735fb3476ec3b71a410"
+    },
+    {
+      "path": "supabase/functions/question-paper-access/handler.ts",
+      "before": "a913f60653e3bac62a1fa6dd23c91479b80d02dfee490c208784a9ecc1bbbace",
+      "after": "5710ec51e56b8a25699a6de41729d883083377e76aa5facbe3bd6acf477c1064"
+    },
+    {
+      "path": "supabase/functions/verify-standalone-play-purchase/index.ts",
+      "before": "c9e9e207dc78cb58eeb55b328cd410a289e6cb188a179a69c98a4994a864bf38",
+      "after": "a947d11f9aaabab7456895ac8a923562cbb14e5ab84f0d97ca955d1db954da4c"
+    },
+    {
+      "path": "supabase/tests/play-release-contracts-selftest.cjs",
+      "before": "460aea762a46c01fe2143270592384932f5183d4a2fc53eb42a95f18d8f249eb",
+      "after": "1b2c7872c344332c944369471c3342b662abf95f0a3aa41ad5019a32b17edb78"
+    },
+    {
+      "path": "supabase/tests/play-test-boundary-selftest.cjs",
+      "before": "3b82c89ba3c8c63d54267b76d82eaa2f7b4d045cb6cfda8a7e25b505097a48c6",
+      "after": "2746778d0c0c0508b3541f0e09efdea7e38042597c5c5788e2693601ccd2fd50"
+    },
+    {
+      "path": "supabase/tests/question-paper-access-test.ts",
+      "before": "b92269e81ed28f392705136700ca993d25598299a930fcfbe75dca482916e190",
+      "after": "39159ceeba5b4001df65d9356b2b1cbd44994c331305130ced9e999c9984df69"
+    }
+  ],
+  "missing": [],
+  "migration_files_unchanged": 103,
+  "current_phase_sql_executions": 0,
+  "report_full_path_line_references_verified": 38,
+  "manifest_sha256": "882a46754fbde30e7081782f332c578d8b36424e60d6404bdef0fccd0d280a0e",
+  "report_sha256": "2df715af6ebe1adc14bc92b9b3c0daf33d6bbb2062ea398c2413beaa6c450d8c",
+  "broad_original_commands": 241,
+  "broad_original_pass": 237,
+  "broad_original_fail": 4,
+  "new_hosted_verification": false,
+  "new_aab_or_device_verification": false
+}

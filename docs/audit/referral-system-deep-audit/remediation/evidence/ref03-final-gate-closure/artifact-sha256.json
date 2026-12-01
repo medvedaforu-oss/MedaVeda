@@ -1,0 +1,14 @@
+{
+  "docs/audit/referral-system-deep-audit/remediation/REF-03-FINAL-DEPLOYMENT-GATE-CLOSURE.md": "fc1872eff83a5739d8dd117e942ff216e7a0649004540d7477f918415c28d97c",
+  "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-final-gate-closure/access-register.json": "a1c79283cb7821124770b0959e49550f7e18b5c824521b303195ad1779ac517f",
+  "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-final-gate-closure/compare-parity.py": "e54256cc0e47e76896ae4aaf107e15fa759ce4a18a156457b7e96f4c073589ae",
+  "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-final-gate-closure/git-status-before.txt": "6cca4ab5bc6d2969fdba341d2411ab9a6536c57ee37b1dd6c92718846ac216be",
+  "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-final-gate-closure/parity-comparison-normalized.json": "02698309754c79f396d6f7ae547b8eebfaafb47dd00e05e2396ce530abeb3a71",
+  "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-final-gate-closure/parity-comparison.json": "aa2759b702f4087225e772a8a63d8787a897b8a908a7d449695adb59d1854e1c",
+  "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-final-gate-closure/production-verification.json": "9a4227f4caac4ca1a1545fc031351dbaf995fd0fec15e3bca8a33d11377e6b7d",
+  "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-final-gate-closure/production-verification.sql": "eea9bf0a843fc13aa08ac1fb65eb3b4beb6c5c932f23560a560e5920e12b60c3",
+  "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-final-gate-closure/protected-before.json": "c542d9a270ea4867d14b3dc3f2a43b4d5346a7c87c5e6ab0cf894eec216646a1",
+  "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-final-gate-closure/report-validation.json": "66ecfebba0a72615dd319ac81ce4838279268fb69b47acecc3c5c22a61b47994",
+  "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-final-gate-closure/source-preservation.json": "a5c409beb68b62a8ed6fd230f32396d211f793f3435508407ba1e9e107f87098",
+  "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-final-gate-closure/summary.json": "743f10f84366f1bdf8ee54c42a9bfb0cab5082652a881978722eccc7c0d4dc79"
+}

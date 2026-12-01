@@ -1,0 +1,253 @@
+{
+  "unchanged": 268,
+  "changed": [
+    {
+      "path": "mobile-app/app.config.js",
+      "artifact_source_sha256": "15d576723b40bfb55d567911f594fb825153148db094b179db7dd4bd6191c809",
+      "current_sha256": "a900a4cabe242d024756ef2eb64375d42f95154d83863030e10ebf12597063e4"
+    },
+    {
+      "path": "mobile-app/eas.json",
+      "artifact_source_sha256": "27df3f1d38d10cc0dd0483d60939606c61ad22b94798d5b26604a97e61423385",
+      "current_sha256": "354933e0fc8431daa04e38eda40aea277891575f9d59ed1abe7750243d7f29cb"
+    },
+    {
+      "path": "mobile-app/scripts/play-build-config.cjs",
+      "artifact_source_sha256": "238acc6b08cee1eaa74c523f265b69279a1c2e8eb94d8e6c35e41ee36a9b7874",
+      "current_sha256": "36c64662e2b72e08b2497232e80c9b06f4d8838fac23a7dd2ff5229900f85597"
+    },
+    {
+      "path": "mobile-app/src/components/BottomNav.tsx",
+      "artifact_source_sha256": "b0650af652d5854774f7117842eeb7b402dfd4e11a3fe74205a3443af0bbe2fa",
+      "current_sha256": "5f0e5169df72e88603c65235c70c8fb870fd99901933752cd1ea3d8d9870319c"
+    },
+    {
+      "path": "mobile-app/src/components/ConfirmationDialog.tsx",
+      "artifact_source_sha256": "2d2dc3154591fd2de3548e23f18c0f770e3df23d0ca0aafff5143fe72376e6f0",
+      "current_sha256": "e63b54ca0189bfec8c2bdd3af8723a6990669c2c74b5ed1179eaa915c19a3154"
+    },
+    {
+      "path": "mobile-app/src/components/ErrorBoundary.tsx",
+      "artifact_source_sha256": "30edfe3fb4509a6652a782e10c7eee3ae24d479870b2f68132302e4f1c7e0aad",
+      "current_sha256": "5968fa99f44e9dcd3370ca81139aba7170882de327f26be93208a92f23315752"
+    },
+    {
+      "path": "mobile-app/src/components/HomeHeader.tsx",
+      "artifact_source_sha256": "02636f52a64b234b895104d0d2b30d8e32515ded6cebf5bb76ef138ff9f22d2f",
+      "current_sha256": "4402d5092c3182b04c6c795bddfe4b153338ae3c9b6efa77b2e19443d61679db"
+    },
+    {
+      "path": "mobile-app/src/components/LoadError.tsx",
+      "artifact_source_sha256": "8b14f76f67d11041e5569e4985386c356397c7facf849988b1eaee2a8b8f8e68",
+      "current_sha256": "0ff52e2827f2f41a6099c82d88e7069a4e6ce5f8de468bd78e8ef960535a2d12"
+    },
+    {
+      "path": "mobile-app/src/components/ProductPosterCard.tsx",
+      "artifact_source_sha256": "e00968c47a125b212aae1d87e6779a077a9a653fa0386ac3ac9739b80555e9d5",
+      "current_sha256": "3a5e1be4301b083e3661691eb612994ecf861b6e3190e590e49451521150fa14"
+    },
+    {
+      "path": "mobile-app/src/components/StudentProfileCard.tsx",
+      "artifact_source_sha256": "cbc125e87f9d5b6570b26a8678f7484f99df8c2831d65c8b06e9b5163ed0d0a7",
+      "current_sha256": "13da5bb30be1fa75cc19f74e9808831652d79f172306994f8d84d02adabc9e25"
+    },
+    {
+      "path": "mobile-app/src/config/paymentProvider.ts",
+      "artifact_source_sha256": "d17d3ed2f5a8c9075d576a0ee138fd6d104692c52baed743f8e6020fd1dc77bc",
+      "current_sha256": "5a06c2f91118a14ebbf2141061a9d2cd1ad18f941149b1d20e750ebebe05b647"
+    },
+    {
+      "path": "mobile-app/src/features/question-papers/PaperLayout.tsx",
+      "artifact_source_sha256": "b4f76039abd0d95ccde68f90c7ed17d37e7d20d7d3fb0d1114ed6a0f3edbf7f4",
+      "current_sha256": "432195bb1b4d3974d6b1f76b7df62e449cde9283d84136b6ade1608b7db06e14"
+    },
+    {
+      "path": "mobile-app/src/features/question-papers/PaperReaderToolbar.tsx",
+      "artifact_source_sha256": "3249086a2721edfb1ec157a93b84b06db77e259caff1de4393d73ca493c66fc5",
+      "current_sha256": "6751f8e11958f90919fac5f22bd9f42ee997e4b97c3e9d2810bad507681f2049"
+    },
+    {
+      "path": "mobile-app/src/features/question-papers/download.native.ts",
+      "artifact_source_sha256": "7484a6aafc54d248c14a1214aaeca838a9a68e00bfcebe583088879a5b4e56c6",
+      "current_sha256": "b30c21237d797d121afd3d7f2ed43a69d109576b30abc161ef22f40b4d6fbb08"
+    },
+    {
+      "path": "mobile-app/src/features/question-papers/download.web.ts",
+      "artifact_source_sha256": "7d89c4dafc26a4663dd358d7b81d009dd3a34cd68b37d106b2695c8c5d1b4d5c",
+      "current_sha256": "ed38648bc296ddd4cb3fb171de8fdcaf016351cbb40b7602968f12eea35f8d5e"
+    },
+    {
+      "path": "mobile-app/src/features/question-papers/screens/QuestionPaperPdfScreen.native.tsx",
+      "artifact_source_sha256": "631a08621e631112bcd5cbfb1498c79e98e5dc31a2bcabe1dd33f41806b53e56",
+      "current_sha256": "36538214702d3188f4d4089c964f0bce8509e81d4aed3412b4ccad9ace8af46c"
+    },
+    {
+      "path": "mobile-app/src/features/question-papers/screens/QuestionPaperPdfScreen.web.tsx",
+      "artifact_source_sha256": "f2c4bc55c34a71ecf5007e6350b3f5df7dfa74d68d444f29b2493139b9115f4d",
+      "current_sha256": "689e0625cb96082dbf7dbd3a714bd79c13af61b3879e549c38064cefe9932acf"
+    },
+    {
+      "path": "mobile-app/src/features/question-papers/service.ts",
+      "artifact_source_sha256": "fcef120b2109c0d205bf2e8f729b641d23eb7f52d11eb0463a165d056e07f8da",
+      "current_sha256": "436793ae6400d31b4cec50ed575756894076f12b3d0069b2bcaf7d8e1eb2e890"
+    },
+    {
+      "path": "mobile-app/src/features/question-papers/usePaperPdf.ts",
+      "artifact_source_sha256": "6d86ad29ebbe50b7f93e06f4ec7700d46576abad9b567c577431e1de441da0e9",
+      "current_sha256": "dabb56b27b07defc6723ea155df95039f641ddccf60dcd3b3daa10ac1fef22aa"
+    },
+    {
+      "path": "mobile-app/src/features/question-papers/usePaperResource.ts",
+      "artifact_source_sha256": "641edac5f9c4399fc39dfb072a80ee34d0a3aa32822dec81612efcd154dc1e33",
+      "current_sha256": "348227f1c71840e0bc5ecb4eccf7ea811253b3ed08908844bcceb19aaa2125cf"
+    },
+    {
+      "path": "mobile-app/src/features/question-papers/usePaperWebPreview.ts",
+      "artifact_source_sha256": "6212a94a6a8808ec480b47afabdde0fe98dac2874c6482cd453d5ed46a8e8e80",
+      "current_sha256": "bfc923acbfb05ae8de89885b01ec74042dac894ae60141ebcdde99ec5b87479e"
+    },
+    {
+      "path": "mobile-app/src/hooks/useDashboardResource.ts",
+      "artifact_source_sha256": "c6a12b9326df167015e2abb4d7a811f98c0eae77e4162af663dfb7384b37f0eb",
+      "current_sha256": "ce0baac36f29f4328db824850536c442f6dc19d6bec8bdce1abddb065780b5ff"
+    },
+    {
+      "path": "mobile-app/src/hooks/useQuizStats.ts",
+      "artifact_source_sha256": "e24567a86b440b05dc65860c19a1fc6a48aca5d814d33b076c71db20b70f99e9",
+      "current_sha256": "7fef5aca3f15ded101c60cfa1da41d7139e3f4740ef8d369d140d3e80a1266ec"
+    },
+    {
+      "path": "mobile-app/src/repositories/ordersRepository.ts",
+      "artifact_source_sha256": "30375fc184d3d73f3e961745ab4e07a07a9d3b537d31a6ba9a912d78ba868549",
+      "current_sha256": "a3d359721fc122597c6c1c741a9defc21cfff6fb1b2ff2f0bbc0f055d132dc1a"
+    },
+    {
+      "path": "mobile-app/src/repositories/usersRepository.ts",
+      "artifact_source_sha256": "13bf33efce857e532890ec90fc84e4ddb11323a03cecac251a722eb58acc165a",
+      "current_sha256": "817c0a434269dddee93023eee0ae93aa6d0b6115d6d4dc1fe8bffbbb4a78db22"
+    },
+    {
+      "path": "mobile-app/src/screens/auth/ForgotPasswordScreen.tsx",
+      "artifact_source_sha256": "7ac23a76c94c21270cc24c0839214ef317e77534301179898319df18aba674cd",
+      "current_sha256": "7b11ef3aba4052f59da1b0d78aa2c1baea7056151894e32b603c95f0bfe7e1a9"
+    },
+    {
+      "path": "mobile-app/src/screens/auth/LoginScreen.tsx",
+      "artifact_source_sha256": "e898fea465f63638df1d058c1c50bf62574cc1a703b56088e6bfc314369f8156",
+      "current_sha256": "6977c1b0db9819a34d69855497c92fc93576cffdae21f38ff654ac58b05f862e"
+    },
+    {
+      "path": "mobile-app/src/screens/auth/ResetPasswordScreen.tsx",
+      "artifact_source_sha256": "65b3de66bad52999a7f6380637c8dfc3b2868789e87b4054809d8b36588e4266",
+      "current_sha256": "51e8dad3978303c2153582903dd2aebb482cc352459e060eba3fccadfc90117e"
+    },
+    {
+      "path": "mobile-app/src/screens/home/HomeScreen.tsx",
+      "artifact_source_sha256": "38e80409a83ac003fa1962c532d8ead561db3c202600b7d1c93c2aa1d02a7ef5",
+      "current_sha256": "b9ea6262b03ebf3b2bc6cdb91390c1d2860a584b0ee93e422b126a9c10f0fd96"
+    },
+    {
+      "path": "mobile-app/src/screens/payment/PaymentCheckoutScreen.tsx",
+      "artifact_source_sha256": "d5914ebd16c3d558029ebc009c85e1eeacd853c7bb0d2d890327bf7495be47c3",
+      "current_sha256": "b78d1580deee3429043f6ed555eaf050b0700c271eb1cd8926cc4a0a2c269a3e"
+    },
+    {
+      "path": "mobile-app/src/screens/payment/PaymentFailedScreen.tsx",
+      "artifact_source_sha256": "2f53f9f49fec75766d9acbdf3c1a7ac34b29bbefd093e9982b0c72ccb9d29891",
+      "current_sha256": "e2014471e1274da1e8907e75e138441e5ffb5391c4ff9b1db083fa6eb148f0c2"
+    },
+    {
+      "path": "mobile-app/src/screens/payment/PaymentSuccessScreen.tsx",
+      "artifact_source_sha256": "2e037ccfe87af9960418a93a171e7ffe36b6efac7abc6780260d967535c22a94",
+      "current_sha256": "300bfe94a354dcf33279aebfc2a6bc67d09258ba71f7efa46f411666c3b3a394"
+    },
+    {
+      "path": "mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx",
+      "artifact_source_sha256": "25a61add08cf6487ce657046b42c73764c0002c07f23f81a3f8118ed1e42d00b",
+      "current_sha256": "7a17d6ff94badc90591eb57c15541358646d1f2dade88dd971bac06c2b43711f"
+    },
+    {
+      "path": "mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx",
+      "artifact_source_sha256": "1115e069798ad41b3e0a24f8d7b41003f09f7d8c70bf04924348f56ec0eb5203",
+      "current_sha256": "74b903d706f4eee901e76506eb4200dd73fe190cc7cf799c101302025ddb8a8c"
+    },
+    {
+      "path": "mobile-app/src/screens/profile/EditProfileScreen.tsx",
+      "artifact_source_sha256": "cad4bea194e02b812bc5e91e39f84a91a3a0357fb15b7a103393cda245ff6ac9",
+      "current_sha256": "172249828550190cd469c0e12d32e7bf1d7c7759410d124fbf4a121cf738355f"
+    },
+    {
+      "path": "mobile-app/src/screens/profile/ProfileScreen.tsx",
+      "artifact_source_sha256": "d109bbf6f673352298ee3b956cf640e8ad7e5fff8bb8fa35b39f3b0629ce06c9",
+      "current_sha256": "f30824d6a7b0dd576694acb9287dfe74814bb7d5524de1f45e4459e7df9f1400"
+    },
+    {
+      "path": "mobile-app/src/screens/purchases/MyPurchasesScreen.tsx",
+      "artifact_source_sha256": "21c22d59e93893db0481121aa1d7a019398ed9bedb21a53ef149077ab3245e14",
+      "current_sha256": "e5e8d52acc7c6d59a520da0c14fa11768150724a15fe41b2d633daba3c6b61af"
+    },
+    {
+      "path": "mobile-app/src/screens/quiz/QuizInfoScreen.tsx",
+      "artifact_source_sha256": "71a158d8a19fa55b439a692535be00afc609af9f02a86217a60a42ca9f6497a5",
+      "current_sha256": "4aaa1f8ebc91038105aa43002cc4814177bae93a788c6ef1150ba160462a9b0b"
+    },
+    {
+      "path": "mobile-app/src/screens/quiz/QuizScreen.tsx",
+      "artifact_source_sha256": "79aef5e2e52b032b8e94eccfefff9282d12207bb7b6c1f483a9add662f8a6a76",
+      "current_sha256": "fc8c22f600a8d3b691f5cbf0bf0c998deae73b8ff0f55d494b747ca5a975d3ad"
+    },
+    {
+      "path": "mobile-app/src/services/authState.ts",
+      "artifact_source_sha256": "018e22b495aed69fc251f8dc621420541789a86c1851f688aa9cdfe621ebb39e",
+      "current_sha256": "abba5df78a11730a28e2d06ea1360ddf0861776374acfb2bfb0589f27ec9f927"
+    },
+    {
+      "path": "mobile-app/src/services/chaptersService.ts",
+      "artifact_source_sha256": "86744d9e16b6419cc1dd1d25591a2b0446cd879d2b25100d79d7255fe18570bd",
+      "current_sha256": "59045a6a6f845d23b1f00075f3455adec5db5b8837f02a7ac088a79a4dea3dd2"
+    },
+    {
+      "path": "mobile-app/src/services/notificationsService.ts",
+      "artifact_source_sha256": "326e4a7962662a5169ee8e7e4584f5c57a3cf1f2d9a0e6f8accf216c218a2684",
+      "current_sha256": "d262c8d8f0d3ffdd03bfa3c1e3c21f2d7ba733b679355351137d2c2ca5e416ea"
+    },
+    {
+      "path": "mobile-app/src/services/playBillingCore.ts",
+      "artifact_source_sha256": "a5fd3b82204ed08d0d026b73bb9abbfce8c1e29ac64e8614e94795d55f9f40d3",
+      "current_sha256": "5232a196449165d68698771386459c3b677b3c42f6d743545ce531f3a528cb88"
+    },
+    {
+      "path": "mobile-app/src/services/playBillingService.ts",
+      "artifact_source_sha256": "34035e177a96cf7f2886d26d3755da5661402692022f028c09b8060c4f5aeb58",
+      "current_sha256": "52e1ebe162b31b5f3802483278f95a61d328c90f15c88eaa7580ccd651f51a80"
+    },
+    {
+      "path": "mobile-app/src/services/ports.ts",
+      "artifact_source_sha256": "6d40d61f09e6dce157f686c9c919fa484896a947c17e9135acf824fed9240c46",
+      "current_sha256": "b6b3da800a5992ac999ed2103de21c410b00b26ed6278340705163848092a131"
+    },
+    {
+      "path": "mobile-app/src/services/usersService.ts",
+      "artifact_source_sha256": "fbdbeee4e7437ad30614160f226f81cc5282af502b8ca3ce0a987ea4acb8621c",
+      "current_sha256": "9b96bd1c4e11f7c6e865988008055847c0ea63c04a12f84f58fd11b52706fec6"
+    },
+    {
+      "path": "mobile-app/src/types/navigation.ts",
+      "artifact_source_sha256": "5d0374af5cd2cd1d9d5123e7f2dfd8012c93f9116ad1eed74b81cbf6e6de404a",
+      "current_sha256": "9e1734defad2f636c05cc1623eecbd56476f7b94df234ac0bf04432b9f010d08"
+    },
+    {
+      "path": "mobile-app/src/utils/recentActivity.ts",
+      "artifact_source_sha256": "b5c51dc4bc461f6993846871ee7ac6b329ae4e8805e47a5496e9ea77f96e46e8",
+      "current_sha256": "191e41e587cb29013b3ee1d5930e450f8fa92c9a58a85c30194cf0f6db43bd3a"
+    }
+  ],
+  "missing": [],
+  "runtime_files_not_in_recorded_source": [
+    "mobile-app/src/components/SectionFeedback.tsx",
+    "mobile-app/src/hooks/useAccountProfile.ts",
+    "mobile-app/src/services/purchaseNavigation.ts",
+    "mobile-app/src/utils/deadline.ts"
+  ],
+  "recorded_source_manifest_sha256": "46018a7513fa1068a02abdd9ab1c93b3891a4cbddc1dd09b4cb0be83b4c52dc3"
+}

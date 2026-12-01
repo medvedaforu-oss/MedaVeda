@@ -1,0 +1,26 @@
+{
+  "baseline_files": 1569,
+  "missing_files": [],
+  "modified_baseline_files": [
+    "docs/audit/play-production-readiness-final/HIGH-BUG-FIX-REPORT.txt",
+    "supabase/tests/play-lane-fixtures-selftest.cjs",
+    "supabase/tests/play-settlement-concurrency-local.py",
+    "supabase/tests/play-worker-boundary-selftest.cjs",
+    "supabase/tests/play_test_financial_isolation_checks.sql",
+    ".github/workflows/ci.yml",
+    "supabase/functions/play-payment-worker/index.ts",
+    "supabase/functions/sync-play-catalog/index.ts",
+    "supabase/tests/play-catalog-creation-selftest.cjs",
+    "supabase/tests/play-catalog-worker-selftest.cjs",
+    "supabase/tests/play-payment-worker-selftest.cjs",
+    "supabase/tests/run-all.sh"
+  ],
+  "prior_report_preserved_verbatim": true,
+  "candidate_migration_unchanged": true,
+  "mobile_sources_unchanged": true,
+  "runtime_source_changes": [
+    "supabase/functions/play-payment-worker/index.ts",
+    "supabase/functions/sync-play-catalog/index.ts"
+  ],
+  "remaining_baseline_files_unchanged": 1557
+}

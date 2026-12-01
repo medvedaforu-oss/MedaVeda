@@ -31,14 +31,20 @@ Deno.serve(async (req: Request) => {
       "admins",
     )
       .select("id").eq("id", user.id).maybeSingle();
-    if (adminError) throw adminError;
+    if (adminError) return jsonResponse({ error: "Authorization unavailable. Retry later." }, 503);
     if (!admin) return jsonResponse({ error: "Admin access required" }, 403);
     const { data: settings, error: settingsError } = await supabaseAdmin.from(
       "admin_settings",
     )
       .select("require_mfa").eq("id", true).maybeSingle();
-    if (settingsError) throw settingsError;
-    if (settings?.require_mfa && aalFromAuthHeader(req) !== "aal2") {
+    // A missing/invalid policy is not permission to bypass MFA. This gate also
+    // protects every quarantine action before parsing a body or touching storage.
+    if (settingsError || !settings || typeof settings.require_mfa !== "boolean") {
+      return jsonResponse({ error: "Authorization unavailable. Retry later." }, 503);
+    }
+    const assurance = aalFromAuthHeader(req);
+    if ((assurance !== "aal1" && assurance !== "aal2") ||
+      (settings.require_mfa && assurance !== "aal2")) {
       return jsonResponse(
         { error: "Multi-factor authentication required" },
         403,

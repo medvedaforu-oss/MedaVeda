@@ -1,0 +1,46 @@
+[
+  {
+    "path": "supabase/migrations/20261126190000_private_purchase_history.sql",
+    "matches": true
+  },
+  {
+    "path": "supabase/migrations/20261127130000_purchase_content_destinations.sql",
+    "matches": true
+  },
+  {
+    "path": "supabase/migrations/20261126190200_play_token_digest_indexes.sql",
+    "matches": true
+  },
+  {
+    "path": "supabase/migrations/20261127090000_play_order_lane_isolation.sql",
+    "matches": true
+  },
+  {
+    "name": "create-play-order",
+    "archive": "docs/audit/play-production-readiness-final/day-3-evidence/create-play-order-source.tar.gz",
+    "archive_matches": true,
+    "members_match": true,
+    "current_source_mismatch": []
+  },
+  {
+    "name": "verify-play-purchase",
+    "archive": "docs/audit/play-production-readiness-final/day-3-evidence/verify-play-purchase-source.tar.gz",
+    "archive_matches": true,
+    "members_match": true,
+    "current_source_mismatch": []
+  },
+  {
+    "name": "play-payment-worker",
+    "archive": "docs/audit/play-production-readiness-final/day-3-evidence/play-payment-worker-source.tar.gz",
+    "archive_matches": true,
+    "members_match": true,
+    "current_source_mismatch": []
+  },
+  {
+    "name": "sync-play-catalog",
+    "archive": "docs/audit/play-production-readiness-final/day-3-evidence/sync-play-catalog-source.tar.gz",
+    "archive_matches": true,
+    "members_match": true,
+    "current_source_mismatch": []
+  }
+]

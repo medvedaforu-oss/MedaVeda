@@ -53,6 +53,8 @@ export interface ApplyReferralCodeResult {
     | "too_late"
     | "already_purchased"
     | "referrer_limit_reached"
+    | "rate_limited"
+    | "phone_not_verified"
     | "error";
   message: string;
 }

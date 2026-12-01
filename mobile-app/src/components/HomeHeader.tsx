@@ -143,6 +143,8 @@ const styles = StyleSheet.create({
 
   topRow: {
     flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
     justifyContent: "space-between",
     alignItems: "center",
   },
@@ -161,8 +163,8 @@ const styles = StyleSheet.create({
   },
 
   menuButton: {
-    width: 40,
-    height: 40,
+    width: 48,
+    height: 48,
     borderRadius: 20,
     backgroundColor: "rgba(255,255,255,0.12)",
     justifyContent: "center",
@@ -176,29 +178,29 @@ const styles = StyleSheet.create({
   },
 
   compactButton: {
-    width: 36,
-    height: 36,
+    width: 48,
+    height: 48,
     borderRadius: 18,
     marginRight: SPACING.xs,
   },
 
   compactSearchButton: {
-    width: 36,
-    height: 36,
+    width: 48,
+    height: 48,
     borderRadius: 18,
     marginRight: SPACING.xs,
   },
 
   compactSettingsButton: {
-    width: 36,
-    height: 36,
+    width: 48,
+    height: 48,
     borderRadius: 18,
     marginLeft: SPACING.xs,
   },
 
   searchButton: {
-    width: 44,
-    height: 44,
+    width: 48,
+    height: 48,
     borderRadius: 22,
     backgroundColor: "rgba(255,255,255,0.12)",
     justifyContent: "center",
@@ -211,8 +213,8 @@ const styles = StyleSheet.create({
   },
 
   settingsButton: {
-    width: 44,
-    height: 44,
+    width: 48,
+    height: 48,
     borderRadius: 22,
     backgroundColor: "rgba(255,255,255,0.12)",
     justifyContent: "center",

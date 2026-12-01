@@ -5,6 +5,7 @@ import {
   StyleSheet,
 } from "react-native";
 
+import { paymentProvider } from "../../config/paymentProvider";
 import WebLink from "../../components/WebLink";
 import { LEGAL, WEB } from "../../constants/legal";
 import { COLORS } from "../../theme/colors";
@@ -56,13 +57,16 @@ export default function TermsScreen() {
         Video lectures and MCQ tests are free. PDF notes are sold as
         paid packages. All prices are in Indian Rupees (INR) and are
         inclusive of applicable taxes, if any.
-        Purchase availability depends on the installed distribution and product readiness. Standard Android builds use Razorpay. Google Play Billing is limited to dedicated testing builds; public availability has not been announced.
+        Purchase availability depends on the installed distribution and product readiness. Google Play production releases use Google Play Billing for digital Notes. Applicable non-Play releases use Razorpay.
         Previously purchased Notes remain
         accessible through your account.
         The payment method, final price and
-        applicable terms are shown before you pay. Referral discounts
-        and wallet credit apply only to eligible Razorpay purchases;
-        Earlier Google Play purchases used the price shown by Google Play.{"\n\n"}
+        applicable terms are shown before you pay.{" "}
+        {paymentProvider === "play"
+          ? "Google Play purchases use the listed Google Play price, with no referral checkout discount or Wallet redemption. Eligible production first purchases may earn referrer rewards under the current program terms."
+          : paymentProvider === "razorpay"
+            ? "Referral checkout discounts and Wallet redemption apply only to eligible Razorpay checkout under the current program terms. Eligible production first purchases may earn referrer rewards."
+            : "Referral checkout benefits are currently unavailable in this app."}{"\n\n"}
         Purchased content has no fixed expiry. Access continues for as
         long as your account is active and the content is offered on
         the platform.

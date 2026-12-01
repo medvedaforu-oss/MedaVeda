@@ -1,0 +1,261 @@
+{
+  "checks": [
+    {
+      "name": "@expo/metro-runtime",
+      "expo_expected": "~57.0.19",
+      "declared": "~57.0.19",
+      "installed": "57.0.19",
+      "expo_compatible": true,
+      "lock_version": "57.0.19"
+    },
+    {
+      "name": "@expo/vector-icons",
+      "expo_expected": "^15.0.2",
+      "declared": "^15.0.2",
+      "installed": "15.1.1",
+      "expo_compatible": true,
+      "lock_version": "15.1.1"
+    },
+    {
+      "name": "@react-native-async-storage/async-storage",
+      "expo_expected": "2.2.0",
+      "declared": "2.2.0",
+      "installed": "2.2.0",
+      "expo_compatible": true,
+      "lock_version": "2.2.0"
+    },
+    {
+      "name": "@react-native-community/datetimepicker",
+      "expo_expected": "9.1.0",
+      "declared": "9.1.0",
+      "installed": "9.1.0",
+      "expo_compatible": true,
+      "lock_version": "9.1.0"
+    },
+    {
+      "name": "@react-native-community/netinfo",
+      "expo_expected": "12.0.1",
+      "declared": "12.0.1",
+      "installed": "12.0.1",
+      "expo_compatible": true,
+      "lock_version": "12.0.1"
+    },
+    {
+      "name": "expo-application",
+      "expo_expected": "~57.0.3",
+      "declared": "~57.0.3",
+      "installed": "57.0.3",
+      "expo_compatible": true,
+      "lock_version": "57.0.3"
+    },
+    {
+      "name": "expo-build-properties",
+      "expo_expected": "~57.0.24",
+      "declared": "~57.0.24",
+      "installed": "57.0.24",
+      "expo_compatible": true,
+      "lock_version": "57.0.24"
+    },
+    {
+      "name": "expo-clipboard",
+      "expo_expected": "~57.0.2",
+      "declared": "~57.0.2",
+      "installed": "57.0.2",
+      "expo_compatible": true,
+      "lock_version": "57.0.2"
+    },
+    {
+      "name": "expo-constants",
+      "expo_expected": "~57.0.25",
+      "declared": "~57.0.25",
+      "installed": "57.0.25",
+      "expo_compatible": true,
+      "lock_version": "57.0.25"
+    },
+    {
+      "name": "expo-file-system",
+      "expo_expected": "~57.0.7",
+      "declared": "~57.0.1",
+      "installed": "57.0.7",
+      "expo_compatible": true,
+      "lock_version": "57.0.7"
+    },
+    {
+      "name": "expo-font",
+      "expo_expected": "~57.0.4",
+      "declared": "~57.0.4",
+      "installed": "57.0.4",
+      "expo_compatible": true,
+      "lock_version": "57.0.4"
+    },
+    {
+      "name": "expo-notifications",
+      "expo_expected": "~57.0.26",
+      "declared": "~57.0.26",
+      "installed": "57.0.26",
+      "expo_compatible": true,
+      "lock_version": "57.0.26"
+    },
+    {
+      "name": "expo-screen-capture",
+      "expo_expected": "~57.0.4",
+      "declared": "~57.0.4",
+      "installed": "57.0.4",
+      "expo_compatible": true,
+      "lock_version": "57.0.4"
+    },
+    {
+      "name": "expo-secure-store",
+      "expo_expected": "~57.0.4",
+      "declared": "~57.0.4",
+      "installed": "57.0.4",
+      "expo_compatible": true,
+      "lock_version": "57.0.4"
+    },
+    {
+      "name": "expo-splash-screen",
+      "expo_expected": "~57.0.12",
+      "declared": "~57.0.12",
+      "installed": "57.0.12",
+      "expo_compatible": true,
+      "lock_version": "57.0.12"
+    },
+    {
+      "name": "expo-sqlite",
+      "expo_expected": "~57.0.6",
+      "declared": "~57.0.7",
+      "installed": "57.0.7",
+      "expo_compatible": true,
+      "lock_version": "57.0.7"
+    },
+    {
+      "name": "expo-status-bar",
+      "expo_expected": "~57.0.1",
+      "declared": "~57.0.1",
+      "installed": "57.0.1",
+      "expo_compatible": true,
+      "lock_version": "57.0.1"
+    },
+    {
+      "name": "expo-system-ui",
+      "expo_expected": "~57.0.4",
+      "declared": "~57.0.4",
+      "installed": "57.0.4",
+      "expo_compatible": true,
+      "lock_version": "57.0.4"
+    },
+    {
+      "name": "expo-updates",
+      "expo_expected": "~57.0.29",
+      "declared": "~57.0.29",
+      "installed": "57.0.29",
+      "expo_compatible": true,
+      "lock_version": "57.0.29"
+    },
+    {
+      "name": "expo-web-browser",
+      "expo_expected": "~57.0.3",
+      "declared": "~57.0.3",
+      "installed": "57.0.3",
+      "expo_compatible": true,
+      "lock_version": "57.0.3"
+    },
+    {
+      "name": "react",
+      "expo_expected": "19.2.3",
+      "declared": "19.2.3",
+      "installed": "19.2.3",
+      "expo_compatible": true,
+      "lock_version": "19.2.3"
+    },
+    {
+      "name": "react-dom",
+      "expo_expected": "19.2.3",
+      "declared": "19.2.3",
+      "installed": "19.2.3",
+      "expo_compatible": true,
+      "lock_version": "19.2.3"
+    },
+    {
+      "name": "react-native",
+      "expo_expected": "0.86.3",
+      "declared": "0.86.3",
+      "installed": "0.86.3",
+      "expo_compatible": true,
+      "lock_version": "0.86.3"
+    },
+    {
+      "name": "react-native-web",
+      "expo_expected": "~0.21.0",
+      "declared": "^0.21.2",
+      "installed": "0.21.2",
+      "expo_compatible": true,
+      "lock_version": "0.21.2"
+    },
+    {
+      "name": "react-native-gesture-handler",
+      "expo_expected": "~2.32.0",
+      "declared": "~2.32.0",
+      "installed": "2.32.0",
+      "expo_compatible": true,
+      "lock_version": "2.32.0"
+    },
+    {
+      "name": "react-native-get-random-values",
+      "expo_expected": "~1.11.0",
+      "declared": "~1.11.0",
+      "installed": "1.11.0",
+      "expo_compatible": true,
+      "lock_version": "1.11.0"
+    },
+    {
+      "name": "react-native-worklets",
+      "expo_expected": "0.10.1",
+      "declared": "0.10.1",
+      "installed": "0.10.1",
+      "expo_compatible": true,
+      "lock_version": "0.10.1"
+    },
+    {
+      "name": "react-native-reanimated",
+      "expo_expected": "4.5.1",
+      "declared": "4.5.1",
+      "installed": "4.5.1",
+      "expo_compatible": true,
+      "lock_version": "4.5.1"
+    },
+    {
+      "name": "react-native-screens",
+      "expo_expected": "~4.26.0",
+      "declared": "~4.26.0",
+      "installed": "4.26.2",
+      "expo_compatible": true,
+      "lock_version": "4.26.2"
+    },
+    {
+      "name": "react-native-safe-area-context",
+      "expo_expected": "~5.7.0",
+      "declared": "~5.7.0",
+      "installed": "5.7.0",
+      "expo_compatible": true,
+      "lock_version": "5.7.0"
+    },
+    {
+      "name": "react-native-webview",
+      "expo_expected": "13.16.1",
+      "declared": "13.16.1",
+      "installed": "13.16.1",
+      "expo_compatible": true,
+      "lock_version": "13.16.1"
+    },
+    {
+      "name": "@sentry/react-native",
+      "expo_expected": "~7.11.0",
+      "declared": "~7.11.0",
+      "installed": "7.11.0",
+      "expo_compatible": true,
+      "lock_version": "7.11.0"
+    }
+  ],
+  "mismatch": []
+}

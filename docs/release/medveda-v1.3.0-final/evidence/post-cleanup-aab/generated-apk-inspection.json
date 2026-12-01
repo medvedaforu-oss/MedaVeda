@@ -1,0 +1,696 @@
+{
+  "observed_at": "2026-11-30T20:47:44.287907+00:00",
+  "status": "PASS",
+  "apk": "/tmp/medveda-code18-aab-inspection-tools/code18-universal.apk",
+  "unsigned_inspection_only": true,
+  "installed": false,
+  "production_credentials_used": false,
+  "bytes": 125787869,
+  "sha256": "efd79bd82aea488efc04265282bb123340d0347f70f4425f58a1bbbe3406a2f3",
+  "commands": [
+    {
+      "label": "zipalign-16kb",
+      "command": [
+        "/tmp/medveda-code18-aab-inspection-tools/android-build-tools-35/android-15/zipalign",
+        "-c",
+        "-P",
+        "16",
+        "-v",
+        "4",
+        "/tmp/medveda-code18-aab-inspection-tools/code18-universal.apk"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "apk-resources",
+      "command": [
+        "/tmp/medveda-code18-aab-inspection-tools/android-build-tools-35/android-15/aapt2",
+        "dump",
+        "resources",
+        "/tmp/medveda-code18-aab-inspection-tools/code18-universal.apk"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "apk-badging",
+      "command": [
+        "/tmp/medveda-code18-aab-inspection-tools/android-build-tools-35/android-15/aapt2",
+        "dump",
+        "badging",
+        "/tmp/medveda-code18-aab-inspection-tools/code18-universal.apk"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "native_library_count": 108,
+  "libraries": [
+    {
+      "path": "lib/arm64-v8a/libappmodules.so",
+      "compression": 0,
+      "data_offset": 10567680,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libc++_shared.so",
+      "compression": 0,
+      "data_offset": 11943936,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libdatastore_shared_counter.so",
+      "compression": 0,
+      "data_offset": 13238272,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libexpo-modules-core.so",
+      "compression": 0,
+      "data_offset": 13254656,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libexpo-sqlite.so",
+      "compression": 0,
+      "data_offset": 14761984,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libexpo-updates.so",
+      "compression": 0,
+      "data_offset": 16596992,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libfbjni.so",
+      "compression": 0,
+      "data_offset": 16711680,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libgesturehandler.so",
+      "compression": 0,
+      "data_offset": 16891904,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libgifimage.so",
+      "compression": 0,
+      "data_offset": 16941056,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libhermestooling.so",
+      "compression": 0,
+      "data_offset": 17268736,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libhermesvm.so",
+      "compression": 0,
+      "data_offset": 17416192,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libimagepipeline.so",
+      "compression": 0,
+      "data_offset": 19906560,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libjsi.so",
+      "compression": 0,
+      "data_offset": 19922944,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libnative-filters.so",
+      "compression": 0,
+      "data_offset": 20348928,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libnative-imagetranscoder.so",
+      "compression": 0,
+      "data_offset": 20381696,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libpdfium.so",
+      "compression": 0,
+      "data_offset": 20971520,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libpdfiumandroid.so",
+      "compression": 0,
+      "data_offset": 25755648,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libreact_codegen_rnscreens.so",
+      "compression": 0,
+      "data_offset": 26198016,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libreact_codegen_safeareacontext.so",
+      "compression": 0,
+      "data_offset": 27410432,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libreactnative.so",
+      "compression": 0,
+      "data_offset": 27574272,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libreanimated.so",
+      "compression": 0,
+      "data_offset": 34570240,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/librnscreens.so",
+      "compression": 0,
+      "data_offset": 36077568,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libsentry-android.so",
+      "compression": 0,
+      "data_offset": 36192256,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libsentry.so",
+      "compression": 0,
+      "data_offset": 36225024,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libstatic-webp.so",
+      "compression": 0,
+      "data_offset": 36962304,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libworklets.so",
+      "compression": 0,
+      "data_offset": 37470208,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/arm64-v8a/libzstd-kmp.so",
+      "compression": 0,
+      "data_offset": 38584320,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libappmodules.so",
+      "compression": 0,
+      "data_offset": 39321600,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libc++_shared.so",
+      "compression": 0,
+      "data_offset": 40337408,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libdatastore_shared_counter.so",
+      "compression": 0,
+      "data_offset": 41222144,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libexpo-modules-core.so",
+      "compression": 0,
+      "data_offset": 41238528,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libexpo-sqlite.so",
+      "compression": 0,
+      "data_offset": 42303488,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libexpo-updates.so",
+      "compression": 0,
+      "data_offset": 43581440,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libfbjni.so",
+      "compression": 0,
+      "data_offset": 43646976,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libgesturehandler.so",
+      "compression": 0,
+      "data_offset": 43778048,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libgifimage.so",
+      "compression": 0,
+      "data_offset": 43794432,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libhermestooling.so",
+      "compression": 0,
+      "data_offset": 43991040,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libhermesvm.so",
+      "compression": 0,
+      "data_offset": 44072960,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libimagepipeline.so",
+      "compression": 0,
+      "data_offset": 45776896,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libjsi.so",
+      "compression": 0,
+      "data_offset": 45793280,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libnative-filters.so",
+      "compression": 0,
+      "data_offset": 46088192,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libnative-imagetranscoder.so",
+      "compression": 0,
+      "data_offset": 46104576,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libpdfium.so",
+      "compression": 0,
+      "data_offset": 46448640,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libpdfiumandroid.so",
+      "compression": 0,
+      "data_offset": 49643520,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libreact_codegen_rnscreens.so",
+      "compression": 0,
+      "data_offset": 49922048,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libreact_codegen_safeareacontext.so",
+      "compression": 0,
+      "data_offset": 50790400,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libreactnative.so",
+      "compression": 0,
+      "data_offset": 50888704,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libreanimated.so",
+      "compression": 0,
+      "data_offset": 55754752,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/librnscreens.so",
+      "compression": 0,
+      "data_offset": 56721408,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libsentry-android.so",
+      "compression": 0,
+      "data_offset": 56786944,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libsentry.so",
+      "compression": 0,
+      "data_offset": 56803328,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libstatic-webp.so",
+      "compression": 0,
+      "data_offset": 57278464,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libworklets.so",
+      "compression": 0,
+      "data_offset": 57655296,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/armeabi-v7a/libzstd-kmp.so",
+      "compression": 0,
+      "data_offset": 58392576,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libappmodules.so",
+      "compression": 0,
+      "data_offset": 58966016,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libc++_shared.so",
+      "compression": 0,
+      "data_offset": 60375040,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libdatastore_shared_counter.so",
+      "compression": 0,
+      "data_offset": 61636608,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libexpo-modules-core.so",
+      "compression": 0,
+      "data_offset": 61652992,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libexpo-sqlite.so",
+      "compression": 0,
+      "data_offset": 63062016,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libexpo-updates.so",
+      "compression": 0,
+      "data_offset": 65060864,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libfbjni.so",
+      "compression": 0,
+      "data_offset": 65175552,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libgesturehandler.so",
+      "compression": 0,
+      "data_offset": 65355776,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libgifimage.so",
+      "compression": 0,
+      "data_offset": 65404928,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libhermestooling.so",
+      "compression": 0,
+      "data_offset": 65699840,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libhermesvm.so",
+      "compression": 0,
+      "data_offset": 65847296,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libimagepipeline.so",
+      "compression": 0,
+      "data_offset": 68878336,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libjsi.so",
+      "compression": 0,
+      "data_offset": 68894720,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libnative-filters.so",
+      "compression": 0,
+      "data_offset": 69337088,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libnative-imagetranscoder.so",
+      "compression": 0,
+      "data_offset": 69369856,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libpdfium.so",
+      "compression": 0,
+      "data_offset": 70041600,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libpdfiumandroid.so",
+      "compression": 0,
+      "data_offset": 74579968,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libreact_codegen_rnscreens.so",
+      "compression": 0,
+      "data_offset": 74956800,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libreact_codegen_safeareacontext.so",
+      "compression": 0,
+      "data_offset": 76201984,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libreactnative.so",
+      "compression": 0,
+      "data_offset": 76365824,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libreanimated.so",
+      "compression": 0,
+      "data_offset": 83738624,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/librnscreens.so",
+      "compression": 0,
+      "data_offset": 85180416,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libsentry-android.so",
+      "compression": 0,
+      "data_offset": 85278720,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libsentry.so",
+      "compression": 0,
+      "data_offset": 85295104,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libstatic-webp.so",
+      "compression": 0,
+      "data_offset": 86048768,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libworklets.so",
+      "compression": 0,
+      "data_offset": 86605824,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86/libzstd-kmp.so",
+      "compression": 0,
+      "data_offset": 87588864,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libappmodules.so",
+      "compression": 0,
+      "data_offset": 88457216,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libc++_shared.so",
+      "compression": 0,
+      "data_offset": 89849856,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libdatastore_shared_counter.so",
+      "compression": 0,
+      "data_offset": 91111424,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libexpo-modules-core.so",
+      "compression": 0,
+      "data_offset": 91127808,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libexpo-sqlite.so",
+      "compression": 0,
+      "data_offset": 92585984,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libexpo-updates.so",
+      "compression": 0,
+      "data_offset": 94470144,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libfbjni.so",
+      "compression": 0,
+      "data_offset": 94584832,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libgesturehandler.so",
+      "compression": 0,
+      "data_offset": 94765056,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libgifimage.so",
+      "compression": 0,
+      "data_offset": 94814208,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libhermestooling.so",
+      "compression": 0,
+      "data_offset": 95125504,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libhermesvm.so",
+      "compression": 0,
+      "data_offset": 95272960,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libimagepipeline.so",
+      "compression": 0,
+      "data_offset": 97878016,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libjsi.so",
+      "compression": 0,
+      "data_offset": 97894400,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libnative-filters.so",
+      "compression": 0,
+      "data_offset": 98320384,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libnative-imagetranscoder.so",
+      "compression": 0,
+      "data_offset": 98353152,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libpdfium.so",
+      "compression": 0,
+      "data_offset": 99074048,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libpdfiumandroid.so",
+      "compression": 0,
+      "data_offset": 104054784,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libreact_codegen_rnscreens.so",
+      "compression": 0,
+      "data_offset": 104480768,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libreact_codegen_safeareacontext.so",
+      "compression": 0,
+      "data_offset": 105709568,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libreactnative.so",
+      "compression": 0,
+      "data_offset": 105873408,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libreanimated.so",
+      "compression": 0,
+      "data_offset": 112984064,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/librnscreens.so",
+      "compression": 0,
+      "data_offset": 114524160,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libsentry-android.so",
+      "compression": 0,
+      "data_offset": 114622464,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libsentry.so",
+      "compression": 0,
+      "data_offset": 114655232,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libstatic-webp.so",
+      "compression": 0,
+      "data_offset": 115376128,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libworklets.so",
+      "compression": 0,
+      "data_offset": 115949568,
+      "aligned_16kb": true
+    },
+    {
+      "path": "lib/x86_64/libzstd-kmp.so",
+      "compression": 0,
+      "data_offset": 117014528,
+      "aligned_16kb": true
+    }
+  ]
+}

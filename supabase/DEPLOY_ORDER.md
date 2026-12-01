@@ -1,5 +1,23 @@
 # Backend deployment order and operations
 
+## Applicability update — 30 November 2026
+
+The 16 November no-IAP boundary below is historical and is superseded for the
+current Play candidate. `mobile-app/eas.json` selects native Play Billing through
+`play-billing-production`; the generic `preview` APK retains the non-Play Razorpay
+route against the production backend. Paid Notes remain ONLINE ONLY. The existing
+standalone Play testing endpoints are hard-held and must not be enabled from older
+instructions. No provider, checkout, worker or financial configuration change is
+authorized by this notice.
+
+Use the exact current preparation and approval gates in
+[`medveda-final-production-readiness`](../docs/audit/medveda-final-production-readiness/09-BACKEND-DEPLOYMENT-READINESS.md).
+The saved two-migration/four-Edge Play plan and the separate REF-03 plan have
+different pinned baselines; they must not be concatenated or deployed through a
+broad migration push. Current hosted state and a safe transition require separate
+bounded evidence and owner approval. Historical commands below are retained for
+provenance, not as current deployment instructions.
+
 ## Current operational constraints — preserved 16 November 2026
 
 This section supersedes conflicting historical guidance below. It preserves pending

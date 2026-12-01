@@ -1,0 +1,134 @@
+[
+  {
+    "name": "mobile-app/scripts/purchase-history-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/purchase-history-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 1.366,
+    "log": "docs/audit/medveda-master-production-release/focused-tests/mobile-app-scripts-purchase-history-selftest.cjs.log",
+    "sha256": "2eba1fd515da21d44cfddae0abe8fcc84c35569bb8889c68c5ba72c1fc406465"
+  },
+  {
+    "name": "mobile-app/scripts/medium-purchase-navigation-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/medium-purchase-navigation-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 1.234,
+    "log": "docs/audit/medveda-master-production-release/focused-tests/mobile-app-scripts-medium-purchase-navigation-selftest.cjs.log",
+    "sha256": "e7179ca398f7f67f7b227d3962c5684926fb01c2aea7307a079850304bec139a"
+  },
+  {
+    "name": "mobile-app/scripts/medium-purchases-screen-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/medium-purchases-screen-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 1.729,
+    "log": "docs/audit/medveda-master-production-release/focused-tests/mobile-app-scripts-medium-purchases-screen-selftest.cjs.log",
+    "sha256": "162574402b40a93eb02a492b253d569029d73affdf046e423ca8a9c17f23e897"
+  },
+  {
+    "name": "mobile-app/scripts/play-billing-tests/routing.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/play-billing-tests/routing.cjs"
+    ],
+    "exit": 0,
+    "seconds": 1.073,
+    "log": "docs/audit/medveda-master-production-release/focused-tests/mobile-app-scripts-play-billing-tests-routing.cjs.log",
+    "sha256": "3a126262ccc0bcb43220ba82fc07e79f955467c48fb7b7028125946ad87bccec"
+  },
+  {
+    "name": "mobile-app/scripts/play-billing-tests/verification.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/play-billing-tests/verification.cjs"
+    ],
+    "exit": 0,
+    "seconds": 2.024,
+    "log": "docs/audit/medveda-master-production-release/focused-tests/mobile-app-scripts-play-billing-tests-verification.cjs.log",
+    "sha256": "040c7ae7ff47fe900bff1e67cd08140aae75bbe529d63f078659c20a2f3a9963"
+  },
+  {
+    "name": "supabase/tests/play-production-creation-selftest.cjs",
+    "command": [
+      "node",
+      "supabase/tests/play-production-creation-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 1.18,
+    "log": "docs/audit/medveda-master-production-release/focused-tests/supabase-tests-play-production-creation-selftest.cjs.log",
+    "sha256": "44bd8f1c3a21f6dcb094bd08e30e81e13642cc17ff54db5861eaf4a3a7335358"
+  },
+  {
+    "name": "supabase/tests/play-verification-selftest.cjs",
+    "command": [
+      "node",
+      "supabase/tests/play-verification-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.652,
+    "log": "docs/audit/medveda-master-production-release/focused-tests/supabase-tests-play-verification-selftest.cjs.log",
+    "sha256": "9e1eebfe789db83661959cec0c5f818270e8044e086d7a22e22b2e66ae5d9597"
+  },
+  {
+    "name": "supabase/tests/play-payment-worker-selftest.cjs",
+    "command": [
+      "node",
+      "supabase/tests/play-payment-worker-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 1.133,
+    "log": "docs/audit/medveda-master-production-release/focused-tests/supabase-tests-play-payment-worker-selftest.cjs.log",
+    "sha256": "dff0b95669e90863710cea8e8ebe4a9cae31856e3550ed35c60a0b75576ef010"
+  },
+  {
+    "name": "supabase/tests/razorpay-security-selftest.cjs",
+    "command": [
+      "node",
+      "supabase/tests/razorpay-security-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.73,
+    "log": "docs/audit/medveda-master-production-release/focused-tests/supabase-tests-razorpay-security-selftest.cjs.log",
+    "sha256": "16c4afb4ff659e42c541f8377e9c8af96bea81b4c2cb84f65e707dc3fb397942"
+  },
+  {
+    "name": "supabase/tests/razorpay-routing-selftest.cjs",
+    "command": [
+      "node",
+      "supabase/tests/razorpay-routing-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.961,
+    "log": "docs/audit/medveda-master-production-release/focused-tests/supabase-tests-razorpay-routing-selftest.cjs.log",
+    "sha256": "2aaef5be1ebfa545ba8cdbc40c91e68453f07db87929d1d500f64be93fd54ef9"
+  },
+  {
+    "name": "mobile-app/scripts/wallet-terms-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/wallet-terms-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.654,
+    "log": "docs/audit/medveda-master-production-release/focused-tests/mobile-app-scripts-wallet-terms-selftest.cjs.log",
+    "sha256": "04cacf964445e34d8573cbf7c5ea766ca9542669964469bc3af914c51630d181"
+  },
+  {
+    "name": "mobile-app/scripts/final-referral-persistence-selftest.cjs",
+    "command": [
+      "node",
+      "mobile-app/scripts/final-referral-persistence-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.469,
+    "log": "docs/audit/medveda-master-production-release/focused-tests/mobile-app-scripts-final-referral-persistence-selftest.cjs.log",
+    "sha256": "549d03e9cfd4f023d170d9d1cd5bdf88be6fcc3293f52c9c873fbdc2cfee6c56"
+  }
+]

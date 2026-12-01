@@ -473,7 +473,7 @@ const styles = StyleSheet.create({
   },
 
   buttonText: {
-    color: COLORS.textOnPrimary,
+    color: COLORS.background,
     fontWeight: "bold",
     textAlign: "center",
     fontSize: 16,

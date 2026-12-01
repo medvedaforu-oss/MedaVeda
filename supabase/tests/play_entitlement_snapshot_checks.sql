@@ -11,12 +11,12 @@ update public.play_price_sync set candidate_sku='notes_49',status='ready',last_s
 do $$
 declare v_order text; v_result jsonb;
 begin
-  v_result:=public.create_play_order('5eed0000-0000-0000-0000-00000000000b','seed_product');
+  v_result:=public.create_play_order('5eed0000-0000-0000-0000-00000000000b','seed_product','production');
   assert v_result->>'ok'='true','Play order was not created';
   v_order:=v_result->>'order_id';
   update public.products set chapter_id='qa_new_chapter' where id='seed_product';
   perform public.settle_play_purchase('5eed0000-0000-0000-0000-00000000000b',
-    v_order,'seed_product','notes_49','qa-snapshot-token-000001',now());
+    v_order,'seed_product','notes_49','qa-snapshot-token-000001',now(),'production');
   assert (select chapter_id='seed_c' and scope='chapter' and course_id='bams'
     from public.purchases where order_id=v_order), 'Play entitlement changed with catalog';
   raise notice 'PASS Play entitlement uses immutable order snapshot';

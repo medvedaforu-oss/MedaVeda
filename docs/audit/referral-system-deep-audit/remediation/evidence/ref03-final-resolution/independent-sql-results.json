@@ -1,0 +1,96 @@
+[
+  {
+    "scenario_id": "CONC-DUP-SETTLE",
+    "expected": {
+      "payments": 1,
+      "purchases": 1,
+      "rewards": 1
+    },
+    "actual": {
+      "payments": 1,
+      "purchases": 1,
+      "rewards": 1
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "CONC-CROSS-PROVIDER-1",
+    "expected": {
+      "rewards": 1,
+      "first_order_recorded": true,
+      "successes": 2
+    },
+    "actual": {
+      "rewards": 1,
+      "first_order_recorded": true,
+      "successes": 2
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "CONC-CROSS-PROVIDER-2",
+    "expected": {
+      "rewards": 1,
+      "first_order_recorded": true,
+      "successes": 2
+    },
+    "actual": {
+      "rewards": 1,
+      "first_order_recorded": true,
+      "successes": 2
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "CONC-MATURITY-DELAYED-EXPIRY",
+    "expected": {
+      "available": 50,
+      "pending": 0,
+      "policy_duration": 86400,
+      "full_window": true,
+      "credit_count": 1
+    },
+    "actual": {
+      "available": 50.0,
+      "pending": 0.0,
+      "policy_duration": 86400.0,
+      "full_window": true,
+      "credit_count": 1
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "CONC-EXPIRY-IDEMPOTENT",
+    "expected": {
+      "available": 0,
+      "expiry_entries": 1,
+      "expired_amount": 50
+    },
+    "actual": {
+      "available": 0.0,
+      "expiry_entries": 1,
+      "expired_amount": 50.0
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "CONC-CODE-64-REGISTRATIONS",
+    "expected": {
+      "profiles": 64,
+      "unique_codes": 64,
+      "valid_codes": 64
+    },
+    "actual": {
+      "profiles": 64,
+      "unique_codes": 64,
+      "valid_codes": 64
+    },
+    "result": "PASS",
+    "issue": null
+  }
+]

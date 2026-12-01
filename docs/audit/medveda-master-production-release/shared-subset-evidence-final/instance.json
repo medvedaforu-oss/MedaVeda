@@ -1,0 +1,13 @@
+{
+  "work": "/tmp/medveda-master-shared-fd5vb1bk",
+  "started": true,
+  "stopped": true,
+  "pass_all": false,
+  "tcp_listener": false,
+  "hosted_access": false,
+  "predecessor_count": 94,
+  "selected_migrations": [
+    "20261126190000_private_purchase_history.sql",
+    "20261127130000_purchase_content_destinations.sql"
+  ]
+}

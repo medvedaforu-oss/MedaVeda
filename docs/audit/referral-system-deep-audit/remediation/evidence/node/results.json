@@ -1,0 +1,470 @@
+[
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/final-referral-persistence-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/mobile-app_scripts_final-referral-persistence-selftest.cjs.log",
+    "pass_lines": [
+      "PASS referral success, rejected/low storage, matching recovery, foreign-account rejection, no duplicate"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/wallet-terms-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/mobile-app_scripts_wallet-terms-selftest.cjs.log",
+    "pass_lines": [
+      "PASS rendered wallet terms expiry=null",
+      "PASS rendered wallet terms expiry=0",
+      "PASS rendered wallet terms expiry=30"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/wallet-expired-ui-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/mobile-app_scripts_wallet-expired-ui-selftest.cjs.log",
+    "pass_lines": [
+      "PASS rendered expired-only wallet remains visible when referral program is disabled"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/payment-summary-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/mobile-app_scripts_payment-summary-selftest.cjs.log",
+    "pass_lines": [
+      "PASS same-render duplicate taps create once; changed server total requires price review before checkout",
+      "PASS pending, rejected and offline wallet quotes cannot charge using a stale total; retry remains available"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/checkout-security-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/mobile-app_scripts_checkout-security-selftest.cjs.log",
+    "pass_lines": [
+      "PASS checkout initializes with valid server order; stable HTML; rejects wrong origin/nonce/order/signature and duplicate callbacks",
+      "PASS late verification cannot navigate after checkout unmounts",
+      "PASS renderer failure moves an unconfirmed charge to existing pending recovery",
+      "PASS invalid route orders cannot open checkout; unsafe redirects are blocked",
+      "PASS cancelled and failed checkout callbacks grant no access"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/payment-routing-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/mobile-app_scripts_payment-routing-selftest.cjs.log",
+    "pass_lines": [
+      "PASS disabled payments block navigation and requests; existing Razorpay guards preserved"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/payment-provider-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/mobile-app_scripts_payment-provider-selftest.cjs.log",
+    "pass_lines": [
+      "PASS Razorpay build configuration; explicit disabled mode; mixed Play configuration rejected"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/browser-sharing-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/mobile-app_scripts_browser-sharing-selftest.cjs.log",
+    "pass_lines": [
+      "PASS browser Note/Quiz Web Share payloads, unsupported APIs, policy denial and cancellation"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "admin-panel/scripts/final-referral-audit-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/admin-panel_scripts_final-referral-audit-selftest.cjs.log",
+    "pass_lines": [
+      "PASS referral audit success",
+      "PASS referral audit empty",
+      "PASS referral audit network",
+      "PASS referral audit unauthorized"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "admin-panel/scripts/wallet-expiry-selftest.mjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/admin-panel_scripts_wallet-expiry-selftest.mjs.log",
+    "pass_lines": [
+      "PASS expiry invalid ranges and null/0 no-expiry validation"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "admin-panel/scripts/wallet-settings-save-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/admin-panel_scripts_wallet-settings-save-selftest.cjs.log",
+    "pass_lines": [
+      "PASS referral settings zero-row error and null/0 canonical payloads"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "admin-panel/scripts/wallet-rejection-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/admin-panel_scripts_wallet-rejection-selftest.cjs.log",
+    "pass_lines": [
+      "PASS WR07 released/cancelled flags survive service; unknown result fails visibly"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/razorpay-security-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_razorpay-security-selftest.cjs.log",
+    "pass_lines": [
+      "PASS malformed callback bodies return 400 without settlement",
+      "PASS production rejects test-mode key before provider request",
+      "PASS actual HMAC implementation accepts authentic and rejects forged/malformed signatures",
+      "PASS missing callback signature",
+      "PASS forged callback signature",
+      "PASS callback order swapped",
+      "PASS authorized payment cannot unlock",
+      "PASS wrong payment currency cannot unlock",
+      "PASS provider payment/order mismatch cannot unlock",
+      "PASS provider amount mismatch cannot unlock",
+      "PASS stored amount mismatch cannot unlock",
+      "PASS valid captured callback reaches server settlement",
+      "PASS refunded recovery is terminal without provider call or regrant",
+      "PASS recovery owner=undefined status=401",
+      "PASS recovery owner=other status=404",
+      "PASS recovery owner=buyer status=200"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/razorpay-routing-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_razorpay-routing-selftest.cjs.log",
+    "pass_lines": [
+      "PASS standard entrypoint: authenticated native Razorpay and website checkout accepted",
+      "PASS sales switch, authentication and remote gate failures block provider calls",
+      "PASS ordinary website route cannot bypass programme gates by attaching a legacy UCB body",
+      "PASS isolated test entrypoint does not import the live pricing handler; actual test handlers covered by nonplay-test-integration.ts"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/razorpay-compensation-worker-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_razorpay-compensation-worker-selftest.cjs.log",
+    "pass_lines": [
+      "PASS compensation worker: auth, disabled gate, cutoff, input, eligibility, recovery/finalization failures, no unrelated payment phases"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/play-verification-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_play-verification-selftest.cjs.log",
+    "pass_lines": [
+      "PASS real verification handler validates v2 receipt then settles and consumes",
+      "PASS paid Play RPC without committed Notes entitlement remains pending and unconsumed",
+      "PASS invalid ownership/token/SKU/option/refund/cancellation/pending/API/network cases cannot settle",
+      "PASS failed settlement never consumes; duplicate conflicts; paid replay and concurrent consumption remain idempotent"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/play-production-creation-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_play-production-creation-selftest.cjs.log",
+    "pass_lines": [
+      "PASS 24 production creator/UCB/auth/lane/snapshot cases; no test endpoint or financial writes"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/play-test-boundary-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_play-test-boundary-selftest.cjs.log",
+    "pass_lines": [
+      "PASS 174 Play authorization, real auth-helper, fail-closed limiter and verification boundary cases"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/play-worker-boundary-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_play-worker-boundary-selftest.cjs.log",
+    "pass_lines": [
+      "PASS malformed queue/cursor/metrics and unconfirmed reversals fail closed; empty queues and replay recovery remain valid",
+      "PASS static four-job endpoint/phase/Vault/header contracts; hosted scheduler NOT VERIFIED",
+      "PASS 101 worker ownership, request validation and recoverable void-page cases"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/play-consumption-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_play-consumption-selftest.cjs.log",
+    "pass_lines": [
+      "PASS F10 Google consumption failure recorded for retry after grant"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/play-consumption-guards-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_play-consumption-guards-selftest.cjs.log",
+    "pass_lines": [
+      "PASS verify-play-purchase/index.ts: missing/inconsistent proof and option mismatch never consume; valid payment recovers",
+      "PASS standalone source hold blocks even permissive older settlement ports",
+      "PASS play-payment-worker/index.ts: missing/inconsistent proof and option mismatch never consume; valid payment recovers",
+      "PASS report-external-transaction/index.ts: missing/inconsistent proof and option mismatch never consume; valid payment recovers",
+      "PASS report-external-transaction/index.fix3.ts: missing/inconsistent proof and option mismatch never consume; valid payment recovers"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/play-lane-fixtures-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_play-lane-fixtures-selftest.cjs.log",
+    "pass_lines": [
+      "PASS 50 explicit-lane SQL fixture calls and runner/CI socket contracts (static only; SQL NOT EXECUTED)"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/play-order-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_play-order-selftest.cjs.log",
+    "pass_lines": [
+      "PASS checkout distinguishes terminal catalog failures from pending/stale tiers and fails closed on lookup errors"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/play-payment-worker-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_play-payment-worker-selftest.cjs.log",
+    "pass_lines": [
+      "PASS successful Play consumption",
+      "PASS failed consumption and retry",
+      "PASS duplicate token/job does not consume twice",
+      "PASS concurrent worker claim",
+      "PASS expired lease reclaimed",
+      "PASS retry limit parks failed job",
+      "PASS Google API failure retried without false check timestamp",
+      "PASS refunded purchase reverses entitlement",
+      "PASS voided token deduplicated and reversed",
+      "PASS void observed before settlement reverses later entitlement",
+      "PASS stale lease cannot finish job",
+      "PASS stale lease cannot advance void cursor",
+      "PASS void API failure releases cursor for retry",
+      "PASS direct verification consumption race",
+      "PASS concurrent direct consume 409 confirmed with fresh Google read",
+      "PASS Razorpay paths untouched",
+      "PASS dedicated cron authentication",
+      "PASS strict job/cursor finalization acknowledgments",
+      "PASS interrupted recovery after provider consume retries without a second consume",
+      "PASS stale/unpaid/failed orders and missing commitment cannot consume or grant",
+      "PASS partial void failure retains tokens/cursor for replay and logs no raw provider errors",
+      "PASS Play-only migration dependencies and SQL lease fences"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/p0-reversal-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_p0-reversal-selftest.cjs.log",
+    "pass_lines": [
+      "PASS unresolved/null/unrecognized refund and dispute results retain inbox and webhook/worker retries (36 paths)",
+      "PASS recognized idempotent reversal outcomes and closed manual hold preserved; unfamiliar states fail closed",
+      "PASS unresolved capture mismatches retain webhook retries; only durable compensation/reversal outcomes acknowledge"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/recovery-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_recovery-selftest.cjs.log",
+    "pass_lines": [
+      "PASS unsigned recover denied: 401",
+      "PASS wrong owner denied: 404",
+      "PASS recovery limiter fails closed before provider lookup: 429, lookups=0"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/settle-timestamp-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_settle-timestamp-selftest.cjs.log",
+    "pass_lines": [
+      "PASS F05 missing settlement receipt cannot return success",
+      "PASS F05 authoritative capture timestamp persisted separately from receipt",
+      "PASS B01 granted marker without committed purchase stays pending",
+      "PASS B01 uncommitted capture is retryable rather than compensation",
+      "PASS F03 UCB wallet shortfall capture is reported despite refused entitlement",
+      "PASS F03 verified capture for an unknown local order is recorded and compensated"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/billing-recovery-worker-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_billing-recovery-worker-selftest.cjs.log",
+    "pass_lines": [
+      "PASS skipped reports/refunds cannot finish durable jobs successfully",
+      "PASS capture-only crash recovery retries until authoritative settlement commits",
+      "PASS authorization inbox retries reporting without granting Notes",
+      "PASS compensation persistence errors and lost worker leases cannot return job success"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/compensation-worker-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_compensation-worker-selftest.cjs.log",
+    "pass_lines": [
+      "PASS F03 full automatic compensation retries and queues Google refund with stable request id"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/standalone-play-entitlement-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_standalone-play-entitlement-selftest.cjs.log",
+    "pass_lines": [
+      "PASS isolation hold despite duplicate settlement without committed entitlement",
+      "PASS isolation hold despite normal settlement with committed entitlement",
+      "PASS isolation hold despite verified duplicate disposition is terminal without consumption or entitlement",
+      "PASS isolation hold despite normal settlement rejects inconclusive proof false",
+      "PASS isolation hold despite normal settlement rejects inconclusive proof null",
+      "PASS isolation hold despite normal settlement rejects inconclusive proof \"true\"",
+      "PASS isolation hold despite normal settlement rejects inconclusive proof 1",
+      "PASS isolation hold despite normal settlement rejects inconclusive proof {\"committed\":true}",
+      "PASS isolation hold despite proof RPC error duplicate=false",
+      "PASS isolation hold despite proof RPC exception duplicate=false",
+      "PASS isolation hold despite duplicate settlement rejects inconclusive proof false",
+      "PASS isolation hold despite duplicate settlement rejects inconclusive proof null",
+      "PASS isolation hold despite duplicate settlement rejects inconclusive proof \"true\"",
+      "PASS isolation hold despite duplicate settlement rejects inconclusive proof 1",
+      "PASS isolation hold despite duplicate settlement rejects inconclusive proof {\"committed\":true}",
+      "PASS isolation hold despite proof RPC error duplicate=true",
+      "PASS isolation hold despite proof RPC exception duplicate=true",
+      "PASS isolation hold despite mismatched committed order id",
+      "PASS isolation hold despite mismatched committed order user_id",
+      "PASS isolation hold despite mismatched committed order product_id",
+      "PASS isolation hold despite mismatched committed order purchase_token",
+      "PASS isolation hold despite mismatched committed order status",
+      "PASS isolation hold despite mismatched committed order provider",
+      "PASS isolation hold despite mismatched committed order play_sku",
+      "PASS isolation hold despite mismatched committed order play_purchase_option_id",
+      "PASS isolation hold despite mismatched committed order play_order_lane",
+      "PASS isolation hold despite mismatched committed order amount",
+      "PASS isolation hold despite mismatched committed order external_transaction_token",
+      "PASS isolation hold despite mismatched committed order external_choice_bound_order_id",
+      "PASS isolation hold despite identity lookup orderMissing",
+      "PASS isolation hold despite identity lookup orderError",
+      "PASS isolation hold despite identity lookup orderThrows",
+      "PASS isolation hold despite consumption outage remains recoverable",
+      "PASS isolation hold despite already consumed purchase requires proof before recording success",
+      "PASS isolation hold despite already consumed purchase without proof preserves pending state",
+      "PASS isolation hold despite already consumed duplicate without proof preserves pending state",
+      "PASS Google license test marker required",
+      "PASS create-standalone-play-order rejects malformed entire allowlist",
+      "PASS create-standalone-play-order rejects malformed entire allowlist",
+      "PASS create-standalone-play-order rejects malformed entire allowlist",
+      "PASS create-standalone-play-order rejects malformed entire allowlist",
+      "PASS create-standalone-play-order requires authentication",
+      "PASS create-standalone-play-order disabled for flag=undefined",
+      "PASS create-standalone-play-order disabled for flag=false",
+      "PASS create-standalone-play-order disabled for flag=TRUE",
+      "PASS create-standalone-play-order disabled for flag=1",
+      "PASS create-standalone-play-order requires allowlisted authenticated UUID",
+      "PASS verify-standalone-play-purchase rejects malformed entire allowlist",
+      "PASS verify-standalone-play-purchase rejects malformed entire allowlist",
+      "PASS verify-standalone-play-purchase rejects malformed entire allowlist",
+      "PASS verify-standalone-play-purchase rejects malformed entire allowlist",
+      "PASS verify-standalone-play-purchase requires authentication",
+      "PASS verify-standalone-play-purchase disabled for flag=undefined",
+      "PASS verify-standalone-play-purchase disabled for flag=false",
+      "PASS verify-standalone-play-purchase disabled for flag=TRUE",
+      "PASS verify-standalone-play-purchase disabled for flag=1",
+      "PASS verify-standalone-play-purchase requires allowlisted authenticated UUID",
+      "PASS 57 focused standalone billing regression cases"
+    ]
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/play-release-contracts-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/node/supabase_tests_play-release-contracts-selftest.cjs.log",
+    "pass_lines": [
+      "PASS 35 deliberate compatibility/manifest regressions rejected; eight Edge bundles + three client RPCs match local declarations (SQL NOT EXECUTED)"
+    ]
+  }
+]

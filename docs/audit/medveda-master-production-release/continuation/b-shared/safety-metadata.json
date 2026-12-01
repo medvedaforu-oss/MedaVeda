@@ -1,0 +1,576 @@
+{
+  "roles": [
+    {
+      "name": "authenticated",
+      "bypassrls": false,
+      "superuser": false,
+      "create_role": false
+    },
+    {
+      "name": "anon",
+      "bypassrls": false,
+      "superuser": false,
+      "create_role": false
+    },
+    {
+      "name": "service_role",
+      "bypassrls": true,
+      "superuser": false,
+      "create_role": false
+    },
+    {
+      "name": "postgres",
+      "bypassrls": true,
+      "superuser": false,
+      "create_role": true
+    }
+  ],
+  "ledger": [
+    {
+      "name": "baseline_live_schema",
+      "version": "20260701000000",
+      "statements_md5": "4220507138e44962beb8932d0a6d5e59"
+    },
+    {
+      "name": "payment_backend",
+      "version": "20260718",
+      "statements_md5": "78183e1c56d51334697db8019f0da65e"
+    },
+    {
+      "name": "admin_orders_purchases_access",
+      "version": "20260721",
+      "statements_md5": "b7190bb51edbb8416228ca24e39f4122"
+    },
+    {
+      "name": "razorpay_webhook_atomic_grant",
+      "version": "20260801",
+      "statements_md5": "59a6e0752029f160a6a46059f7a2d5bd"
+    },
+    {
+      "name": "razorpay_webhook_atomic_grant",
+      "version": "20260801150000",
+      "statements_md5": "59a6e0752029f160a6a46059f7a2d5bd"
+    },
+    {
+      "name": "multi_course_and_referrals",
+      "version": "20260919120000",
+      "statements_md5": "bb75ab8c79ac22aa612b00d62e818a96"
+    },
+    {
+      "name": "referral_history_rpc",
+      "version": "20260919130000",
+      "statements_md5": "152530012c18e21278e020ee477fb394"
+    },
+    {
+      "name": "null_year_course_fallback",
+      "version": "20260920120000",
+      "statements_md5": "9324c781d2277edd87e112cd2989c6a8"
+    },
+    {
+      "name": "app_config",
+      "version": "20260920130000",
+      "statements_md5": "cae9a71cae33cae1c8034f2da32876c1"
+    },
+    {
+      "name": "default_new_profile_course",
+      "version": "20260920140000",
+      "statements_md5": "dbd22a5893cd78bf2b49444257eedd57"
+    },
+    {
+      "name": "analytics_retention",
+      "version": "20260921120000",
+      "statements_md5": "078f6d033fcb36081426cbfa9bb77d94"
+    },
+    {
+      "name": "account_deletion_support",
+      "version": "20260921130000",
+      "statements_md5": "4417e53112cdb9ec3363ddbaeec12e3c"
+    },
+    {
+      "name": "phase1a_sync_and_order_security",
+      "version": "20260922100000",
+      "statements_md5": "0c5289b93e9f1971319b09b2c793e5c9"
+    },
+    {
+      "name": "signup_profile_fields",
+      "version": "20260923100000",
+      "statements_md5": "2082c4a70d32b5fe768ae0a5c8461844"
+    },
+    {
+      "name": "critical1_lock_settlement_functions",
+      "version": "20260924100000",
+      "statements_md5": "5310fd2afb95c5da142c197d929ac6e4"
+    },
+    {
+      "name": "critical2_orders_server_only",
+      "version": "20260924110000",
+      "statements_md5": "ad9e85d67a3cf84b7cbba0bc0f541023"
+    },
+    {
+      "name": "critical3_storage_profiles_rls",
+      "version": "20260924120000",
+      "statements_md5": "36ca8bc9aa60fd772efc433edb9a62d3"
+    },
+    {
+      "name": "signup_name_phone_and_backfill",
+      "version": "20260924130000",
+      "statements_md5": "fe23f2ac90dc026d1b052181edfffc2c"
+    },
+    {
+      "name": "auth_rate_limits",
+      "version": "20260924140000",
+      "statements_md5": "a6b332783db6530375f0d67efd406185"
+    },
+    {
+      "name": "free_preview",
+      "version": "20260924150000",
+      "statements_md5": "dba5c483514af2522c20e870e9da886e"
+    },
+    {
+      "name": "phase2_referral_config_and_product_type",
+      "version": "20260925100000",
+      "statements_md5": "cd11d0dc4ff7b3690855e44ed9768adb"
+    },
+    {
+      "name": "phase2_wallet_ledger",
+      "version": "20260925110000",
+      "statements_md5": "06302f46d36efe93802b876a98dfc4cc"
+    },
+    {
+      "name": "phase2_orders_pricing_and_settlement",
+      "version": "20260925120000",
+      "statements_md5": "db01148d892d30f0fb907d38b1987f0b"
+    },
+    {
+      "name": "drop_debug_whoami",
+      "version": "20260925130000",
+      "statements_md5": "16f815bd7c1fd3695384626b580eda7a"
+    },
+    {
+      "name": "phase2_single_use_friend_discount",
+      "version": "20260925140000",
+      "statements_md5": "b0f3455fc64ecf216bd8adc16a4e0539"
+    },
+    {
+      "name": "batch1_refund_dispute_revoke_access",
+      "version": "20260926100000",
+      "statements_md5": "38633e388cb288067b7ce671346eecaf"
+    },
+    {
+      "name": "batch1_settle_wallet_and_flags",
+      "version": "20260926110000",
+      "statements_md5": "7017375f2ee23fd9351b9b4379c832ff"
+    },
+    {
+      "name": "batch1_block_owned_product",
+      "version": "20260926120000",
+      "statements_md5": "71c675ea52b120cf42647f3396623edd"
+    },
+    {
+      "name": "batch1_hygiene",
+      "version": "20260926130000",
+      "statements_md5": "3030495710737a224ead0b4a3c432d4d"
+    },
+    {
+      "name": "f7_drop_legacy_admin_policies",
+      "version": "20260927100000",
+      "statements_md5": "d8f5f52efa5a9a3f79b7f5b8b7ae60da"
+    },
+    {
+      "name": "f8_revoke_excess_grants",
+      "version": "20260927110000",
+      "statements_md5": "065b4a62bb5ffc1a08176ec8ea3ac1b9"
+    },
+    {
+      "name": "batch3_referral_hardening",
+      "version": "20260927120000",
+      "statements_md5": "0b92d06b4a27cf11a59159722565f1a8"
+    },
+    {
+      "name": "batch3b_antifarming",
+      "version": "20260927130000",
+      "statements_md5": "dee3c4570d9397a961030bd2dbd73eb1"
+    },
+    {
+      "name": "referral_settings_limits_and_audit",
+      "version": "20260928100000",
+      "statements_md5": "519953f735f30751bd2feb3495e69145"
+    },
+    {
+      "name": "referral_off_blocks_wallet",
+      "version": "20260928110000",
+      "statements_md5": "7cff194f27f01cc5b5b40c25745672f6"
+    },
+    {
+      "name": "high_phone_change_rpc_and_notes_storage",
+      "version": "20260929100000",
+      "statements_md5": "e167a76c86757c6a5dc66d0f9d8f54c6"
+    },
+    {
+      "name": "medium_db_hardening",
+      "version": "20260930100000",
+      "statements_md5": "a5836a9d1858db4ba2059ede66d73baf"
+    },
+    {
+      "name": "low_grants_tightening",
+      "version": "20260930110000",
+      "statements_md5": "e4960faef3bf1cf55aac8b5dc5f93bab"
+    },
+    {
+      "name": "admin_mfa_aal2",
+      "version": "20261001100000",
+      "statements_md5": "1e78dcbbf9e77d8d83f81264a1c558b2"
+    },
+    {
+      "name": "google_play_ucb",
+      "version": "20261012100000",
+      "statements_md5": "5a12b395409f73eb3b57a77176b33c36"
+    },
+    {
+      "name": "google_play_refunds",
+      "version": "20261012110000",
+      "statements_md5": "94a093121bd01d7f75c6cbbdf53bee9b"
+    },
+    {
+      "name": "ucb_partial_refunds",
+      "version": "20261012120000",
+      "statements_md5": "0a02c236c5aa85d76635ad8656ff1111"
+    },
+    {
+      "name": "ucb_atomic_completion",
+      "version": "20261013090000",
+      "statements_md5": "ef9e3f9f733d0416053d15282dc38ec5"
+    },
+    {
+      "name": "wallet_reservations",
+      "version": "20261013100000",
+      "statements_md5": "a3097995c96a5ad64488be58c5eb5636"
+    },
+    {
+      "name": "play_void_cursor",
+      "version": "20261013110000",
+      "statements_md5": "14e215d783db7bf1cfa7d4f07a8f0585"
+    },
+    {
+      "name": "payment_audit_capture_inbox",
+      "version": "20261014100000",
+      "statements_md5": "b14c1cf52d6d3ac55edb3502f0d8b427"
+    },
+    {
+      "name": "payment_job_leases",
+      "version": "20261014110000",
+      "statements_md5": "598a6ba9d8e5079b2f2758300e0d3c07"
+    },
+    {
+      "name": "play_payment_jobs",
+      "version": "20261015100000",
+      "statements_md5": "45fe3821edd71328b68a7b3c55cecf38"
+    },
+    {
+      "name": "play_entitlement_order_snapshot",
+      "version": "20261015120000",
+      "statements_md5": "8f292fec0c8232cb1cd6ab693ff53cf4"
+    },
+    {
+      "name": "free_video_access",
+      "version": "20261016090000",
+      "statements_md5": "831bb8044961adb13a488ccd94532758"
+    },
+    {
+      "name": "play_catalog_sync",
+      "version": "20261016100000",
+      "statements_md5": "72f9d5cbc2d0352a700910eeac874c05"
+    },
+    {
+      "name": "verified_quiz_attempts",
+      "version": "20261018100000",
+      "statements_md5": "a2b62874150ba6032ac973ef35d56db8"
+    },
+    {
+      "name": "trusted_note_uploads",
+      "version": "20261018110000",
+      "statements_md5": "17e9d778f79b47dacc764b1db2fa1c58"
+    },
+    {
+      "name": "note_upload_deleted_retry",
+      "version": "20261018120000",
+      "statements_md5": "ba2276fdec64c13d7fbca583e650b3ac"
+    },
+    {
+      "name": "note_pdf_quarantine",
+      "version": "20261018130000",
+      "statements_md5": "cf7328fcd4f4f9b6363d278483347331"
+    },
+    {
+      "name": "play_catalog_queue_fences",
+      "version": "20261019150000",
+      "statements_md5": "370d50fcb7191948b1f05df0ab09691a"
+    },
+    {
+      "name": "play_duplicate_settlement_result",
+      "version": "20261019151000",
+      "statements_md5": "ed3a5097bfdc977d3da9c60ce665fe4d"
+    },
+    {
+      "name": "notes_service_reads",
+      "version": "20261020100000",
+      "statements_md5": "1a8fb5d4e5994c1b425a6a6a58b842f9"
+    },
+    {
+      "name": "maintenance_mode_read",
+      "version": "20261020101000",
+      "statements_md5": "1d7c4d5150a9e7fa751a993eaa53cddc"
+    },
+    {
+      "name": "correct_stale_store_url",
+      "version": "20261020102000",
+      "statements_md5": "facd0dd276431214f3340c6a07bf33a1"
+    },
+    {
+      "name": "first_purchase_identity_retention",
+      "version": "20261020103000",
+      "statements_md5": "936b402369915c08f283a8b416e43eca"
+    },
+    {
+      "name": "course_wide_content_browsing",
+      "version": "20261020104000",
+      "statements_md5": "fb6829571e57b43bbaecba8d24e13547"
+    },
+    {
+      "name": "quiz_answer_read_boundary",
+      "version": "20261020105000",
+      "statements_md5": "4ff0f993cf3f04c099ca33b8e84c3f8e"
+    },
+    {
+      "name": "admin_url_mfa",
+      "version": "20261020110000",
+      "statements_md5": "75eaacf66ed7e0a5c65391032f595133"
+    },
+    {
+      "name": "razorpay_snapshot_discount_retry",
+      "version": "20261104100000",
+      "statements_md5": "b074ac7b230bc78c3d10dbbedbfeb3fe"
+    },
+    {
+      "name": "course_year_profile_confirmation",
+      "version": "20261104110000",
+      "statements_md5": "ae5aba40f3298fa425cf3e1eb82ea318"
+    },
+    {
+      "name": "notes_choice_checkout",
+      "version": "20261108100000",
+      "statements_md5": "01fb593e202ed6defbf7c84845314ae8"
+    },
+    {
+      "name": "billing_settlement_recovery",
+      "version": "20261109100000",
+      "statements_md5": "e51f9c1df035d4c7a6e9629e473c7829"
+    },
+    {
+      "name": "isolated_nonplay_test",
+      "version": "20261109120000",
+      "statements_md5": "965655092e3a74427bda2d45a45a77d6"
+    },
+    {
+      "name": "mv003_razorpay_entitlement_commitment",
+      "version": "20261110100000",
+      "statements_md5": "13af7d89632fff37c3d1a64ac576f2f8"
+    },
+    {
+      "name": "mv005_razorpay_order_transitions",
+      "version": "20261110120000",
+      "statements_md5": "8f919fd4abbdbd7fb1779d4824f7ae1c"
+    },
+    {
+      "name": "mv006_purchase_ownership_guard",
+      "version": "20261110130000",
+      "statements_md5": "a2557690c708df4b5ee7daa236b0bef0"
+    },
+    {
+      "name": "phase_c_final_mv003_commitment",
+      "version": "20261111100000",
+      "statements_md5": "9e323838e040439cd956580d812e1a2f"
+    },
+    {
+      "name": "phase_c_play_entitlement_snapshot",
+      "version": "20261111110000",
+      "statements_md5": "169349c0d2aa8c12aa89000f54a196c5"
+    },
+    {
+      "name": "p0_classified_reversal_commitment",
+      "version": "20261111120000",
+      "statements_md5": "e49ceedb520aec635619102e2fadbd57"
+    },
+    {
+      "name": "all_row_foreign_key_indexes",
+      "version": "20261111175746",
+      "statements_md5": "cc2e178d610786b8a8aa7a310dfd57c7"
+    },
+    {
+      "name": "audit_batch1_refund_revocation",
+      "version": "20261112104610",
+      "statements_md5": "6a68ac28fc17c5914657f92c6af8daa6"
+    },
+    {
+      "name": "audit_checkout_publication_guard",
+      "version": "20261112150427",
+      "statements_md5": "dcf9373f3654a4a30b0f59a5e917beb9"
+    },
+    {
+      "name": "fix3_content_push_and_delete_guards",
+      "version": "20261114040000",
+      "statements_md5": "ccf14ce06f85b7ac279a15f68cbdf539"
+    },
+    {
+      "name": "fix3_flag_resolution_row_count",
+      "version": "20261114040100",
+      "statements_md5": "cb4319f3300736b4ca169047b2d56c6f"
+    },
+    {
+      "name": "fix4_new_sales_disabled",
+      "version": "20261114050000",
+      "statements_md5": "42be6579ac1d2791ad928512ee91dbd5"
+    },
+    {
+      "name": "fix4_notification_requests",
+      "version": "20261114050200",
+      "statements_md5": "d9d1b1b503e5e8d8eded44c357671f5d"
+    },
+    {
+      "name": "fix4_snapshot_rpcs",
+      "version": "20261114050300",
+      "statements_md5": "c1e404beefcb3249deb032e8bfb37f8e"
+    },
+    {
+      "name": "fix4_identity_retention_schedule",
+      "version": "20261114050400",
+      "statements_md5": "de66b4c54507b4fcb23b6d8e1df45c5b"
+    },
+    {
+      "name": "fix5_wallet_expiry_facts",
+      "version": "20261114090000",
+      "statements_md5": "e14024ede5655312918bcc70288d1a3b"
+    },
+    {
+      "name": "question_papers",
+      "version": "20261118172019",
+      "statements_md5": "1b592fe29fe6713894a0794bdfd3a5e6"
+    },
+    {
+      "name": "play_terminal_recovery",
+      "version": "20261124063324",
+      "statements_md5": "d4af1b1eed827e24e9ab3b0ee51fb3db"
+    },
+    {
+      "name": "admin_catalog_readiness_and_revisions",
+      "version": "20261124064112",
+      "statements_md5": "ada988b3ff508a5cc37964a56c2cc814"
+    },
+    {
+      "name": "play_india_price_validation",
+      "version": "20261124142010",
+      "statements_md5": "86fe9a5bc1488c2d39ef0ce813fe4e6e"
+    },
+    {
+      "name": "question_papers_exam_sessions",
+      "version": "20261125134113",
+      "statements_md5": "67e7be185b8c9fd4de1728db2350a3eb"
+    },
+    {
+      "name": "restore_admin_product_entrypoint_privileges",
+      "version": "20261125210000",
+      "statements_md5": "976359e328cf73bb12952c6447795ecc"
+    },
+    {
+      "name": "drop_redundant_play_sku_unique_constraint",
+      "version": "20261125210100",
+      "statements_md5": "f80056d929baff692a495c7daccdf14e"
+    },
+    {
+      "name": "razorpay_compensation_consumer_fence",
+      "version": "20261126084815",
+      "statements_md5": "84bc5cbbb838138bf00d89d22221ca92"
+    },
+    {
+      "name": "question_paper_public_catalog",
+      "version": "20261126160000",
+      "statements_md5": "7634f2c142043e5af6a0c71bb65a9dc2"
+    }
+  ],
+  "event_triggers": [
+    {
+      "body": "\n    DECLARE\n    graphql_is_dropped bool;\n    BEGIN\n    graphql_is_dropped = (\n        SELECT ev.schema_name = 'graphql_public'\n        FROM pg_event_trigger_dropped_objects() AS ev\n        WHERE ev.schema_name = 'graphql_public'\n    );\n\n    IF graphql_is_dropped\n    THEN\n        create or replace function graphql_public.graphql(\n            \"operationName\" text default null,\n            query text default null,\n            variables jsonb default null,\n            extensions jsonb default null\n        )\n            returns jsonb\n            language plpgsql\n            set search_path to ''\n        as $$\n            DECLARE\n                server_version float;\n            BEGIN\n                server_version = (SELECT (SPLIT_PART((select version()), ' ', 2))::float);\n\n                IF server_version >= 14 THEN\n                    RETURN jsonb_build_object(\n                        'errors', jsonb_build_array(\n                            jsonb_build_object(\n                                'message', 'pg_graphql extension is not enabled.'\n                            )\n                        )\n                    );\n                ELSE\n                    RETURN jsonb_build_object(\n                        'errors', jsonb_build_array(\n                            jsonb_build_object(\n                                'message', 'pg_graphql is only available on projects running Postgres 14 onwards.'\n                            )\n                        )\n                    );\n                END IF;\n            END;\n        $$;\n    END IF;\n\n    END;\n",
+      "name": "issue_graphql_placeholder",
+      "enabled": "O",
+      "function": "set_graphql_placeholder()"
+    },
+    {
+      "body": "\nDECLARE\n  cmd record;\n  obj_schema text;\nBEGIN\n  FOR cmd IN SELECT * FROM pg_event_trigger_ddl_commands()\n  LOOP\n    -- triggers and rules have no schema of their own (schema_name is NULL),\n    -- so use the schema of the table they belong to\n    obj_schema := CASE\n      WHEN cmd.object_type IN ('trigger', 'rule')\n        THEN (pg_identify_object_as_address(cmd.classid, cmd.objid, cmd.objsubid)).object_names[1]\n      ELSE cmd.schema_name\n    END;\n\n    IF cmd.command_tag IN (\n      'CREATE SCHEMA', 'ALTER SCHEMA'\n    , 'CREATE TABLE', 'CREATE TABLE AS', 'SELECT INTO', 'ALTER TABLE'\n    , 'CREATE FOREIGN TABLE', 'ALTER FOREIGN TABLE'\n    , 'CREATE VIEW', 'ALTER VIEW'\n    , 'CREATE MATERIALIZED VIEW', 'ALTER MATERIALIZED VIEW'\n    , 'CREATE FUNCTION', 'ALTER FUNCTION'\n    , 'CREATE TRIGGER'\n    , 'CREATE TYPE', 'ALTER TYPE'\n    , 'CREATE RULE'\n    , 'COMMENT'\n    )\n    -- don't notify in case of CREATE TEMP table or other objects created on pg_temp\n    -- also exclude any objects inside Supabase schemas\n    AND COALESCE(obj_schema, '') NOT IN ('pg_temp', 'auth', 'realtime', '_realtime', 'storage')\n    THEN\n      NOTIFY pgrst, 'reload schema';\n    END IF;\n  END LOOP;\nEND; ",
+      "name": "pgrst_ddl_watch",
+      "enabled": "O",
+      "function": "pgrst_ddl_watch()"
+    },
+    {
+      "body": "\nDECLARE\n  obj record;\n  obj_schema text;\nBEGIN\n  FOR obj IN SELECT * FROM pg_event_trigger_dropped_objects()\n  LOOP\n    -- triggers and rules have no schema of their own (schema_name is NULL),\n    -- so use the schema of the table they belonged to\n    obj_schema := CASE\n      WHEN obj.object_type IN ('trigger', 'rule') THEN obj.address_names[1]\n      ELSE obj.schema_name\n    END;\n\n    IF obj.object_type IN (\n      'schema'\n    , 'table'\n    , 'foreign table'\n    , 'view'\n    , 'materialized view'\n    , 'function'\n    , 'trigger'\n    , 'type'\n    , 'rule'\n    )\n    AND obj.is_temporary IS false -- no pg_temp objects\n    -- also exclude any objects inside Supabase schemas\n    AND COALESCE(obj_schema, '') NOT IN ('pg_temp', 'auth', 'realtime', '_realtime', 'storage')\n    THEN\n      NOTIFY pgrst, 'reload schema';\n    END IF;\n  END LOOP;\nEND; ",
+      "name": "pgrst_drop_watch",
+      "enabled": "O",
+      "function": "pgrst_drop_watch()"
+    },
+    {
+      "body": "\nBEGIN\n  IF EXISTS (\n    SELECT\n    FROM pg_event_trigger_ddl_commands() AS ev\n    JOIN pg_extension AS ext\n    ON ev.objid = ext.oid\n    WHERE ext.extname = 'pg_cron'\n  )\n  THEN\n    grant usage on schema cron to postgres with grant option;\n\n    alter default privileges in schema cron grant all on tables to postgres with grant option;\n    alter default privileges in schema cron grant all on functions to postgres with grant option;\n    alter default privileges in schema cron grant all on sequences to postgres with grant option;\n\n    alter default privileges for user supabase_admin in schema cron grant all\n        on sequences to postgres with grant option;\n    alter default privileges for user supabase_admin in schema cron grant all\n        on tables to postgres with grant option;\n    alter default privileges for user supabase_admin in schema cron grant all\n        on functions to postgres with grant option;\n\n    grant all privileges on all tables in schema cron to postgres with grant option;\n    revoke all on table cron.job from postgres;\n    grant select on table cron.job to postgres with grant option;\n    revoke trigger on cron.job_run_details from postgres;\n  END IF;\nEND;\n",
+      "name": "issue_pg_cron_access",
+      "enabled": "O",
+      "function": "grant_pg_cron_access()"
+    },
+    {
+      "body": "\nBEGIN\n  IF EXISTS (\n    SELECT 1\n    FROM pg_event_trigger_ddl_commands() AS ev\n    JOIN pg_extension AS ext\n    ON ev.objid = ext.oid\n    WHERE ext.extname = 'pg_net'\n  )\n  THEN\n    IF NOT EXISTS (\n      SELECT 1\n      FROM pg_roles\n      WHERE rolname = 'supabase_functions_admin'\n    )\n    THEN\n      CREATE USER supabase_functions_admin NOINHERIT CREATEROLE LOGIN NOREPLICATION;\n    END IF;\n\n    GRANT USAGE ON SCHEMA net TO supabase_functions_admin, postgres, anon, authenticated, service_role;\n\n    IF EXISTS (\n      SELECT FROM pg_extension\n      WHERE extname = 'pg_net'\n      -- all versions in use on existing projects as of 2025-02-20\n      -- version 0.12.0 onwards don't need these applied\n      AND extversion IN ('0.2', '0.6', '0.7', '0.7.1', '0.8.0', '0.10.0', '0.11.0')\n    ) THEN\n      ALTER function net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) SECURITY DEFINER;\n      ALTER function net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) SECURITY DEFINER;\n\n      ALTER function net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) SET search_path = net;\n      ALTER function net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) SET search_path = net;\n\n      REVOKE ALL ON FUNCTION net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) FROM PUBLIC;\n      REVOKE ALL ON FUNCTION net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) FROM PUBLIC;\n\n      GRANT EXECUTE ON FUNCTION net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer) TO supabase_functions_admin, postgres, anon, authenticated, service_role;\n      GRANT EXECUTE ON FUNCTION net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer) TO supabase_functions_admin, postgres, anon, authenticated, service_role;\n    END IF;\n  END IF;\nEND;\n",
+      "name": "issue_pg_net_access",
+      "enabled": "O",
+      "function": "grant_pg_net_access()"
+    },
+    {
+      "body": "\nbegin\n    if not exists (\n        select 1\n        from pg_catalog.pg_event_trigger_ddl_commands() ev\n        join pg_catalog.pg_extension e on ev.objid = e.oid\n        where e.extname = 'pg_graphql'\n    ) then\n        return;\n    end if;\n\n    drop function if exists graphql_public.graphql;\n    create or replace function graphql_public.graphql(\n        \"operationName\" text default null,\n        query text default null,\n        variables jsonb default null,\n        extensions jsonb default null\n    )\n        returns jsonb\n        language sql\n    as $$\n        select graphql.resolve(\n            query := query,\n            variables := coalesce(variables, '{}'),\n            \"operationName\" := \"operationName\",\n            extensions := extensions\n        );\n    $$;\n\n    -- Attach the wrapper to the extension so DROP EXTENSION cascades to it,\n    -- which in turn triggers set_graphql_placeholder to reinstall the \"not enabled\" stub.\n    alter extension pg_graphql add function graphql_public.graphql(text, text, jsonb, jsonb);\n\n    grant usage on schema graphql to postgres, anon, authenticated, service_role;\n    grant execute on function graphql.resolve to postgres, anon, authenticated, service_role;\n    grant usage on schema graphql to postgres with grant option;\n    grant usage on schema graphql_public to postgres with grant option;\nend;\n",
+      "name": "issue_pg_graphql_access",
+      "enabled": "O",
+      "function": "grant_pg_graphql_access()"
+    },
+    {
+      "body": "\nDECLARE\n  cmd record;\nBEGIN\n  FOR cmd IN\n    SELECT *\n    FROM pg_event_trigger_ddl_commands()\n    WHERE command_tag IN ('CREATE TABLE', 'CREATE TABLE AS', 'SELECT INTO')\n      AND object_type IN ('table','partitioned table')\n  LOOP\n     IF cmd.schema_name IS NOT NULL AND cmd.schema_name IN ('public') AND cmd.schema_name NOT IN ('pg_catalog','information_schema') AND cmd.schema_name NOT LIKE 'pg_toast%' AND cmd.schema_name NOT LIKE 'pg_temp%' THEN\n      BEGIN\n        EXECUTE format('alter table if exists %s enable row level security', cmd.object_identity);\n        RAISE LOG 'rls_auto_enable: enabled RLS on %', cmd.object_identity;\n      EXCEPTION\n        WHEN OTHERS THEN\n          RAISE LOG 'rls_auto_enable: failed to enable RLS on %', cmd.object_identity;\n      END;\n     ELSE\n        RAISE LOG 'rls_auto_enable: skip % (either system schema or not in enforced list: %.)', cmd.object_identity, cmd.schema_name;\n     END IF;\n  END LOOP;\nEND;\n",
+      "name": "ensure_rls",
+      "enabled": "O",
+      "function": "rls_auto_enable()"
+    }
+  ],
+  "ledger_required_columns": [
+    {
+      "name": "version",
+      "default": null,
+      "nullable": "NO"
+    },
+    {
+      "name": "statements",
+      "default": null,
+      "nullable": "YES"
+    },
+    {
+      "name": "name",
+      "default": null,
+      "nullable": "YES"
+    },
+    {
+      "name": "created_by",
+      "default": null,
+      "nullable": "YES"
+    },
+    {
+      "name": "idempotency_key",
+      "default": null,
+      "nullable": "YES"
+    },
+    {
+      "name": "rollback",
+      "default": null,
+      "nullable": "YES"
+    }
+  ]
+}

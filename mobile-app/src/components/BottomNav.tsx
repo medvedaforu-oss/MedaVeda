@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { Animated, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Animated, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 import { COLORS } from "../theme/colors";
@@ -113,11 +113,12 @@ function HexTabButton({
 // Stack-based navigation without restructuring AppNavigator.
 export default function BottomNav({ active }: Props) {
   const navigation = useNavigation<any>();
+  const {fontScale, height} = useWindowDimensions();
 
   return (
     <View style={styles.bar}>
       {TABS.map((tab) =>
-        tab.key === "Store" ? (
+        tab.key === "Store" && fontScale < 1.5 && height >= 400 ? (
           <HexTabButton
             key={tab.key}
             tab={tab}

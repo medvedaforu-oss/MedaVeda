@@ -5,8 +5,8 @@ insert into auth.users(id,email) values('cc110000-0000-4000-8000-000000000001','
 update public.profiles set course_id='bams' where id='cc110000-0000-4000-8000-000000000001';
 insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type)
 values('phase_c_notes','Phase C Notes','chapter',5,'seed_c','bams',true,'notes');
-insert into public.orders(id,user_id,product_id,scope,chapter_id,course_id,amount,list_price,provider,play_sku,status,expires_at)
-values('phase_c_expired','cc110000-0000-4000-8000-000000000001','phase_c_notes','chapter','seed_c','bams',5,5,'play','synthetic_sku','created',now()-interval '1 second');
+insert into public.orders(id,user_id,product_id,scope,chapter_id,course_id,amount,list_price,provider,play_sku,status,expires_at,play_order_lane)
+values('phase_c_expired','cc110000-0000-4000-8000-000000000001','phase_c_notes','chapter','seed_c','bams',5,5,'play','synthetic_sku','created',now()-interval '1 second','production');
 set local role service_role;
 set local request.jwt.claim.role='service_role';
 do $$ declare j jsonb; lease uuid; other_lease uuid; begin
@@ -53,28 +53,28 @@ insert into public.play_price_sync(price_inr,status,candidate_sku,purchase_optio
 set local role service_role;
 set local request.jwt.claim.role='service_role';
 do $$ declare j jsonb; k jsonb; oid text; alt text; begin
- j:=public.create_play_order('cc110000-0000-4000-8000-000000000001','phase_c_play');
+ j:=public.create_play_order('cc110000-0000-4000-8000-000000000001','phase_c_play','production');
  assert j->>'ok'='true',j::text;oid:=j->>'order_id';
  assert (select amount=5 and course_id='bams' and scope='chapter' and chapter_id='seed_c'
   and play_sku='phase_c_synthetic_sku' and play_purchase_option_id='buy' from public.orders where id=oid);
  -- Simulate a catalog edit after native launch, before receipt verification.
  update public.products set scope='subject',chapter_id=null,subject_id='seed_s' where id='phase_c_play';
- j:=public.settle_play_purchase('cc110000-0000-4000-8000-000000000001',oid,'phase_c_play','phase_c_synthetic_sku','synthetic_phase_c_play_token',now());
+ j:=public.settle_play_purchase('cc110000-0000-4000-8000-000000000001',oid,'phase_c_play','phase_c_synthetic_sku','synthetic_phase_c_play_token',now(),'production');
  assert j->>'ok'='true';assert public.play_entitlement_committed(oid,'synthetic_phase_c_play_token');
  assert (select scope='chapter' and chapter_id='seed_c' and subject_id is null from public.purchases where order_id=oid);
- j:=public.settle_play_purchase('cc110000-0000-4000-8000-000000000001',oid,'phase_c_play','phase_c_synthetic_sku','synthetic_phase_c_play_token',now());
+ j:=public.settle_play_purchase('cc110000-0000-4000-8000-000000000001',oid,'phase_c_play','phase_c_synthetic_sku','synthetic_phase_c_play_token',now(),'production');
  assert j->>'already_settled'='true';
  assert (select count(*)=1 from public.purchases where order_id=oid);
  perform public.reverse_play_payment('synthetic_phase_c_play_token');
  assert not public.play_entitlement_committed(oid,'synthetic_phase_c_play_token');
- j:=public.create_play_order('cc110000-0000-4000-8000-000000000001','phase_c_alt');
+ j:=public.create_play_order('cc110000-0000-4000-8000-000000000001','phase_c_alt','production');
  assert j->>'ok'='true',j::text;oid:=j->>'order_id';
  j:=public.attach_ucb_external_token('cc110000-0000-4000-8000-000000000001',oid,'synthetic_phase_c_external_token');
  assert j->>'ok'='true';
  j:=public.prepare_notes_choice_checkout('cc110000-0000-4000-8000-000000000001',oid,'phase_c_alt',false,'KERALA');
  assert j->>'ok'='true',j::text;alt:=j->>'order_id';
  begin
-  perform public.settle_play_purchase('cc110000-0000-4000-8000-000000000001',oid,'phase_c_alt','phase_c_synthetic_sku','synthetic_forbidden_play_token',now());
+  perform public.settle_play_purchase('cc110000-0000-4000-8000-000000000001',oid,'phase_c_alt','phase_c_synthetic_sku','synthetic_forbidden_play_token',now(),'production');
   raise exception 'FAIL alternative choice allowed Play settlement';
  exception when others then
   if sqlerrm<>'Play order ownership or product mismatch' then raise;end if;

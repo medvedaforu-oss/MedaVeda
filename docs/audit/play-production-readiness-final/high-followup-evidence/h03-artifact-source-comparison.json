@@ -1,0 +1,20 @@
+[
+  {
+    "path": "mobile-app/src/services/playBillingCore.ts",
+    "artifact_source_sha256": "a5fd3b82204ed08d0d026b73bb9abbfce8c1e29ac64e8614e94795d55f9f40d3",
+    "current_sha256": "a61e8c72e4e091a077fc65727043efc8026ee9d0efdf2fd34ab465f3d562d6d2",
+    "matches": false
+  },
+  {
+    "path": "mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx",
+    "artifact_source_sha256": "25a61add08cf6487ce657046b42c73764c0002c07f23f81a3f8118ed1e42d00b",
+    "current_sha256": "0f5b73fad5af4c598cc4673aaa33129099f46f783263e13cacb25a19a8d7b135",
+    "matches": false
+  },
+  {
+    "path": "mobile-app/src/screens/purchases/MyPurchasesScreen.tsx",
+    "artifact_source_sha256": "dd7ba6906ed725071d867a16d4153a028efce129af53068b0f0915b5dcd33404",
+    "current_sha256": "f80af3f5260f5d8fb66a64efdcbee7af9a19be680473aa88d99c402a305e4a77",
+    "matches": false
+  }
+]

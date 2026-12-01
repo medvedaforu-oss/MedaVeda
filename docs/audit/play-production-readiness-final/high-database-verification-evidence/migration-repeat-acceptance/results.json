@@ -1,0 +1,149 @@
+[
+  {
+    "label": "identity",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "postgres",
+      "-c",
+      "select jsonb_build_object('db',current_database(),'user',current_user,'version',current_setting('server_version'),'data_directory',current_setting('data_directory'),'socket',current_setting('unix_socket_directories'),'listen',current_setting('listen_addresses'),'port',current_setting('port'),'server_addr',inet_server_addr(),'system_identifier',(select system_identifier::text from pg_control_system()));"
+    ],
+    "exit": 0,
+    "seconds": 0.037,
+    "log": "identity.log"
+  },
+  {
+    "label": "rows-before",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_acceptance",
+      "-c",
+      "select jsonb_build_array((select md5(coalesce(string_agg(to_jsonb(t)::text,'' order by to_jsonb(t)::text),'')) from public.orders t),(select md5(coalesce(string_agg(to_jsonb(t)::text,'' order by to_jsonb(t)::text),'')) from public.payments t),(select md5(coalesce(string_agg(to_jsonb(t)::text,'' order by to_jsonb(t)::text),'')) from public.purchases t),(select md5(coalesce(string_agg(to_jsonb(t)::text,'' order by to_jsonb(t)::text),'')) from public.wallet_ledger t),(select md5(coalesce(string_agg(to_jsonb(t)::text,'' order by to_jsonb(t)::text),'')) from public.first_purchase_identities t),(select md5(coalesce(string_agg(to_jsonb(t)::text,'' order by to_jsonb(t)::text),'')) from public.referrals t),(select md5(coalesce(string_agg(to_jsonb(t)::text,'' order by to_jsonb(t)::text),'')) from public.play_price_sync t),(select md5(coalesce(string_agg(to_jsonb(t)::text,'' order by to_jsonb(t)::text),'')) from public.payment_compensations t))"
+    ],
+    "exit": 0,
+    "seconds": 0.038,
+    "log": "rows-before.log"
+  },
+  {
+    "label": "0-20261127120000_worker_crash_retry_fences.sql",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_acceptance",
+      "-f",
+      "supabase/migrations/20261127120000_worker_crash_retry_fences.sql"
+    ],
+    "exit": 0,
+    "seconds": 0.038,
+    "log": "0-20261127120000_worker_crash_retry_fences.sql.log"
+  },
+  {
+    "label": "0-20261127121000_explicit_test_analytics_isolation.sql",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_acceptance",
+      "-f",
+      "supabase/migrations/20261127121000_explicit_test_analytics_isolation.sql"
+    ],
+    "exit": 0,
+    "seconds": 0.036,
+    "log": "0-20261127121000_explicit_test_analytics_isolation.sql.log"
+  },
+  {
+    "label": "1-20261127120000_worker_crash_retry_fences.sql",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_acceptance",
+      "-f",
+      "supabase/migrations/20261127120000_worker_crash_retry_fences.sql"
+    ],
+    "exit": 0,
+    "seconds": 0.038,
+    "log": "1-20261127120000_worker_crash_retry_fences.sql.log"
+  },
+  {
+    "label": "1-20261127121000_explicit_test_analytics_isolation.sql",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_acceptance",
+      "-f",
+      "supabase/migrations/20261127121000_explicit_test_analytics_isolation.sql"
+    ],
+    "exit": 0,
+    "seconds": 0.037,
+    "log": "1-20261127121000_explicit_test_analytics_isolation.sql.log"
+  },
+  {
+    "label": "rows-after",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_acceptance",
+      "-c",
+      "select jsonb_build_array((select md5(coalesce(string_agg(to_jsonb(t)::text,'' order by to_jsonb(t)::text),'')) from public.orders t),(select md5(coalesce(string_agg(to_jsonb(t)::text,'' order by to_jsonb(t)::text),'')) from public.payments t),(select md5(coalesce(string_agg(to_jsonb(t)::text,'' order by to_jsonb(t)::text),'')) from public.purchases t),(select md5(coalesce(string_agg(to_jsonb(t)::text,'' order by to_jsonb(t)::text),'')) from public.wallet_ledger t),(select md5(coalesce(string_agg(to_jsonb(t)::text,'' order by to_jsonb(t)::text),'')) from public.first_purchase_identities t),(select md5(coalesce(string_agg(to_jsonb(t)::text,'' order by to_jsonb(t)::text),'')) from public.referrals t),(select md5(coalesce(string_agg(to_jsonb(t)::text,'' order by to_jsonb(t)::text),'')) from public.play_price_sync t),(select md5(coalesce(string_agg(to_jsonb(t)::text,'' order by to_jsonb(t)::text),'')) from public.payment_compensations t))"
+    ],
+    "exit": 0,
+    "seconds": 0.038,
+    "log": "rows-after.log"
+  }
+]

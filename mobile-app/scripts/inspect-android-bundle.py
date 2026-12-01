@@ -18,6 +18,11 @@ parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--mapping-dir', type=Path)
 parser.add_argument('--expect-optimized', action='store_true')
 parser.add_argument('--min-version-code', type=int)
+play_mode = parser.add_mutually_exclusive_group()
+play_mode.add_argument('--play-production', action='store_true',
+                       help='Validate the explicit standard production Google Play profile')
+play_mode.add_argument('--play-testing', action='store_true',
+                    help='Validate the isolated standalone Play testing profile, not a production release')
 args = parser.parse_args()
 if args.manifest and not args.release_config:
     parser.error('--manifest requires --release-config; permission presence cannot establish payment routing')
@@ -63,22 +68,60 @@ ALLOWED_PERMISSIONS = {
     'in.medveda.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION',
 }
 
-def validate_release(manifest, config):
+def validate_release(manifest, config, play_testing=False, play_production=False):
     android = '{http://schemas.android.com/apk/res/android}'
     # Include sdk-qualified forms so an unexpected permission cannot hide there.
     permissions = {e.get(android+'name') for e in manifest
                    if e.tag == 'uses-permission' or e.tag.startswith('uses-permission-sdk-')}
-    if BILLING_PERMISSION in permissions:
+    if BILLING_PERMISSION in permissions and not (play_testing or play_production):
         raise ValueError('Release contains retired Google Play Billing permission')
-    unexpected = permissions - ALLOWED_PERMISSIONS
+    unexpected = permissions - ALLOWED_PERMISSIONS - ({BILLING_PERMISSION} if play_testing or play_production else set())
     if unexpected:
         raise ValueError('Unexpected release permissions: ' + ', '.join(sorted(str(p) for p in unexpected)))
     config = config.get('expo', config)
     extra = config.get('extra', {})
     if manifest.get('package') != 'in.medveda.app' or config.get('android', {}).get('package') != 'in.medveda.app':
         raise ValueError('Release manifest/config must use in.medveda.app')
+    if play_production:
+        if (extra.get('medvedaPaymentProvider') != 'play' or
+                extra.get('medvedaDistribution') != 'google-play-production' or
+                extra.get('medvedaBuildTarget') != 'production' or
+                extra.get('medvedaBuildProfile') != 'play-billing-production'):
+            raise ValueError('Standard production Play requires its exact provider/distribution/target/profile')
+        if BILLING_PERMISSION not in permissions:
+            raise ValueError('Standard production Play requires the Billing permission')
+        if any(extra.get(key) is not None and extra.get(key) is not False for key in ['medvedaIndiaUcbEnrolled', 'medvedaUcbTestAccepted']):
+            raise ValueError('Standard production Play must not assert alternative-billing acceptance')
+        if config.get('android', {}).get('runtimeVersion') != str(config.get('version')) + '-standard-play-production-v1':
+            raise ValueError('Standard production Play requires its isolated Android runtime')
+        if config.get('updates', {}).get('enabled') is not False:
+            raise ValueError('Standard production Play requires OTA updates disabled')
+        if manifest.get(android+'versionName') != config.get('version'):
+            raise ValueError('Standard production Play manifest/config version mismatch')
+        return {'billingIntegration': 'standard-production-play', 'paymentProvider': 'play',
+                'permissions': sorted(permissions),
+                'scope': 'Production artifact metadata only; receipt/entitlement/physical-device acceptance NOT VERIFIED.'}
+    if play_testing:
+        if (extra.get('medvedaPaymentProvider') != 'play' or
+                extra.get('medvedaDistribution') != 'google-play-testing' or
+                extra.get('medvedaBuildTarget') != 'play-testing' or
+                extra.get('medvedaBuildProfile') != 'play-billing-testing'):
+            raise ValueError('Standalone Play testing requires its exact provider/distribution/target/profile')
+        if BILLING_PERMISSION not in permissions:
+            raise ValueError('Standalone Play testing requires the Billing permission')
+        if any(extra.get(key) is not None and extra.get(key) is not False for key in ['medvedaIndiaUcbEnrolled', 'medvedaUcbTestAccepted']):
+            raise ValueError('Standalone Play testing must not assert alternative-billing acceptance')
+        if config.get('android', {}).get('runtimeVersion') != str(config.get('version')) + '-standalone-play-testing-v1':
+            raise ValueError('Standalone Play testing requires its isolated Android runtime')
+        if config.get('updates', {}).get('enabled') is not False:
+            raise ValueError('Standalone Play testing requires OTA updates disabled')
+        if manifest.get(android+'versionName') != config.get('version'):
+            raise ValueError('Standalone Play testing manifest/config version mismatch')
+        return {'billingIntegration': 'standalone-license-testing', 'paymentProvider': 'play',
+                'permissions': sorted(permissions),
+                'scope': 'Standalone license-test artifact metadata only; production and actual purchase acceptance NOT VERIFIED.'}
     if extra.get('medvedaPaymentProvider') not in ('razorpay', 'disabled'):
-        raise ValueError('Production release requires Razorpay or disabled payments; Play Billing is retired')
+        raise ValueError('Production release requires Razorpay or disabled payments; standard Play requires explicit --play-production')
     if extra.get('medvedaDistribution') != 'standard' or extra.get('medvedaBuildTarget') != 'production':
         raise ValueError('Release requires standard production distribution')
     if any(extra.get(key) is not None and extra.get(key) is not False for key in ['medvedaIndiaUcbEnrolled', 'medvedaUcbTestAccepted']):
@@ -177,7 +220,7 @@ if args.manifest:
     if args.expect_optimized:
         assert activity.get(android+'resizeableActivity') == 'true', 'MainActivity must be resizable'
         assert activity.get(android+'screenOrientation') in [None, '-1', 'unspecified'], 'MainActivity must not lock orientation'
-    report['releaseValidation'] = validate_release(manifest, json.loads(args.release_config.read_text()))
+    report['releaseValidation'] = validate_release(manifest, json.loads(args.release_config.read_text()), args.play_testing, args.play_production)
     report['releaseValidation']['releaseConfigSha256'] = hashlib.sha256(args.release_config.read_bytes()).hexdigest()
 args.output.parent.mkdir(parents=True, exist_ok=True)
 args.output.write_text(json.dumps(report, indent=2)+'\n')

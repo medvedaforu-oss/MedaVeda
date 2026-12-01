@@ -1,0 +1,111 @@
+{
+  "date": "2026-11-30 UTC",
+  "defects": [
+    {
+      "id": "PB-01",
+      "severity": "P2",
+      "status": "FIXED AND VERIFIED",
+      "problem": "SQL runner selected superseded review manifest",
+      "disposition": "One-line canonical path correction, one reviewed input-hash refresh, new positive/negative tests; seven real SQL suites pass.",
+      "evidence": "evidence/pb01-before.txt; evidence/session-source.diff; evidence/prepared-sql-final/lane-checks/results.json"
+    },
+    {
+      "id": "PB-04",
+      "severity": "P2",
+      "status": "FIXED AND VERIFIED",
+      "problem": "Obsolete deployment/test instructions and paid-offline comment",
+      "disposition": "Two explicit supersession notices; comment agrees with existing online-only policy. No runtime change.",
+      "evidence": "evidence/session-source.diff"
+    },
+    {
+      "id": "PB-02",
+      "severity": "P1",
+      "status": "BLOCKED BY OWNER APPROVAL",
+      "problem": "Saved deployed Play contracts differ from prepared lane-aware source",
+      "disposition": "Safe legacy-client/receipt/callback transition, exact compatible migrations/Edges and postflight still required.",
+      "evidence": "../medveda-master-production-release/continuation/REMAINING-PLAY-DEPLOYMENT-APPROVAL-REQUEST.txt"
+    },
+    {
+      "id": "PB-03",
+      "severity": "P1",
+      "status": "BLOCKED BY EXTERNAL DEPENDENCY",
+      "problem": "Saved catalog has zero eligible production Notes/tiers; eligibility predicate unknown",
+      "disposition": "Merchant/provider readiness plus bounded owner-approved eligibility diagnosis; do not reprice or mutate products.",
+      "evidence": "../medveda-master-production-release/continuation/catalog/result.json"
+    },
+    {
+      "id": "PLAY-ANALYTICS",
+      "severity": "P2",
+      "status": "BLOCKED BY OWNER APPROVAL",
+      "problem": "Frozen two-schema path fails explicit test-order analytics isolation",
+      "disposition": "Existing 20261127121000 correction passes retained isolated test; separate exact approval required. It is not in the frozen Play deployment.",
+      "evidence": "../referral-system-deep-audit/remediation/MINIMUM-PRODUCTION-DEPLOYMENT-RESOLUTION.md section9"
+    },
+    {
+      "id": "RECOVERY-LEASE",
+      "severity": "P2",
+      "status": "BLOCKED BY OWNER APPROVAL",
+      "problem": "Expired unreplaced compensation lease can accept null-refund retry completion",
+      "disposition": "Retained before/after REF03 reproduction; minimal lease-expiry predicate proposal only. No provider refund or reversal in this branch.",
+      "evidence": "../referral-system-deep-audit/remediation/MINIMUM-PRODUCTION-DEPLOYMENT-RESOLUTION.md section7"
+    },
+    {
+      "id": "WORKER-RETRY",
+      "severity": "P2",
+      "status": "BLOCKED BY OWNER APPROVAL",
+      "problem": "Prepared exhausted-claim/crash recovery corrections are absent from saved deployed baseline",
+      "disposition": "Review 20261127120000 separately; it mixes Play recovery and protected Razorpay compensation. No deployment implied by local all-migration fixture.",
+      "evidence": "../../../../supabase/migrations/20261127120000_worker_crash_retry_fences.sql"
+    },
+    {
+      "id": "SEC-TOKEN",
+      "severity": "P2",
+      "status": "BLOCKED BY OWNER APPROVAL",
+      "problem": "Token-column privacy proposal not installed in saved baseline",
+      "disposition": "Owner-bound RLS does not remove sensitive columns; prepared column grants need old-client compatibility and exact deployment review. No cross-user exploit claimed.",
+      "evidence": "../play-production-readiness-final/day-2-evidence/compatibility-results.json"
+    },
+    {
+      "id": "SEC-ADMIN",
+      "severity": "P2",
+      "status": "BLOCKED BY OWNER APPROVAL",
+      "problem": "Prepared fail-closed handling for unavailable admin policy absent from saved baseline",
+      "disposition": "Missing-policy scenario must deny even an admin; existing 20261127132000 patch is local. No evidence that production singleton is currently missing.",
+      "evidence": "../../../../supabase/tests/medium_admin_policy_checks.sql"
+    }
+  ],
+  "accepted_completed": [
+    "REF-01 local fix",
+    "REF-02 local fix",
+    "REF-03 local/reviewer GO",
+    "Reduced96 compatibility and300concurrency groups",
+    "21financial scenarios preserved before/after",
+    "Production parity171functions PASS in accepted30Nov evidence",
+    "REF03 atomic-envelope mechanics PASS locally",
+    "Two shared history/destination migrations installed in saved96baseline"
+  ],
+  "operational_gates": [
+    "REF03 actual invocation isolation/deadlines/workers/durable delivery/safe transition/principal",
+    "Legacy testing-client and pending receipt/callback transition",
+    "Exact deployed Edge/schema parity and worker delivery",
+    "Signing/versionCode/build authorization",
+    "Device/account/content/security/privacy acceptance",
+    "Final actual artifact and PlayConsole acceptance"
+  ],
+  "merchant_gates": [
+    "Merchant activation",
+    "Google authorization",
+    "Actual products/prices/tiers",
+    "Provider catalog sync",
+    "Live verification/consumption",
+    "Refund/reconciliation acceptance"
+  ],
+  "unverified_assumptions": [
+    "No inference of zero testing obligations",
+    "No inference of effective service_role timeout from missing override",
+    "No inference of current hosted state from saved ledger",
+    "No inference that local versionCode is unused",
+    "No inference of registered certificate match",
+    "No inference that104migration fixture is the96baseline or frozen2schema path"
+  ]
+}

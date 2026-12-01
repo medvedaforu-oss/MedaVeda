@@ -73,10 +73,10 @@ do $$ begin
 end $$;
 
 -- Bounded opaque token storage must support the handler's 4096-char contract.
-insert into public.orders(id,user_id,product_id,scope,chapter_id,course_id,amount,list_price,provider,status,play_sku,expires_at)
-values('recovery_long_token','d9500000-0000-4000-8000-000000000001','recovery_notes','chapter','seed_c','bams',49,49,'play','created','fixture_sku',now()+interval '30 minutes'),
- ('recovery_no_expiry','d9500000-0000-4000-8000-000000000001','recovery_notes','chapter','seed_c','bams',49,49,'play','created','fixture_sku',null),
- ('recovery_token_reuse','d9500000-0000-4000-8000-000000000001','recovery_notes','chapter','seed_c','bams',49,49,'play','created','fixture_sku',now()+interval '30 minutes');
+insert into public.orders(id,user_id,product_id,scope,chapter_id,course_id,amount,list_price,provider,status,play_sku,expires_at,play_order_lane)
+values('recovery_long_token','d9500000-0000-4000-8000-000000000001','recovery_notes','chapter','seed_c','bams',49,49,'play','created','fixture_sku',now()+interval '30 minutes','production'),
+ ('recovery_no_expiry','d9500000-0000-4000-8000-000000000001','recovery_notes','chapter','seed_c','bams',49,49,'play','created','fixture_sku',null,'production'),
+ ('recovery_token_reuse','d9500000-0000-4000-8000-000000000001','recovery_notes','chapter','seed_c','bams',49,49,'play','created','fixture_sku',now()+interval '30 minutes','production');
 do $$ declare t text; j jsonb; begin
  select string_agg(md5(random()::text),'') into t from generate_series(1,120);
  j:=public.attach_ucb_external_token('d9500000-0000-4000-8000-000000000001','recovery_long_token',t);
@@ -89,8 +89,8 @@ do $$ declare t text; j jsonb; begin
 end $$;
 
 -- Paid Play restore must prove the purchase, not trust orders.status.
-insert into public.orders(id,user_id,product_id,scope,chapter_id,course_id,amount,list_price,provider,status,play_sku,purchase_token)
-values('recovery_play','d9500000-0000-4000-8000-000000000001','recovery_notes','chapter','seed_c','bams',49,49,'play','paid','fixture_sku','fixture_recovery_play_token');
+insert into public.orders(id,user_id,product_id,scope,chapter_id,course_id,amount,list_price,provider,status,play_sku,purchase_token,play_order_lane)
+values('recovery_play','d9500000-0000-4000-8000-000000000001','recovery_notes','chapter','seed_c','bams',49,49,'play','paid','fixture_sku','fixture_recovery_play_token','production');
 select set_config('request.jwt.claim.sub','d9500000-0000-4000-8000-000000000001',true);
 do $$ begin
  assert not public.play_entitlement_committed('recovery_play','fixture_recovery_play_token');

@@ -1,0 +1,515 @@
+{
+  "identity": {
+    "database": "ap_ci_referral_remediation_template",
+    "server_address": null,
+    "listen_addresses": "",
+    "transaction_isolation": "read committed",
+    "default_transaction_isolation": "read committed"
+  },
+  "constraints": [
+    {
+      "name": "orders_pkey",
+      "table": "orders",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "purchases_pkey",
+      "table": "purchases",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "orders_status_check",
+      "table": "orders",
+      "definition": "CHECK ((status = ANY (ARRAY['created'::text, 'paid'::text, 'failed'::text, 'cancelled'::text, 'pending'::text, 'refunded'::text])))"
+    },
+    {
+      "name": "purchases_scope_check",
+      "table": "purchases",
+      "definition": "CHECK ((scope = ANY (ARRAY['chapter'::text, 'subject'::text, 'year'::text, 'bundle'::text])))"
+    },
+    {
+      "name": "orders_product_id_fkey",
+      "table": "orders",
+      "definition": "FOREIGN KEY (product_id) REFERENCES products(id)"
+    },
+    {
+      "name": "purchases_chapter_id_fkey",
+      "table": "purchases",
+      "definition": "FOREIGN KEY (chapter_id) REFERENCES chapters(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "purchases_order_id_fkey",
+      "table": "purchases",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "name": "purchases_product_id_fkey",
+      "table": "purchases",
+      "definition": "FOREIGN KEY (product_id) REFERENCES products(id)"
+    },
+    {
+      "name": "purchases_subject_id_fkey",
+      "table": "purchases",
+      "definition": "FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "purchases_user_id_fkey",
+      "table": "purchases",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "purchases_year_id_fkey",
+      "table": "purchases",
+      "definition": "FOREIGN KEY (year_id) REFERENCES years(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "orders_course_id_fkey",
+      "table": "orders",
+      "definition": "FOREIGN KEY (course_id) REFERENCES courses(id)"
+    },
+    {
+      "name": "purchases_course_id_fkey",
+      "table": "purchases",
+      "definition": "FOREIGN KEY (course_id) REFERENCES courses(id)"
+    },
+    {
+      "name": "referrals_status_check",
+      "table": "referrals",
+      "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'qualified'::text, 'rewarded'::text, 'rejected'::text])))"
+    },
+    {
+      "name": "referrals_no_self_referral",
+      "table": "referrals",
+      "definition": "CHECK ((referrer_id <> referred_id))"
+    },
+    {
+      "name": "referrals_pkey",
+      "table": "referrals",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "referrals_referred_id_key",
+      "table": "referrals",
+      "definition": "UNIQUE (referred_id)"
+    },
+    {
+      "name": "referrals_referrer_id_fkey",
+      "table": "referrals",
+      "definition": "FOREIGN KEY (referrer_id) REFERENCES profiles(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "referrals_referred_id_fkey",
+      "table": "referrals",
+      "definition": "FOREIGN KEY (referred_id) REFERENCES profiles(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "orders_user_id_fkey",
+      "table": "orders",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "referrals_discount_order_id_fkey",
+      "table": "referrals",
+      "definition": "FOREIGN KEY (discount_order_id) REFERENCES orders(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "wallet_ledger_status_check",
+      "table": "wallet_ledger",
+      "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'available'::text, 'cancelled'::text])))"
+    },
+    {
+      "name": "wallet_ledger_amount_check",
+      "table": "wallet_ledger",
+      "definition": "CHECK ((amount > (0)::numeric))"
+    },
+    {
+      "name": "wallet_ledger_source_check",
+      "table": "wallet_ledger",
+      "definition": "CHECK ((source = ANY (ARRAY['referral_reward'::text, 'order_payment'::text, 'order_refund'::text, 'admin_adjustment'::text])))"
+    },
+    {
+      "name": "wallet_ledger_pending_needs_date",
+      "table": "wallet_ledger",
+      "definition": "CHECK (((status <> 'pending'::text) OR (available_at IS NOT NULL)))"
+    },
+    {
+      "name": "wallet_ledger_only_credits_pend",
+      "table": "wallet_ledger",
+      "definition": "CHECK (((entry_type = 'credit'::text) OR (status <> 'pending'::text)))"
+    },
+    {
+      "name": "wallet_ledger_pkey",
+      "table": "wallet_ledger",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "wallet_ledger_user_id_fkey",
+      "table": "wallet_ledger",
+      "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "wallet_ledger_referral_id_fkey",
+      "table": "wallet_ledger",
+      "definition": "FOREIGN KEY (referral_id) REFERENCES referrals(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "wallet_ledger_order_id_fkey",
+      "table": "wallet_ledger",
+      "definition": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "wallet_ledger_reverses_id_fkey",
+      "table": "wallet_ledger",
+      "definition": "FOREIGN KEY (reverses_id) REFERENCES wallet_ledger(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "orders_referral_id_fkey",
+      "table": "orders",
+      "definition": "FOREIGN KEY (referral_id) REFERENCES referrals(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "orders_phase2_amounts",
+      "table": "orders",
+      "definition": "CHECK (((referral_discount >= (0)::numeric) AND (wallet_amount >= (0)::numeric) AND ((list_price IS NULL) OR (((list_price - referral_discount) - wallet_amount) = amount))))"
+    },
+    {
+      "name": "purchases_status_check",
+      "table": "purchases",
+      "definition": "CHECK ((status = ANY (ARRAY['success'::text, 'refunded'::text, 'disputed'::text, 'chargeback'::text, 'duplicate'::text])))"
+    },
+    {
+      "name": "orders_amount_positive",
+      "table": "orders",
+      "definition": "CHECK ((amount > (0)::numeric))"
+    },
+    {
+      "name": "referrals_first_order_id_fkey",
+      "table": "referrals",
+      "definition": "FOREIGN KEY (first_order_id) REFERENCES orders(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "orders_ucb_provider_check",
+      "table": "orders",
+      "definition": "CHECK ((provider = ANY (ARRAY['razorpay'::text, 'play'::text])))"
+    },
+    {
+      "name": "orders_ucb_choice_check",
+      "table": "orders",
+      "definition": "CHECK (((provider <> 'play'::text) OR ((play_sku IS NOT NULL) AND (razorpay_order_id IS NULL))))"
+    },
+    {
+      "name": "orders_ucb_report_check",
+      "table": "orders",
+      "definition": "CHECK (((external_report_status IS NULL) OR (external_report_status = ANY (ARRAY['pending'::text, 'failed'::text, 'reported'::text]))))"
+    },
+    {
+      "name": "orders_ucb_consumption_check",
+      "table": "orders",
+      "definition": "CHECK (((play_consumption_status IS NULL) OR (play_consumption_status = ANY (ARRAY['pending'::text, 'failed'::text, 'consumed'::text]))))"
+    },
+    {
+      "name": "wallet_ledger_entry_type_check",
+      "table": "wallet_ledger",
+      "definition": "CHECK ((entry_type = ANY (ARRAY['credit'::text, 'debit'::text, 'reversal'::text, 'expiry'::text])))"
+    },
+    {
+      "name": "wallet_ledger_expiry_credit_id_fkey",
+      "table": "wallet_ledger",
+      "definition": "FOREIGN KEY (expiry_credit_id) REFERENCES wallet_ledger(id)"
+    },
+    {
+      "name": "wallet_expiry_target_check",
+      "table": "wallet_ledger",
+      "definition": "CHECK ((((entry_type = 'expiry'::text) AND (expiry_credit_id IS NOT NULL) AND (status = 'available'::text)) OR ((entry_type <> 'expiry'::text) AND (expiry_credit_id IS NULL))))"
+    },
+    {
+      "name": "orders_play_order_lane_check",
+      "table": "orders",
+      "definition": "CHECK (((play_order_lane IS NULL) OR ((provider = 'play'::text) AND (play_order_lane = ANY (ARRAY['production'::text, 'standalone_test'::text])))))"
+    }
+  ],
+  "triggers": [
+    {
+      "name": "orders_before_write",
+      "table": "orders",
+      "definition": "CREATE TRIGGER orders_before_write BEFORE INSERT OR UPDATE ON public.orders FOR EACH ROW EXECUTE FUNCTION orders_derive_course()"
+    },
+    {
+      "name": "orders_00_guard_client_writes",
+      "table": "orders",
+      "definition": "CREATE TRIGGER orders_00_guard_client_writes BEFORE INSERT OR UPDATE ON public.orders FOR EACH ROW EXECUTE FUNCTION orders_guard_client_writes()"
+    },
+    {
+      "name": "purchases_00_block_client_writes",
+      "table": "purchases",
+      "definition": "CREATE TRIGGER purchases_00_block_client_writes BEFORE INSERT OR DELETE OR UPDATE ON public.purchases FOR EACH ROW EXECUTE FUNCTION block_client_writes()"
+    },
+    {
+      "name": "orders_01_immutable_columns",
+      "table": "orders",
+      "definition": "CREATE TRIGGER orders_01_immutable_columns BEFORE UPDATE ON public.orders FOR EACH ROW EXECUTE FUNCTION orders_immutable_columns()"
+    },
+    {
+      "name": "wallet_ledger_01_append_only",
+      "table": "wallet_ledger",
+      "definition": "CREATE TRIGGER wallet_ledger_01_append_only BEFORE DELETE OR UPDATE ON public.wallet_ledger FOR EACH ROW EXECUTE FUNCTION wallet_ledger_append_only()"
+    },
+    {
+      "name": "wallet_ledger_02_no_truncate",
+      "table": "wallet_ledger",
+      "definition": "CREATE TRIGGER wallet_ledger_02_no_truncate BEFORE TRUNCATE ON public.wallet_ledger FOR EACH STATEMENT EXECUTE FUNCTION wallet_ledger_no_truncate()"
+    },
+    {
+      "name": "wallet_ledger_00_block_client_writes",
+      "table": "wallet_ledger",
+      "definition": "CREATE TRIGGER wallet_ledger_00_block_client_writes BEFORE INSERT OR DELETE OR UPDATE ON public.wallet_ledger FOR EACH ROW EXECUTE FUNCTION block_client_writes()"
+    },
+    {
+      "name": "wallet_ledger_03_no_overdraw",
+      "table": "wallet_ledger",
+      "definition": "CREATE TRIGGER wallet_ledger_03_no_overdraw BEFORE INSERT ON public.wallet_ledger FOR EACH ROW EXECUTE FUNCTION wallet_ledger_no_overdraw()"
+    },
+    {
+      "name": "orders_02_tax_snapshot",
+      "table": "orders",
+      "definition": "CREATE TRIGGER orders_02_tax_snapshot BEFORE INSERT ON public.orders FOR EACH ROW EXECUTE FUNCTION orders_snapshot_tax()"
+    },
+    {
+      "name": "orders_01_discount_reserve",
+      "table": "orders",
+      "definition": "CREATE TRIGGER orders_01_discount_reserve BEFORE INSERT ON public.orders FOR EACH ROW EXECUTE FUNCTION orders_reserve_first_discount()"
+    },
+    {
+      "name": "orders_play_option_immutable",
+      "table": "orders",
+      "definition": "CREATE TRIGGER orders_play_option_immutable BEFORE UPDATE ON public.orders FOR EACH ROW EXECUTE FUNCTION orders_play_option_immutable()"
+    },
+    {
+      "name": "orders_02_entitlement_immutable",
+      "table": "orders",
+      "definition": "CREATE TRIGGER orders_02_entitlement_immutable BEFORE UPDATE ON public.orders FOR EACH ROW EXECUTE FUNCTION orders_entitlement_immutable()"
+    },
+    {
+      "name": "purchases_razorpay_order_snapshot",
+      "table": "purchases",
+      "definition": "CREATE TRIGGER purchases_razorpay_order_snapshot BEFORE INSERT ON public.purchases FOR EACH ROW EXECUTE FUNCTION razorpay_purchase_entitlement_from_order()"
+    },
+    {
+      "name": "orders_03_razorpay_transition",
+      "table": "orders",
+      "definition": "CREATE TRIGGER orders_03_razorpay_transition BEFORE UPDATE OF status ON public.orders FOR EACH ROW EXECUTE FUNCTION guard_razorpay_order_transition()"
+    },
+    {
+      "name": "purchases_zz_success_ownership",
+      "table": "purchases",
+      "definition": "CREATE TRIGGER purchases_zz_success_ownership BEFORE INSERT OR UPDATE ON public.purchases FOR EACH ROW EXECUTE FUNCTION guard_purchase_success_ownership()"
+    },
+    {
+      "name": "purchases_play_order_snapshot",
+      "table": "purchases",
+      "definition": "CREATE TRIGGER purchases_play_order_snapshot BEFORE INSERT ON public.purchases FOR EACH ROW EXECUTE FUNCTION play_purchase_entitlement_from_order()"
+    },
+    {
+      "name": "wallet_ledger_02_owner_lock",
+      "table": "wallet_ledger",
+      "definition": "CREATE TRIGGER wallet_ledger_02_owner_lock BEFORE INSERT OR UPDATE ON public.wallet_ledger FOR EACH ROW EXECUTE FUNCTION wallet_owner_lock()"
+    },
+    {
+      "name": "wallet_ledger_90_journal",
+      "table": "wallet_ledger",
+      "definition": "CREATE TRIGGER wallet_ledger_90_journal AFTER INSERT OR UPDATE OF status ON public.wallet_ledger FOR EACH ROW EXECUTE FUNCTION wallet_journal_trigger()"
+    },
+    {
+      "name": "orders_play_lane_guard",
+      "table": "orders",
+      "definition": "CREATE TRIGGER orders_play_lane_guard BEFORE INSERT OR UPDATE ON public.orders FOR EACH ROW EXECUTE FUNCTION orders_play_lane_guard()"
+    }
+  ],
+  "indexes": [
+    {
+      "name": "orders_pkey",
+      "table": "orders",
+      "definition": "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (id)"
+    },
+    {
+      "name": "orders_razorpay_order_id_unique",
+      "table": "orders",
+      "definition": "CREATE UNIQUE INDEX orders_razorpay_order_id_unique ON public.orders USING btree (razorpay_order_id)"
+    },
+    {
+      "name": "orders_user_id_idx",
+      "table": "orders",
+      "definition": "CREATE INDEX orders_user_id_idx ON public.orders USING btree (user_id)"
+    },
+    {
+      "name": "idx_orders_course_id",
+      "table": "orders",
+      "definition": "CREATE INDEX idx_orders_course_id ON public.orders USING btree (course_id)"
+    },
+    {
+      "name": "idx_orders_product_id",
+      "table": "orders",
+      "definition": "CREATE INDEX idx_orders_product_id ON public.orders USING btree (product_id)"
+    },
+    {
+      "name": "idx_orders_referral_id",
+      "table": "orders",
+      "definition": "CREATE INDEX idx_orders_referral_id ON public.orders USING btree (referral_id)"
+    },
+    {
+      "name": "orders_external_id_unique",
+      "table": "orders",
+      "definition": "CREATE UNIQUE INDEX orders_external_id_unique ON public.orders USING btree (external_transaction_id) WHERE (external_transaction_id IS NOT NULL)"
+    },
+    {
+      "name": "orders_external_token_digest_unique",
+      "table": "orders",
+      "definition": "CREATE UNIQUE INDEX orders_external_token_digest_unique ON public.orders USING btree (digest(external_transaction_token, 'sha256'::text)) WHERE (external_transaction_token IS NOT NULL)"
+    },
+    {
+      "name": "orders_play_purchase_token_unique",
+      "table": "orders",
+      "definition": "CREATE UNIQUE INDEX orders_play_purchase_token_unique ON public.orders USING btree (digest(purchase_token, 'sha256'::text)) WHERE (purchase_token IS NOT NULL)"
+    },
+    {
+      "name": "orders_play_token_lookup",
+      "table": "orders",
+      "definition": "CREATE INDEX orders_play_token_lookup ON public.orders USING hash (purchase_token)"
+    },
+    {
+      "name": "purchases_pkey",
+      "table": "purchases",
+      "definition": "CREATE UNIQUE INDEX purchases_pkey ON public.purchases USING btree (id)"
+    },
+    {
+      "name": "purchases_order_id_unique",
+      "table": "purchases",
+      "definition": "CREATE UNIQUE INDEX purchases_order_id_unique ON public.purchases USING btree (order_id)"
+    },
+    {
+      "name": "idx_purchases_course_id",
+      "table": "purchases",
+      "definition": "CREATE INDEX idx_purchases_course_id ON public.purchases USING btree (course_id)"
+    },
+    {
+      "name": "purchases_one_success_per_product",
+      "table": "purchases",
+      "definition": "CREATE UNIQUE INDEX purchases_one_success_per_product ON public.purchases USING btree (user_id, product_id) WHERE ((status = 'success'::text) AND (id <> '66c151c8-bd1e-42ca-b22e-73091554fbae'::text))"
+    },
+    {
+      "name": "idx_purchases_chapter_id",
+      "table": "purchases",
+      "definition": "CREATE INDEX idx_purchases_chapter_id ON public.purchases USING btree (chapter_id)"
+    },
+    {
+      "name": "idx_purchases_product_id",
+      "table": "purchases",
+      "definition": "CREATE INDEX idx_purchases_product_id ON public.purchases USING btree (product_id)"
+    },
+    {
+      "name": "idx_purchases_subject_id",
+      "table": "purchases",
+      "definition": "CREATE INDEX idx_purchases_subject_id ON public.purchases USING btree (subject_id)"
+    },
+    {
+      "name": "idx_purchases_year_id",
+      "table": "purchases",
+      "definition": "CREATE INDEX idx_purchases_year_id ON public.purchases USING btree (year_id)"
+    },
+    {
+      "name": "purchases_user_id_all_rows_idx",
+      "table": "purchases",
+      "definition": "CREATE INDEX purchases_user_id_all_rows_idx ON public.purchases USING btree (user_id)"
+    },
+    {
+      "name": "referrals_pkey",
+      "table": "referrals",
+      "definition": "CREATE UNIQUE INDEX referrals_pkey ON public.referrals USING btree (id)"
+    },
+    {
+      "name": "referrals_referred_id_key",
+      "table": "referrals",
+      "definition": "CREATE UNIQUE INDEX referrals_referred_id_key ON public.referrals USING btree (referred_id)"
+    },
+    {
+      "name": "idx_referrals_referrer",
+      "table": "referrals",
+      "definition": "CREATE INDEX idx_referrals_referrer ON public.referrals USING btree (referrer_id)"
+    },
+    {
+      "name": "idx_referrals_status",
+      "table": "referrals",
+      "definition": "CREATE INDEX idx_referrals_status ON public.referrals USING btree (status)"
+    },
+    {
+      "name": "referrals_first_order_unique",
+      "table": "referrals",
+      "definition": "CREATE UNIQUE INDEX referrals_first_order_unique ON public.referrals USING btree (first_order_id) WHERE (first_order_id IS NOT NULL)"
+    },
+    {
+      "name": "idx_referrals_discount_order_id",
+      "table": "referrals",
+      "definition": "CREATE INDEX idx_referrals_discount_order_id ON public.referrals USING btree (discount_order_id)"
+    },
+    {
+      "name": "wallet_ledger_pkey",
+      "table": "wallet_ledger",
+      "definition": "CREATE UNIQUE INDEX wallet_ledger_pkey ON public.wallet_ledger USING btree (id)"
+    },
+    {
+      "name": "wallet_ledger_one_credit_per_referral",
+      "table": "wallet_ledger",
+      "definition": "CREATE UNIQUE INDEX wallet_ledger_one_credit_per_referral ON public.wallet_ledger USING btree (referral_id) WHERE ((entry_type = 'credit'::text) AND (source = 'referral_reward'::text))"
+    },
+    {
+      "name": "wallet_ledger_one_debit_per_order",
+      "table": "wallet_ledger",
+      "definition": "CREATE UNIQUE INDEX wallet_ledger_one_debit_per_order ON public.wallet_ledger USING btree (order_id) WHERE ((entry_type = 'debit'::text) AND (source = 'order_payment'::text))"
+    },
+    {
+      "name": "wallet_ledger_one_restore_per_order",
+      "table": "wallet_ledger",
+      "definition": "CREATE UNIQUE INDEX wallet_ledger_one_restore_per_order ON public.wallet_ledger USING btree (order_id) WHERE ((entry_type = 'credit'::text) AND (source = 'order_refund'::text))"
+    },
+    {
+      "name": "wallet_ledger_one_reversal_per_entry",
+      "table": "wallet_ledger",
+      "definition": "CREATE UNIQUE INDEX wallet_ledger_one_reversal_per_entry ON public.wallet_ledger USING btree (reverses_id) WHERE (entry_type = 'reversal'::text)"
+    },
+    {
+      "name": "wallet_ledger_user_idx",
+      "table": "wallet_ledger",
+      "definition": "CREATE INDEX wallet_ledger_user_idx ON public.wallet_ledger USING btree (user_id, created_at DESC)"
+    },
+    {
+      "name": "wallet_ledger_due_idx",
+      "table": "wallet_ledger",
+      "definition": "CREATE INDEX wallet_ledger_due_idx ON public.wallet_ledger USING btree (available_at) WHERE (status = 'pending'::text)"
+    },
+    {
+      "name": "wallet_ledger_order_id_all_rows_idx",
+      "table": "wallet_ledger",
+      "definition": "CREATE INDEX wallet_ledger_order_id_all_rows_idx ON public.wallet_ledger USING btree (order_id)"
+    },
+    {
+      "name": "wallet_ledger_reverses_id_all_rows_idx",
+      "table": "wallet_ledger",
+      "definition": "CREATE INDEX wallet_ledger_reverses_id_all_rows_idx ON public.wallet_ledger USING btree (reverses_id)"
+    },
+    {
+      "name": "wallet_ledger_referral_id_all_rows_idx",
+      "table": "wallet_ledger",
+      "definition": "CREATE INDEX wallet_ledger_referral_id_all_rows_idx ON public.wallet_ledger USING btree (referral_id)"
+    },
+    {
+      "name": "wallet_ledger_one_expiry_per_credit",
+      "table": "wallet_ledger",
+      "definition": "CREATE UNIQUE INDEX wallet_ledger_one_expiry_per_credit ON public.wallet_ledger USING btree (expiry_credit_id) WHERE (entry_type = 'expiry'::text)"
+    },
+    {
+      "name": "wallet_ledger_expiry_credit_idx",
+      "table": "wallet_ledger",
+      "definition": "CREATE INDEX wallet_ledger_expiry_credit_idx ON public.wallet_ledger USING btree (expiry_credit_id)"
+    }
+  ]
+}

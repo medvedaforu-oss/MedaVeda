@@ -1,0 +1,61 @@
+{
+  "retrieved_date": "2026-11-29 UTC",
+  "scope": "Public official documentation only; zero production account or Console calls",
+  "sources": [
+    {
+      "title": "Target API",
+      "url": "https://support.google.com/googleplay/android-developer/answer/11926878",
+      "note": "API36 for new submissions/updates; stated2026extension endedNov1."
+    },
+    {
+      "title": "Billing deprecation",
+      "url": "https://developer.android.com/google/play/billing/deprecation-faq",
+      "note": "Version7extension endedNov1,2026; version8normaldeadlineAug31,2027."
+    },
+    {
+      "title": "Native pages",
+      "url": "https://developer.android.com/guide/practices/page-sizes",
+      "note": "API35+64bit16KB compatibility; current update release cutoffFeb1,2027."
+    },
+    {
+      "title": "Signing",
+      "url": "https://developer.android.com/studio/publish/app-signing",
+      "note": "Upload certificate and Play app-signing identity are distinct."
+    },
+    {
+      "title": "Payments",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9858738",
+      "note": "Digital-content Play Billing requirement subject to applicable exceptions/programs."
+    },
+    {
+      "title": "Data Safety",
+      "url": "https://support.google.com/googleplay/android-developer/answer/10787469",
+      "note": "Accurate app and third-party SDK data handling declarations."
+    },
+    {
+      "title": "Deletion",
+      "url": "https://support.google.com/googleplay/android-developer/answer/13327111",
+      "note": "Applicable account apps need in-app and external deletion resources."
+    },
+    {
+      "title": "Testing",
+      "url": "https://support.google.com/googleplay/android-developer/answer/14151465",
+      "note": "Applicable personal accounts afterNov13,2023 require12testers14continuousdays and production access application."
+    },
+    {
+      "title": "Health form",
+      "url": "https://support.google.com/googleplay/android-developer/answer/14738291",
+      "note": "All applicable developers complete form; medical reference/education category requires accurate review."
+    },
+    {
+      "title": "Financial form",
+      "url": "https://support.google.com/googleplay/android-developer/answer/13849271",
+      "note": "All applicable developers complete form; rewards/points/incentives are a category."
+    },
+    {
+      "title": "Supabase changelog",
+      "url": "https://supabase.com/changelog.md",
+      "note": "Inspected current breaking-change index. No implementation or CLI upgrade performed."
+    }
+  ]
+}

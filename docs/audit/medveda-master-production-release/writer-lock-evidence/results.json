@@ -1,0 +1,25 @@
+{
+  "pass_all": true,
+  "hosted_operations": 0,
+  "does_not_establish_zero_downtime": true,
+  "results": [
+    {
+      "migration": "20261126190000_private_purchase_history.sql",
+      "exit": 0,
+      "seconds": 0.026,
+      "holder_still_running_when_migration_completed": true,
+      "representative_write_succeeded_then_rolled_back": true,
+      "log": "docs/audit/medveda-master-production-release/writer-lock-evidence/20261126190000_private_purchase_history.sql.log",
+      "sha256": "f4434debd1af8513219d3fe91fc322a27049307faf46fec29c4c5d1861357dde"
+    },
+    {
+      "migration": "20261127130000_purchase_content_destinations.sql",
+      "exit": 0,
+      "seconds": 0.017,
+      "holder_still_running_when_migration_completed": true,
+      "representative_write_succeeded_then_rolled_back": true,
+      "log": "docs/audit/medveda-master-production-release/writer-lock-evidence/20261127130000_purchase_content_destinations.sql.log",
+      "sha256": "f4434debd1af8513219d3fe91fc322a27049307faf46fec29c4c5d1861357dde"
+    }
+  ]
+}

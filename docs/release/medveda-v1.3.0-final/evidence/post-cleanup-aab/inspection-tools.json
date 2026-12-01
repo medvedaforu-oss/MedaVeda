@@ -1,0 +1,18 @@
+{
+  "bundletool": {
+    "path": "/tmp/medveda-code18-aab-inspection-tools/bundletool-all-1.18.3.jar",
+    "version": "1.18.3",
+    "source": "https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar",
+    "sha256": "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29",
+    "github_digest_verified": true
+  },
+  "build_tools": {
+    "version": "35.0.0",
+    "source": "https://dl.google.com/android/repository/build-tools_r35_linux.zip",
+    "official_archive_size_and_sha1_verified": true,
+    "sha256": "bd3a4966912eb8b30ed0d00b0cda6b6543b949d5ffe00bea54c04c81e1561d88",
+    "zipalign": "/tmp/medveda-code18-aab-inspection-tools/android-build-tools-35/android-15/zipalign",
+    "aapt2": "/tmp/medveda-code18-aab-inspection-tools/android-build-tools-35/android-15/aapt2"
+  },
+  "application_inputs_modified": false
+}

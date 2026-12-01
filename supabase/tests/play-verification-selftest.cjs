@@ -16,6 +16,7 @@ function setup() {
   const state = { user: 'buyer', apiError: null, settlementError: false, duplicate: false, consumed: 0, settled: 0,
     updates: [], consumeFailure: false, logs: [],
     order: { id: orderId, user_id: 'buyer', product_id: 'notes', provider: 'play', play_sku: 'sku',
+      play_order_lane: 'production',
       play_purchase_option_id: 'buy', amount: 49, status: 'created', purchase_token: null },
     purchase: { purchaseStateContext: { purchaseState: 'PURCHASED' }, regionCode: 'IN',
       obfuscatedExternalAccountId: 'hash-buyer', obfuscatedExternalProfileId: `hash-${orderId}`,

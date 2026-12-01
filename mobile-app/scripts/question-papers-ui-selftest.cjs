@@ -98,7 +98,8 @@ console.log('PASS restored loading/error/offline states, retry/buttons and exact
  share.props.onPress();await Promise.resolve();assert.equal(shares,1);
  valid=false;share.props.onPress();await Promise.resolve();assert.equal(shares,1,'Stale account/course links cannot be shared');
  const busy=buttons(Toolbar({title:'Paper',pdf:{...pdf,busy:true}}));
- assert(busy.every(action=>action.props.disabled));
+ assert(busy.filter(action=>action.props.title!=='Cancel download').every(action=>action.props.disabled));
+ assert(busy.some(action=>action.props.title==='Cancel download'&&!action.props.disabled),'Cancel remains actionable during download');
  const error=nodes(Toolbar({title:'Paper',pdf:{...pdf,error:'Expired'}}));
  error.find(n=>n.type===ui.PaperButton && n.props.title==='Retry').props.onPress();assert.equal(retried,1);
  assert(error.some(n=>n.props.accessibilityRole==='alert' && n.props.children==='Expired'));

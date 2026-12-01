@@ -1,0 +1,191 @@
+{
+  "status": "PREPARED_NOT_AUTHORIZED_NOT_DEPLOYED",
+  "date": "2026-11-30 UTC",
+  "target_supabase": "xbvenkfmesugrbjuufyw",
+  "android_package": "in.medveda.app",
+  "accepted_saved_ledger_count": 96,
+  "current_hosted_state_verified": false,
+  "eight_pending_scopes": [
+    {
+      "path": "supabase/migrations/20261126190100_private_payment_tokens.sql",
+      "sha256": "c711ed1f474628a9decd741d7b82ab4c18f3ddcec678ec838275191b00112868",
+      "dependencies": "No REF03 dependency; compatible projections/old-client review required; apply after lane if lane column must remain selectable.",
+      "disposition": "Security gate requires explicit disposition; not blanket optional.",
+      "protected_impact": "Column ACLs; no financial rows/formulas.",
+      "deployment_authorized": false
+    },
+    {
+      "path": "supabase/migrations/20261126190200_play_token_digest_indexes.sql",
+      "sha256": "0c5b045228e1cc4cb57c68aeb5667b5e16db580da459bd64fba9b9cedc3d5aa5",
+      "dependencies": "Required before lane-aware production Play; not needed for reduced REF03.",
+      "disposition": "Mandatory prepared Play prerequisite.",
+      "protected_impact": "Strong orders/payments/void-index locks; both providers may wait.",
+      "deployment_authorized": false
+    },
+    {
+      "path": "supabase/migrations/20261127090000_play_order_lane_isolation.sql",
+      "sha256": "bb2ffdcfc206cee2ef2879d26b9378775b8da9df7c0af26173590ccc07862451",
+      "dependencies": "After digest; after supported-client/receipt transition; not reduced REF03 dependency.",
+      "disposition": "Mandatory prepared Play prerequisite.",
+      "protected_impact": "Shared order guards; old2/6argument calls denied; protected settlement wrapper.",
+      "deployment_authorized": false
+    },
+    {
+      "path": "supabase/migrations/20261127120000_worker_crash_retry_fences.sql",
+      "sha256": "0f4d16ac95947f8845b64412585dbd18e06c7d1f48da2947badda1129868a275",
+      "dependencies": "Existing queue/catalog schema; separate mixed Play/compensation review.",
+      "disposition": "Reliability gate: explicit recovery disposition required.",
+      "protected_impact": "Protected compensation predicate and worker claim/retry behavior; no automatic bundling.",
+      "deployment_authorized": false
+    },
+    {
+      "path": "supabase/migrations/20261127121000_explicit_test_analytics_isolation.sql",
+      "sha256": "dcc42f0bc570306260ea2fa369acf69693eb413fdfadd4d3cea0665306fd95be",
+      "dependencies": "Requires lane column; separate from frozen2migration request.",
+      "disposition": "Required for complete explicit-test analytics acceptance; defer only with documented owner disposition.",
+      "protected_impact": "Admin reporting selection; no prices/balances/settlement formulas.",
+      "deployment_authorized": false
+    },
+    {
+      "path": "supabase/migrations/20261127131000_financial_retention_review_only.sql",
+      "sha256": "c16e8b17174f7d3c0bb5cea111b22f1819b25a50ba080bc421db61ca60d8cc2e",
+      "dependencies": "Existing financial schema; no REF03 or minimumPlay dependency.",
+      "disposition": "Can defer infrastructure; retention/deletion disclosure and policy acceptance still required.",
+      "protected_impact": "Review tables/RPCs only; no deletion duration/job/financial-row change.",
+      "deployment_authorized": false
+    },
+    {
+      "path": "supabase/migrations/20261127132000_admin_policy_fail_closed.sql",
+      "sha256": "9f63068c5a3efbe0bfab8b348bdb81e347553467982c7b434f5eae2759925437",
+      "dependencies": "Existing admins/admin_settings and AAL contracts; no REF03 dependency.",
+      "disposition": "Security gate requires patch or demonstrated equivalent enforced invariant.",
+      "protected_impact": "Admin/MFA authorization; preserve explicitoff/AAL1 and on/AAL2 semantics.",
+      "deployment_authorized": false
+    },
+    {
+      "path": "supabase/migrations/20261129210503_ref03_transaction_coordination.sql",
+      "sha256": "2a4fe2f77bdf33296b51ba9a6747c1906ee75f5294e11d7cb12d4ab06985a878",
+      "dependencies": "Exact reduced96contract; seven preceding absent versions excluded.",
+      "disposition": "Locally GO; runtime/safe-transition/principal/approval blocked.",
+      "protected_impact": "Attribution/shared Wallet helper; no formula/settings/grant changes.",
+      "deployment_authorized": false
+    }
+  ],
+  "ref03": {
+    "artifacts": [
+      {
+        "path": "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-runtime-blocker-closure/atomic-envelope.sql",
+        "sha256": "6e1d446102d82f7ea0855e9dc3dcf160cd10dfb8821edaba78f670ee8f964e7b"
+      },
+      {
+        "path": "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-runtime-blocker-closure/production-ledger-input.json",
+        "sha256": "fe6bfcb250b91519bfc35ad2cde79078e884f115cd4927c89dd8bb442a2fbcdc"
+      }
+    ],
+    "expected_ledger_before": 96,
+    "expected_ledger_after": 97,
+    "runtime_and_transition_clearance": false,
+    "production_runner_released": false
+  },
+  "frozen_play_envelopes": [
+    {
+      "version": "20261126190200",
+      "name": "play_token_digest_indexes",
+      "migration": "supabase/migrations/20261126190200_play_token_digest_indexes.sql",
+      "migration_sha256": "0c5b045228e1cc4cb57c68aeb5667b5e16db580da459bd64fba9b9cedc3d5aa5",
+      "envelope": "docs/audit/medveda-master-production-release/continuation/local-release/remaining-play-deployment/deploy-20261126190200_play_token_digest_indexes.sql",
+      "envelope_sha256": "8bcfbe101e87906685874d0bdf939fa6e40ca86f042f3c632c857a55f82f72c2",
+      "expected_ledger_before": 96,
+      "lock_timeout_seconds": 5,
+      "statement_timeout_seconds": 30,
+      "idle_transaction_timeout_seconds": 15,
+      "operator_elapsed_abort_seconds": 180
+    },
+    {
+      "version": "20261127090000",
+      "name": "play_order_lane_isolation",
+      "migration": "supabase/migrations/20261127090000_play_order_lane_isolation.sql",
+      "migration_sha256": "bb2ffdcfc206cee2ef2879d26b9378775b8da9df7c0af26173590ccc07862451",
+      "envelope": "docs/audit/medveda-master-production-release/continuation/local-release/remaining-play-deployment/deploy-20261127090000_play_order_lane_isolation.sql",
+      "envelope_sha256": "9f35cb49b5d30d9ae9f2d1d9296832689927ac30fe785b6a03c66a13ccc7c77e",
+      "expected_ledger_before": 97,
+      "lock_timeout_seconds": 5,
+      "statement_timeout_seconds": 120,
+      "idle_transaction_timeout_seconds": 15,
+      "operator_elapsed_abort_seconds": 180
+    }
+  ],
+  "edge_archives": [
+    {
+      "endpoint": "verify-play-purchase",
+      "path": "docs/audit/play-production-readiness-final/day-3-evidence/verify-play-purchase-source.tar.gz",
+      "sha256": "95fb4d7d342ecf1100f27f9caedc8e7249067df012db5ade554eeac281d51a75",
+      "verify_jwt": true,
+      "source_closure_sha256": "f73fb74830de3f43e9d5db91924faffb20a0618707bfd7317d6cf154cbbed6e8"
+    },
+    {
+      "endpoint": "create-play-order",
+      "path": "docs/audit/play-production-readiness-final/day-3-evidence/create-play-order-source.tar.gz",
+      "sha256": "9f68f187d0e8d6cbfbafd4eb427d6570b722f854341f401e2b9c4012f25380a3",
+      "verify_jwt": true,
+      "source_closure_sha256": "199caa622e878658a51959a6fd0d3730a28c8aa23b8527312aa6f2cf5b08479d"
+    },
+    {
+      "endpoint": "play-payment-worker",
+      "path": "docs/audit/play-production-readiness-final/day-3-evidence/play-payment-worker-source.tar.gz",
+      "sha256": "0fff5b777c6ffbd00eacabdfcbb6af9fb569e17c2c22e8ff9ecec0fa52111c06",
+      "verify_jwt": false,
+      "source_closure_sha256": "416e706dc5c51be86f9f8dc4c467a9ee72b7608fa63da5360ad7a47aa18c63b8"
+    },
+    {
+      "endpoint": "sync-play-catalog",
+      "path": "docs/audit/play-production-readiness-final/day-3-evidence/sync-play-catalog-source.tar.gz",
+      "sha256": "c5a924689286b259a7653e535f64f2f0ab4dcd6fbbd66d9833265f7d050de6c5",
+      "verify_jwt": false,
+      "source_closure_sha256": "dcdb1b783cf344e5b7d701581119a33b143aeb3953295c62fb74bda76b8f289d"
+    }
+  ],
+  "already_installed_do_not_reapply": [
+    "20261126190000",
+    "20261127130000"
+  ],
+  "order_conflict": {
+    "ref03_first": "Frozen Play envelopes invalid; new complete baseline/parent fingerprints and reviewed envelopes required. Do not change only ledger counts.",
+    "play_first": "Existing REF03 envelope invalid after Play; separate reviewed envelope required.",
+    "no_selected_combined_order": true
+  },
+  "separate_security_recovery_envelopes_released": false,
+  "build_inputs_sha256": {
+    "mobile-app/app.json": "1835a8fe045ec52829d607e54a3b5ee3851ea993870157d3024f2887acaca29a",
+    "mobile-app/app.config.js": "a900a4cabe242d024756ef2eb64375d42f95154d83863030e10ebf12597063e4",
+    "mobile-app/eas.json": "354933e0fc8431daa04e38eda40aea277891575f9d59ed1abe7750243d7f29cb",
+    "mobile-app/package.json": "6e12b938f1d4f8cce9a0f7be8230030552a271f951fa2030bc9a678f55c9dc0e",
+    "mobile-app/package-lock.json": "b30f26b38b89f9d93a9bc0fd00b69345e5bd284db778e315ddafc7b316856708",
+    "mobile-app/.easignore": "ecaa3e59239d6dd0469479452f1aa3acdddfc69889d83c9e89fb33c822a615c9",
+    "mobile-app/metro.config.js": "a9f4677dff8ed58efbcdb3849f12522287a2dc589051cb20f00c19c6a25c5c56",
+    "mobile-app/google-services.json": "5f448d93ff960dcbe83993a01ec1582569337825f7241a1a22ac57a3ab357bd3",
+    "mobile-app/release-rules.pro": "bb771af60b4b2f90ce1aa77f2ae53f8efebd212223396110ba730470d2238ba8",
+    "mobile-app/scripts/play-build-config.cjs": "36c64662e2b72e08b2497232e80c9b06f4d8838fac23a7dd2ff5229900f85597",
+    "mobile-app/scripts/prepare-play-native.cjs": "aed1fd3c2f459580916062789e4c9b38ca5e28d12dec61480d9bb12dba29bec2",
+    "mobile-app/scripts/firebase-config.cjs": "2dc08f23cc983692cde8a7be45936f2f90dd2a29d0a13557f1edd7ed746486d9",
+    "mobile-app/plugins/withAndroidRelease.js": "cdbe2193ce396a300617b3ac8593679b225dc31c34dd3356149c5ded30a38863",
+    "mobile-app/src/config/paymentProvider.ts": "5a06c2f91118a14ebbf2141061a9d2cd1ad18f941149b1d20e750ebebe05b647"
+  },
+  "eas_project_id": "2d642c70-8ec1-4d7b-a388-2f2f99e8a8df",
+  "eas_owner": "ganeshp0305",
+  "profile": "play-billing-production",
+  "eligible_version_code": null,
+  "registered_upload_certificate_sha256": null,
+  "approved_builds": 0,
+  "retained_owner_evidence": {
+    "application": "MedVeda",
+    "package": "in.medveda.app",
+    "version_name": "1.2.3",
+    "last_known_testing_version_code": 17,
+    "historical_testing_upload_certificate_sha256": "8C:95:98:E4:EA:07:22:BC:D6:F2:69:0B:10:60:B0:01:D9:FF:F6:19:F7:C1:8B:4B:3B:B5:B0:92:A4:CB:F3:00",
+    "is_current_registered_upload_certificate": null,
+    "current_eas_credential_identity": null,
+    "actual_eas_account_environment_verified": false,
+    "merchant_account_ready": false
+  }
+}

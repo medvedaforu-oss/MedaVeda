@@ -1,6 +1,7 @@
 const fs=require('fs'),vm=require('vm'),ts=require('../../mobile-app/node_modules/typescript');
 const orderId='00000000-0000-0000-0000-000000000010',userId='buyer-id',token='play-token-12345';
 const order={id:orderId,user_id:userId,product_id:'product',provider:'play',play_sku:'notes_49',
+  play_order_lane:'production',
   amount:49,status:'created',purchase_token:null,external_transaction_token:null,
   external_choice_bound_order_id:null,play_consumption_status:null};
 function query(table){return {select(){return this},eq(){return this},neq(){return this},update(changes){Object.assign(order,changes);return this},

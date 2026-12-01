@@ -11,7 +11,7 @@ export default function LoadError({ content, retry }: { content: string; retry: 
       <Text style={styles.message}>
         {online ? `Could not load ${content}. Please try again.` : `You're offline. Connect to the internet and retry loading ${content}.`}
       </Text>
-      <TouchableOpacity onPress={retry} accessibilityRole="button" style={styles.button}>
+      <TouchableOpacity onPress={retry} accessibilityRole="button" accessibilityLabel={`Retry loading ${content}`} style={styles.button}>
         <Text style={styles.label}>Retry</Text>
       </TouchableOpacity>
     </View>
@@ -21,6 +21,6 @@ export default function LoadError({ content, retry }: { content: string; retry: 
 const styles = StyleSheet.create({
   container: { padding: SPACING.lg, alignItems: "center" },
   message: { color: COLORS.subtitle, textAlign: "center", marginBottom: SPACING.md },
-  button: { backgroundColor: COLORS.accent, paddingHorizontal: SPACING.lg, paddingVertical: SPACING.sm, borderRadius: 8 },
-  label: { color: COLORS.white, fontWeight: "700" },
+  button: { minHeight: 48, minWidth: 48, justifyContent: "center", backgroundColor: COLORS.accent, paddingHorizontal: SPACING.lg, paddingVertical: SPACING.sm, borderRadius: 8 },
+  label: { color: COLORS.background, fontWeight: "700" },
 });

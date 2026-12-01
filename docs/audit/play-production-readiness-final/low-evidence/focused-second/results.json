@@ -1,0 +1,48 @@
+[
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/low-recommendations-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 1.09,
+    "log": "00.log"
+  },
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/low-payment-states-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 2.13,
+    "log": "01.log"
+  },
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/payment-verdict-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 1.75,
+    "log": "02.log"
+  },
+  {
+    "command": [
+      "python3",
+      "supabase/tests/play_prepared_runner_test.py"
+    ],
+    "exit": 1,
+    "seconds": 0.46,
+    "log": "03.log"
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.2,
+    "log": "04.log"
+  }
+]

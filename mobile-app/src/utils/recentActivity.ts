@@ -49,13 +49,14 @@ export async function recordChapterView(
 }
 
 // courseId (when given) hides entries recorded under a different course.
-export async function getRecentChapters(courseId?: string): Promise<RecentChapterEntry[]> {
+export async function getRecentChapters(courseId?: string, strict = false): Promise<RecentChapterEntry[]> {
   try {
     const parsed = await readOwnedList<RecentChapterEntry>(STORAGE_KEY);
     return courseId
       ? parsed.filter((e: RecentChapterEntry) => !e.courseId || e.courseId === courseId)
       : parsed;
   } catch (error) {
+    if (strict) throw error;
     logDebug("getRecentChapters failed:", error);
     return [];
   }

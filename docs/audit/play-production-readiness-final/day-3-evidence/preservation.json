@@ -1,0 +1,8 @@
+{
+  "existing_source_files_checked": 1122,
+  "changed_existing_source": [],
+  "all_140_day2_manifest_inputs_match": true,
+  "all_selected_migrations_and_payloads_match": true,
+  "hosted_operations": 0,
+  "local_postgres_stopped": true
+}

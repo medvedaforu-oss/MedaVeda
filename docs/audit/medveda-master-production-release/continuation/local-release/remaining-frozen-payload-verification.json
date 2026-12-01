@@ -1,0 +1,34 @@
+[
+  {
+    "name": "create-play-order",
+    "archive_sha256": "9f68f187d0e8d6cbfbafd4eb427d6570b722f854341f401e2b9c4012f25380a3",
+    "verify_jwt": true,
+    "source_mismatch": [],
+    "frozen_members_exact": true,
+    "config_boundary": "Frozen archive intentionally contains only exact project_id and this function verify_jwt; not whole repository config.toml."
+  },
+  {
+    "name": "verify-play-purchase",
+    "archive_sha256": "95fb4d7d342ecf1100f27f9caedc8e7249067df012db5ade554eeac281d51a75",
+    "verify_jwt": true,
+    "source_mismatch": [],
+    "frozen_members_exact": true,
+    "config_boundary": "Frozen archive intentionally contains only exact project_id and this function verify_jwt; not whole repository config.toml."
+  },
+  {
+    "name": "play-payment-worker",
+    "archive_sha256": "0fff5b777c6ffbd00eacabdfcbb6af9fb569e17c2c22e8ff9ecec0fa52111c06",
+    "verify_jwt": false,
+    "source_mismatch": [],
+    "frozen_members_exact": true,
+    "config_boundary": "Frozen archive intentionally contains only exact project_id and this function verify_jwt; not whole repository config.toml."
+  },
+  {
+    "name": "sync-play-catalog",
+    "archive_sha256": "c5a924689286b259a7653e535f64f2f0ab4dcd6fbbd66d9833265f7d050de6c5",
+    "verify_jwt": false,
+    "source_mismatch": [],
+    "frozen_members_exact": true,
+    "config_boundary": "Frozen archive intentionally contains only exact project_id and this function verify_jwt; not whole repository config.toml."
+  }
+]

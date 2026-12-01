@@ -1,0 +1,12 @@
+{
+  "pass": true,
+  "installed_ledger_count": 96,
+  "original94unchanged": true,
+  "existing169functions_unchanged": true,
+  "both_shared_exact_source_security_ledger": true,
+  "remaining_envelopes_exact_and_locally_verified": true,
+  "catalog_exact_sql_one_readonly_transaction": true,
+  "google_reads_blocked_not_attempted": true,
+  "complete_acceptance_gates_open": 12,
+  "unauthorized_changes": 0
+}

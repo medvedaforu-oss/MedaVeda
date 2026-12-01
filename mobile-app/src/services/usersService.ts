@@ -1,7 +1,7 @@
 import { getUserDoc, setUserDoc } from "../repositories/usersRepository";
 import { UserProfile } from "../types/user";
 import { supabase } from "../config/supabase";
-import { performSignOut } from "./authState";
+import { getAuthEpoch, setCurrentProfileName, performSignOut } from "./authState";
 
 export type { UserProfile, UserRole } from "../types/user";
 
@@ -26,9 +26,11 @@ export async function createUserProfile(
 }
 
 export async function fetchUserProfile(uid: string): Promise<UserProfile | null> {
+  const epoch = getAuthEpoch();
   const data = await getUserDoc(uid);
   if (!data) return null;
 
+  setCurrentProfileName(uid, epoch, data.name ?? "");
   return {
     uid: data.uid,
     name: data.name ?? "",
@@ -64,7 +66,7 @@ export type ChangePhoneResult = "ok" | "invalid" | "unavailable" | "rate_limited
 // rejects direct writes to phone, and change_my_phone() is rate limited and gives the
 // same "unavailable" answer whether a number is taken or refused (no probing).
 export async function changeMyPhone(phone: string): Promise<ChangePhoneResult> {
-  const { data, error } = await supabase.rpc("change_my_phone", { p_phone: phone });
+  const { data, error } = await supabase.rpc("change_my_phone", { p_phone: phone }).abortSignal(AbortSignal.timeout(15000));
   if (error) throw new Error("Could not update your mobile number. Please try again.");
   const result = data as { ok?: boolean; code?: string } | null;
   if (result?.ok) return "ok";
@@ -77,7 +79,9 @@ export async function updateUserProfile(
   data: Partial<Pick<UserProfile, "name" | "emailVerified" | "mobileVerified">>
 ): Promise<void> {
   // The phone number is deliberately not writable here: use changeMyPhone().
+  const epoch = getAuthEpoch();
   await setUserDoc(uid, data);
+  if (typeof data.name === "string") setCurrentProfileName(uid, epoch, data.name);
 }
 
 // Permanently deletes the signed-in student's account (Play Store account

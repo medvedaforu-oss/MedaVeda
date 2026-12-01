@@ -1,0 +1,140 @@
+--- a/supabase/tests/run-play-lane-checks.py
++++ b/supabase/tests/run-play-lane-checks.py
+@@ -13,7 +13,7 @@
+ import sys
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+-MANIFEST = ROOT / 'docs/audit/play-production-readiness-final/play-remediation-manifest.json'
++MANIFEST = ROOT / 'docs/audit/play-production-readiness-final/day-2-evidence/play-remediation-manifest.json'
+ SUITES = ('play_order_lane_checks.sql', 'play_test_financial_isolation_checks.sql',
+           'play_duplicate_settlement_checks.sql', 'play_entitlement_snapshot_checks.sql',
+           'play_terminal_recovery_checks.sql', 'play_payment_pg_checks.sql',
+--- a/supabase/DEPLOY_ORDER.md
++++ b/supabase/DEPLOY_ORDER.md
+@@ -1,4 +1,22 @@
+ # Backend deployment order and operations
++
++## Applicability update — 30 November 2026
++
++The 16 November no-IAP boundary below is historical and is superseded for the
++current Play candidate. `mobile-app/eas.json` selects native Play Billing through
++`play-billing-production`; the generic `preview` APK retains the non-Play Razorpay
++route against the production backend. Paid Notes remain ONLINE ONLY. The existing
++standalone Play testing endpoints are hard-held and must not be enabled from older
++instructions. No provider, checkout, worker or financial configuration change is
++authorized by this notice.
++
++Use the exact current preparation and approval gates in
++[`medveda-final-production-readiness`](../docs/audit/medveda-final-production-readiness/09-BACKEND-DEPLOYMENT-READINESS.md).
++The saved two-migration/four-Edge Play plan and the separate REF-03 plan have
++different pinned baselines; they must not be concatenated or deployed through a
++broad migration push. Current hosted state and a safe transition require separate
++bounded evidence and owner approval. Historical commands below are retained for
++provenance, not as current deployment instructions.
+ 
+ ## Current operational constraints — preserved 16 November 2026
+ 
+--- a/mobile-app/docs/play-billing-20261123/DEPLOYMENT.md
++++ b/mobile-app/docs/play-billing-20261123/DEPLOYMENT.md
+@@ -1,4 +1,16 @@
+ # Approval-required deployment and build commands
++
++> **Historical instructions — superseded 30 November 2026.** Do not run the
++> deployment, enablement or purchase steps below. Both current standalone testing
++> endpoints enforce `STANDALONE_ISOLATION_HOLD=true`; enabling an environment flag
++> does not lift that hold. Current production preparation uses
++> `play-billing-production`, with test receipts excluded from its purchase route.
++> VersionCode 15 below is historical, not evidence of the latest or an unused code.
++> See the [current deployment gates](../../../docs/audit/medveda-final-production-readiness/09-BACKEND-DEPLOYMENT-READINESS.md)
++> and [build inputs and approval commands](../../../docs/audit/medveda-final-production-readiness/12-APK-AAB-BUILD-READINESS.md).
++> Merchant activation, provider acceptance, safe transition, signing/version
++> evidence and separate deployment/build approvals remain required. The original
++> text and payloads below are retained as historical evidence.
+ 
+ Nothing in this file has been deployed or submitted. The existing project is `xbvenkfmesugrbjuufyw`; these proposed test endpoints run against its existing database. Authorized license-test purchases will create orders and entitlements for the approved QA accounts in that database.
+ 
+--- a/mobile-app/src/services/authState.ts
++++ b/mobile-app/src/services/authState.ts
+@@ -46,11 +46,11 @@
+   if (previousId !== user?.id) userListeners.forEach(listener => listener());
+ }
+ 
+-// Paid notes are saved on the device for offline reading. They belong to whoever downloaded
+-// them: they are wiped on every sign-out (Logout, blocked, session ended, account deletion),
+-// and also when a DIFFERENT account signs in on a device that still has another account's
+-// files (e.g. after a reinstall-less session loss), so a second student on a shared phone
+-// can never open the first student's purchases.
++// Paid Notes are online-only. Offline storage belongs to its account, including
++// permitted downloads and any legacy files: wipe it on every sign-out (Logout,
++// blocked, session ended, account deletion), and when a DIFFERENT account signs in
++// on a device that still has another account's files, so shared devices cannot
++// expose the previous account's content.
+ const OFFLINE_OWNER_KEY = "medveda:offline-owner";
+ 
+ async function purgeOfflineContent(): Promise<boolean> {
+--- a/docs/audit/play-production-readiness-final/day-2-evidence/play-remediation-manifest.json
++++ b/docs/audit/play-production-readiness-final/day-2-evidence/play-remediation-manifest.json
+@@ -1762,6 +1762,6 @@
+     "supabase/tests/play_test_financial_isolation_checks.sql": "363e9f8a1df8366897128301fe806fd32d929601818a0652105b798893edf5c5",
+     "supabase/tests/private_purchase_history_checks.sql": "6410641e69436604d3e86e0b3a915d995e490e02dc8552a57f14cfd964478b64",
+     "supabase/tests/run-all.sh": "4d276477bbbd671b98d9c6d326cefd235de8c0727fb27c80c66d8a6d743eebc6",
+-    "supabase/tests/run-play-lane-checks.py": "d6620fe1a3130f574ab30c2a1e87224dae6e12293dab4bba606b067c2bc9efad"
++    "supabase/tests/run-play-lane-checks.py": "fa43e49b70098d90f8c8b57d90bf67d62489c58642fd28815131912d2dd16670"
+   }
+ }
+--- /dev/null
++++ b/supabase/tests/play_manifest_selection_test.py
+@@ -0,0 +1,53 @@
++"""Manifest admission regressions; no sockets, database calls or source mutations."""
++import importlib.util
++import json
++from pathlib import Path
++import re
++import tempfile
++import unittest
++from unittest.mock import patch
++
++spec = importlib.util.spec_from_file_location('lane_runner', Path(__file__).with_name('run-play-lane-checks.py'))
++runner = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(runner)
++
++
++class ManifestSelectionTests(unittest.TestCase):
++    def test_default_matches_canonical_checker_and_accepts_current_inputs(self):
++        checker = (runner.ROOT / 'scripts/check-play-release-contracts.cjs').read_text()
++        destination = re.search(r"const destination = '([^']+)'", checker).group(1)
++        self.assertEqual(runner.MANIFEST, runner.ROOT / destination)
++        with patch.object(runner.subprocess, 'run') as execute:
++            manifest = runner.checked_manifest()
++        self.assertEqual(manifest['status'], 'LOCAL_REVIEW_ONLY')
++        execute.assert_not_called()
++
++    def test_superseded_manifest_remains_rejected(self):
++        old = runner.ROOT / 'docs/audit/play-production-readiness-final/play-remediation-manifest.json'
++        with patch.object(runner, 'MANIFEST', old), \
++                patch.object(runner.subprocess, 'run') as execute, \
++                self.assertRaisesRegex(ValueError, 'Stale local review manifest'):
++            runner.checked_manifest()
++        execute.assert_not_called()
++
++    def test_stale_hash_and_invalid_deployment_status_fail_closed(self):
++        original = json.loads(runner.MANIFEST.read_text())
++        with tempfile.TemporaryDirectory(prefix='medveda-manifest-', dir='/tmp') as directory:
++            target = Path(directory) / 'manifest.json'
++            for mutation, message in [
++                (lambda m: m['input_sha256'].update({'supabase/config.toml': '0' * 64}), 'Stale local review manifest'),
++                (lambda m: m.update(status='DEPLOYED'), 'Invalid local review manifest'),
++                (lambda m: m.update(hosted_deployment_performed=True), 'Invalid local review manifest'),
++            ]:
++                manifest = json.loads(json.dumps(original))
++                mutation(manifest)
++                target.write_text(json.dumps(manifest))
++                with patch.object(runner, 'MANIFEST', target), \
++                        patch.object(runner.subprocess, 'run') as execute, \
++                        self.assertRaisesRegex(ValueError, message):
++                    runner.checked_manifest()
++                execute.assert_not_called()
++
++
++if __name__ == '__main__':
++    unittest.main(verbosity=2)

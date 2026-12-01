@@ -1,0 +1,160 @@
+[
+  {
+    "test": "preflight",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_185085"
+    ],
+    "exit_code": 0,
+    "log": "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/post-remediation-evidence/integrated-initial/prepared-sql/preflight.log"
+  },
+  {
+    "test": "play_order_lane_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_185085",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/play_order_lane_checks.sql"
+    ],
+    "exit_code": 0,
+    "log": "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/post-remediation-evidence/integrated-initial/prepared-sql/play_order_lane_checks.log"
+  },
+  {
+    "test": "play_test_financial_isolation_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_185085",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/play_test_financial_isolation_checks.sql"
+    ],
+    "exit_code": 0,
+    "log": "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/post-remediation-evidence/integrated-initial/prepared-sql/play_test_financial_isolation_checks.log"
+  },
+  {
+    "test": "play_duplicate_settlement_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_185085",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/play_duplicate_settlement_checks.sql"
+    ],
+    "exit_code": 0,
+    "log": "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/post-remediation-evidence/integrated-initial/prepared-sql/play_duplicate_settlement_checks.log"
+  },
+  {
+    "test": "play_entitlement_snapshot_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_185085",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/play_entitlement_snapshot_checks.sql"
+    ],
+    "exit_code": 0,
+    "log": "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/post-remediation-evidence/integrated-initial/prepared-sql/play_entitlement_snapshot_checks.log"
+  },
+  {
+    "test": "play_terminal_recovery_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_185085",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/play_terminal_recovery_checks.sql"
+    ],
+    "exit_code": 0,
+    "log": "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/post-remediation-evidence/integrated-initial/prepared-sql/play_terminal_recovery_checks.log"
+  },
+  {
+    "test": "play_payment_pg_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_185085",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/play_payment_pg_checks.sql"
+    ],
+    "exit_code": 0,
+    "log": "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/post-remediation-evidence/integrated-initial/prepared-sql/play_payment_pg_checks.log"
+  },
+  {
+    "test": "private_purchase_history_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_185085",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/private_purchase_history_checks.sql"
+    ],
+    "exit_code": 0,
+    "log": "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/post-remediation-evidence/integrated-initial/prepared-sql/private_purchase_history_checks.log"
+  }
+]

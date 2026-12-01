@@ -1,0 +1,3 @@
+{
+  "query": "BEGIN READ ONLY; SET LOCAL statement_timeout='15s'; SET LOCAL lock_timeout='2s';\nSELECT j.jobname,j.active,pg_catalog.count(d.runid) AS retained_runs,\n pg_catalog.count(*) FILTER(WHERE d.status='succeeded') AS sql_succeeded,\n pg_catalog.count(*) FILTER(WHERE d.status='failed') AS sql_failed,\n pg_catalog.min(d.start_time) AS earliest_retained_run,pg_catalog.max(d.start_time) AS latest_retained_run,\n pg_catalog.max(d.end_time-d.start_time)::text AS longest_sql_duration\n FROM cron.job AS j LEFT JOIN cron.job_run_details AS d ON d.jobid=j.jobid\n WHERE j.jobname LIKE 'play-%' OR j.jobname LIKE 'ucb-%' OR j.jobname='razorpay-compensation'\n GROUP BY j.jobname,j.active ORDER BY j.jobname;\nROLLBACK;"
+}

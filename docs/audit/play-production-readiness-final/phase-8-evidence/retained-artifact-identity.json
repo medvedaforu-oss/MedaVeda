@@ -1,0 +1,7 @@
+{
+  "path": "build/medveda-remediation-20261126/MedVeda-1.2.3-17-remediation.aab",
+  "exists": true,
+  "sha256": "a96195c247bb9c727c9f1d8f461e0fae3721737880ae114e6412b20cdd2b4e94",
+  "expected_sha256": "a96195c247bb9c727c9f1d8f461e0fae3721737880ae114e6412b20cdd2b4e94",
+  "matches_phase7": true
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "file": "20261126190100_private_payment_tokens.sql",
+    "sha256": "c711ed1f474628a9decd741d7b82ab4c18f3ddcec678ec838275191b00112868",
+    "purpose": "Token-column privacy",
+    "dependencies": "No REF03 dependency; compatible projections/old-client review required; apply after lane if lane column must remain selectable.",
+    "release_disposition": "Security gate requires explicit disposition; not blanket optional.",
+    "protected_impact": "Column ACLs; no financial rows/formulas."
+  },
+  {
+    "file": "20261126190200_play_token_digest_indexes.sql",
+    "sha256": "0c5b045228e1cc4cb57c68aeb5667b5e16db580da459bd64fba9b9cedc3d5aa5",
+    "purpose": "Opaque receipt/token digest indexes",
+    "dependencies": "Required before lane-aware production Play; not needed for reduced REF03.",
+    "release_disposition": "Mandatory prepared Play prerequisite.",
+    "protected_impact": "Strong orders/payments/void-index locks; both providers may wait."
+  },
+  {
+    "file": "20261127090000_play_order_lane_isolation.sql",
+    "sha256": "bb2ffdcfc206cee2ef2879d26b9378775b8da9df7c0af26173590ccc07862451",
+    "purpose": "Play provenance/lane creation and settlement wrappers",
+    "dependencies": "After digest; after supported-client/receipt transition; not reduced REF03 dependency.",
+    "release_disposition": "Mandatory prepared Play prerequisite.",
+    "protected_impact": "Shared order guards; old2/6argument calls denied; protected settlement wrapper."
+  },
+  {
+    "file": "20261127120000_worker_crash_retry_fences.sql",
+    "sha256": "0f4d16ac95947f8845b64412585dbd18e06c7d1f48da2947badda1129868a275",
+    "purpose": "Crash/exhausted-claim retry fences",
+    "dependencies": "Existing queue/catalog schema; separate mixed Play/compensation review.",
+    "release_disposition": "Reliability gate: explicit recovery disposition required.",
+    "protected_impact": "Protected compensation predicate and worker claim/retry behavior; no automatic bundling."
+  },
+  {
+    "file": "20261127121000_explicit_test_analytics_isolation.sql",
+    "sha256": "dcc42f0bc570306260ea2fa369acf69693eb413fdfadd4d3cea0665306fd95be",
+    "purpose": "Explicit test-order analytics isolation",
+    "dependencies": "Requires lane column; separate from frozen2migration request.",
+    "release_disposition": "Required for complete explicit-test analytics acceptance; defer only with documented owner disposition.",
+    "protected_impact": "Admin reporting selection; no prices/balances/settlement formulas."
+  },
+  {
+    "file": "20261127131000_financial_retention_review_only.sql",
+    "sha256": "c16e8b17174f7d3c0bb5cea111b22f1819b25a50ba080bc421db61ca60d8cc2e",
+    "purpose": "Non-destructive retention review infrastructure",
+    "dependencies": "Existing financial schema; no REF03 or minimumPlay dependency.",
+    "release_disposition": "Can defer infrastructure; retention/deletion disclosure and policy acceptance still required.",
+    "protected_impact": "Review tables/RPCs only; no deletion duration/job/financial-row change."
+  },
+  {
+    "file": "20261127132000_admin_policy_fail_closed.sql",
+    "sha256": "9f63068c5a3efbe0bfab8b348bdb81e347553467982c7b434f5eae2759925437",
+    "purpose": "Admin missing-policy fail-closed",
+    "dependencies": "Existing admins/admin_settings and AAL contracts; no REF03 dependency.",
+    "release_disposition": "Security gate requires patch or demonstrated equivalent enforced invariant.",
+    "protected_impact": "Admin/MFA authorization; preserve explicitoff/AAL1 and on/AAL2 semantics."
+  },
+  {
+    "file": "20261129210503_ref03_transaction_coordination.sql",
+    "sha256": "2a4fe2f77bdf33296b51ba9a6747c1906ee75f5294e11d7cb12d4ab06985a878",
+    "purpose": "Shared buyer coordination for REF03",
+    "dependencies": "Exact reduced96contract; seven preceding absent versions excluded.",
+    "release_disposition": "Locally GO; runtime/safe-transition/principal/approval blocked.",
+    "protected_impact": "Attribution/shared Wallet helper; no formula/settings/grant changes."
+  }
+]

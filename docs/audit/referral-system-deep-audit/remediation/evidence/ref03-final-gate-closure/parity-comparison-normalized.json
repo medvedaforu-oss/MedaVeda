@@ -1,0 +1,67 @@
+{
+  "functions": {
+    "baseline": 171,
+    "current": 171,
+    "missing": [],
+    "extra": [],
+    "different": []
+  },
+  "relations": {
+    "baseline": 14,
+    "current": 14,
+    "missing": [],
+    "extra": [],
+    "different": []
+  },
+  "columns": {
+    "baseline": 180,
+    "current": 180,
+    "missing": [],
+    "extra": [],
+    "different": []
+  },
+  "constraints": {
+    "baseline": 92,
+    "current": 92,
+    "missing": [],
+    "extra": [],
+    "different": []
+  },
+  "indexes": {
+    "baseline": 63,
+    "current": 63,
+    "missing": [],
+    "extra": [],
+    "different": []
+  },
+  "triggers": {
+    "baseline": 29,
+    "current": 29,
+    "missing": [],
+    "extra": [],
+    "different": []
+  },
+  "policies": {
+    "baseline": 12,
+    "current": 12,
+    "missing": [],
+    "extra": [],
+    "different": []
+  },
+  "ledger": {
+    "baseline": 96,
+    "current": 96,
+    "missing": [],
+    "extra": [],
+    "different": []
+  },
+  "settings_match": true,
+  "candidate_sha256": "2a4fe2f77bdf33296b51ba9a6747c1906ee75f5294e11d7cb12d4ab06985a878",
+  "candidate_hash_match": true,
+  "normalizations": [
+    "ACL array ordering only; no grant omitted",
+    "Known extensions.digest index qualification under differing search paths",
+    "Physical relation size excluded; definition represented by complete SHA256"
+  ],
+  "pass": true
+}

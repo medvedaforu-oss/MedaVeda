@@ -1,0 +1,1316 @@
+[
+  {
+    "sql": "create database ap_ci_referral_deep_88c47ae9cd template ap_ci_ref03_baseline;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.referral_settings set enabled=true,friend_discount_percent=15,friend_discount_max=50,referrer_credit_amount=50,credit_hold_days=1,credit_expiry_days=30,wallet_max_percent=70,require_verified_phone=false,max_referrals_per_user=null where id=true;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('28b0f409-bb8e-49e8-9206-3751910a7aca','matrix-referrer-28b0f409-bb8e-49e8-9206-3751910a7aca@example.invalid');update public.profiles set course_id='bams' where id='28b0f409-bb8e-49e8-9206-3751910a7aca';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('6a3cf666-fb07-4157-9936-c9897a54cecd','matrix-buyer-6a3cf666-fb07-4157-9936-c9897a54cecd@example.invalid');update public.profiles set course_id='bams' where id='6a3cf666-fb07-4157-9936-c9897a54cecd';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='28b0f409-bb8e-49e8-9206-3751910a7aca';",
+    "exit": 0,
+    "stdout": "JTD3TTW\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"6a3cf666-fb07-4157-9936-c9897a54cecd\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  jtd3ttw  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"6a3cf666-fb07-4157-9936-c9897a54cecd\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='6a3cf666-fb07-4157-9936-c9897a54cecd';",
+    "exit": 0,
+    "stdout": "c27bb0e4-029b-4a43-997f-692501db0162\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_74cd3f717f','Synthetic matrix','chapter',5,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('6a3cf666-fb07-4157-9936-c9897a54cecd','matrix_74cd3f717f',false);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic matrix\", \"amount\": 4.25, \"order_id\": \"3681d3d4-74af-4c3c-9b9b-90f12fd5076b\", \"list_price\": 5.00, \"wallet_amount\": 0.00, \"timeout_seconds\": 1800, \"referral_discount\": 0.75}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_3681d3d4-74af-4c3c-9b9b-90f12fd5076b' where id='3681d3d4-74af-4c3c-9b9b-90f12fd5076b';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_3681d3d4-74af-4c3c-9b9b-90f12fd5076b','order_3681d3d4-74af-4c3c-9b9b-90f12fd5076b','pay_3681d3d4-74af-4c3c-9b9b-90f12fd5076b',425,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('28b0f409-bb8e-49e8-9206-3751910a7aca')),'available',(select available from public.wallet_balance_of('28b0f409-bb8e-49e8-9206-3751910a7aca'))) from public.orders o where id='3681d3d4-74af-4c3c-9b9b-90f12fd5076b';",
+    "exit": 0,
+    "stdout": "{\"price\" : 5.00, \"discount\" : 0.75, \"wallet\" : 0.00, \"payable\" : 4.25, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('e73621f3-c266-4aef-9c6f-9dcbac1fbb1f','matrix-referrer-e73621f3-c266-4aef-9c6f-9dcbac1fbb1f@example.invalid');update public.profiles set course_id='bams' where id='e73621f3-c266-4aef-9c6f-9dcbac1fbb1f';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('0235ca0c-05b7-4309-9538-a7e5266286c7','matrix-buyer-0235ca0c-05b7-4309-9538-a7e5266286c7@example.invalid');update public.profiles set course_id='bams' where id='0235ca0c-05b7-4309-9538-a7e5266286c7';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='e73621f3-c266-4aef-9c6f-9dcbac1fbb1f';",
+    "exit": 0,
+    "stdout": "9R2793B\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"0235ca0c-05b7-4309-9538-a7e5266286c7\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  9r2793b  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"0235ca0c-05b7-4309-9538-a7e5266286c7\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='0235ca0c-05b7-4309-9538-a7e5266286c7';",
+    "exit": 0,
+    "stdout": "8cf77d6e-21a3-4038-97a3-7e846d1bf24a\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_1557043fcc','Synthetic matrix','chapter',5,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.wallet_ledger(user_id,entry_type,status,amount,source) values('0235ca0c-05b7-4309-9538-a7e5266286c7','credit','available',1000,'admin_adjustment');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('0235ca0c-05b7-4309-9538-a7e5266286c7','matrix_1557043fcc',true);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic matrix\", \"amount\": 1.28, \"order_id\": \"cfa93aa7-5481-441a-a9e7-def9202755f0\", \"list_price\": 5.00, \"wallet_amount\": 2.97, \"timeout_seconds\": 1800, \"referral_discount\": 0.75}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_cfa93aa7-5481-441a-a9e7-def9202755f0' where id='cfa93aa7-5481-441a-a9e7-def9202755f0';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_cfa93aa7-5481-441a-a9e7-def9202755f0','order_cfa93aa7-5481-441a-a9e7-def9202755f0','pay_cfa93aa7-5481-441a-a9e7-def9202755f0',128,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('e73621f3-c266-4aef-9c6f-9dcbac1fbb1f')),'available',(select available from public.wallet_balance_of('e73621f3-c266-4aef-9c6f-9dcbac1fbb1f'))) from public.orders o where id='cfa93aa7-5481-441a-a9e7-def9202755f0';",
+    "exit": 0,
+    "stdout": "{\"price\" : 5.00, \"discount\" : 0.75, \"wallet\" : 2.97, \"payable\" : 1.28, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('6b2702cc-79ba-42f5-a6a6-960b400096bd','matrix-referrer-6b2702cc-79ba-42f5-a6a6-960b400096bd@example.invalid');update public.profiles set course_id='bams' where id='6b2702cc-79ba-42f5-a6a6-960b400096bd';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('71acb580-0619-4857-a525-f5209f6c600e','matrix-buyer-71acb580-0619-4857-a525-f5209f6c600e@example.invalid');update public.profiles set course_id='bams' where id='71acb580-0619-4857-a525-f5209f6c600e';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='6b2702cc-79ba-42f5-a6a6-960b400096bd';",
+    "exit": 0,
+    "stdout": "VD9CG3U\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"71acb580-0619-4857-a525-f5209f6c600e\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  vd9cg3u  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"71acb580-0619-4857-a525-f5209f6c600e\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='71acb580-0619-4857-a525-f5209f6c600e';",
+    "exit": 0,
+    "stdout": "0da84447-f2aa-48da-a706-1578edba3868\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_a365d99b41','Synthetic matrix','chapter',5,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "do $$ declare j record; begin loop select * into j from public.claim_play_price_sync();exit when not found;assert public.finish_play_price_sync(j.price_inr,j.lease_id,j.candidate_sku,'buy');end loop;end $$;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_play_order('71acb580-0619-4857-a525-f5209f6c600e','matrix_a365d99b41');",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"order_id\": \"887f7659-653f-4e71-97ba-2520bf4f9300\", \"play_sku\": \"notes_5_00_v_9d93f09f661d4d7f85770cbcc17bda4c\", \"purchase_option_id\": \"buy\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_play_purchase('71acb580-0619-4857-a525-f5209f6c600e','887f7659-653f-4e71-97ba-2520bf4f9300','matrix_a365d99b41','notes_5_00_v_9d93f09f661d4d7f85770cbcc17bda4c','synthetic-matrix-2e34569b7e4b43039cefb0a272dccc09',now());",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"amount\": 5.00, \"duplicate\": false, \"already_settled\": false}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('6b2702cc-79ba-42f5-a6a6-960b400096bd')),'available',(select available from public.wallet_balance_of('6b2702cc-79ba-42f5-a6a6-960b400096bd'))) from public.orders o where id='887f7659-653f-4e71-97ba-2520bf4f9300';",
+    "exit": 0,
+    "stdout": "{\"price\" : 5.00, \"discount\" : 0.00, \"wallet\" : 0.00, \"payable\" : 5.00, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('a6189881-27b0-475b-aba0-1d3d00278b1b','matrix-referrer-a6189881-27b0-475b-aba0-1d3d00278b1b@example.invalid');update public.profiles set course_id='bams' where id='a6189881-27b0-475b-aba0-1d3d00278b1b';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('8b2b74f9-9dc5-46bc-a3d3-cfcce8fea5a0','matrix-buyer-8b2b74f9-9dc5-46bc-a3d3-cfcce8fea5a0@example.invalid');update public.profiles set course_id='bams' where id='8b2b74f9-9dc5-46bc-a3d3-cfcce8fea5a0';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='a6189881-27b0-475b-aba0-1d3d00278b1b';",
+    "exit": 0,
+    "stdout": "Z56GVJF\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"8b2b74f9-9dc5-46bc-a3d3-cfcce8fea5a0\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  z56gvjf  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"8b2b74f9-9dc5-46bc-a3d3-cfcce8fea5a0\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='8b2b74f9-9dc5-46bc-a3d3-cfcce8fea5a0';",
+    "exit": 0,
+    "stdout": "06db094a-ce13-4395-9a36-1e5ad4212b95\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_ceb068c85e','Synthetic matrix','chapter',10,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('8b2b74f9-9dc5-46bc-a3d3-cfcce8fea5a0','matrix_ceb068c85e',false);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic matrix\", \"amount\": 8.50, \"order_id\": \"840abd71-0328-4958-a5ec-34dc370d116f\", \"list_price\": 10.00, \"wallet_amount\": 0.00, \"timeout_seconds\": 1800, \"referral_discount\": 1.50}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_840abd71-0328-4958-a5ec-34dc370d116f' where id='840abd71-0328-4958-a5ec-34dc370d116f';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_840abd71-0328-4958-a5ec-34dc370d116f','order_840abd71-0328-4958-a5ec-34dc370d116f','pay_840abd71-0328-4958-a5ec-34dc370d116f',850,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('a6189881-27b0-475b-aba0-1d3d00278b1b')),'available',(select available from public.wallet_balance_of('a6189881-27b0-475b-aba0-1d3d00278b1b'))) from public.orders o where id='840abd71-0328-4958-a5ec-34dc370d116f';",
+    "exit": 0,
+    "stdout": "{\"price\" : 10.00, \"discount\" : 1.50, \"wallet\" : 0.00, \"payable\" : 8.50, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('296faf98-60ef-4526-8c9e-0fc29177328e','matrix-referrer-296faf98-60ef-4526-8c9e-0fc29177328e@example.invalid');update public.profiles set course_id='bams' where id='296faf98-60ef-4526-8c9e-0fc29177328e';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('016c9147-5e9f-4685-8e00-803bdf0ed9c2','matrix-buyer-016c9147-5e9f-4685-8e00-803bdf0ed9c2@example.invalid');update public.profiles set course_id='bams' where id='016c9147-5e9f-4685-8e00-803bdf0ed9c2';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='296faf98-60ef-4526-8c9e-0fc29177328e';",
+    "exit": 0,
+    "stdout": "4VV7FVB\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"016c9147-5e9f-4685-8e00-803bdf0ed9c2\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  4vv7fvb  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"016c9147-5e9f-4685-8e00-803bdf0ed9c2\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='016c9147-5e9f-4685-8e00-803bdf0ed9c2';",
+    "exit": 0,
+    "stdout": "af4e4fa2-180e-4b18-a884-890e15e987b2\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_f0f2e2f25e','Synthetic matrix','chapter',10,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.wallet_ledger(user_id,entry_type,status,amount,source) values('016c9147-5e9f-4685-8e00-803bdf0ed9c2','credit','available',1000,'admin_adjustment');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('016c9147-5e9f-4685-8e00-803bdf0ed9c2','matrix_f0f2e2f25e',true);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic matrix\", \"amount\": 2.55, \"order_id\": \"07037ee3-2234-4d03-9caa-8648aa852395\", \"list_price\": 10.00, \"wallet_amount\": 5.95, \"timeout_seconds\": 1800, \"referral_discount\": 1.50}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_07037ee3-2234-4d03-9caa-8648aa852395' where id='07037ee3-2234-4d03-9caa-8648aa852395';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_07037ee3-2234-4d03-9caa-8648aa852395','order_07037ee3-2234-4d03-9caa-8648aa852395','pay_07037ee3-2234-4d03-9caa-8648aa852395',255,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('296faf98-60ef-4526-8c9e-0fc29177328e')),'available',(select available from public.wallet_balance_of('296faf98-60ef-4526-8c9e-0fc29177328e'))) from public.orders o where id='07037ee3-2234-4d03-9caa-8648aa852395';",
+    "exit": 0,
+    "stdout": "{\"price\" : 10.00, \"discount\" : 1.50, \"wallet\" : 5.95, \"payable\" : 2.55, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('11362dd5-86da-4660-aac4-b87426c946c0','matrix-referrer-11362dd5-86da-4660-aac4-b87426c946c0@example.invalid');update public.profiles set course_id='bams' where id='11362dd5-86da-4660-aac4-b87426c946c0';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('cf2c0cc3-1dff-421c-9420-d9dfb94c75cd','matrix-buyer-cf2c0cc3-1dff-421c-9420-d9dfb94c75cd@example.invalid');update public.profiles set course_id='bams' where id='cf2c0cc3-1dff-421c-9420-d9dfb94c75cd';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='11362dd5-86da-4660-aac4-b87426c946c0';",
+    "exit": 0,
+    "stdout": "DS95Y23\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"cf2c0cc3-1dff-421c-9420-d9dfb94c75cd\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  ds95y23  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"cf2c0cc3-1dff-421c-9420-d9dfb94c75cd\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='cf2c0cc3-1dff-421c-9420-d9dfb94c75cd';",
+    "exit": 0,
+    "stdout": "dfe40a6a-bf3c-4a38-a555-6342896fdb6f\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_48e9f6060c','Synthetic matrix','chapter',10,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "do $$ declare j record; begin loop select * into j from public.claim_play_price_sync();exit when not found;assert public.finish_play_price_sync(j.price_inr,j.lease_id,j.candidate_sku,'buy');end loop;end $$;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_play_order('cf2c0cc3-1dff-421c-9420-d9dfb94c75cd','matrix_48e9f6060c');",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"order_id\": \"bd7e83ee-5f37-4eea-bf81-307229580822\", \"play_sku\": \"notes_10_00_v_3683cc31d5cd4f48941caaf8a232748a\", \"purchase_option_id\": \"buy\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_play_purchase('cf2c0cc3-1dff-421c-9420-d9dfb94c75cd','bd7e83ee-5f37-4eea-bf81-307229580822','matrix_48e9f6060c','notes_10_00_v_3683cc31d5cd4f48941caaf8a232748a','synthetic-matrix-2737f392c3ce4343b4ae20d83bf2f193',now());",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"amount\": 10.00, \"duplicate\": false, \"already_settled\": false}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('11362dd5-86da-4660-aac4-b87426c946c0')),'available',(select available from public.wallet_balance_of('11362dd5-86da-4660-aac4-b87426c946c0'))) from public.orders o where id='bd7e83ee-5f37-4eea-bf81-307229580822';",
+    "exit": 0,
+    "stdout": "{\"price\" : 10.00, \"discount\" : 0.00, \"wallet\" : 0.00, \"payable\" : 10.00, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('2b432994-454b-4097-a76f-eb2951498a62','matrix-referrer-2b432994-454b-4097-a76f-eb2951498a62@example.invalid');update public.profiles set course_id='bams' where id='2b432994-454b-4097-a76f-eb2951498a62';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('b026d399-cbd0-4452-a8c7-85cf41bda3bf','matrix-buyer-b026d399-cbd0-4452-a8c7-85cf41bda3bf@example.invalid');update public.profiles set course_id='bams' where id='b026d399-cbd0-4452-a8c7-85cf41bda3bf';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='2b432994-454b-4097-a76f-eb2951498a62';",
+    "exit": 0,
+    "stdout": "7Z8Y7KJ\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"b026d399-cbd0-4452-a8c7-85cf41bda3bf\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  7z8y7kj  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"b026d399-cbd0-4452-a8c7-85cf41bda3bf\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='b026d399-cbd0-4452-a8c7-85cf41bda3bf';",
+    "exit": 0,
+    "stdout": "942c59ac-fe03-4610-9c67-17b1d84094cb\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_e6c8692b0b','Synthetic matrix','chapter',49,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('b026d399-cbd0-4452-a8c7-85cf41bda3bf','matrix_e6c8692b0b',false);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic matrix\", \"amount\": 41.65, \"order_id\": \"b7ccf41b-031e-4297-8b27-4cdb06ba249f\", \"list_price\": 49.00, \"wallet_amount\": 0.00, \"timeout_seconds\": 1800, \"referral_discount\": 7.35}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_b7ccf41b-031e-4297-8b27-4cdb06ba249f' where id='b7ccf41b-031e-4297-8b27-4cdb06ba249f';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_b7ccf41b-031e-4297-8b27-4cdb06ba249f','order_b7ccf41b-031e-4297-8b27-4cdb06ba249f','pay_b7ccf41b-031e-4297-8b27-4cdb06ba249f',4165,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('2b432994-454b-4097-a76f-eb2951498a62')),'available',(select available from public.wallet_balance_of('2b432994-454b-4097-a76f-eb2951498a62'))) from public.orders o where id='b7ccf41b-031e-4297-8b27-4cdb06ba249f';",
+    "exit": 0,
+    "stdout": "{\"price\" : 49.00, \"discount\" : 7.35, \"wallet\" : 0.00, \"payable\" : 41.65, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('4afc3d22-6074-49b1-ba06-5759dd08b174','matrix-referrer-4afc3d22-6074-49b1-ba06-5759dd08b174@example.invalid');update public.profiles set course_id='bams' where id='4afc3d22-6074-49b1-ba06-5759dd08b174';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('099f819b-3cb8-40e2-ba5f-44743475ef7a','matrix-buyer-099f819b-3cb8-40e2-ba5f-44743475ef7a@example.invalid');update public.profiles set course_id='bams' where id='099f819b-3cb8-40e2-ba5f-44743475ef7a';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='4afc3d22-6074-49b1-ba06-5759dd08b174';",
+    "exit": 0,
+    "stdout": "A2W357F\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"099f819b-3cb8-40e2-ba5f-44743475ef7a\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  a2w357f  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"099f819b-3cb8-40e2-ba5f-44743475ef7a\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='099f819b-3cb8-40e2-ba5f-44743475ef7a';",
+    "exit": 0,
+    "stdout": "778a5e73-6c4d-469d-b542-998d53f94e41\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_3bee74529e','Synthetic matrix','chapter',49,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.wallet_ledger(user_id,entry_type,status,amount,source) values('099f819b-3cb8-40e2-ba5f-44743475ef7a','credit','available',1000,'admin_adjustment');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('099f819b-3cb8-40e2-ba5f-44743475ef7a','matrix_3bee74529e',true);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic matrix\", \"amount\": 12.50, \"order_id\": \"3d5b6fbe-edd1-464c-9530-82dd06404030\", \"list_price\": 49.00, \"wallet_amount\": 29.15, \"timeout_seconds\": 1800, \"referral_discount\": 7.35}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_3d5b6fbe-edd1-464c-9530-82dd06404030' where id='3d5b6fbe-edd1-464c-9530-82dd06404030';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_3d5b6fbe-edd1-464c-9530-82dd06404030','order_3d5b6fbe-edd1-464c-9530-82dd06404030','pay_3d5b6fbe-edd1-464c-9530-82dd06404030',1250,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('4afc3d22-6074-49b1-ba06-5759dd08b174')),'available',(select available from public.wallet_balance_of('4afc3d22-6074-49b1-ba06-5759dd08b174'))) from public.orders o where id='3d5b6fbe-edd1-464c-9530-82dd06404030';",
+    "exit": 0,
+    "stdout": "{\"price\" : 49.00, \"discount\" : 7.35, \"wallet\" : 29.15, \"payable\" : 12.50, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('cc83342b-0520-4fd8-bd47-e2e54dba8a8f','matrix-referrer-cc83342b-0520-4fd8-bd47-e2e54dba8a8f@example.invalid');update public.profiles set course_id='bams' where id='cc83342b-0520-4fd8-bd47-e2e54dba8a8f';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('e701882b-c772-4840-ba5c-8a01b11505d4','matrix-buyer-e701882b-c772-4840-ba5c-8a01b11505d4@example.invalid');update public.profiles set course_id='bams' where id='e701882b-c772-4840-ba5c-8a01b11505d4';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='cc83342b-0520-4fd8-bd47-e2e54dba8a8f';",
+    "exit": 0,
+    "stdout": "JVVEH87\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"e701882b-c772-4840-ba5c-8a01b11505d4\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  jvveh87  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"e701882b-c772-4840-ba5c-8a01b11505d4\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='e701882b-c772-4840-ba5c-8a01b11505d4';",
+    "exit": 0,
+    "stdout": "0728e4c4-43d1-47cd-8728-4ba2f601914d\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_b4f9b67288','Synthetic matrix','chapter',49,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "do $$ declare j record; begin loop select * into j from public.claim_play_price_sync();exit when not found;assert public.finish_play_price_sync(j.price_inr,j.lease_id,j.candidate_sku,'buy');end loop;end $$;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_play_order('e701882b-c772-4840-ba5c-8a01b11505d4','matrix_b4f9b67288');",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"order_id\": \"eba04bf2-3a39-4263-8f08-03e61c1ae817\", \"play_sku\": \"notes_49_00_v_5cebba10604b4242ad559ef4ea486b96\", \"purchase_option_id\": \"buy\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_play_purchase('e701882b-c772-4840-ba5c-8a01b11505d4','eba04bf2-3a39-4263-8f08-03e61c1ae817','matrix_b4f9b67288','notes_49_00_v_5cebba10604b4242ad559ef4ea486b96','synthetic-matrix-7dd69ad33a144d77abfe471e77f77b6b',now());",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"amount\": 49.00, \"duplicate\": false, \"already_settled\": false}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('cc83342b-0520-4fd8-bd47-e2e54dba8a8f')),'available',(select available from public.wallet_balance_of('cc83342b-0520-4fd8-bd47-e2e54dba8a8f'))) from public.orders o where id='eba04bf2-3a39-4263-8f08-03e61c1ae817';",
+    "exit": 0,
+    "stdout": "{\"price\" : 49.00, \"discount\" : 0.00, \"wallet\" : 0.00, \"payable\" : 49.00, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('2350a465-4047-4adb-b7a3-51f55bb282a0','matrix-referrer-2350a465-4047-4adb-b7a3-51f55bb282a0@example.invalid');update public.profiles set course_id='bams' where id='2350a465-4047-4adb-b7a3-51f55bb282a0';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('148e7621-92f2-48a5-9244-dbb222a70679','matrix-buyer-148e7621-92f2-48a5-9244-dbb222a70679@example.invalid');update public.profiles set course_id='bams' where id='148e7621-92f2-48a5-9244-dbb222a70679';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='2350a465-4047-4adb-b7a3-51f55bb282a0';",
+    "exit": 0,
+    "stdout": "EVCSYF9\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"148e7621-92f2-48a5-9244-dbb222a70679\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  evcsyf9  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"148e7621-92f2-48a5-9244-dbb222a70679\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='148e7621-92f2-48a5-9244-dbb222a70679';",
+    "exit": 0,
+    "stdout": "c53d7acb-2436-4b4d-8ac2-ec0ba56bd18d\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_afd75cc7c9','Synthetic matrix','chapter',99,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('148e7621-92f2-48a5-9244-dbb222a70679','matrix_afd75cc7c9',false);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic matrix\", \"amount\": 84.15, \"order_id\": \"d0710712-fbf0-4ee7-968a-b06f53456b13\", \"list_price\": 99.00, \"wallet_amount\": 0.00, \"timeout_seconds\": 1800, \"referral_discount\": 14.85}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_d0710712-fbf0-4ee7-968a-b06f53456b13' where id='d0710712-fbf0-4ee7-968a-b06f53456b13';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_d0710712-fbf0-4ee7-968a-b06f53456b13','order_d0710712-fbf0-4ee7-968a-b06f53456b13','pay_d0710712-fbf0-4ee7-968a-b06f53456b13',8415,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('2350a465-4047-4adb-b7a3-51f55bb282a0')),'available',(select available from public.wallet_balance_of('2350a465-4047-4adb-b7a3-51f55bb282a0'))) from public.orders o where id='d0710712-fbf0-4ee7-968a-b06f53456b13';",
+    "exit": 0,
+    "stdout": "{\"price\" : 99.00, \"discount\" : 14.85, \"wallet\" : 0.00, \"payable\" : 84.15, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('404c806a-f44d-48b2-abfc-fcc5b5ee10d6','matrix-referrer-404c806a-f44d-48b2-abfc-fcc5b5ee10d6@example.invalid');update public.profiles set course_id='bams' where id='404c806a-f44d-48b2-abfc-fcc5b5ee10d6';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('e28495cc-91e1-4289-8267-e99d44df6e0d','matrix-buyer-e28495cc-91e1-4289-8267-e99d44df6e0d@example.invalid');update public.profiles set course_id='bams' where id='e28495cc-91e1-4289-8267-e99d44df6e0d';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='404c806a-f44d-48b2-abfc-fcc5b5ee10d6';",
+    "exit": 0,
+    "stdout": "7QHSVCK\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"e28495cc-91e1-4289-8267-e99d44df6e0d\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  7qhsvck  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"e28495cc-91e1-4289-8267-e99d44df6e0d\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='e28495cc-91e1-4289-8267-e99d44df6e0d';",
+    "exit": 0,
+    "stdout": "0cfb07b2-8598-49cc-bbcf-f48159745728\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_92121aa5d6','Synthetic matrix','chapter',99,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.wallet_ledger(user_id,entry_type,status,amount,source) values('e28495cc-91e1-4289-8267-e99d44df6e0d','credit','available',1000,'admin_adjustment');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('e28495cc-91e1-4289-8267-e99d44df6e0d','matrix_92121aa5d6',true);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic matrix\", \"amount\": 25.25, \"order_id\": \"d92aaec7-e395-444f-8201-d810ca4dd1c6\", \"list_price\": 99.00, \"wallet_amount\": 58.90, \"timeout_seconds\": 1800, \"referral_discount\": 14.85}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_d92aaec7-e395-444f-8201-d810ca4dd1c6' where id='d92aaec7-e395-444f-8201-d810ca4dd1c6';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_d92aaec7-e395-444f-8201-d810ca4dd1c6','order_d92aaec7-e395-444f-8201-d810ca4dd1c6','pay_d92aaec7-e395-444f-8201-d810ca4dd1c6',2525,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('404c806a-f44d-48b2-abfc-fcc5b5ee10d6')),'available',(select available from public.wallet_balance_of('404c806a-f44d-48b2-abfc-fcc5b5ee10d6'))) from public.orders o where id='d92aaec7-e395-444f-8201-d810ca4dd1c6';",
+    "exit": 0,
+    "stdout": "{\"price\" : 99.00, \"discount\" : 14.85, \"wallet\" : 58.90, \"payable\" : 25.25, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('7b1672a4-fbb5-40c2-ab52-f203f62d02fa','matrix-referrer-7b1672a4-fbb5-40c2-ab52-f203f62d02fa@example.invalid');update public.profiles set course_id='bams' where id='7b1672a4-fbb5-40c2-ab52-f203f62d02fa';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('fe26b2ac-87d8-4254-b2d3-0b38293a4625','matrix-buyer-fe26b2ac-87d8-4254-b2d3-0b38293a4625@example.invalid');update public.profiles set course_id='bams' where id='fe26b2ac-87d8-4254-b2d3-0b38293a4625';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='7b1672a4-fbb5-40c2-ab52-f203f62d02fa';",
+    "exit": 0,
+    "stdout": "YYDFXWY\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"fe26b2ac-87d8-4254-b2d3-0b38293a4625\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  yydfxwy  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"fe26b2ac-87d8-4254-b2d3-0b38293a4625\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='fe26b2ac-87d8-4254-b2d3-0b38293a4625';",
+    "exit": 0,
+    "stdout": "05adc9f4-d0cc-4dc5-9774-ad74c03dca45\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_b170b3732e','Synthetic matrix','chapter',99,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "do $$ declare j record; begin loop select * into j from public.claim_play_price_sync();exit when not found;assert public.finish_play_price_sync(j.price_inr,j.lease_id,j.candidate_sku,'buy');end loop;end $$;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_play_order('fe26b2ac-87d8-4254-b2d3-0b38293a4625','matrix_b170b3732e');",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"order_id\": \"4a68a637-4587-4c33-bd90-c7dfc8e1dc0a\", \"play_sku\": \"notes_99_00_v_70d8b51158984bbb944422704315c9df\", \"purchase_option_id\": \"buy\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_play_purchase('fe26b2ac-87d8-4254-b2d3-0b38293a4625','4a68a637-4587-4c33-bd90-c7dfc8e1dc0a','matrix_b170b3732e','notes_99_00_v_70d8b51158984bbb944422704315c9df','synthetic-matrix-17bf5a1608e748fd8344adb6638f01f9',now());",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": false}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('7b1672a4-fbb5-40c2-ab52-f203f62d02fa')),'available',(select available from public.wallet_balance_of('7b1672a4-fbb5-40c2-ab52-f203f62d02fa'))) from public.orders o where id='4a68a637-4587-4c33-bd90-c7dfc8e1dc0a';",
+    "exit": 0,
+    "stdout": "{\"price\" : 99.00, \"discount\" : 0.00, \"wallet\" : 0.00, \"payable\" : 99.00, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('5a773a5a-2a21-44c9-afa8-782102f398e8','matrix-referrer-5a773a5a-2a21-44c9-afa8-782102f398e8@example.invalid');update public.profiles set course_id='bams' where id='5a773a5a-2a21-44c9-afa8-782102f398e8';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('67f2683d-58ef-4ce9-82af-52b338f4c419','matrix-buyer-67f2683d-58ef-4ce9-82af-52b338f4c419@example.invalid');update public.profiles set course_id='bams' where id='67f2683d-58ef-4ce9-82af-52b338f4c419';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='5a773a5a-2a21-44c9-afa8-782102f398e8';",
+    "exit": 0,
+    "stdout": "H6T94MR\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"67f2683d-58ef-4ce9-82af-52b338f4c419\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  h6t94mr  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"67f2683d-58ef-4ce9-82af-52b338f4c419\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='67f2683d-58ef-4ce9-82af-52b338f4c419';",
+    "exit": 0,
+    "stdout": "68b8e5c6-e679-4f28-93e4-841fa1b64334\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_1fca9297aa','Synthetic matrix','chapter',199,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('67f2683d-58ef-4ce9-82af-52b338f4c419','matrix_1fca9297aa',false);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic matrix\", \"amount\": 169.15, \"order_id\": \"a3cb141e-cca2-4302-8287-9a83ce3d64f5\", \"list_price\": 199.00, \"wallet_amount\": 0.00, \"timeout_seconds\": 1800, \"referral_discount\": 29.85}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_a3cb141e-cca2-4302-8287-9a83ce3d64f5' where id='a3cb141e-cca2-4302-8287-9a83ce3d64f5';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_a3cb141e-cca2-4302-8287-9a83ce3d64f5','order_a3cb141e-cca2-4302-8287-9a83ce3d64f5','pay_a3cb141e-cca2-4302-8287-9a83ce3d64f5',16915,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('5a773a5a-2a21-44c9-afa8-782102f398e8')),'available',(select available from public.wallet_balance_of('5a773a5a-2a21-44c9-afa8-782102f398e8'))) from public.orders o where id='a3cb141e-cca2-4302-8287-9a83ce3d64f5';",
+    "exit": 0,
+    "stdout": "{\"price\" : 199.00, \"discount\" : 29.85, \"wallet\" : 0.00, \"payable\" : 169.15, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('a3dedd40-0fb3-4bea-b3fa-6307defed44f','matrix-referrer-a3dedd40-0fb3-4bea-b3fa-6307defed44f@example.invalid');update public.profiles set course_id='bams' where id='a3dedd40-0fb3-4bea-b3fa-6307defed44f';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('d3531b42-6583-44bd-80b5-b323d53b74e7','matrix-buyer-d3531b42-6583-44bd-80b5-b323d53b74e7@example.invalid');update public.profiles set course_id='bams' where id='d3531b42-6583-44bd-80b5-b323d53b74e7';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='a3dedd40-0fb3-4bea-b3fa-6307defed44f';",
+    "exit": 0,
+    "stdout": "V86C7QT\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"d3531b42-6583-44bd-80b5-b323d53b74e7\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  v86c7qt  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"d3531b42-6583-44bd-80b5-b323d53b74e7\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='d3531b42-6583-44bd-80b5-b323d53b74e7';",
+    "exit": 0,
+    "stdout": "fd92eb48-5bdc-4026-bf85-387fcff37b8c\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_9434f8fb4d','Synthetic matrix','chapter',199,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.wallet_ledger(user_id,entry_type,status,amount,source) values('d3531b42-6583-44bd-80b5-b323d53b74e7','credit','available',1000,'admin_adjustment');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('d3531b42-6583-44bd-80b5-b323d53b74e7','matrix_9434f8fb4d',true);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic matrix\", \"amount\": 50.75, \"order_id\": \"913c68ba-eac8-4dcb-ae0d-e09805b70e51\", \"list_price\": 199.00, \"wallet_amount\": 118.40, \"timeout_seconds\": 1800, \"referral_discount\": 29.85}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_913c68ba-eac8-4dcb-ae0d-e09805b70e51' where id='913c68ba-eac8-4dcb-ae0d-e09805b70e51';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_913c68ba-eac8-4dcb-ae0d-e09805b70e51','order_913c68ba-eac8-4dcb-ae0d-e09805b70e51','pay_913c68ba-eac8-4dcb-ae0d-e09805b70e51',5075,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('a3dedd40-0fb3-4bea-b3fa-6307defed44f')),'available',(select available from public.wallet_balance_of('a3dedd40-0fb3-4bea-b3fa-6307defed44f'))) from public.orders o where id='913c68ba-eac8-4dcb-ae0d-e09805b70e51';",
+    "exit": 0,
+    "stdout": "{\"price\" : 199.00, \"discount\" : 29.85, \"wallet\" : 118.40, \"payable\" : 50.75, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('605ffb8c-656e-4cee-b800-f8aaaf5248c2','matrix-referrer-605ffb8c-656e-4cee-b800-f8aaaf5248c2@example.invalid');update public.profiles set course_id='bams' where id='605ffb8c-656e-4cee-b800-f8aaaf5248c2';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('c6ed2e29-c0d1-4b63-9990-639bfee9d1b8','matrix-buyer-c6ed2e29-c0d1-4b63-9990-639bfee9d1b8@example.invalid');update public.profiles set course_id='bams' where id='c6ed2e29-c0d1-4b63-9990-639bfee9d1b8';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='605ffb8c-656e-4cee-b800-f8aaaf5248c2';",
+    "exit": 0,
+    "stdout": "9HC95SK\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"c6ed2e29-c0d1-4b63-9990-639bfee9d1b8\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  9hc95sk  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"c6ed2e29-c0d1-4b63-9990-639bfee9d1b8\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='c6ed2e29-c0d1-4b63-9990-639bfee9d1b8';",
+    "exit": 0,
+    "stdout": "a8ebff7f-431f-4e85-a02b-37ee0b4bdb99\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_52ad8d06c3','Synthetic matrix','chapter',199,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "do $$ declare j record; begin loop select * into j from public.claim_play_price_sync();exit when not found;assert public.finish_play_price_sync(j.price_inr,j.lease_id,j.candidate_sku,'buy');end loop;end $$;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_play_order('c6ed2e29-c0d1-4b63-9990-639bfee9d1b8','matrix_52ad8d06c3');",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"order_id\": \"ad3f6bf6-bcc5-410c-a7fe-7360786fca67\", \"play_sku\": \"notes_199_00_v_1ea054a64e5c41638d391b1dc23d3f69\", \"purchase_option_id\": \"buy\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_play_purchase('c6ed2e29-c0d1-4b63-9990-639bfee9d1b8','ad3f6bf6-bcc5-410c-a7fe-7360786fca67','matrix_52ad8d06c3','notes_199_00_v_1ea054a64e5c41638d391b1dc23d3f69','synthetic-matrix-023d8e9aa0224fb6a7ba31c7c26cfaa5',now());",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"amount\": 199.00, \"duplicate\": false, \"already_settled\": false}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('605ffb8c-656e-4cee-b800-f8aaaf5248c2')),'available',(select available from public.wallet_balance_of('605ffb8c-656e-4cee-b800-f8aaaf5248c2'))) from public.orders o where id='ad3f6bf6-bcc5-410c-a7fe-7360786fca67';",
+    "exit": 0,
+    "stdout": "{\"price\" : 199.00, \"discount\" : 0.00, \"wallet\" : 0.00, \"payable\" : 199.00, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('34251e28-50a5-4d38-8e5a-f88ca2a79594','matrix-referrer-34251e28-50a5-4d38-8e5a-f88ca2a79594@example.invalid');update public.profiles set course_id='bams' where id='34251e28-50a5-4d38-8e5a-f88ca2a79594';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('0857dcba-2c8d-46b5-a186-b6feb6db83e5','matrix-buyer-0857dcba-2c8d-46b5-a186-b6feb6db83e5@example.invalid');update public.profiles set course_id='bams' where id='0857dcba-2c8d-46b5-a186-b6feb6db83e5';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='34251e28-50a5-4d38-8e5a-f88ca2a79594';",
+    "exit": 0,
+    "stdout": "6SFYKY7\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"0857dcba-2c8d-46b5-a186-b6feb6db83e5\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  6sfyky7  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"0857dcba-2c8d-46b5-a186-b6feb6db83e5\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='0857dcba-2c8d-46b5-a186-b6feb6db83e5';",
+    "exit": 0,
+    "stdout": "a3f3be86-3043-4077-b6b0-5a81f1fee59a\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_1b61cc5f4c','Synthetic matrix','chapter',499,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('0857dcba-2c8d-46b5-a186-b6feb6db83e5','matrix_1b61cc5f4c',false);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic matrix\", \"amount\": 449.00, \"order_id\": \"33561798-63fa-4601-a678-d0c0a20ffcdb\", \"list_price\": 499.00, \"wallet_amount\": 0.00, \"timeout_seconds\": 1800, \"referral_discount\": 50.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_33561798-63fa-4601-a678-d0c0a20ffcdb' where id='33561798-63fa-4601-a678-d0c0a20ffcdb';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_33561798-63fa-4601-a678-d0c0a20ffcdb','order_33561798-63fa-4601-a678-d0c0a20ffcdb','pay_33561798-63fa-4601-a678-d0c0a20ffcdb',44900,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('34251e28-50a5-4d38-8e5a-f88ca2a79594')),'available',(select available from public.wallet_balance_of('34251e28-50a5-4d38-8e5a-f88ca2a79594'))) from public.orders o where id='33561798-63fa-4601-a678-d0c0a20ffcdb';",
+    "exit": 0,
+    "stdout": "{\"price\" : 499.00, \"discount\" : 50.00, \"wallet\" : 0.00, \"payable\" : 449.00, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('14e8c7c0-010a-4834-bfd8-75bcb530d66b','matrix-referrer-14e8c7c0-010a-4834-bfd8-75bcb530d66b@example.invalid');update public.profiles set course_id='bams' where id='14e8c7c0-010a-4834-bfd8-75bcb530d66b';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('f087d2b0-67be-4770-b1f5-e549822380ff','matrix-buyer-f087d2b0-67be-4770-b1f5-e549822380ff@example.invalid');update public.profiles set course_id='bams' where id='f087d2b0-67be-4770-b1f5-e549822380ff';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='14e8c7c0-010a-4834-bfd8-75bcb530d66b';",
+    "exit": 0,
+    "stdout": "3U6NZZX\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"f087d2b0-67be-4770-b1f5-e549822380ff\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  3u6nzzx  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"f087d2b0-67be-4770-b1f5-e549822380ff\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='f087d2b0-67be-4770-b1f5-e549822380ff';",
+    "exit": 0,
+    "stdout": "da0bca0f-3d61-413b-b399-71c237a8f18b\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_538b6b3481','Synthetic matrix','chapter',499,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.wallet_ledger(user_id,entry_type,status,amount,source) values('f087d2b0-67be-4770-b1f5-e549822380ff','credit','available',1000,'admin_adjustment');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('f087d2b0-67be-4770-b1f5-e549822380ff','matrix_538b6b3481',true);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic matrix\", \"amount\": 134.70, \"order_id\": \"23014bff-d5ca-4c25-9d9c-d427ab0f9dcd\", \"list_price\": 499.00, \"wallet_amount\": 314.30, \"timeout_seconds\": 1800, \"referral_discount\": 50.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_23014bff-d5ca-4c25-9d9c-d427ab0f9dcd' where id='23014bff-d5ca-4c25-9d9c-d427ab0f9dcd';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_23014bff-d5ca-4c25-9d9c-d427ab0f9dcd','order_23014bff-d5ca-4c25-9d9c-d427ab0f9dcd','pay_23014bff-d5ca-4c25-9d9c-d427ab0f9dcd',13470,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('14e8c7c0-010a-4834-bfd8-75bcb530d66b')),'available',(select available from public.wallet_balance_of('14e8c7c0-010a-4834-bfd8-75bcb530d66b'))) from public.orders o where id='23014bff-d5ca-4c25-9d9c-d427ab0f9dcd';",
+    "exit": 0,
+    "stdout": "{\"price\" : 499.00, \"discount\" : 50.00, \"wallet\" : 314.30, \"payable\" : 134.70, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('d3221831-9456-4517-a7f0-89ce025aede8','matrix-referrer-d3221831-9456-4517-a7f0-89ce025aede8@example.invalid');update public.profiles set course_id='bams' where id='d3221831-9456-4517-a7f0-89ce025aede8';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('5ecabc64-c384-4a6e-9392-41b11dc79b83','matrix-buyer-5ecabc64-c384-4a6e-9392-41b11dc79b83@example.invalid');update public.profiles set course_id='bams' where id='5ecabc64-c384-4a6e-9392-41b11dc79b83';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='d3221831-9456-4517-a7f0-89ce025aede8';",
+    "exit": 0,
+    "stdout": "GUT9ANA\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"5ecabc64-c384-4a6e-9392-41b11dc79b83\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  gut9ana  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"5ecabc64-c384-4a6e-9392-41b11dc79b83\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='5ecabc64-c384-4a6e-9392-41b11dc79b83';",
+    "exit": 0,
+    "stdout": "a8e89d57-9796-44d1-9481-50c9d9aa2a14\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_588e415415','Synthetic matrix','chapter',499,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "do $$ declare j record; begin loop select * into j from public.claim_play_price_sync();exit when not found;assert public.finish_play_price_sync(j.price_inr,j.lease_id,j.candidate_sku,'buy');end loop;end $$;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_play_order('5ecabc64-c384-4a6e-9392-41b11dc79b83','matrix_588e415415');",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"order_id\": \"57e9a468-3014-49ec-805f-2d8b6f684b70\", \"play_sku\": \"notes_499_00_v_5e9cf69a7b8f4a5a8ae4a56e67e1cbb0\", \"purchase_option_id\": \"buy\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_play_purchase('5ecabc64-c384-4a6e-9392-41b11dc79b83','57e9a468-3014-49ec-805f-2d8b6f684b70','matrix_588e415415','notes_499_00_v_5e9cf69a7b8f4a5a8ae4a56e67e1cbb0','synthetic-matrix-1a11206936174121a5fc0659e920bcca',now());",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"amount\": 499.00, \"duplicate\": false, \"already_settled\": false}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('d3221831-9456-4517-a7f0-89ce025aede8')),'available',(select available from public.wallet_balance_of('d3221831-9456-4517-a7f0-89ce025aede8'))) from public.orders o where id='57e9a468-3014-49ec-805f-2d8b6f684b70';",
+    "exit": 0,
+    "stdout": "{\"price\" : 499.00, \"discount\" : 0.00, \"wallet\" : 0.00, \"payable\" : 499.00, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('800b32fb-0c35-410d-baad-780837355958','matrix-referrer-800b32fb-0c35-410d-baad-780837355958@example.invalid');update public.profiles set course_id='bams' where id='800b32fb-0c35-410d-baad-780837355958';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('cd9c9c67-6414-4c31-902c-12744ef2a697','matrix-buyer-cd9c9c67-6414-4c31-902c-12744ef2a697@example.invalid');update public.profiles set course_id='bams' where id='cd9c9c67-6414-4c31-902c-12744ef2a697';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='800b32fb-0c35-410d-baad-780837355958';",
+    "exit": 0,
+    "stdout": "YMM8ZND\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"cd9c9c67-6414-4c31-902c-12744ef2a697\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  ymm8znd  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"cd9c9c67-6414-4c31-902c-12744ef2a697\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='cd9c9c67-6414-4c31-902c-12744ef2a697';",
+    "exit": 0,
+    "stdout": "0e4831b4-f99b-451e-9ce3-691ec813084f\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_955d12c590','Synthetic matrix','chapter',999,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('cd9c9c67-6414-4c31-902c-12744ef2a697','matrix_955d12c590',false);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic matrix\", \"amount\": 949.00, \"order_id\": \"cabf21da-834b-4938-a3b7-ce6ea2582a10\", \"list_price\": 999.00, \"wallet_amount\": 0.00, \"timeout_seconds\": 1800, \"referral_discount\": 50.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_cabf21da-834b-4938-a3b7-ce6ea2582a10' where id='cabf21da-834b-4938-a3b7-ce6ea2582a10';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_cabf21da-834b-4938-a3b7-ce6ea2582a10','order_cabf21da-834b-4938-a3b7-ce6ea2582a10','pay_cabf21da-834b-4938-a3b7-ce6ea2582a10',94900,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('800b32fb-0c35-410d-baad-780837355958')),'available',(select available from public.wallet_balance_of('800b32fb-0c35-410d-baad-780837355958'))) from public.orders o where id='cabf21da-834b-4938-a3b7-ce6ea2582a10';",
+    "exit": 0,
+    "stdout": "{\"price\" : 999.00, \"discount\" : 50.00, \"wallet\" : 0.00, \"payable\" : 949.00, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('48d9d16b-f2fb-4e3d-9cc2-df84323d16db','matrix-referrer-48d9d16b-f2fb-4e3d-9cc2-df84323d16db@example.invalid');update public.profiles set course_id='bams' where id='48d9d16b-f2fb-4e3d-9cc2-df84323d16db';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('a661cc83-1445-4d2a-8d4d-6f105b54edce','matrix-buyer-a661cc83-1445-4d2a-8d4d-6f105b54edce@example.invalid');update public.profiles set course_id='bams' where id='a661cc83-1445-4d2a-8d4d-6f105b54edce';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='48d9d16b-f2fb-4e3d-9cc2-df84323d16db';",
+    "exit": 0,
+    "stdout": "BP68Y57\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"a661cc83-1445-4d2a-8d4d-6f105b54edce\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  bp68y57  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"a661cc83-1445-4d2a-8d4d-6f105b54edce\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='a661cc83-1445-4d2a-8d4d-6f105b54edce';",
+    "exit": 0,
+    "stdout": "1fb1282d-f42f-4d15-831c-9d4e80cdd2f9\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_ac4cea26cc','Synthetic matrix','chapter',999,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.wallet_ledger(user_id,entry_type,status,amount,source) values('a661cc83-1445-4d2a-8d4d-6f105b54edce','credit','available',1000,'admin_adjustment');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('a661cc83-1445-4d2a-8d4d-6f105b54edce','matrix_ac4cea26cc',true);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic matrix\", \"amount\": 284.70, \"order_id\": \"d162f1fd-4af2-4f74-8184-5e1be94855b2\", \"list_price\": 999.00, \"wallet_amount\": 664.30, \"timeout_seconds\": 1800, \"referral_discount\": 50.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_d162f1fd-4af2-4f74-8184-5e1be94855b2' where id='d162f1fd-4af2-4f74-8184-5e1be94855b2';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_d162f1fd-4af2-4f74-8184-5e1be94855b2','order_d162f1fd-4af2-4f74-8184-5e1be94855b2','pay_d162f1fd-4af2-4f74-8184-5e1be94855b2',28470,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('48d9d16b-f2fb-4e3d-9cc2-df84323d16db')),'available',(select available from public.wallet_balance_of('48d9d16b-f2fb-4e3d-9cc2-df84323d16db'))) from public.orders o where id='d162f1fd-4af2-4f74-8184-5e1be94855b2';",
+    "exit": 0,
+    "stdout": "{\"price\" : 999.00, \"discount\" : 50.00, \"wallet\" : 664.30, \"payable\" : 284.70, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('fe853eb7-b4e0-491e-9fe2-eaea7fe078a1','matrix-referrer-fe853eb7-b4e0-491e-9fe2-eaea7fe078a1@example.invalid');update public.profiles set course_id='bams' where id='fe853eb7-b4e0-491e-9fe2-eaea7fe078a1';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('accbbd95-956a-4188-bd69-b8e115a733a8','matrix-buyer-accbbd95-956a-4188-bd69-b8e115a733a8@example.invalid');update public.profiles set course_id='bams' where id='accbbd95-956a-4188-bd69-b8e115a733a8';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='fe853eb7-b4e0-491e-9fe2-eaea7fe078a1';",
+    "exit": 0,
+    "stdout": "9UDZ2B5\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"accbbd95-956a-4188-bd69-b8e115a733a8\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  9udz2b5  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"accbbd95-956a-4188-bd69-b8e115a733a8\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='accbbd95-956a-4188-bd69-b8e115a733a8';",
+    "exit": 0,
+    "stdout": "ee34c8ce-7ea3-4afa-bce0-e709ff495eec\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('matrix_b825963b95','Synthetic matrix','chapter',999,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "do $$ declare j record; begin loop select * into j from public.claim_play_price_sync();exit when not found;assert public.finish_play_price_sync(j.price_inr,j.lease_id,j.candidate_sku,'buy');end loop;end $$;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_play_order('accbbd95-956a-4188-bd69-b8e115a733a8','matrix_b825963b95');",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"order_id\": \"7206acd4-78b6-4129-9af0-7610888b98b1\", \"play_sku\": \"notes_999_00_v_f5ca662e8bd245e38ea7adcdecb7fc44\", \"purchase_option_id\": \"buy\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_play_purchase('accbbd95-956a-4188-bd69-b8e115a733a8','7206acd4-78b6-4129-9af0-7610888b98b1','matrix_b825963b95','notes_999_00_v_f5ca662e8bd245e38ea7adcdecb7fc44','synthetic-matrix-c04ee3aa361447b58a7e972d36f65111',now());",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"amount\": 999.00, \"duplicate\": false, \"already_settled\": false}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('price',list_price,'discount',referral_discount,'wallet',wallet_amount,'payable',amount,'reward',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id=o.id and source='referral_reward'),'pending',(select pending from public.wallet_balance_of('fe853eb7-b4e0-491e-9fe2-eaea7fe078a1')),'available',(select available from public.wallet_balance_of('fe853eb7-b4e0-491e-9fe2-eaea7fe078a1'))) from public.orders o where id='7206acd4-78b6-4129-9af0-7610888b98b1';",
+    "exit": 0,
+    "stdout": "{\"price\" : 999.00, \"discount\" : 0.00, \"wallet\" : 0.00, \"payable\" : 999.00, \"reward\" : 50.00, \"pending\" : 50.00, \"available\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  }
+]

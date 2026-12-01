@@ -1,0 +1,62 @@
+[
+  {
+    "agent": "A",
+    "canonical_task": "/root/agent_a_ref01",
+    "scope": "REF-01",
+    "actual_agent_started": true,
+    "filesystem_terminal_tools_available": false,
+    "execution": "lead only",
+    "independent_review": "supplied source excerpts/results only",
+    "review": "UID/generation ownership, terminal classification, pinned credential and optional storage limits"
+  },
+  {
+    "agent": "B",
+    "canonical_task": "/root/agent_b_ref02",
+    "scope": "REF-02",
+    "actual_agent_started": true,
+    "filesystem_terminal_tools_available": false,
+    "execution": "lead only",
+    "independent_review": "supplied source excerpts/results only",
+    "review": "Provider/config/disabled/share/terms limitations"
+  },
+  {
+    "agent": "C",
+    "canonical_task": "/root/agent_c_ref03",
+    "scope": "REF-03",
+    "actual_agent_started": true,
+    "filesystem_terminal_tools_available": false,
+    "execution": "lead only",
+    "independent_review": "supplied source excerpts/results only",
+    "review": "Stale party discovery can deadlock even with sorted attribution locks"
+  },
+  {
+    "agent": "D",
+    "canonical_task": "/root/agent_d_financial",
+    "scope": "Protected finance",
+    "actual_agent_started": true,
+    "filesystem_terminal_tools_available": false,
+    "execution": "lead only",
+    "independent_review": "supplied source excerpts/results only",
+    "review": "Compare actual financial dictionaries and before/after source hashes"
+  },
+  {
+    "agent": "E",
+    "canonical_task": "/root/agent_e_security",
+    "scope": "Security/concurrency",
+    "actual_agent_started": true,
+    "filesystem_terminal_tools_available": false,
+    "execution": "lead only",
+    "independent_review": "supplied source excerpts/results only",
+    "review": "Reject unsafe candidate; both-provider shared coordination requires approval"
+  },
+  {
+    "agent": "F",
+    "canonical_task": "/root/agent_f_integration",
+    "scope": "Final integration",
+    "actual_agent_started": true,
+    "filesystem_terminal_tools_available": false,
+    "execution": "lead only",
+    "independent_review": "supplied source excerpts/results only",
+    "review": "Keep NO-GO, preserve 52 scenario accounting and independent-review limits"
+  }
+]

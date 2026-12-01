@@ -17,6 +17,7 @@ export default function QuestionPaperPdfScreen({ route }: NativeStackScreenProps
       <Pdf key={pdf.value} source={{ uri: pdf.value, cache: false }} trustAllCerts={false}
         minScale={1} maxScale={5} enableDoubleTapZoom
         renderActivityIndicator={() => <PaperReaderLoading />}
+        onLoadComplete={pdf.onViewerLoaded}
         onPageChanged={(current, total) => {
           if (pdf.isCurrent() && pdf.value && Number.isInteger(current) && Number.isInteger(total) && current > 0 && current <= total) {
             setPage({ source: pdf.value, current, total });

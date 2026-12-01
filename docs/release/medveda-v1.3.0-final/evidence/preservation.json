@@ -1,0 +1,35 @@
+{
+  "source_inventory_count": 1345,
+  "changed_files": [
+    {
+      "path": "mobile-app/app.json",
+      "before_sha256": "1835a8fe045ec52829d607e54a3b5ee3851ea993870157d3024f2887acaca29a",
+      "after_sha256": "4a31e2e21c426ace162044230e11d627e1b7c31ad7fabc74b8c71d253af26657"
+    },
+    {
+      "path": "mobile-app/package-lock.json",
+      "before_sha256": "b30f26b38b89f9d93a9bc0fd00b69345e5bd284db778e315ddafc7b316856708",
+      "after_sha256": "f0157c2c6f02613191bff8054490e8812c0ae68fff7b7568e9eafc57c7efa5e1"
+    },
+    {
+      "path": "mobile-app/package.json",
+      "before_sha256": "6e12b938f1d4f8cce9a0f7be8230030552a271f951fa2030bc9a678f55c9dc0e",
+      "after_sha256": "cc8fd2f3567bf085ab03128200a6707110ef24cde4f8935496f824657312df3d"
+    },
+    {
+      "path": "mobile-app/scripts/play-billing-tests/routing.cjs",
+      "before_sha256": "d06e139e10baf506430e8319dfc348c2ce7b6a0c5d6a440ce54a92260e99f83e",
+      "after_sha256": "14343980bdaf7100285c29b32096b8832171886fd5464c852b420b21c6b33deb"
+    }
+  ],
+  "all_other_inventoried_files_unchanged": true,
+  "ui_source_unchanged": true,
+  "payment_implementation_unchanged": true,
+  "wallet_referral_financial_rules_unchanged": true,
+  "migration_files_unchanged": 104,
+  "ref03_sha256": "2a4fe2f77bdf33296b51ba9a6747c1906ee75f5294e11d7cb12d4ab06985a878",
+  "eight_pending_scopes_hash_match": true,
+  "four_frozen_edge_archives_hash_match": true,
+  "ref03_and_play_envelopes_hash_match": true,
+  "unauthorized_production_changes": 0
+}

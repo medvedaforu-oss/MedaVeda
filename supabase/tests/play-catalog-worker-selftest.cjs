@@ -7,7 +7,9 @@ const transpile = source => ts.transpileModule(source,{
   compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
 const code = transpile(fs.readFileSync('supabase/functions/sync-play-catalog/index.ts','utf8'));
 const baselineSource = fs.readFileSync('supabase/tests/fixtures/play-catalog-production-v2.ts.txt','utf8');
-const release = JSON.parse(fs.readFileSync('docs/audit/evidence/play-403-release-20261019/manifest.json','utf8'));
+// Pin the retained fixture directly. A disposable audit directory is not a test dependency.
+const release = { files: { rollback: { 'supabase/functions/sync-play-catalog/index.ts':
+  '49827cf0d467e8600eea095f2a87641b7263a2c1c372581fe8f2abe0ea9da225' } } };
 assert.equal(require('node:crypto').createHash('sha256').update(baselineSource).digest('hex'),
   release.files.rollback['supabase/functions/sync-play-catalog/index.ts']);
 const baseline = transpile(baselineSource);
@@ -21,8 +23,8 @@ function fixture(status,operation='catalog.patch',old=false,finish='ok',raw) {
     '../_shared/cors.ts':{jsonResponse:(body,status=200)=>new Response(JSON.stringify(body),{status})},
     '../_shared/googlePlay.ts':{GoogleApiError},
     '../_shared/supabaseAdmin.ts':{supabaseAdmin:{rpc:async(name,args)=>{
-      if(name==='fail_play_price_sync' && finish!=='ok') return {data:false,error:finish==='error'?{code:'fixture'}:null};
-      calls.push({name,args});return {data:name==='play_price_validation'?null:name==='claim_play_price_sync'?[{price_inr:'49',candidate_sku:'fixture',purchase_option_id:'buy',lease_id:'lease'}]:true,error:null};
+      if(name==='fail_play_price_sync' && finish!=='ok') return {data:finish==='lost'||finish==='error'?false:finish,error:finish==='error'?{code:'fixture'}:null};
+      calls.push({name,args});return {data:name==='requeue_stale_play_price_sync'?0:name==='play_price_validation'?null:name==='claim_play_price_sync'?[{price_inr:'49',candidate_sku:'fixture',purchase_option_id:'buy',lease_id:'lease'}]:true,error:null};
     }}},
     '../_shared/playCatalog.ts':{priceCents:()=>4900, getOneTimeProduct:async()=>{
       if(old && (operation==='oauth.token' || status===0)) throw new Error('Google OAuth returned '+status);
@@ -56,7 +58,7 @@ function fixture(status,operation='catalog.patch',old=false,finish='ok',raw) {
     assert.ok(!JSON.stringify(f.logs).includes('TOKEN_SENTINEL'));
   }
   console.log('PASS worker auth, safe logs, Publisher retry parity and terminal OAuth permission failures across 20 cases');
-  for (const finish of ['lost', 'error']) {
+  for (const finish of ['lost', 'error', null, 'true', 1, [], {}]) {
     const f=fixture(403,'catalog.patch',false,finish);
     assert.equal((await f.run(true)).status,503);
   }

@@ -1,0 +1,9 @@
+{
+  "observed_at": "2026-11-30T19:59:21.326864+00:00",
+  "status": "PASS",
+  "scope": "All 494 frozen input paths after the single EAS archive upload; no second cloud build",
+  "input_count": 494,
+  "manifest_sha256": "739af680a79675dd39ea7b43dceb3490d73a41fc85a31943b4f0540b03bcc8b7",
+  "drift": [],
+  "new_artifact_exists": false
+}

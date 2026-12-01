@@ -1,0 +1,56 @@
+{
+  "retrieved_date_utc": "2026-11-27",
+  "access": "Public documentation only; zero authenticated Google APIs or Console requests",
+  "sources": [
+    {
+      "title": "Target API",
+      "url": "https://support.google.com/googleplay/android-developer/answer/11926878",
+      "audit_note": "As of 2026-11-27, new mobile apps/updates require target API 36 from 2026-08-31; extension deadline was 2026-11-01."
+    },
+    {
+      "title": "16 KB",
+      "url": "https://developer.android.com/guide/practices/page-sizes",
+      "audit_note": "API 35+ apps must support 16 KB on 64-bit devices. Current page specifies a 2027-02-01 update release cutoff; static ELF checks do not replace runtime and delivery checks."
+    },
+    {
+      "title": "Payments",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9858738",
+      "audit_note": "In-app digital goods use Play Billing unless applicable exceptions or enrolled programs apply; steering is restricted."
+    },
+    {
+      "title": "Billing versions",
+      "url": "https://developer.android.com/google/play/billing/deprecation-faq",
+      "audit_note": "Billing v7 extension expired 2026-11-01; v8 deadline 2027-08-31."
+    },
+    {
+      "title": "Data Safety",
+      "url": "https://support.google.com/googleplay/android-developer/answer/10787469",
+      "audit_note": "Declarations must cover actual app and third-party collection/sharing. Internal-only testing exemption does not establish public-release compliance."
+    },
+    {
+      "title": "Account deletion",
+      "url": "https://support.google.com/googleplay/android-developer/answer/13327111",
+      "audit_note": "Apps creating accounts need in-app and external deletion-request paths; disclosed legitimate retention exceptions need assessment."
+    },
+    {
+      "title": "App review",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9859455",
+      "audit_note": "Privacy policy, app access, ads, audience, ratings and relevant declarations require Console completion."
+    },
+    {
+      "title": "App setup",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9859152",
+      "audit_note": "Package identity, listing metadata, support contact and App Bundle setup require verification."
+    },
+    {
+      "title": "Production access",
+      "url": "https://support.google.com/googleplay/android-developer/answer/14151465",
+      "audit_note": "Personal accounts created after 2023-11-13 require at least 12 continuously opted-in closed testers for 14 days and production access approval."
+    },
+    {
+      "title": "Signing",
+      "url": "https://developer.android.com/studio/publish/app-signing",
+      "audit_note": "Upload certificate and Play app signing serve different roles; a local signer does not establish Console compatibility."
+    }
+  ]
+}

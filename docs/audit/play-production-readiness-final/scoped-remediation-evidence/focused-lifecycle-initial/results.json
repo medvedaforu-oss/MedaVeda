@@ -1,0 +1,8 @@
+{
+  "command": [
+    "node",
+    "mobile-app/scripts/play-billing-tests/lifecycle.test.cjs"
+  ],
+  "exit": 0,
+  "seconds": 4.26
+}

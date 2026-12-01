@@ -1,0 +1,13 @@
+{
+  "required_reports": 9,
+  "local_links_valid": true,
+  "original_scenario_ids_preserved": 52,
+  "original_40_passing_preserved": true,
+  "original_12_now_pass": 8,
+  "original_12_still_fail": 4,
+  "source_fingerprints_current": true,
+  "existing_migrations": 103,
+  "new_migrations": 0,
+  "disposable_stopped": true,
+  "unauthorized_production_changes": 0
+}

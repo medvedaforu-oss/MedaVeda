@@ -17,11 +17,12 @@ export default function QuizInfoScreen() {
   const { params } = useRoute<any>();
   const navigation = useNavigation<any>();
   const id = params?.quizId;
-  const load = useCallback(() => resolveContentDestination(id, 'quiz'), [id, params?.linkRevision]);
-  const { value, loading, error, retry } = useLoadResource(load, null);
+  const load = useCallback(() => resolveContentDestination(id, 'quiz'), [id]);
+  const { value, loading, error, retry } = useLoadResource(load, null, true, params?.linkRevision);
   const [starting, setStarting] = useState(false);
   const busy = useRef(false), generation = useRef(0), focused = useRef(false);
   useFocusEffect(useCallback(() => {
+    if (typeof id !== 'string') return;
     focused.current = true; setStarting(false); busy.current = false;
     return () => { focused.current = false; generation.current++; };
   }, [id]));
@@ -53,4 +54,4 @@ export default function QuizInfoScreen() {
 const styles = StyleSheet.create({ container: { flex: 1, backgroundColor: COLORS.background, ...STUDY_LAYOUT, gap: SPACING.md },
   title: { color: COLORS.text, fontSize: FONT.title, fontWeight: '700' }, text: { color: COLORS.subtitle, fontSize: FONT.body },
   start: { minHeight: 48, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.accent, borderRadius: 10 },
-  startText: { color: COLORS.white, fontWeight: '700' } });
+  startText: { color: COLORS.background, fontWeight: '700' } });

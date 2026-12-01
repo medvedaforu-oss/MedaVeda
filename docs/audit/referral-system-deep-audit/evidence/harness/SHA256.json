@@ -1,0 +1,18 @@
+{
+  "referral-run-node.py": "02038f3c615348159980fbdb94e68237200dac8a8aeb47a2c25fd85e1fc780c5",
+  "referral-node-network-guard.cjs": "6e428dd6a0f0190551ff356d3d23a2fc4418db186bd8b6eb8ce20c36816a5f25",
+  "referral-independent-node.cjs": "08a06da24840ea4019ec9f936d0c6566ee7f8195cf500a0a2b3bb862bec5a0aa",
+  "referral-run-sql.py": "d48fb7acbb3c26d228e885791c9024837e856e69794917c6ce749fc9eaf3241d",
+  "referral-deep-synthetic.py": "74715751aa2e147d3fae3de0c165dd4c6ada0f5ea5877af3c1fb4d18e3ef5bca",
+  "referral-extra-synthetic.py": "636ab11459ccb8cb8714c2f1da3443efa1618cb10e7519bef7a1bca46c7c0eb6",
+  "referral-run-deno.py": "f008f27064aad4dc687241812855279d3faa02ded429fc933862e7603356f43f",
+  "referral-reseed-disposable.py": "de0d19ca40dd56b8438466f46a42268abe45d55e7f387cc109537f0648041e5e",
+  "referral-seed-config.py": "ecdbd6ca81f6e125f589214e216e226b49cdacc26f0575ebc143790513f8b71b",
+  "referral-complete-platform-fixture.py": "084780b3a33b738b9550b3d699e420f97d7e141129d0b8568f15a063d1882f4b",
+  "referral-rerun-four.py": "f5c02cee17fbeb0eac90c5c0d5ee9bd7dbcefb5f50410b819eb6c62fa5477a61",
+  "referral-visible-referral_limits_checks.sql": "36b7bccc02a2467c896311c6f46bb2d4e5e04d021cad00c443cf7ffb390cf531",
+  "referral-visible-referral_off_wallet_checks.sql": "220c73097e923041991b44d1b2629cbf6fdc3a748a25815689c429b05229d54b",
+  "referral-capture-silent-assertions.py": "7624c93062ea86d6ecce90db9255ac9ed9b102eac936027ee0e52fd743b76231",
+  "referral-rebuild-test-report.py": "d97fc3eebceea6668f67795bfa5012d7aec1c15bf4df44197c24b0670b9ac850",
+  "README.md": "1f4d1ee19d3f0c9fd976fda525c133bf281b79c1256c06f1ab6e8cf7b77f11bf"
+}

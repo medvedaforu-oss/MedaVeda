@@ -1,0 +1,160 @@
+[
+  {
+    "test": "preflight",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_final"
+    ],
+    "exit_code": 0,
+    "log": "/tmp/medveda-phase2-hde46q2s/evidence/financial-revenue-before/sql/preflight.log"
+  },
+  {
+    "test": "play_order_lane_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_final",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/play_order_lane_checks.sql"
+    ],
+    "exit_code": 0,
+    "log": "/tmp/medveda-phase2-hde46q2s/evidence/financial-revenue-before/sql/play_order_lane_checks.log"
+  },
+  {
+    "test": "play_test_financial_isolation_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_final",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/play_test_financial_isolation_checks.sql"
+    ],
+    "exit_code": 3,
+    "log": "/tmp/medveda-phase2-hde46q2s/evidence/financial-revenue-before/sql/play_test_financial_isolation_checks.log"
+  },
+  {
+    "test": "play_duplicate_settlement_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_final",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/play_duplicate_settlement_checks.sql"
+    ],
+    "exit_code": 0,
+    "log": "/tmp/medveda-phase2-hde46q2s/evidence/financial-revenue-before/sql/play_duplicate_settlement_checks.log"
+  },
+  {
+    "test": "play_entitlement_snapshot_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_final",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/play_entitlement_snapshot_checks.sql"
+    ],
+    "exit_code": 0,
+    "log": "/tmp/medveda-phase2-hde46q2s/evidence/financial-revenue-before/sql/play_entitlement_snapshot_checks.log"
+  },
+  {
+    "test": "play_terminal_recovery_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_final",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/play_terminal_recovery_checks.sql"
+    ],
+    "exit_code": 0,
+    "log": "/tmp/medveda-phase2-hde46q2s/evidence/financial-revenue-before/sql/play_terminal_recovery_checks.log"
+  },
+  {
+    "test": "play_payment_pg_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_final",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/play_payment_pg_checks.sql"
+    ],
+    "exit_code": 0,
+    "log": "/tmp/medveda-phase2-hde46q2s/evidence/financial-revenue-before/sql/play_payment_pg_checks.log"
+  },
+  {
+    "test": "private_purchase_history_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_final",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/private_purchase_history_checks.sql"
+    ],
+    "exit_code": 0,
+    "log": "/tmp/medveda-phase2-hde46q2s/evidence/financial-revenue-before/sql/private_purchase_history_checks.log"
+  }
+]

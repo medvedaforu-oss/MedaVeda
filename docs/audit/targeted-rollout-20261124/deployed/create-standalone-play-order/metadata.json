@@ -1,0 +1,14 @@
+{
+  "id": "b631fd3a-3910-4cda-8049-a4c2972ce463",
+  "slug": "create-standalone-play-order",
+  "name": "create-standalone-play-order",
+  "status": "ACTIVE",
+  "version": 1,
+  "created_at": 1795443687849,
+  "updated_at": 1795443687849,
+  "verify_jwt": true,
+  "import_map": true,
+  "entrypoint_path": "/tmp/user_fn_xbvenkfmesugrbjuufyw_b631fd3a-3910-4cda-8049-a4c2972ce463_1/source/functions/create-standalone-play-order/index.ts",
+  "import_map_path": "/tmp/user_fn_xbvenkfmesugrbjuufyw_b631fd3a-3910-4cda-8049-a4c2972ce463_1/source/deno.json",
+  "ezbr_sha256": "07878be672b83e77abce5585356583601b10a42374803b8b012e713de39e1d7e"
+}

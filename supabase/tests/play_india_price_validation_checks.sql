@@ -110,7 +110,7 @@ begin
   update public.play_price_sync set status='ready',last_synced_at=now() where price_inr=2;
   insert into public.play_price_tiers(price_inr,play_sku,active,purchase_option_id,verified_at)
     values(2,'price_test_old_2',true,'buy',now());
-  result:=public.create_play_order('a9400000-0000-4000-8000-000000000002',p.id);
+  result:=public.create_play_order('a9400000-0000-4000-8000-000000000002',p.id,'production');
   assert result->>'ok'='false', 'unsupported Play checkout succeeded';
   update public.play_price_sync set last_synced_at=now()-interval '25 hours' where price_inr in (1,2);
   perform public.requeue_stale_play_price_sync();

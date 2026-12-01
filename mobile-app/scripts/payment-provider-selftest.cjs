@@ -34,5 +34,5 @@ for (const profile of ["production", "internal-testing", "preview"]) {
 assert.equal(eas.production.env.MEDVEDA_PAYMENT_PROVIDER, "razorpay");
 assert.equal(eas["internal-testing"].env.MEDVEDA_PAYMENT_PROVIDER, "razorpay");
 assert.throws(() => configFor("preview", "unexpected"), /MEDVEDA_PAYMENT_PROVIDER must be/);
-assert.throws(() => configFor("production", "play"), /Play Billing is retired/);
-console.log("PASS Razorpay build configuration; explicit disabled mode; retired Play rejected");
+assert.throws(() => configFor("production", "play"), /Play Billing requires the exact/);
+console.log("PASS Razorpay build configuration; explicit disabled mode; mixed Play configuration rejected");

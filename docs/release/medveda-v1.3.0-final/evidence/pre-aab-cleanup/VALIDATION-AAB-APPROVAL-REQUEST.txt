@@ -1,0 +1,53 @@
+PENDING OWNER APPROVAL — NOT AN EXECUTION AUTHORIZATION
+30 November 2026 UTC
+
+Requested scope: exactly ONE new signed validation Android AAB for MedVeda.
+Output name: MedVeda-v1.3.0-18-production.aab
+Expected eventual path: build/final-production/MedVeda-v1.3.0-18-production.aab
+Package: in.medveda.app
+VersionName: 1.3.0
+Remote versionCode: 18 (owner-established verified value; no change authorized)
+Profile: play-billing-production
+
+Frozen inputs: release-inputs.cleaned.json in this directory
+Input count: 494; added0, removed0, modified7 versus accepted historical manifest
+Aggregate SHA256: d4e11bca77a4e4506071aeec22dd272ecb2c11ad4b712705234a845bbd3ac124
+Manifest file SHA256: 739af680a79675dd39ea7b43dceb3490d73a41fc85a31943b4f0540b03bcc8b7
+Resolved production config SHA256: 3b613cbdc958c4433e482a09744a561a670abf956ab66c491369bcd625356c37
+Existing registered upload certificate SHA256 retained from accepted evidence:
+8C:95:98:E4:EA:07:22:BC:D6:F2:69:0B:10:60:B0:01:D9:FF:F6:19:F7:C1:8B:4B:3B:B5:B0:92:A4:CB:F3:00
+No credentials were accessed/replaced during cleanup. No new signer is authorized.
+
+Acknowledged uncertainty: prior local Metro exports timed out without a bundle.
+The exact original cause is unproven; host pressure persists. TypeScript, lint,
+42 component compiler comparisons and34 existing local regressions pass, but
+full JS/Hermes/native compilation and actual AAB/device acceptance remain unverified.
+Merchant Account is NOT READY. This is validation-only, not public production GO.
+
+After explicit fresh approval only, perform read-only preflight immediately before
+the single build: recheck every frozen file and aggregate/config, production
+environment/provider guards, remote code18 still eligible/current, existing upload
+signer/credentials, current quota with no paid overage, and no conflicting build.
+Do not rewrite the manifest or configuration to bypass drift. Any drift or failed
+preflight stops execution and requires a new reviewed request. No version setter,
+auto-increment, private credential download or configuration change is authorized.
+
+Concrete prepared command, from /home/ganeshp8545/AyurPulse/mobile-app:
+EAS_NO_VCS=1 EAS_PROJECT_ROOT=/home/ganeshp8545/AyurPulse/mobile-app eas build --platform android --profile play-billing-production --freeze-credentials --non-interactive --no-wait
+
+Allow exactly one validation build, no paid overage and no automatic retry.
+A failed build requires diagnosis and separate fresh approval before another build.
+After success, inspect the actual new artifact before naming/accepting it: package,
+version1.3.0/code18, signer, manifest/native Billing, source/provider guards, Firebase,
+OTA, R8, ABIs and16KB compatibility using existing supported tooling. Preserve
+all old artifacts; do not rename/copy one as the new build. Record actual build ID,
+size and SHA256; device acceptance remains a separate unmet gate.
+
+No database/provider operations, deployments, submissions, uploads to Play,
+publication, new products/prices, live purchases/refunds or worker invocation.
+PB-02, PB-03, REF-03 operational readiness, five P2 dispositions, merchant,
+artifact and device acceptance remain open.
+
+Approval requested: approve exactly one signed validation AAB using these frozen
+cleaned inputs and existing credentials, explicitly carrying the compilation
+uncertainty above. Previous build approval is suspended. No build has started.

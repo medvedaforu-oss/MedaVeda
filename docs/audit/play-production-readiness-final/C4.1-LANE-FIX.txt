@@ -1,0 +1,234 @@
+PLAY BILLING C4.1 ORDER-LANE ISOLATION — LOCAL REVIEW CANDIDATE
+2026-11-27 UTC
+
+Scope and status
+
+Continues the prior receipt-type fix only. No database connection, migration
+application, function deployment, configuration/secret/sales/pricing/catalog
+change, AAB build or commit occurred. Existing working changes were preserved.
+The original REPORT.txt is historical and was not edited.
+
+The proposed schema, code and legacy policy were reported in chat before edits.
+The result is ready for source/policy review, NOT database or deployment approval.
+
+Authoritative record and lifecycle
+
+public.orders, keyed by id, is the authoritative server order. Owner, provider,
+product, immutable money/entitlement snapshots, Google SKU and BUY option bind
+receipt verification. Payments and purchases prove the resulting commitment;
+they are not substitutes for checkout provenance. AsyncStorage and native
+receipts are recovery hints, never authoritative order-lane records.
+
+General creation:
+  create-play-order authenticates, enforces the sales/Notes-choice gates and
+  limiter, checks the Notes product, calls service-only create_play_order, and
+  reads back the stored price, SKU, BUY option and now the lane.
+Standalone creation:
+  create-standalone-play-order instead requires the explicit standalone enable
+  flag and wholly valid tester UUID allowlist, plus the existing sales, limiter
+  and Notes-product guards. It uses the same creation transaction.
+Persistence:
+  The latest pre-candidate creator definition is in
+  20261112150427_audit_checkout_publication_guard.sql. It holds the buyer lock,
+  checks publication/profile/ownership/verified tier, cancels prior unbound Play
+  attempts and inserts the price/scope/SKU/BUY snapshot. The candidate retains
+  this logic and adds the endpoint-selected lane to that INSERT, atomically.
+Verification:
+  Both endpoints authenticate, validate input, limit attempts and read orders.
+  Cross-lane/unknown orders stop before Google. General retains its v2 receipt
+  path and old v1 BUY-less snapshot recovery, rejecting Google test markers.
+  Standalone requires its tester authorization, BUY snapshot and Google v2 test
+  context. Account/order hashes, SKU/option, region, quantity, time and consumed
+  receipt checks remain in force.
+Settlement:
+  The prior installed settlement definition is in
+  20261114090000_fix5_wallet_expiry_facts.sql. It locks wallet parties, buyer and
+  order, preserves paid-token replays and delayed created/cancelled purchases,
+  rejects reused tokens, inserts payment/purchase records and records the paid
+  order atomically. Snapshot triggers and duplicate/referral logic remain intact.
+  The candidate keeps this implementation unchanged under an owner-only name.
+  A new service-only wrapper takes an explicit lane, follows the same lock order,
+  checks ownership/provider/SKU/external-payment exclusions and the locked lane,
+  then delegates. The old lane-less entrypoint cannot invoke that implementation.
+Consumption:
+  Verifiers re-read the committed order, including the lane. They require
+  play_entitlement_committed before consuming or recording consumed status.
+  Duplicates require play_duplicate_recorded and are terminal without consuming.
+  Failed consumption remains recoverable; a concurrent success is preserved.
+Recovery:
+  The app's current playBillingService/playBillingCore calls standalone endpoints
+  for new checkout, callbacks, native receipt restore and unpaid-order rechecks.
+  Stored owner/order hints and account epochs bind retries. Already-paid orders
+  use owner-scoped get_my_play_fulfillment; the client does not finish/consume.
+  No current mobile production source calls the general verifier. Its owned
+  historical recovery API remains supported for explicitly production-lane rows.
+  play-payment-worker and the retained Play-consume branches of
+  report-external-transaction/index.ts and index.fix3.ts process paid bound tokens,
+  revalidate receipt identity and require committed entitlement before consuming.
+  They cannot create an order, settle an unpaid order or grant a new entitlement.
+  These workers, refund/void handling and proof/fulfillment RPCs were not changed.
+
+Order-reader/writer inventory inspected
+
+Active Edge source that directly reads/writes orders:
+  create-play-order/index.ts and create-standalone-play-order/index.ts: RPC
+    creation plus stored-order readback; new lane passed as an endpoint constant.
+  verify-play-purchase/index.ts and verify-standalone-play-purchase/index.ts:
+    initial/committed reads, settlement RPC and guarded consumption-status writes.
+  play-payment-worker/index.ts: paid-order identity and void-token lookups;
+    consumption/check timestamps and reversal RPCs.
+  report-external-transaction/index.ts and retained index.fix3.ts: paid Play
+    consumption/reconciliation, timestamps and reversal RPCs.
+  verify-payment/index.ts: other-provider recovery reads.
+  _shared/createOrderHandler.ts: other-provider creation/readback and status writes.
+  _shared/notesChoiceOrder.ts: choice reads, external-token attachment/readback.
+  _shared/notesChoiceAuthorization.ts: choice-order reads.
+  _shared/externalReporting.ts: external-report/refund reads and status writes.
+  _shared/settle.ts: other-provider order verification/recovery reads and timestamps.
+All shared/other-provider code above was inspected for the boundary and left alone.
+
+Client access:
+  mobile-app/src/repositories/ordersRepository.ts: owner-scoped, token-free reads.
+  mobile-app/src/services/playBillingCore.ts: indirect repository reads and
+    get_my_play_fulfillment for paid recovery.
+  mobile-app/src/services/paymentService.ts and
+    screens/payment/PaymentSuccessScreen.tsx: other-provider recovery/status reads.
+  admin-panel/src/services/orderService.ts: order reads and admin_set_order_status.
+  mobile ordersService is a compatibility shim, not an order writer. The sync
+  engine does not persist server orders. No website order-table caller was found.
+  Client INSERT/UPDATE/DELETE is revoked by existing server-only order security;
+  admin cancellation/failure is restricted by the existing RPC. No new client
+  write, classification or lane-selection authority is granted.
+
+Current SQL routines referencing orders, including retained shared paths:
+  Creation: create_play_order, create_priced_order.
+  Settlement/capture: settle_play_purchase, settle_razorpay_payment and its legacy
+    implementation, record_payment_capture, record_notes_choice_authorization.
+  Choices: prepare_notes_choice_checkout, attach_ucb_external_token,
+    bind_ucb_razorpay_order, mark_ucb_report_attempt.
+  Reversal: reverse_play_payment, reverse_payment, reverse_refunded_capture,
+    handle_payment_refund, handle_payment_dispute, queue_capture_compensation,
+    prepare_razorpay_compensation.
+  Proof/history: play_entitlement_committed, play_duplicate_recorded,
+    get_my_play_fulfillment, get_my_purchase_history, razorpay_entitlement_committed.
+  Snapshot/access: play_purchase_entitlement_from_order,
+    razorpay_purchase_entitlement_from_order, orders_reserve_first_discount,
+    user_can_access_note.
+  Queues/locks: enqueue_play_payment_jobs, enqueue_payment_jobs,
+    wallet_lock_order_parties, wallet_provider_clawback_allowed.
+  Other shared maintenance/readers: admin_set_order_status, erase_user_data,
+    apply_referral_code, release_due_wallet_credits, get_admin_analytics;
+    recovery/metrics views also read orders.
+Historical migration definitions and fixture/release copies are not additional
+active verification endpoints. No historical migration file was modified.
+
+Persisted policy
+
+orders.play_order_lane is nullable text constrained to production or
+standalone_test for Play orders. There is no default and no historical backfill.
+An INSERT guard requires an explicit lane for every new Play order. UPDATE
+cannot change or clear a known lane or turn NULL into a guessed classification.
+Only the service-only three-argument creator accepts a lane; endpoints supply
+hardcoded constants and ignore client-supplied lane claims.
+
+The stored lane must match the verifier before Google verification and must
+still match in the committed-order read. Seven-argument settlement enforces the
+same match under the order lock, before any paid-replay shortcut or financial
+write. The retained settlement implementation is no longer executable by public,
+anon, authenticated or service_role. The old two-argument creation and
+six-argument settlement signatures return play_order_lane_required with no work.
+
+Receipt policy is unchanged from the prior fix: general production verification
+rejects v2 testPurchaseContext presence (including malformed markers) and legacy
+v1 purchaseType=0. Standalone requires the Google v2 test context and its existing
+enable/allowlist authorization. Client headers/body flags confer no authority.
+
+Legacy orders
+
+Missing/NULL lane means UNKNOWN, for both v1 and v2 receipt snapshots and every
+status. Neither endpoint infers provenance from timestamps, allowlists, product,
+BUY snapshot, receipt type, request body or header. Owned matching unknown orders
+return HTTP 409 with code play_order_lane_unknown, pending=true and a support /
+do-not-pay-again message before Google, settlement or consumption. Other existing
+ownership/authorization failures still deny first.
+
+No historical row is changed or newly granted. Already-recorded paid access,
+owner-scoped fulfillment/history, duplicate disposition, refunds and paid-order
+worker consumption recovery remain available. The NULL lane remains NULL.
+An unsettled legacy payment cannot be automatically settled safely: it needs
+separate provenance adjudication. This is a deliberate hold on new settlement,
+not a claim that every historical in-flight purchase can recover automatically.
+No generic reclassification endpoint or admin bypass was added.
+
+Changed files in this continuation
+
+  supabase/migrations/20261127090000_play_order_lane_isolation.sql (new, unapplied)
+  supabase/functions/create-play-order/index.ts
+  supabase/functions/create-standalone-play-order/index.ts
+  supabase/functions/verify-play-purchase/index.ts
+  supabase/functions/verify-standalone-play-purchase/index.ts
+  supabase/tests/play-test-boundary-selftest.cjs
+  supabase/tests/standalone-play-entitlement-selftest.cjs
+  supabase/tests/play-verification-selftest.cjs
+  supabase/tests/play-consumption-selftest.cjs
+  supabase/tests/play-consumption-guards-selftest.cjs
+  mobile-app/scripts/play-billing-tests/backend.cjs
+  mobile-app/scripts/play-billing-tests/verification.cjs
+  supabase/tests/play_order_lane_checks.sql (new, prepared but NOT executed)
+  docs/audit/play-production-readiness-final/C4.1-LANE-FIX.txt (this report)
+
+The existing harnesses were updated with explicit stored lanes; worker fixtures
+remain unknown-lane paid orders to check legacy consumption recovery. No mobile
+application/build/configuration source was changed. Prior receipt metadata/type
+changes in _shared/googlePlay.ts were preserved without further edits.
+
+Executed tests and results
+
+All ten relevant existing Node scripts passed:
+  node supabase/tests/play-test-boundary-selftest.cjs — 153 cases
+  node supabase/tests/standalone-play-entitlement-selftest.cjs — 57 cases
+  node supabase/tests/play-verification-selftest.cjs
+  node supabase/tests/play-order-selftest.cjs
+  node supabase/tests/play-body-selftest.cjs
+  node supabase/tests/play-consumption-selftest.cjs
+  node supabase/tests/play-consumption-guards-selftest.cjs
+  node supabase/tests/play-payment-worker-selftest.cjs
+  node mobile-app/scripts/play-billing-tests/backend.cjs
+  node mobile-app/scripts/play-billing-tests/verification.cjs
+
+Boundary coverage includes both cross-lane directions, real/test receipt variants,
+forged lane claims, initial/paid/cancelled statuses, absent/invalid lanes, v1/v2
+unknown legacy orders, same-lane success, disabled/removed tester access, stored
+creation-lane readback failures, RPC failure without fallback, post-settlement
+lane mismatch, paid replays, delayed cancelled-order completion, duplicate and
+commitment proofs, and consumption outages/recovery.
+
+deno check --cached-only --no-remote passed for all four creator/verifier endpoints.
+git diff --check passed. Provider, auth and database ports in handler tests are
+synthetic; these results are not actual PostgreSQL or Google purchase acceptance.
+
+Remaining review and risks
+
+No migration or database SQL was executed, including on a disposable database,
+per the instruction not to apply migrations. play_order_lane_checks.sql prepares
+actual SQL checks for atomic creation, INSERT/UPDATE constraints, cross-lane and
+unknown denial, same-lane settlement/replay, legacy fulfillment and ACLs. It is
+restricted to a disposable local Unix-socket database and rolls back its fixtures.
+Its execution still requires separate authorization and schema preparation.
+
+PostgreSQL syntax/execution, function ownership/ACLs, wrapper delegation, lock
+ordering under concurrency, table constraint validation/locking and deployed
+schema/source parity remain unverified at runtime. The candidate retains the
+installed financial settlement body rather than replacing financial logic.
+
+A coordinated rollout is required. Deploying only the SQL deliberately disables
+old lane-less creation/settlement calls; deploying only new handlers against an
+old schema also denies checkout/verification. There is no insecure fallback.
+Existing SQL fixtures based on the old RPC signatures require explicit-lane
+adaptation before a later authorized full database regression. They were neither
+executed nor broadly rewritten in this focused change.
+
+Before any rollout, review unresolved legacy payments and their operational
+recovery/refund process. Do not default/backfill all historical rows to production.
+C4.1 is addressed in the local candidate for explicit-lane orders, with an
+explicit unknown-legacy hold; it is not certified closed in any deployed system.

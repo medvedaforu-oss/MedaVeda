@@ -1,0 +1,31 @@
+{
+  "hosted_accesses": 0,
+  "production_changes": 0,
+  "financial_rpc_calls": 0,
+  "migration_replays": 0,
+  "excluded_preceding_migrations": [
+    "20261126190100",
+    "20261126190200",
+    "20261127090000",
+    "20261127120000",
+    "20261127121000",
+    "20261127131000",
+    "20261127132000"
+  ],
+  "fixture_limit": "Historical ledger payloads and ledger schema are explicit stand-ins; only two exact retained function definitions and rowtype columns loaded.",
+  "work": "/tmp/medveda-ref03-envelope-508iftkd",
+  "pass_all": false,
+  "stopped": true,
+  "identity": {
+    "addr": null,
+    "data": "/tmp/medveda-ref03-envelope-508iftkd/data",
+    "listen": "",
+    "version": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+  },
+  "candidate_sha256": "2a4fe2f77bdf33296b51ba9a6747c1906ee75f5294e11d7cb12d4ab06985a878",
+  "envelope_sha256": "6e1d446102d82f7ea0855e9dc3dcf160cd10dfb8821edaba78f670ee8f964e7b",
+  "ledger_input_sha256": {
+    "production-ledger-input.json": "fe6bfcb250b91519bfc35ad2cde79078e884f115cd4927c89dd8bb442a2fbcdc",
+    "fixture-ledger-input.json": "c7d647b55bdf594e36386a73ba773cc01d8d049493e5b9852e8c5a163247b4dd"
+  }
+}

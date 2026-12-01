@@ -49,7 +49,7 @@ jobs:
       - run: node scripts/same-project-build-selftest.cjs
       - run: node scripts/staging-build-selftest.cjs
       - run: node scripts/firebase-config-selftest.cjs && node scripts/push-lifecycle-selftest.cjs && node scripts/notification-routing-selftest.cjs && node scripts/notification-account-hook-selftest.cjs
-      - run: node scripts/play-billing-tests/routing.cjs && node scripts/play-billing-tests/verification.cjs && node scripts/play-billing-tests/lifecycle.test.cjs
+      - run: node scripts/play-billing-tests/routing.cjs && node scripts/play-billing-tests/verification.cjs && node scripts/play-billing-tests/lifecycle.test.cjs && node scripts/play-billing-tests/summary.cjs && node scripts/play-billing-tests/restore-summary.cjs && node scripts/play-billing-tests/backend.cjs
       - run: python3 scripts/android-bundle-validator-selftest.py
       - run: node supabase/tests/p1-push-delivery-selftest.cjs && node supabase/tests/p0-notification-selftest.cjs
         working-directory: .
@@ -117,6 +117,7 @@ jobs:
         env: { POSTGRES_PASSWORD: ci }
         ports: ["5432:5432"]
         options: >-
+          --volume /tmp/medveda-ci-pg:/var/run/postgresql
           --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
@@ -124,8 +125,23 @@ jobs:
         with: { node-version: 22 }
       - uses: denoland/setup-deno@v2
         with: { deno-version: v2.x }
+      # Database Node harnesses import the mobile TypeScript compiler. This job
+      # has its own checkout and cannot use dependencies from the mobile job.
+      - run: npm ci --prefix mobile-app --ignore-scripts
+      - run: node scripts/check-play-release-contracts.cjs
+      - run: node supabase/tests/play-release-contracts-selftest.cjs
+      - run: python3 supabase/tests/play_prepared_runner_test.py
       - name: Build a database from the migrations and run every SQL suite + the webhook harness
-        run: PGHOST=127.0.0.1 PGPORT=5432 PGUSER=postgres PGPASSWORD=ci supabase/tests/run-all.sh
+        run: PGHOST=/tmp/medveda-ci-pg PGPORT=5432 PGUSER=postgres PGPASSWORD=ci supabase/tests/run-all.sh
+        env:
+          PLAY_SQL_OUTPUT_DIR: ${{ runner.temp }}/medveda-play-sql
+      - name: Retain Play SQL preflight and assertion evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: play-sql-results
+          path: ${{ runner.temp }}/medveda-play-sql
+          if-no-files-found: warn
 
   secrets-scan:
     runs-on: ubuntu-latest

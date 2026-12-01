@@ -1,0 +1,38 @@
+{
+  "observed_at": "2026-11-30T19:44:48.277134+00:00",
+  "status": "PASS",
+  "owner_authorized_build_count": 1,
+  "build_invocations_so_far": 0,
+  "input_count": 494,
+  "drift": 0,
+  "manifest": "../pre-aab-cleanup/release-inputs.cleaned.json",
+  "source_tree_sha256": "d4e11bca77a4e4506071aeec22dd272ecb2c11ad4b712705234a845bbd3ac124",
+  "config_sha256": "3b613cbdc958c4433e482a09744a561a670abf956ab66c491369bcd625356c37",
+  "project": "@ganeshp0305/ayurpulse",
+  "project_id": "2d642c70-8ec1-4d7b-a388-2f2f99e8a8df",
+  "version_name": "1.3.0",
+  "remote_version_code": 18,
+  "certificate_sha256": "8c9598e4ea0722bcd6f2690b1060b001d9fff619f7c18b4b3bb5b092a4cbf300",
+  "android_quota_used": 11,
+  "android_quota_limit": 15,
+  "android_quota_remaining": 4,
+  "build_cost_cents": 0,
+  "raw_overage_metrics": [
+    {
+      "serviceMetric": "BUILDS",
+      "metricType": "BUILD",
+      "value": 1,
+      "totalCost": 0,
+      "__typename": "EstimatedOverageAndCost"
+    }
+  ],
+  "conflicting_builds_in_latest_20": 0,
+  "production_environment_variables": 0,
+  "acknowledged_uncertainty": "Local Metro export incomplete; native compilation unverified",
+  "validation_only": true,
+  "public_production": "NO-GO",
+  "automatic_retry_authorized": false,
+  "source_changes_authorized": false,
+  "submission_authorized": false,
+  "unauthorized_production_changes": 0
+}

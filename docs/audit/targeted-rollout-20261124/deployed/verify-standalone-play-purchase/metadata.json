@@ -1,0 +1,14 @@
+{
+  "id": "87ecfa75-7424-4eb8-ab4e-d483ebef82c2",
+  "slug": "verify-standalone-play-purchase",
+  "name": "verify-standalone-play-purchase",
+  "status": "ACTIVE",
+  "version": 1,
+  "created_at": 1795443700465,
+  "updated_at": 1795443700465,
+  "verify_jwt": true,
+  "import_map": true,
+  "entrypoint_path": "/tmp/user_fn_xbvenkfmesugrbjuufyw_87ecfa75-7424-4eb8-ab4e-d483ebef82c2_1/source/functions/verify-standalone-play-purchase/index.ts",
+  "import_map_path": "/tmp/user_fn_xbvenkfmesugrbjuufyw_87ecfa75-7424-4eb8-ab4e-d483ebef82c2_1/source/deno.json",
+  "ezbr_sha256": "4d6c937b72ea1805388a3d1e506e6fe2da96328731e5e9b079279cd8873d2229"
+}

@@ -1,0 +1,16 @@
+{
+  "saved_date": "2026-11-27 UTC",
+  "saved_count": 96,
+  "local_count": 103,
+  "absent_from_saved_ledger": [
+    "20261126190100_private_payment_tokens.sql",
+    "20261126190200_play_token_digest_indexes.sql",
+    "20261127090000_play_order_lane_isolation.sql",
+    "20261127120000_worker_crash_retry_fences.sql",
+    "20261127121000_explicit_test_analytics_isolation.sql",
+    "20261127131000_financial_retention_review_only.sql",
+    "20261127132000_admin_policy_fail_closed.sql"
+  ],
+  "saved_only_versions": [],
+  "fresh_hosted_inspection": false
+}

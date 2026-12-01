@@ -1,5 +1,6 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import React, { useEffect, useRef, useState } from "react";
-import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator } from "react-native";
+import { ScrollView, View, Text, StyleSheet, TouchableOpacity, ActivityIndicator } from "react-native";
 
 import { useRoute, useNavigation, CommonActions } from "@react-navigation/native";
 
@@ -15,6 +16,7 @@ import { getCurrentUser, subscribeAuthUser } from "../../services/authState";
 type ConfirmedPurchase = { title: string; amount: number; orderId: string };
 
 export default function PaymentSuccessScreen() {
+  const insets = useSafeAreaInsets();
   const route = useRoute<any>();
   const navigation = useNavigation<any>();
 
@@ -83,7 +85,7 @@ export default function PaymentSuccessScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.screen} contentContainerStyle={[styles.container, {paddingTop: insets.top + SPACING.xl}]}>
       {checking ? <ActivityIndicator color={COLORS.accent} /> : (
         <Text style={styles.title}>{confirmed ? "Payment Successful!" : "Purchase not confirmed"}</Text>
       )}
@@ -97,7 +99,7 @@ export default function PaymentSuccessScreen() {
         <View style={styles.detailsCard}>
             <View style={styles.detailRow}>
               <Text style={styles.detailLabel}>Package</Text>
-              <Text style={styles.detailValue} numberOfLines={1}>{confirmed.title}</Text>
+              <Text style={styles.detailValue}>{confirmed.title}</Text>
             </View>
             <View style={styles.detailRow}>
               <Text style={styles.detailLabel}>Amount Paid</Text>
@@ -105,12 +107,12 @@ export default function PaymentSuccessScreen() {
             </View>
             <View style={styles.detailRow}>
               <Text style={styles.detailLabel}>Order ID</Text>
-              <Text style={styles.detailValue} numberOfLines={1}>{confirmed.orderId}</Text>
+              <Text style={styles.detailValue}>{confirmed.orderId}</Text>
             </View>
         </View>
       )}
 
-      <TouchableOpacity
+      <TouchableOpacity accessibilityRole="button"
         style={styles.primaryButton}
         activeOpacity={0.85}
         onPress={() => goTo("MyPurchases")}
@@ -118,20 +120,21 @@ export default function PaymentSuccessScreen() {
         <Text style={styles.primaryButtonText}>View My Purchases</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity
+      <TouchableOpacity accessibilityRole="button"
         style={styles.secondaryButton}
         activeOpacity={0.85}
         onPress={() => goTo("Home")}
       >
         <Text style={styles.secondaryButtonText}>Continue Learning</Text>
       </TouchableOpacity>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
+  screen: {flex:1, backgroundColor:COLORS.background},
   container: {
-    flex: 1,
+    flexGrow: 1,
     backgroundColor: COLORS.background,
     alignItems: "center",
     justifyContent: "center",
@@ -207,7 +210,8 @@ const styles = StyleSheet.create({
   },
 
   primaryButtonText: {
-    color: COLORS.white,
+    color: COLORS.background,
+    textAlign: "center",
     fontSize: FONT.body,
     fontWeight: "700",
   },

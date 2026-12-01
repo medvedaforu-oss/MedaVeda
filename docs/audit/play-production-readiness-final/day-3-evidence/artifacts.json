@@ -1,0 +1,774 @@
+{
+  "docs/audit/play-production-readiness-final/day-3-evidence/clean-selected-20261126190000_private_purchase_history.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/clean-selected-20261126190200_play_token_digest_indexes.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/clean-selected-20261127090000_play_order_lane_isolation.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/clean-selected-20261127130000_purchase_content_destinations.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/clone-pristine.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-claim_play_payment_jobs.log": {
+    "sha256": "2944f7cc15e0dccb86a79981af083eb656223c7d93bfcb514bd853193ef0c307",
+    "bytes": 198
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-claim_play_price_sync.log": {
+    "sha256": "c281ae44ecafeee429e2d3571df9958073298501daf8f36f080512cd91bc9eda",
+    "bytes": 206
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-claim_play_recovery_cursor.log": {
+    "sha256": "e482561ceca2df1c2f6f96e9bb76b6cf315aaa2c0812bbc94da549d71a257968",
+    "bytes": 149
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-create_play_order.log": {
+    "sha256": "fb8ed32dcfa504c7b9b969e73203467e1e2d7226efbc67f9bfc1c3fab26be0f9",
+    "bytes": 188
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-enqueue_play_payment_jobs.log": {
+    "sha256": "8eb81d8aa31ccbfc3d4b510d4de71d0f53c8a02651fec500891f15239f32262e",
+    "bytes": 149
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-fail_play_price_sync.log": {
+    "sha256": "520db9c9b727ae99dac0136d9bb9ba9941d0c49818e7455806b223426133fd3f",
+    "bytes": 187
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-finish_play_payment_job.log": {
+    "sha256": "4c3f9ab20836d3a5053461d4c0029064ea32238a675e9372538d495b330cc400",
+    "bytes": 203
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-finish_play_price_sync.log": {
+    "sha256": "45ec3625883f1f12385fcd0025d2fb257caf3b1b2040676f36b20cf825fcbde8",
+    "bytes": 185
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-finish_play_recovery_cursor.log": {
+    "sha256": "c1709500bc9390cb9457368fae85c9a19ceffa6381a50045980fea254ac0cbc8",
+    "bytes": 201
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-get_my_play_fulfillment.log": {
+    "sha256": "7ed021841af47355ee09b271b4557b73b19d697a6d974d71fe33ad10c95bf3d1",
+    "bytes": 159
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-get_my_purchase_destinations.log": {
+    "sha256": "5a1088edf3d2631d93697559ff2acc64daf84c951375ce17103d277a1b83c798",
+    "bytes": 161
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-get_my_purchase_history.log": {
+    "sha256": "de3bfd5d760e815a9da35f8d8d0d6b77a7e0bff0f7b1490a22d409d214e4996d",
+    "bytes": 230
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-play_duplicate_recorded.log": {
+    "sha256": "ded8811354eee95dbd8191b2f844f30354cee01da51a265b7a4dcd122d38ba42",
+    "bytes": 169
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-play_entitlement_committed.log": {
+    "sha256": "5be1abd28585db818cc672555760cd4fc11108c3ba6822a2aefadf36703a56fe",
+    "bytes": 169
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-play_price_has_eligible_product.log": {
+    "sha256": "28c3fc208504cb79aa54bfca1821226b3092bf1bee33ea13f40252edfe3e05d4",
+    "bytes": 156
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-play_price_validation.log": {
+    "sha256": "0822c0a6c73f5b30429f2524e63dd13ea8904edcedf8c4e9c2112daa220d54e1",
+    "bytes": 156
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-rate_limit_hit.log": {
+    "sha256": "687267907b58a1e3249f0eb01276fcf11009bc822538f6925cc31db45a28e3be",
+    "bytes": 183
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-record_play_void_tokens.log": {
+    "sha256": "9e87ecabb5a423a7651def7bcd0c2844a79d5d0d170c2faa78382071f522dd93",
+    "bytes": 157
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-requeue_stale_play_price_sync.log": {
+    "sha256": "a581c7a6498f4a5479745f51098303123d0f9efbafb819b933f578cff127bd5e",
+    "bytes": 149
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-reverse_play_payment.log": {
+    "sha256": "0153d270137fb43a4353236d2b9cde0e139a193c1f0b259994cdebb62bd6a4b4",
+    "bytes": 165
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/contract-settle_play_purchase.log": {
+    "sha256": "2f451df6c36efd9c173c2a49826b64b25c1fa2006bd160ec77048787eedff7d2",
+    "bytes": 245
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/create-db.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/create-play-order-source.tar.gz": {
+    "sha256": "9f68f187d0e8d6cbfbafd4eb427d6570b722f854341f401e2b9c4012f25380a3",
+    "bytes": 28754
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/dependency-graph-create-play-order.json": {
+    "sha256": "bfc8eddcf23d519e7ad2f69327d931a8412b04cd45cf249ab500900a6c9ff1e6",
+    "bytes": 9702
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/dependency-graph-play-payment-worker.json": {
+    "sha256": "bc821c9fa3f2203c3adb56a20ee5d13ff81d3feaa973411a9b1a631e5054445f",
+    "bytes": 10485
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/dependency-graph-sync-play-catalog.json": {
+    "sha256": "79390f095b2e0cdb3c38c663b14e8818e7bc5c557f5fe550cb289346fd6cdabf",
+    "bytes": 9378
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/dependency-graph-verify-play-purchase.json": {
+    "sha256": "f28a183ed83bef1c3f9ec9e635a4c1c8e8a9fe282e7e969f78ffe6f2f42ff3a8",
+    "bytes": 10243
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/deployment-approval-manifest.json": {
+    "sha256": "3e1b0495ed070841a398b16f8ba3cf79be619d9bb151def8c32137e205cc58cc",
+    "bytes": 17746
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/digest-history-contracts-final.log": {
+    "sha256": "fb15f35c60b0c91c55ac7f3c5a5a0d0b545b4352f53017193d18696c73d5c3c4",
+    "bytes": 166
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/digest-history-contracts.log": {
+    "sha256": "ed2185c33fae9a70ff17fc0396817ed50d7925c2dab6509de74ee8c7f850e467",
+    "bytes": 1028
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/digest-history-contracts.sql": {
+    "sha256": "00f398e014ebf49ef36e71eb5f9a85e10038c0e8386e198347df491dfd166715",
+    "bytes": 3818
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/executed-function-contracts.json": {
+    "sha256": "dc1170392c03ade1deb4500ad804adf1c484bde5ad332a0bd14210b78f875e52",
+    "bytes": 3875
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/expected-lock-timeout-20261126190200_play_token_digest_indexes.sql.log": {
+    "sha256": "ef7d40aabbb677f3b11b3dac0cdccf57439b40d41a32ea33847b0a400f33a102",
+    "bytes": 204
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/expected-lock-timeout-20261127090000_play_order_lane_isolation.sql.log": {
+    "sha256": "29279a6c1567370126b67885f1e081c3781df6755b86b7ceb12c170c814642ec",
+    "bytes": 204
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/external-dependency-hashes.json": {
+    "sha256": "b112ab7196cd532767762ffc667082f7d280639c2ab59e21f00c8ccc2fc46cba",
+    "bytes": 62388
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/final-git-status.txt": {
+    "sha256": "b300e3771659119babdd7a9c28566c8e30c1290bd52e7db768505095a1f8c8b6",
+    "bytes": 10434
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/finalize-local.py": {
+    "sha256": "a31172b4662e0b90b2d33121e6c6e2ff8f88db275901991ed76c0ad198682a2f",
+    "bytes": 5251
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/finish-contracts-local.py": {
+    "sha256": "d0cef998d7a55d0f87e530989b1e793c9196e9f9bf0e0aa2f94af09d2cb00a8e",
+    "bytes": 1812
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/fixture-product-initial-failure.log": {
+    "sha256": "e8b991bd42aee723a6c5e25f15af48a7d8cc23a9a7b5835aba64d02cbbd78d64",
+    "bytes": 594
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/fixture-rerun.json": {
+    "sha256": "d1b6d235568b52c2cf01171705327c892b9c78ec8a7522f9b52755963dd4b01a",
+    "bytes": 176
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/fixture-uuid-initial-failure.log": {
+    "sha256": "91f6444c693e5e51c2234fe608288e0521f832555329d4a08921056b5b8b3e79",
+    "bytes": 604
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/hosted-01-schema-contracts.sql": {
+    "sha256": "aa86d2994f7cc4ce959b43723ff837f23ac096572e498009d3a9b97e3425e237",
+    "bytes": 5702
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/hosted-02-legacy-aggregates.sql": {
+    "sha256": "82e84d646a8e7ae56b555d2ffee1a7e17370b988be55401520be0728dc11dd27",
+    "bytes": 1780
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/hosted-03-operational-metadata.sql": {
+    "sha256": "0779c87a26ab44c4b2d935e150afb7f30aeddf6b10b1952f8c567160494d666f",
+    "bytes": 2872
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/hosted-04-postdeployment.sql": {
+    "sha256": "328f052bf56d3e0fdd0ce7c0877f46e8c6fc121f9fb4b9926837cafccc69a6fd",
+    "bytes": 6502
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/identity.log": {
+    "sha256": "97e4e66b439ab548181ac4bdae4ddc85ed6d2c4c6302bba9a9fa581d3687d7f6",
+    "bytes": 184
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/initdb.log": {
+    "sha256": "d7859622238a146448b5b5272d8ffd1353408f090279c3bf294ff8d026407eb6",
+    "bytes": 782
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/initial-sandbox-start-failure.json": {
+    "sha256": "a2ebd33881b86af3b3e8c38fc886f511f45b3c29bda62506653f79e2aca81d2a",
+    "bytes": 435
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/legacy-after.log": {
+    "sha256": "135220df66540428b9938c0534ae721747652aa271dd5c101b7e4d97be9cd403",
+    "bytes": 202
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/legacy-after.sql": {
+    "sha256": "af2c6a1ac3ce76da2ed7c041bb4f113fb0b46cb5d5f2d0f21ffe67a928d24621",
+    "bytes": 3277
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/legacy-before.log": {
+    "sha256": "5b8a1cadc9d9b1df43e4409e45c0b33729be8e32db74f2ca683d2cedf9429d9c",
+    "bytes": 158
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/legacy-before.sql": {
+    "sha256": "c498d753f97635044e3a7f5d91d55443c5d573b40cb047da1317371fac71b58f",
+    "bytes": 2587
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/local-commands.json": {
+    "sha256": "9c243e3322a375bb0442f01170b240b91baa6f45134bf9486caf4ab52039d5da",
+    "bytes": 16839
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/local-instance.json": {
+    "sha256": "252fcd8a401f2161108f32d2b26684e3f458f43d35759455098c59d2b900503f",
+    "bytes": 432
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/local-validation-hosted-01-schema-contracts.log": {
+    "sha256": "f34cc55498eadfe589fdc5c16c7e9591822ce41f98f20692290d794532efe123",
+    "bytes": 25970
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/local-validation-hosted-02-legacy-aggregates.log": {
+    "sha256": "af7c7a26e1174228373a8f483f6fb511a3635ce1481aa5867825968d4be164e4",
+    "bytes": 112
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/local-validation-hosted-03-operational-metadata.log": {
+    "sha256": "aecfdef49e4c9c71315c85da1e1daaffdff48d9b93abfd4f6a9848cb8ccaba6e",
+    "bytes": 223
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/local-validation-hosted-04-postdeployment.log": {
+    "sha256": "8e7d9c52b98296b5cc6cd18f65faafd8499137527907ac70d665e34352f21545",
+    "bytes": 26266
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/package-local.py": {
+    "sha256": "f3b4926b87c34f620e6208b544eb88e997578fe8b4f5adf7dad0b40397a36ca5",
+    "bytes": 4477
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/platform-only-stub.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/play-payment-worker-source.tar.gz": {
+    "sha256": "0fff5b777c6ffbd00eacabdfcbb6af9fb569e17c2c22e8ff9ecec0fa52111c06",
+    "bytes": 38102
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/play-release-inputs.json": {
+    "sha256": "c45b09a9d2d169a60dcddf7f8a8237ccc5815d387635fbfbe40c97a4822f559d",
+    "bytes": 48349
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260701000000_baseline_live_schema.sql.log": {
+    "sha256": "ce8985ec246c21dc386fff17b398b9e4114e411854947598f59385ea50a362ce",
+    "bytes": 502
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260718_payment_backend.sql.log": {
+    "sha256": "b5cf2c621b2fa7d7a53119c5bfa7c45f2077acc3fb0611464efd6505c6bc1c31",
+    "bytes": 1637
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260721_admin_orders_purchases_access.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260801150000_razorpay_webhook_atomic_grant.sql.log": {
+    "sha256": "dc98ba7a0304a8dcfbcf2c92c7d0471d15fb03b1869fe9e3f36fa0fcafcd2071",
+    "bytes": 2073
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260801_auth_verified_identities.sql.log": {
+    "sha256": "76422f972605b6bd6ae996299887b0e2b6386fe77f9454dcbbebeb3e1c94d52f",
+    "bytes": 251
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260919120000_multi_course_and_referrals.sql.log": {
+    "sha256": "b568ffe26d85c7d46271f968d2317e15191b46842be2a5d7ce5051138d2c60dd",
+    "bytes": 5698
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260919130000_referral_history_rpc.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260920120000_null_year_course_fallback.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260920130000_app_config.sql.log": {
+    "sha256": "a5836e4e7d10809d6b9a13b1a91e13cf8b229d84c3139cc2a5598eb148005669",
+    "bytes": 994
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260920140000_default_new_profile_course.sql.log": {
+    "sha256": "cedfed6483f84fd93d579de6f8882930616d5fddbf348387bd2d9d9746e81081",
+    "bytes": 262
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260921120000_analytics_retention.sql.log": {
+    "sha256": "7836157345708b9d1bccd9f9b8870bcc88071597bfd6b080cc43e9853a4a68a5",
+    "bytes": 251
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260921130000_account_deletion_support.sql.log": {
+    "sha256": "9c033440d804e256b579f5ade15a69cbb64298f4c47bd55215791c273005fc77",
+    "bytes": 227
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260922100000_phase1a_sync_and_order_security.sql.log": {
+    "sha256": "4fcc3061bc0abcf7887ab8b31b61ca1f2c2290c1704077c658e10455e0f2a962",
+    "bytes": 12318
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260923100000_signup_profile_fields.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260924100000_critical1_lock_settlement_functions.sql.log": {
+    "sha256": "2054102ee55112f3c821be162d147a0e41ee704f6175aefae413c4e157012c9c",
+    "bytes": 1480
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260924110000_critical2_orders_server_only.sql.log": {
+    "sha256": "1b0327d4c8b6a8695011c2228d908d461bb1443921876cc0912b82c2518790c6",
+    "bytes": 1128
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260924120000_critical3_storage_profiles_rls.sql.log": {
+    "sha256": "05f62caac91aa42f57f2ad6b058cb2bc2801c2502d48e87bbdca6de0a0b8f065",
+    "bytes": 1039
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260924130000_signup_name_phone_and_backfill.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260924140000_auth_rate_limits.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260924150000_free_preview.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260925100000_phase2_referral_config_and_product_type.sql.log": {
+    "sha256": "f89501f420ad5f90421d6632740a58d5e151beb79ffc39a663911787c0ac7696",
+    "bytes": 496
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260925110000_phase2_wallet_ledger.sql.log": {
+    "sha256": "6125ab0f8c7d70ba0f0a66cd818a29dd1843a60f7436883183865ec01a685111",
+    "bytes": 1326
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260925120000_phase2_orders_pricing_and_settlement.sql.log": {
+    "sha256": "6dfc719cd88b52f4ddbd07f6df6a77abc14ec6fd78b94fc74b6bffca8263efe3",
+    "bytes": 729
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260925130000_drop_debug_whoami.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260925140000_phase2_single_use_friend_discount.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260926100000_batch1_refund_dispute_revoke_access.sql.log": {
+    "sha256": "ac0efc66bb2db7013514c860cc598338beac099602c60801f78757cec5c8ec76",
+    "bytes": 261
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260926110000_batch1_settle_wallet_and_flags.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260926120000_batch1_block_owned_product.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260926130000_batch1_hygiene.sql.log": {
+    "sha256": "dde19a90d74b1be73a40f31191a0778fc806c808f9037988a82d34c160bb2d3f",
+    "bytes": 1797
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260927100000_f7_drop_legacy_admin_policies.sql.log": {
+    "sha256": "26e241d8693b8a87c6fc6b7f1efdc02661ecd411be644b84ebf895aed9e5c8a2",
+    "bytes": 265
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260927110000_f8_revoke_excess_grants.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260927120000_batch3_referral_hardening.sql.log": {
+    "sha256": "31190e6841f58c7d1747053e1abe11eedb6ec72fcdf30d1e92fae9c41c272602",
+    "bytes": 258
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260927130000_batch3b_antifarming.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260928100000_referral_settings_limits_and_audit.sql.log": {
+    "sha256": "47b986cc6fe278cf9b42645440ec428985b9c9f8c2715c87b2a3b4cc242aee73",
+    "bytes": 2377
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260928110000_referral_off_blocks_wallet.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260929100000_high_phone_change_rpc_and_notes_storage.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260930100000_medium_db_hardening.sql.log": {
+    "sha256": "65749db3a3288afc7891c7ef2874ef692511722e941060c60f81623ba4208fae",
+    "bytes": 1043
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20260930110000_low_grants_tightening.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261001100000_admin_mfa_aal2.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261012100000_google_play_ucb.sql.log": {
+    "sha256": "7beb8f57a7dc58b303a214149e0b14a79804ef21283eb6a365b9967ced891ba4",
+    "bytes": 1176
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261012110000_google_play_refunds.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261012120000_ucb_partial_refunds.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261013090000_ucb_atomic_completion.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261013100000_wallet_reservations.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261013110000_play_void_cursor.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261014100000_payment_audit_capture_inbox.sql.log": {
+    "sha256": "6df7e1a01da1cae62737ec89cd45cffed4ec90f1697d97a9132de3f41865634d",
+    "bytes": 461
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261014110000_payment_job_leases.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261015100000_play_payment_jobs.sql.log": {
+    "sha256": "b9a9d873acf780e2ca2090040a5a3536e8b122a9ecf336382525148b0478dcbf",
+    "bytes": 233
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261015120000_play_entitlement_order_snapshot.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261016090000_free_video_access.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261016100000_play_catalog_sync.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261018100000_verified_quiz_attempts.sql.log": {
+    "sha256": "d461ca7075d498608248b3a87b8a390e97083d1c9349cbc2feeb909a481f62bf",
+    "bytes": 474
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261018110000_trusted_note_uploads.sql.log": {
+    "sha256": "7581191edd6a6111daaa17b47c360086e72476183a493b7d8a6646d13f85094e",
+    "bytes": 643
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261018120000_note_upload_deleted_retry.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261018130000_note_pdf_quarantine.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261019150000_play_catalog_queue_fences.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261019151000_play_duplicate_settlement_result.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261020100000_notes_service_reads.sql.log": {
+    "sha256": "532d2b2c8345523a839126e2045a4137e567ad4a443f964a4c57fd83811bbd7f",
+    "bytes": 249
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261020101000_maintenance_mode_read.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261020102000_correct_stale_store_url.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261020103000_first_purchase_identity_retention.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261020104000_course_wide_content_browsing.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261020105000_quiz_answer_read_boundary.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261020110000_admin_url_mfa.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261104100000_razorpay_snapshot_discount_retry.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261104110000_course_year_profile_confirmation.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261108100000_notes_choice_checkout.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261109100000_billing_settlement_recovery.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261109120000_isolated_nonplay_test.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261110100000_mv003_razorpay_entitlement_commitment.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261110120000_mv005_razorpay_order_transitions.sql.log": {
+    "sha256": "6c209d04780997e13358d3e921d1f6a3d084a3c3e446fba42e0a36349330623c",
+    "bytes": 267
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261110130000_mv006_purchase_ownership_guard.sql.log": {
+    "sha256": "2d78e31ffe1feff6050501c8bee021e77e7ca982e712f67bb1bd18f3d23102c6",
+    "bytes": 269
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261111100000_phase_c_final_mv003_commitment.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261111110000_phase_c_play_entitlement_snapshot.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261111120000_p0_classified_reversal_commitment.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261111175746_all_row_foreign_key_indexes.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261112104610_audit_batch1_refund_revocation.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261112150427_audit_checkout_publication_guard.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261114040000_fix3_content_push_and_delete_guards.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261114040100_fix3_flag_resolution_row_count.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261114050000_fix4_new_sales_disabled.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261114050200_fix4_notification_requests.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261114050300_fix4_snapshot_rpcs.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261114050400_fix4_identity_retention_schedule.sql.log": {
+    "sha256": "e619445d2eb7ee5b193755b0e1fe650c1faa2f8740597ecc1aaa7e80f97586b8",
+    "bytes": 266
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261114090000_fix5_wallet_expiry_facts.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261118172019_question_papers.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261124063324_play_terminal_recovery.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261124064112_admin_catalog_readiness_and_revisions.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261124142010_play_india_price_validation.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261125134113_question_papers_exam_sessions.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261125210000_restore_admin_product_entrypoint_privileges.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261125210100_drop_redundant_play_sku_unique_constraint.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261126084815_razorpay_compensation_consumer_fence.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/predecessor-20261126160000_question_paper_public_catalog.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/preservation.json": {
+    "sha256": "12cca91e506ef7f53ea579a8525c4d9348370319dc27060443fc1c61701a8c05",
+    "bytes": 237
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/query-check-platform-fixtures.log": {
+    "sha256": "ee8d41e471a238cfe0724abb04f45b40e7a8cba8ba05c613f3f1daa25f68e6d3",
+    "bytes": 351
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/query-check-start.log": {
+    "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad",
+    "bytes": 52
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/query-check-stop.log": {
+    "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+    "bytes": 56
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/query-validation.json": {
+    "sha256": "efda2208a5e8ca0c78fe0efbffc057919438359acab25c10f904ce58275e33e4",
+    "bytes": 2034
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/resume-start.log": {
+    "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad",
+    "bytes": 52
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/resume-stop.log": {
+    "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+    "bytes": 56
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/seed.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/selected-20261126190000_private_purchase_history.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/selected-20261126190200_play_token_digest_indexes.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/selected-20261127090000_play_order_lane_isolation.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/selected-20261127130000_purchase_content_destinations.sql.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/start.log": {
+    "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad",
+    "bytes": 52
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/starting-git-status.txt": {
+    "sha256": "b300e3771659119babdd7a9c28566c8e30c1290bd52e7db768505095a1f8c8b6",
+    "bytes": 10434
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/starting-head.txt": {
+    "sha256": "842bbd031f7de62e92e68a3945ec0584038c954be558417c468c071f13a331b8",
+    "bytes": 41
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/starting-source-hashes.json": {
+    "sha256": "d35ecdadf72c3408c3cf926a3d9169ce5bc7e696cb4aba227986a6f7a659dcaa",
+    "bytes": 140790
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/stop.log": {
+    "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+    "bytes": 56
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/suite-medium_purchase_destinations_checks.log": {
+    "sha256": "f1eaa1dffce00a06b580c175a2d135cab88a208e4497a5c6bcdf7013f32d9476",
+    "bytes": 56
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/suite-phase2_referral_wallet_checks.log": {
+    "sha256": "9ef5780a93f4ceadd9b4a0b0339b7e0eb57137f330e9053afdbf5133752dce3c",
+    "bytes": 8086
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/suite-play_duplicate_settlement_checks.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/suite-play_entitlement_snapshot_checks.log": {
+    "sha256": "d384c6a13714ddcd71ced3fb03b4de082b13dc2c7d2b7b265df37cebb246fbf3",
+    "bytes": 356
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/suite-play_order_lane_checks.log": {
+    "sha256": "da29d8d8704b0b92418ae50b59afb64d10e3e86155e1f1acbddcd9dc8a548329",
+    "bytes": 277
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/suite-play_payment_pg_checks.log": {
+    "sha256": "b70298b470c0477e25f755ac5fc4717a9dc9b53fe2bfd95077e366a6545dbd5c",
+    "bytes": 416
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/suite-play_terminal_recovery_checks.log": {
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff",
+    "bytes": 55
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/suite-razorpay_snapshot_retry_checks.log": {
+    "sha256": "ee080a0cb6b1ccc5e102d9ec979645e73a9a2c160c68cffe7ec376e91d5a4569",
+    "bytes": 1441
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/sync-play-catalog-source.tar.gz": {
+    "sha256": "c5a924689286b259a7653e535f64f2f0ab4dcd6fbbd66d9833265f7d050de6c5",
+    "bytes": 37365
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/validate-preflight-local.py": {
+    "sha256": "30910a59dd69882dd3e7205d4dedecd48103e01d1c7c26ffdfb712821931ffa0",
+    "bytes": 3264
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/verification-summary.json": {
+    "sha256": "fee8e4551c72553987f9aa5bcfc15e16fab88673bc78771ace2e9cc0cee49106",
+    "bytes": 1443
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/verify-play-purchase-source.tar.gz": {
+    "sha256": "95fb4d7d342ecf1100f27f9caedc8e7249067df012db5ade554eeac281d51a75",
+    "bytes": 36305
+  },
+  "docs/audit/play-production-readiness-final/day-3-evidence/verify-subset-local.py": {
+    "sha256": "3865d57c4813c5559b9b45b6332e408b592ac2b77dbc12b0b4d3d51cbb589377",
+    "bytes": 6189
+  },
+  "docs/audit/play-production-readiness-final/DAY-3-BACKEND-RELEASE-PREPARATION-REPORT.txt": {
+    "sha256": "9d5686d6118899bce8b9738f15d694e542de94e9dbd4dd495092da0c5c4df67b",
+    "bytes": 44829
+  },
+  "docs/audit/play-production-readiness-final/DAY-3-DEPLOYMENT-APPROVAL-MANIFEST.txt": {
+    "sha256": "278a43227961679fa01f5ff5551acaf0325b35ea7274be87f0ed4b2894472410",
+    "bytes": 11127
+  }
+}

@@ -1,5 +1,5 @@
-import { getCurrentUser } from "./authState";
-import { clearPendingReferral, getPendingReferral } from "../utils/pendingReferral";
+import { getAuthEpoch, getCurrentUser } from "./authState";
+import { bindPendingReferral, clearPendingReferral, getPendingReferral } from "../utils/pendingReferral";
 import {
   applyReferralCode as applyReferralCodeRepo,
   getMyReferrals,
@@ -73,15 +73,42 @@ export async function applyReferralCode(raw: string) {
 // in place to retry next launch; any definitive answer (applied, or rejected
 // for a reason retrying can't fix) clears it. Never throws - registration and
 // login must not depend on this.
-export async function applyPendingReferralCode(): Promise<ApplyReferralCodeResult | null> {
-  try {
-    const pending = await getPendingReferral();
-    const email = getCurrentUser()?.email?.toLowerCase();
-    if (!pending || !email || pending.email !== email) return null;
+const TERMINAL_ATTRIBUTION_STATUSES = new Set([
+  "success", "invalid_code", "self_referral", "referrer_blocked", "already_referred",
+  "too_late", "already_purchased", "referrer_limit_reached",
+]);
+const pendingApplications = new Map<string, Promise<ApplyReferralCodeResult | null>>();
 
-    const result = await applyReferralCodeRepo(pending.code);
-    await clearPendingReferral();
-    return result;
+export async function applyPendingReferralCode(): Promise<ApplyReferralCodeResult | null> {
+  const user = getCurrentUser();
+  const epoch = getAuthEpoch();
+  if (!user?.id) return null;
+  const pending = await getPendingReferral();
+  if (!pending || getCurrentUser()?.id !== user.id || getAuthEpoch() !== epoch) return null;
+  if (pending.ownerId ? pending.ownerId !== user.id : pending.email !== user.email?.trim().toLowerCase()) return null;
+  const key = JSON.stringify([user.id, epoch, pending.generation, pending.code, pending.email]);
+  const existing = pendingApplications.get(key);
+  if (existing) return existing;
+  const application = applySavedReferral(pending, user.id, epoch);
+  pendingApplications.set(key, application);
+  try { return await application; }
+  finally { if (pendingApplications.get(key) === application) pendingApplications.delete(key); }
+}
+
+async function applySavedReferral(pending: import("../utils/pendingReferral").PendingReferral, ownerId: string, epoch: number): Promise<ApplyReferralCodeResult | null> {
+  try {
+    const ownsSession = () => getCurrentUser()?.id === ownerId && getAuthEpoch() === epoch;
+    const bound = await bindPendingReferral(pending, ownerId);
+    if (!bound || !ownsSession()) return null;
+
+    const result = await applyReferralCodeRepo(bound.code, ownerId);
+    if (!ownsSession()) return null;
+    // Unknown or malformed responses are not permission to discard the code.
+    // Disabled, rate limited, unverified phone and generic errors can recover.
+    if (result && typeof result.message === "string" && TERMINAL_ATTRIBUTION_STATUSES.has(result.status)) {
+      await clearPendingReferral(bound);
+    }
+    return result ?? null;
   } catch (error) {
     logDebug("applyPendingReferralCode failed, will retry later:", error);
     return null;

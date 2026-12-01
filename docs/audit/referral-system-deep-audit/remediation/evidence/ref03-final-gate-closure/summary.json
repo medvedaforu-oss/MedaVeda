@@ -1,0 +1,14 @@
+{
+  "current_production_parity": "PASS",
+  "runtime_compatibility": "BLOCKED",
+  "migration_ledger_disposition": "Equal historical atomic-grant stored statements verified; preserve discrepancy; no repair/replay needed for reduced REF-03",
+  "single_migration_deployment_readiness": "BLOCKED",
+  "selected_migration": "20261129210503_ref03_transaction_coordination.sql",
+  "selected_migration_sha256": "2a4fe2f77bdf33296b51ba9a6747c1906ee75f5294e11d7cb12d4ab06985a878",
+  "seven_missing_predecessors_selected": false,
+  "local_compatibility_and_reviewer_signoff": "ACCEPTED; not repeated",
+  "production_database_requests": 1,
+  "production_writes": 0,
+  "unauthorized_production_changes": 0,
+  "stop_reason": "Actual application isolation/wrappers, deployed worker/deadline/recovery and durable delivery/drain evidence incomplete; exact envelope remains conditional specification, not validated executable"
+}

@@ -1,0 +1,8 @@
+{
+  "command": [
+    "node",
+    "website/scripts/question-paper-catalog-selftest.mjs"
+  ],
+  "exit": 0,
+  "seconds": 0.55
+}

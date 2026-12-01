@@ -1,0 +1,102 @@
+{
+  "recorded_at_utc": "2026-11-27T17:03:42.022042+00:00",
+  "script_directory": "docs/audit/play-production-readiness-final/phase-8-evidence",
+  "commands": [
+    {
+      "command": "rg --files ... (initial local discovery)",
+      "exit_code": 127,
+      "timestamp": "Not separately recorded; tool transcript retained"
+    },
+    {
+      "command": "hosted_readonly.py identity",
+      "exit_code": 2,
+      "note": "Initial restricted network transport error"
+    },
+    {
+      "command": "hosted_readonly.py identity-permitted",
+      "exit_code": 0
+    },
+    {
+      "command": "hosted_readonly.py sql-preflight",
+      "exit_code": 0
+    },
+    {
+      "command": "capture_metadata.py",
+      "exit_code": 0,
+      "note": "Per-request nested HTTP/parse outcomes are separately retained; process success alone is not complete evidence."
+    },
+    {
+      "command": "capture_operations.py",
+      "exit_code": 0,
+      "note": "Per-request nested HTTP/parse outcomes are separately retained; process success alone is not complete evidence."
+    },
+    {
+      "command": "source_probe.py",
+      "exit_code": 0,
+      "note": "Per-request nested HTTP/parse outcomes are separately retained; process success alone is not complete evidence."
+    },
+    {
+      "command": "capture_edge_sources.py (initial and corrected captures)",
+      "exit_code": 0,
+      "note": "Per-request nested HTTP/parse outcomes are separately retained; process success alone is not complete evidence."
+    },
+    {
+      "command": "capture_secret_presence.py",
+      "exit_code": 0,
+      "note": "Per-request nested HTTP/parse outcomes are separately retained; process success alone is not complete evidence."
+    },
+    {
+      "command": "capture_delivery_details.py",
+      "exit_code": 0,
+      "note": "Per-request nested HTTP/parse outcomes are separately retained; process success alone is not complete evidence."
+    },
+    {
+      "command": "capture_job_references.py",
+      "exit_code": 0,
+      "note": "Per-request nested HTTP/parse outcomes are separately retained; process success alone is not complete evidence."
+    },
+    {
+      "command": "capture_flag_agreement.py",
+      "exit_code": 0,
+      "note": "Per-request nested HTTP/parse outcomes are separately retained; process success alone is not complete evidence."
+    },
+    {
+      "command": "capture_postflight.py",
+      "exit_code": 0,
+      "note": "Per-request nested HTTP/parse outcomes are separately retained; process success alone is not complete evidence."
+    },
+    {
+      "command": "pkill -INT -f '^python3 -u docs/audit/play-production-readiness-final/phase-8-evidence/capture_edge_sources.py$'",
+      "exit_code": 1,
+      "note": "No matching audit-owned process; no unrelated process targeted"
+    },
+    {
+      "command": "node scripts/check-play-release-contracts.cjs",
+      "exit_code": 0,
+      "evidence": "local-contract-check.json"
+    },
+    {
+      "command": "compare_local_hosted.py",
+      "exit_code": 0
+    },
+    {
+      "command": "normalize_metadata_comparison.py",
+      "exit_code": 0
+    },
+    {
+      "command": "compare_edge_contracts.py",
+      "exit_code": 0
+    },
+    {
+      "command": "write_gates.py",
+      "exit_code": 0
+    },
+    {
+      "command": "write_report.py",
+      "exit_code": 0
+    }
+  ],
+  "api_evidence": "api-request-ledger.json",
+  "initial_exact_shell_timestamps": "Not all initially recorded; no fabricated timestamps",
+  "collection_versions": "Collectors were corrected during audit; earlier raw request/capture/unnormalized artifacts are preserved and limitations described in report."
+}

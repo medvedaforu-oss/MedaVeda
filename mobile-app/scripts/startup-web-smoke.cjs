@@ -64,7 +64,8 @@ async function check(browser, name, { mode = 'false', session = false, onboardin
   } finally { release?.(); await context.close(); }
 }
 (async () => {
-  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'],
+    ...(process.env.MEDVEDA_CHROMIUM_PATH ? { executablePath: process.env.MEDVEDA_CHROMIUM_PATH } : {}) });
   try {
     await check(browser, 'signed-out normal launch');
     await check(browser, 'signed-out delayed maintenance opens login before response', { mode: 'delay' });

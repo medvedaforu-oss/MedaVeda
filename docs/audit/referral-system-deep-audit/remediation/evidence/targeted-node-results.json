@@ -1,0 +1,351 @@
+[
+  {
+    "scenario_id": "RETRY-RESTORE-rate_limited",
+    "result": "PASS",
+    "actual": {
+      "calls": 2,
+      "clearedAfterSuccess": true
+    }
+  },
+  {
+    "scenario_id": "RETRY-RESTORE-phone_not_verified",
+    "result": "PASS",
+    "actual": {
+      "calls": 2,
+      "clearedAfterSuccess": true
+    }
+  },
+  {
+    "scenario_id": "RETRY-RESTORE-error",
+    "result": "PASS",
+    "actual": {
+      "calls": 2,
+      "clearedAfterSuccess": true
+    }
+  },
+  {
+    "scenario_id": "RETRY-RESTORE-disabled",
+    "result": "PASS",
+    "actual": {
+      "calls": 2,
+      "clearedAfterSuccess": true
+    }
+  },
+  {
+    "scenario_id": "RETRY-RESTORE-future_status",
+    "result": "PASS",
+    "actual": {
+      "calls": 2,
+      "clearedAfterSuccess": true
+    }
+  },
+  {
+    "scenario_id": "TERMINAL-success",
+    "result": "PASS",
+    "actual": {
+      "calls": 1
+    }
+  },
+  {
+    "scenario_id": "TERMINAL-invalid_code",
+    "result": "PASS",
+    "actual": {
+      "calls": 1
+    }
+  },
+  {
+    "scenario_id": "TERMINAL-self_referral",
+    "result": "PASS",
+    "actual": {
+      "calls": 1
+    }
+  },
+  {
+    "scenario_id": "TERMINAL-referrer_blocked",
+    "result": "PASS",
+    "actual": {
+      "calls": 1
+    }
+  },
+  {
+    "scenario_id": "TERMINAL-already_referred",
+    "result": "PASS",
+    "actual": {
+      "calls": 1
+    }
+  },
+  {
+    "scenario_id": "TERMINAL-too_late",
+    "result": "PASS",
+    "actual": {
+      "calls": 1
+    }
+  },
+  {
+    "scenario_id": "TERMINAL-already_purchased",
+    "result": "PASS",
+    "actual": {
+      "calls": 1
+    }
+  },
+  {
+    "scenario_id": "TERMINAL-referrer_limit_reached",
+    "result": "PASS",
+    "actual": {
+      "calls": 1
+    }
+  },
+  {
+    "scenario_id": "MALFORMED-13",
+    "result": "PASS",
+    "actual": {
+      "retained": true
+    }
+  },
+  {
+    "scenario_id": "MALFORMED-14",
+    "result": "PASS",
+    "actual": {
+      "retained": true
+    }
+  },
+  {
+    "scenario_id": "MALFORMED-15",
+    "result": "PASS",
+    "actual": {
+      "retained": true
+    }
+  },
+  {
+    "scenario_id": "MALFORMED-16",
+    "result": "PASS",
+    "actual": {
+      "retained": true
+    }
+  },
+  {
+    "scenario_id": "NETWORK-FAILURE-RESTART-SUCCESS",
+    "result": "PASS",
+    "actual": {
+      "calls": 2
+    }
+  },
+  {
+    "scenario_id": "SWITCH-DURING-STORAGE-READ",
+    "result": "PASS",
+    "actual": {
+      "calls": 0
+    }
+  },
+  {
+    "scenario_id": "DUPLICATE-INFLIGHT",
+    "result": "PASS",
+    "actual": {
+      "calls": 1
+    }
+  },
+  {
+    "scenario_id": "LOGOUT-RESTART-UID-OWNERSHIP",
+    "result": "PASS",
+    "actual": {
+      "foreignAccountCalls": 0,
+      "originalOwnerCanResolve": true
+    }
+  },
+  {
+    "scenario_id": "IDENTICAL-REPLACEMENT-STALE-CLEAR",
+    "result": "PASS",
+    "actual": {
+      "replacementPreserved": true
+    }
+  },
+  {
+    "scenario_id": "LEGACY-PENDING-OWNER-MIGRATION",
+    "result": "PASS",
+    "actual": {
+      "bound": true
+    }
+  },
+  {
+    "scenario_id": "REAL-SDK-PINNED-OWNER-AUTHORIZATION",
+    "result": "PASS",
+    "actual": {
+      "pinnedHeader": true,
+      "mismatchedSessionRejected": true
+    }
+  },
+  {
+    "scenario_id": "GENERAL-TERMS-play",
+    "result": "PASS",
+    "actual": {
+      "referralClaim": "Google Play purchases use the listed Google Play price, with no referral checkout discount or Wallet redemption. Eligible production first purchases may earn referrer rewards under the current program terms."
+    }
+  },
+  {
+    "scenario_id": "GENERAL-TERMS-razorpay",
+    "result": "PASS",
+    "actual": {
+      "referralClaim": "Referral checkout discounts and Wallet redemption apply only to eligible Razorpay checkout under the current program terms. Eligible production first purchases may earn referrer rewards."
+    }
+  },
+  {
+    "scenario_id": "GENERAL-TERMS-disabled",
+    "result": "PASS",
+    "actual": {
+      "referralClaim": "Referral checkout benefits are currently unavailable in this app."
+    }
+  },
+  {
+    "scenario_id": "PROVIDER-SCREEN-SHARE-play",
+    "result": "PASS",
+    "actual": {
+      "text": "Eligible referrals may earn ₹63 Eligible Google Play first purchases may earn referrer rewards. No referral checkout discount or Wallet redemption on Google Play. Your referral code ABC2345 Your wallet Available balance ₹25 ₹50 Pending Awaiting release; review or dispute holds may apply ₹75 Total earned Wallet redemption is not available on Google Play purchases. How it works Your referrals Referral terms & conditions",
+      "share": {
+        "message": "Join me on MedVeda - the study app for Ayurveda students.\n\nSign up with my referral code ABC2345. An eligible first purchase may earn me referral balance under the current program terms.\nGoogle Play purchases have no referral checkout discount or Wallet redemption.\n\nhttps://play.google.com/store/apps/details?id=in.medveda.app"
+      }
+    }
+  },
+  {
+    "scenario_id": "PROVIDER-TERMS-play",
+    "result": "PASS",
+    "actual": {
+      "text": "Referral terms 1 .  Enter a referral code at signup. Interrupted attribution can resume for the same account within the configured 3-day signup window, before the first purchase. One code per account; self-referral is not allowed. 2 .  Google Play charges the listed price. No referral checkout discount applies to Google Play purchases. 3 .  An eligible first production purchase may earn the referrer ₹63 of referral balance under the current settings, including eligible Google Play purchases. One reward per friend; test purchases do not qualify. 4 .  New rewards are held for 4 days; a review or a dispute may delay availability. If your friend's payment is refunded during the hold, the reward is cancelled. A refund after release may recover the reward from your available balance. 5 .  Wallet redemption is not available on Google Play purchases. 6 .  Referral balance has no cash value and cannot be withdrawn or transferred. New rewards expire 19 days after they actually become available. 7 .  Accounts found abusing the program (fake accounts, self-referrals) may lose rewards or be suspended. MedVeda may change or end the program at any time. Expiry changes apply to newly earned credits. Existing credits keep their dates.",
+      "opened": 0
+    }
+  },
+  {
+    "scenario_id": "DISABLED-PROGRAM-play",
+    "result": "PASS",
+    "actual": {
+      "balancesPreserved": true,
+      "offerHidden": true
+    }
+  },
+  {
+    "scenario_id": "CONFIG-FAILURE-play-false",
+    "result": "PASS",
+    "actual": {
+      "offerHidden": true
+    }
+  },
+  {
+    "scenario_id": "CONFIG-FAILURE-play-true",
+    "result": "PASS",
+    "actual": {
+      "offerHidden": true
+    }
+  },
+  {
+    "scenario_id": "PROVIDER-SCREEN-SHARE-razorpay",
+    "result": "PASS",
+    "actual": {
+      "text": "Eligible referrals may earn ₹63 Your friend gets 13% off (up to ₹77) on an eligible first Razorpay checkout. Your referral code ABC2345 Your wallet Available balance ₹25 ₹50 Pending Awaiting release; review or dispute holds may apply ₹75 Total earned Usable on notes and video purchases through Razorpay, up to 37% of the price after any referral discount. How it works Your referrals Referral terms & conditions",
+      "share": {
+        "message": "Join me on MedVeda - the study app for Ayurveda students.\n\nSign up with my referral code ABC2345. An eligible first purchase may earn me referral balance under the current program terms.\nGoogle Play purchases have no referral checkout discount or Wallet redemption.\n\nhttps://play.google.com/store/apps/details?id=in.medveda.app"
+      }
+    }
+  },
+  {
+    "scenario_id": "PROVIDER-TERMS-razorpay",
+    "result": "PASS",
+    "actual": {
+      "text": "Referral terms 1 .  Enter a referral code at signup. Interrupted attribution can resume for the same account within the configured 3-day signup window, before the first purchase. One code per account; self-referral is not allowed. 2 .  An eligible friend gets 13% off, up to ₹77, on their first Razorpay checkout. The discount is calculated on the selling price shown in the app. Google Play purchases have no referral checkout discount. 3 .  An eligible first production purchase may earn the referrer ₹63 of referral balance under the current settings, including eligible Google Play purchases. One reward per friend; test purchases do not qualify. 4 .  New rewards are held for 4 days; a review or a dispute may delay availability. If your friend's payment is refunded during the hold, the reward is cancelled. A refund after release may recover the reward from your available balance. 5 .  Referral balance can be used on notes and video purchases through Razorpay, up to 37% of the price after any referral discount. Google Play purchases do not support Wallet redemption. 6 .  Referral balance has no cash value and cannot be withdrawn or transferred. New rewards expire 19 days after they actually become available. 7 .  Accounts found abusing the program (fake accounts, self-referrals) may lose rewards or be suspended. MedVeda may change or end the program at any time. Expiry changes apply to newly earned credits. Existing credits keep their dates. Additional referral terms",
+      "opened": 1
+    }
+  },
+  {
+    "scenario_id": "DISABLED-PROGRAM-razorpay",
+    "result": "PASS",
+    "actual": {
+      "balancesPreserved": true,
+      "offerHidden": true
+    }
+  },
+  {
+    "scenario_id": "CONFIG-FAILURE-razorpay-false",
+    "result": "PASS",
+    "actual": {
+      "offerHidden": true
+    }
+  },
+  {
+    "scenario_id": "CONFIG-FAILURE-razorpay-true",
+    "result": "PASS",
+    "actual": {
+      "offerHidden": true
+    }
+  },
+  {
+    "scenario_id": "PROVIDER-SCREEN-SHARE-disabled",
+    "result": "PASS",
+    "actual": {
+      "text": "Refer & Earn Purchases are currently unavailable in this app. Your referral code ABC2345 Your wallet Available balance ₹25 ₹50 Pending Awaiting release; review or dispute holds may apply ₹75 Total earned Wallet redemption is currently unavailable in this app. Your referrals Referral terms & conditions",
+      "share": null
+    }
+  },
+  {
+    "scenario_id": "PROVIDER-TERMS-disabled",
+    "result": "PASS",
+    "actual": {
+      "text": "Referral terms 1 .  Enter a referral code at signup. Interrupted attribution can resume for the same account within the configured 3-day signup window, before the first purchase. One code per account; self-referral is not allowed. 2 .  Purchases and referral checkout benefits are currently unavailable in this app. 3 .  New referral rewards and checkout benefits are currently unavailable. Existing balances retain their earned terms. 4 .  New rewards are held for 4 days; a review or a dispute may delay availability. If your friend's payment is refunded during the hold, the reward is cancelled. A refund after release may recover the reward from your available balance. 5 .  Wallet redemption is not available in this app right now. 6 .  Referral balance has no cash value and cannot be withdrawn or transferred. New rewards expire 19 days after they actually become available. 7 .  Accounts found abusing the program (fake accounts, self-referrals) may lose rewards or be suspended. MedVeda may change or end the program at any time. Expiry changes apply to newly earned credits. Existing credits keep their dates.",
+      "opened": 0
+    }
+  },
+  {
+    "scenario_id": "DISABLED-PROGRAM-disabled",
+    "result": "PASS",
+    "actual": {
+      "balancesPreserved": true,
+      "offerHidden": true
+    }
+  },
+  {
+    "scenario_id": "CONFIG-FAILURE-disabled-false",
+    "result": "PASS",
+    "actual": {
+      "offerHidden": true
+    }
+  },
+  {
+    "scenario_id": "CONFIG-FAILURE-disabled-true",
+    "result": "PASS",
+    "actual": {
+      "offerHidden": true
+    }
+  },
+  {
+    "scenario_id": "SHARE-AFTER-PROGRAM-DISABLED-play",
+    "result": "PASS",
+    "actual": {
+      "shared": false
+    }
+  },
+  {
+    "scenario_id": "DISABLED-TERMS-play",
+    "result": "PASS",
+    "actual": {
+      "offerHidden": true
+    }
+  },
+  {
+    "scenario_id": "SHARE-AFTER-PROGRAM-DISABLED-razorpay",
+    "result": "PASS",
+    "actual": {
+      "shared": false
+    }
+  },
+  {
+    "scenario_id": "DISABLED-TERMS-razorpay",
+    "result": "PASS",
+    "actual": {
+      "offerHidden": true
+    }
+  },
+  {
+    "scenario_id": "DYNAMIC-UNCAPPED-OFFER",
+    "result": "PASS",
+    "actual": {
+      "noInventedCap": true
+    }
+  }
+]

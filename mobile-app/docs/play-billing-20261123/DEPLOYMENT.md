@@ -1,5 +1,17 @@
 # Approval-required deployment and build commands
 
+> **Historical instructions — superseded 30 November 2026.** Do not run the
+> deployment, enablement or purchase steps below. Both current standalone testing
+> endpoints enforce `STANDALONE_ISOLATION_HOLD=true`; enabling an environment flag
+> does not lift that hold. Current production preparation uses
+> `play-billing-production`, with test receipts excluded from its purchase route.
+> VersionCode 15 below is historical, not evidence of the latest or an unused code.
+> See the [current deployment gates](../../../docs/audit/medveda-final-production-readiness/09-BACKEND-DEPLOYMENT-READINESS.md)
+> and [build inputs and approval commands](../../../docs/audit/medveda-final-production-readiness/12-APK-AAB-BUILD-READINESS.md).
+> Merchant activation, provider acceptance, safe transition, signing/version
+> evidence and separate deployment/build approvals remain required. The original
+> text and payloads below are retained as historical evidence.
+
 Nothing in this file has been deployed or submitted. The existing project is `xbvenkfmesugrbjuufyw`; these proposed test endpoints run against its existing database. Authorized license-test purchases will create orders and entitlements for the approved QA accounts in that database.
 
 Preferred deployment uses the connected Supabase plugin. `deployment-payloads.json` contains the **exact two arguments** for `mcp__codex_apps__supabase_deploy_edge_function`, including entrypoints, unchanged helper sources, Deno configuration and lockfile. For each approved endpoint, pass its object directly. Both set `verify_jwt: true`; the handler also validates the bearer token with Supabase Auth. Recheck that the new names remain absent before deploying. Do not deploy any existing function or apply migrations.

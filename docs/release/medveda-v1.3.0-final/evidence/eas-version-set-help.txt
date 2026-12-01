@@ -1,0 +1,13 @@
+update version of an app
+
+USAGE
+  $ eas build:version:set [-p android|ios] [-e PROFILE_NAME]
+
+FLAGS
+  -e, --profile=PROFILE_NAME  Name of the build profile from eas.json. Defaults
+                              to "production" if defined in eas.json.
+  -p, --platform=<option>     <options: android|ios>
+
+DESCRIPTION
+  update version of an app
+

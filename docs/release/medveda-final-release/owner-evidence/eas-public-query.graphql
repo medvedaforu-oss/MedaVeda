@@ -1,0 +1,21 @@
+query OwnerApprovedPublicAndroidEvidence($appId:String!, $names:[String!]) {
+  app { byId(appId:$appId) {
+    id fullName
+    androidAppCredentials(filter:{applicationIdentifier:"in.medveda.app"}) {
+      id applicationIdentifier isLegacy
+      androidAppBuildCredentialsList { id name isDefault isLegacy androidKeystore {
+        id type keyAlias sha1CertificateFingerprint sha256CertificateFingerprint createdAt updatedAt
+      } }
+    }
+    production:environmentVariables(environment:"production") {name type visibility environments}
+    preview:environmentVariables(environment:"preview") {name type visibility environments}
+    productionPublic:environmentVariables(environment:"production",filterNames:$names) {name type visibility value}
+    previewPublic:environmentVariables(environment:"preview",filterNames:$names) {name type visibility value}
+    ownerAccount {name
+      production:environmentVariables(environment:"production") {name type visibility environments linkedEnvironments(appId:$appId)}
+      preview:environmentVariables(environment:"preview") {name type visibility environments linkedEnvironments(appId:$appId)}
+      productionPublic:environmentVariables(environment:"production",filterNames:$names) {name type visibility value}
+      previewPublic:environmentVariables(environment:"preview",filterNames:$names) {name type visibility value}
+    }
+  } }
+}

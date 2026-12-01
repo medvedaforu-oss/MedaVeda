@@ -1,0 +1,268 @@
+[
+  {
+    "signature": "reverse_payment(text,text,boolean)",
+    "before_sha256": "296a459f8ffe5fecdbb69dcc5123322502150238ccb81e3379951c3575ac5a0f",
+    "after_sha256": "296a459f8ffe5fecdbb69dcc5123322502150238ccb81e3379951c3575ac5a0f",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "profiles_generate_referral_code()",
+    "before_sha256": "56ca5d855501d965c50a698c137580d02525bb09b24c5a6f1b5ba8c56f442b40",
+    "after_sha256": "56ca5d855501d965c50a698c137580d02525bb09b24c5a6f1b5ba8c56f442b40",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "get_my_referrals()",
+    "before_sha256": "1eb1168c6e679fd41bebd70f5a9f2a1a6753ccb73b3ff96f5768fe898688036d",
+    "after_sha256": "1eb1168c6e679fd41bebd70f5a9f2a1a6753ccb73b3ff96f5768fe898688036d",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "has_prior_purchase_identity(uuid)",
+    "before_sha256": "37e70ae6fdb473b7ddc3b5df6eca982b38d7075a10047651f0d05bbfe25a63c7",
+    "after_sha256": "37e70ae6fdb473b7ddc3b5df6eca982b38d7075a10047651f0d05bbfe25a63c7",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "wallet_ledger_no_truncate()",
+    "before_sha256": "e3857d33dd6cbeb60587515571740a62ad96edb81e7838998e97f06dbc4d756a",
+    "after_sha256": "e3857d33dd6cbeb60587515571740a62ad96edb81e7838998e97f06dbc4d756a",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "wallet_balance_of(uuid)",
+    "before_sha256": "d7f8ce67972ce3b7f1552e826b23f23c51457f94eb54d97bb56c35ce5f5e3064",
+    "after_sha256": "d7f8ce67972ce3b7f1552e826b23f23c51457f94eb54d97bb56c35ce5f5e3064",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "reverse_play_payment(text)",
+    "before_sha256": "ffd677769489848171565bd002a9229c4a676a1c2fe26cabba16743ecd11ccbf",
+    "after_sha256": "ffd677769489848171565bd002a9229c4a676a1c2fe26cabba16743ecd11ccbf",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "get_my_referral_list()",
+    "before_sha256": "631278861c62b271fc47919eb228dd94ec93ffe718de9254912d20a1ac1c1bef",
+    "after_sha256": "631278861c62b271fc47919eb228dd94ec93ffe718de9254912d20a1ac1c1bef",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "create_priced_order_legacy(uuid,text,boolean)",
+    "before_sha256": "9fa68eff6e5baa393efedab954c745c15bbbbb27b1b0fe02c730bcd23b7992ba",
+    "after_sha256": "9fa68eff6e5baa393efedab954c745c15bbbbb27b1b0fe02c730bcd23b7992ba",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "admin_reverse_wallet_credit(uuid,text)",
+    "before_sha256": "81ca0608192ad67fc59930f976d03af3b52289f5f879b375874a091876f5ecb6",
+    "after_sha256": "81ca0608192ad67fc59930f976d03af3b52289f5f879b375874a091876f5ecb6",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "settle_razorpay_payment_legacy(text,text,text,bigint,timestamp with time zone)",
+    "before_sha256": "16e89a67f4e58e3d4d3e807d42d2b75a07def483741e2e13f3cbd67fc7518065",
+    "after_sha256": "16e89a67f4e58e3d4d3e807d42d2b75a07def483741e2e13f3cbd67fc7518065",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "admin_reject_referral(uuid,text)",
+    "before_sha256": "5e160209d37003541de0245d6f440902342d0ef58f83e40ff9ef3207400b2d57",
+    "after_sha256": "5e160209d37003541de0245d6f440902342d0ef58f83e40ff9ef3207400b2d57",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "release_due_wallet_credits(uuid)",
+    "before_sha256": "3bfdf509f9dbece6961f8ce5b6f2074f71f21bb55f587cde1c780cb20a0ca02a",
+    "after_sha256": "3bfdf509f9dbece6961f8ce5b6f2074f71f21bb55f587cde1c780cb20a0ca02a",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "generate_unique_referral_code(integer)",
+    "before_sha256": "00f8937626ff1a6cbe1347a3e8a4c58f44bf21d2be0b93f009276389367e17ea",
+    "after_sha256": "00f8937626ff1a6cbe1347a3e8a4c58f44bf21d2be0b93f009276389367e17ea",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "record_purchase_identity(uuid)",
+    "before_sha256": "f292eb4d6b5c06b2f0b767d6f9ccaa28525a4ed2d2b4f953758fbcf5dec0e798",
+    "after_sha256": "f292eb4d6b5c06b2f0b767d6f9ccaa28525a4ed2d2b4f953758fbcf5dec0e798",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "apply_referral_code(text)",
+    "before_sha256": "23e9f599c70b3455c9d40de8a02b6356749553d2c68d27daea6efe7a611350db",
+    "after_sha256": "23e9f599c70b3455c9d40de8a02b6356749553d2c68d27daea6efe7a611350db",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "log_referral_settings_change()",
+    "before_sha256": "7039956769a5749e24c4d7c52b32bad00d20aa9349876f4d2aaa441493afc548",
+    "after_sha256": "7039956769a5749e24c4d7c52b32bad00d20aa9349876f4d2aaa441493afc548",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "wallet_ledger_append_only()",
+    "before_sha256": "4e8a398fbdb8a5c68292a21321f715f4422d95da4de3a30a243844a1af3520a5",
+    "after_sha256": "4e8a398fbdb8a5c68292a21321f715f4422d95da4de3a30a243844a1af3520a5",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "settle_play_purchase_lane_internal(uuid,text,text,text,text,timestamp with time zone)",
+    "before_sha256": "73b38c14ea0cea6e8f9d6d6b251ae07a1089a713fd5ed8b6088d2a2aec15ebbe",
+    "after_sha256": "73b38c14ea0cea6e8f9d6d6b251ae07a1089a713fd5ed8b6088d2a2aec15ebbe",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "quote_my_order_legacy(text,boolean)",
+    "before_sha256": "765ca2681c6535d3d2b7d1e38e668445417e7bcc38480aad68cb31ff4cea0f99",
+    "after_sha256": "765ca2681c6535d3d2b7d1e38e668445417e7bcc38480aad68cb31ff4cea0f99",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "create_priced_order(uuid,text,boolean)",
+    "before_sha256": "4965367434152eb38b0c25c1a4bf0690910531fa17c55795b9087bd65e0f2ff0",
+    "after_sha256": "4965367434152eb38b0c25c1a4bf0690910531fa17c55795b9087bd65e0f2ff0",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "quote_my_order(text,boolean)",
+    "before_sha256": "a7071b9b37c0c8cda0bc12fafd6f1581c038a3b32e634018b7e1dbd35dea5f7f",
+    "after_sha256": "a7071b9b37c0c8cda0bc12fafd6f1581c038a3b32e634018b7e1dbd35dea5f7f",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "settle_razorpay_payment(text,text,text,bigint,timestamp with time zone)",
+    "before_sha256": "6a6a6614c1b1c9b5edbf07dc0e503473fed3038621044f053c1acf90122caa45",
+    "after_sha256": "6a6a6614c1b1c9b5edbf07dc0e503473fed3038621044f053c1acf90122caa45",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "wallet_provider_recovery_limit(uuid)",
+    "before_sha256": "28eb5e2173da154b4f9c9beffc514a2fd8207c1154f4794ce6c7cfb23d9a768a",
+    "after_sha256": "28eb5e2173da154b4f9c9beffc514a2fd8207c1154f4794ce6c7cfb23d9a768a",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "wallet_provider_clawback_allowed(uuid,text,uuid,text)",
+    "before_sha256": "c8a46a3d361dc54695d017a2a16c5a5ae6749a67946d34b82a1530cee7afda0d",
+    "after_sha256": "c8a46a3d361dc54695d017a2a16c5a5ae6749a67946d34b82a1530cee7afda0d",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "wallet_owner_lock()",
+    "before_sha256": "bf5d5bc98b9cd74b0ded7ded1ed9f8739d36692fb0a7df8eaac302ab4c761a15",
+    "after_sha256": "bf5d5bc98b9cd74b0ded7ded1ed9f8739d36692fb0a7df8eaac302ab4c761a15",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "wallet_policy_guard()",
+    "before_sha256": "b760d97e386862437443b11c136dc75bf7ab27a38389406b46530e8a8c213af9",
+    "after_sha256": "b760d97e386862437443b11c136dc75bf7ab27a38389406b46530e8a8c213af9",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "wallet_journal_trigger()",
+    "before_sha256": "1294373277213cb6bcc573fd079e72ad1ca2553e15641957d5e41e1e91702826",
+    "after_sha256": "1294373277213cb6bcc573fd079e72ad1ca2553e15641957d5e41e1e91702826",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "orders_reserve_first_discount()",
+    "before_sha256": "4175b91f465d96aa4033b6bf59d266de2f571a2280d447974a637a72134b5f66",
+    "after_sha256": "4175b91f465d96aa4033b6bf59d266de2f571a2280d447974a637a72134b5f66",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "wallet_consumption_guard()",
+    "before_sha256": "baa2f378ce3b90d9711a119e987475dc0a4e8b8b762d37fe2d031499b8ed5792",
+    "after_sha256": "baa2f378ce3b90d9711a119e987475dc0a4e8b8b762d37fe2d031499b8ed5792",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "wallet_journal_entry(uuid,boolean)",
+    "before_sha256": "5ace930ed8702c051b7c4fd55624bf06ea43fa42e1a279f9ce98283373e9fd45",
+    "after_sha256": "5ace930ed8702c051b7c4fd55624bf06ea43fa42e1a279f9ce98283373e9fd45",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "wallet_credit_remainder(uuid)",
+    "before_sha256": "0900b7c0f736d8d665e260af42763d006bdc02b8a41a395172244763c93e0b21",
+    "after_sha256": "0900b7c0f736d8d665e260af42763d006bdc02b8a41a395172244763c93e0b21",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "expire_due_wallet_credits(uuid)",
+    "before_sha256": "08e308f2ca1fcb1cc470bd7260c3b1c914572f7090879cfc15c477688dd5fe50",
+    "after_sha256": "08e308f2ca1fcb1cc470bd7260c3b1c914572f7090879cfc15c477688dd5fe50",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "wallet_lock_order_parties(text)",
+    "before_sha256": "85dca8b5d930437f3ba51ad10973bebe9e6fc9e633d90c3ca81ff0c3d0eae9cb",
+    "after_sha256": "85dca8b5d930437f3ba51ad10973bebe9e6fc9e633d90c3ca81ff0c3d0eae9cb",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "get_my_wallet()",
+    "before_sha256": "4539b1da663c6da8b9f42bf56b887469aa9e511f65d44e39b913771442a32551",
+    "after_sha256": "4539b1da663c6da8b9f42bf56b887469aa9e511f65d44e39b913771442a32551",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "wallet_ledger_no_overdraw()",
+    "before_sha256": "a6d38c28d5ef515497b54b355553bc566250044390b383ee3ae42bf4e851d587",
+    "after_sha256": "a6d38c28d5ef515497b54b355553bc566250044390b383ee3ae42bf4e851d587",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "settle_play_purchase(uuid,text,text,text,text,timestamp with time zone,text)",
+    "before_sha256": "cc82fa165384492604b3c6d9cc057c9a196d60beb2a6d313079adafdff342f72",
+    "after_sha256": "cc82fa165384492604b3c6d9cc057c9a196d60beb2a6d313079adafdff342f72",
+    "same_body": true,
+    "same_acl": true
+  },
+  {
+    "signature": "settle_play_purchase(uuid,text,text,text,text,timestamp with time zone)",
+    "before_sha256": "d67e04a5d3b2409c2b4406c30fbdb6e821ea1ee218e8bc42b2adb833eb34cc45",
+    "after_sha256": "d67e04a5d3b2409c2b4406c30fbdb6e821ea1ee218e8bc42b2adb833eb34cc45",
+    "same_body": true,
+    "same_acl": true
+  }
+]

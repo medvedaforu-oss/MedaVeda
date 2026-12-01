@@ -1,0 +1,49 @@
+Captured from independent_release_review child responses; no child tools available.
+
+Limited source verdict: acceptable; no concrete defect found in the supplied patch.
+Public launch remains NO-GO.
+
+PB01: The new default matches the canonical checker's destination. Refreshing only
+the runner's hash is consistent with that one-line change. The unchanged admission
+guard still checks local-only status, deployment status, path containment, and
+source freshness.
+
+Regression tests: The supplied tests exercise canonical selection, superseded-
+manifest rejection, stale hashes, and invalid deployment status. One coverage
+limitation: mocking subprocess.run around checked_manifest() does not independently
+prove the runner's entry point invokes admission before SQL execution. The reported
+existing runner tests provide complementary evidence; this is not a demonstrated
+implementation defect.
+
+PB04: The comment now agrees with PAID_NOTES_OFFLINE_ALLOWED=false. The supplied
+notices clearly retire historical enablement instructions and preserve the
+standalone hold. These changes introduce no runtime behavior.
+
+Preservation: The supplied comparison results support preservation of archived
+artifacts and unrelated baseline files. I did not independently calculate hashes.
+
+The seven PostgreSQL PASS results apply to the stopped, private 104-migration
+fixture. They cannot certify the frozen two-migration deployment. Complete
+analytics still requires the separate 20261127121000 patch, and REF-first ordering
+invalidates the frozen Play ledger 96/97 envelopes. Reports must preserve these
+qualifications.
+
+Production migration/order verification, deployed behavior, provider readiness,
+and final AAB verification remain unestablished. No production, build, or provider
+operation is evidenced.
+
+Review limit: I reviewed the inline diff and supplied raw results; I had no
+execution tools and performed no commands.
+
+Follow-up after receiving complete literal documentation notice additions:
+The literal notices do not change my verdict: the limited diff is acceptable;
+public launch remains NO-GO. Both notices clearly supersede historical commands,
+identify current gates, and retain the required approvals. Their relative links
+resolve correctly by directory structure; I did not verify destination-file
+existence. No additional defect found.
+
+Final report-conclusion review: No concrete contradiction found. Conclusions
+correctly separate local test evidence from runtime, deployment, merchant,
+security, and artifact readiness. Refine Referral local GO to state isolated
+proposal / accepted historical reduced96 evidence, not combined-deployment
+clearance. Limited-diff verdict acceptable; public release NO-GO.

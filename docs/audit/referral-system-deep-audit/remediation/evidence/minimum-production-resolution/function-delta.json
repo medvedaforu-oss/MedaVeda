@@ -1,0 +1,12 @@
+[
+  {
+    "signature": "apply_referral_code(text)",
+    "old": "59c80fa05438f5f7db799a17e876262ff9103d759b0c9799d79154426b920fe4",
+    "new": "b3b52263186eb6f8edec7fe67cf8f0f1e5739a1dc4b65987986e4d45e50121a7"
+  },
+  {
+    "signature": "wallet_lock_order_parties(text)",
+    "old": "3e671f9e73d369bbfee4a02e5a9b4d528120505d1459239937e279a520613e84",
+    "new": "782e1249449a6cd6d5ea2f34a5c09b08fbaff0312cb3ecae746bc9e80b7f024c"
+  }
+]

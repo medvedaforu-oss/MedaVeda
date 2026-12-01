@@ -1,0 +1,20 @@
+{
+  "original_custom_preserved": 48,
+  "original_ref03_cases_resolved_in_disposable_candidate": 4,
+  "financial_rows": 21,
+  "financial_differences": 0,
+  "regression_commands": 28,
+  "additional_boundary_groups": 10,
+  "core_concurrency_probes": 120,
+  "supplementary_concurrency_probes": 30,
+  "candidate_concurrency_deadlocks": 0,
+  "original_stale_eligibility_reproductions": 8,
+  "original_deadlock_reproductions": 4,
+  "buyer_only_deadlock_reproductions": 4,
+  "sorted_attribution_deadlock_reproductions": 4,
+  "post_insert_recheck_failures": 4,
+  "table_lock_independence_failures": 2,
+  "source_files_unchanged": 1103,
+  "functions_compared": 177,
+  "unauthorized_production_changes": 0
+}

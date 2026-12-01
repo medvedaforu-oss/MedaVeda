@@ -12,7 +12,7 @@ import usePaperWebPreview from '../usePaperWebPreview';
 export default function QuestionPaperPdfScreen({ route }: NativeStackScreenProps<RootStackParamList, 'QuestionPaperPdf'>) {
   const { paperId, courseId, title, linkRevision } = route.params ?? {};
   const pdf = usePaperPdf(paperId, courseId, linkRevision);
-  const preview = usePaperWebPreview(pdf.value, pdf.onViewerError);
+  const preview = usePaperWebPreview(pdf.value, pdf.onViewerError, pdf.onViewerLoaded);
   return <View style={paperStyles.screen}>
     <PaperReaderToolbar title={title || 'Paper'} pdf={pdf} />
     {pdf.loading || preview.loading ? <PaperReaderLoading /> : preview.value && !pdf.viewerError ?

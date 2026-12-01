@@ -1,0 +1,209 @@
+[
+  {
+    "name": "retained-public-schema-semantic-parity",
+    "result": "PASS"
+  },
+  {
+    "name": "private-read-committed-cluster",
+    "result": "PASS",
+    "actual": {
+      "listen": "",
+      "addr": null,
+      "isolation": "read committed",
+      "version": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+    }
+  },
+  {
+    "name": "baseline-functions.json-six-direct-helper-callers",
+    "result": "PASS",
+    "callers": [
+      "prepare_razorpay_compensation(text,uuid,boolean)",
+      "reverse_payment(text,text,boolean)",
+      "reverse_play_payment(text)",
+      "reverse_refunded_capture(text)",
+      "settle_play_purchase(uuid,text,text,text,text,timestamp with time zone)",
+      "settle_razorpay_payment(text,text,text,bigint,timestamp with time zone)"
+    ]
+  },
+  {
+    "name": "baseline-functions.json-guard-before-financial-locks-prepare_razorpay_compensation(text,uuid,boolean)",
+    "result": "PASS"
+  },
+  {
+    "name": "baseline-functions.json-guard-before-financial-locks-reverse_payment(text,text,boolean)",
+    "result": "PASS"
+  },
+  {
+    "name": "baseline-functions.json-guard-before-financial-locks-reverse_play_payment(text)",
+    "result": "PASS"
+  },
+  {
+    "name": "baseline-functions.json-guard-before-financial-locks-reverse_refunded_capture(text)",
+    "result": "PASS"
+  },
+  {
+    "name": "baseline-functions.json-guard-before-financial-locks-settle_play_purchase(uuid,text,text,text,text,timestamp with time zone)",
+    "result": "PASS"
+  },
+  {
+    "name": "baseline-functions.json-guard-before-financial-locks-settle_razorpay_payment(text,text,text,bigint,timestamp with time zone)",
+    "result": "PASS"
+  },
+  {
+    "name": "candidate-functions.json-six-direct-helper-callers",
+    "result": "PASS",
+    "callers": [
+      "prepare_razorpay_compensation(text,uuid,boolean)",
+      "reverse_payment(text,text,boolean)",
+      "reverse_play_payment(text)",
+      "reverse_refunded_capture(text)",
+      "settle_play_purchase(uuid,text,text,text,text,timestamp with time zone)",
+      "settle_razorpay_payment(text,text,text,bigint,timestamp with time zone)"
+    ]
+  },
+  {
+    "name": "candidate-functions.json-guard-before-financial-locks-prepare_razorpay_compensation(text,uuid,boolean)",
+    "result": "PASS"
+  },
+  {
+    "name": "candidate-functions.json-guard-before-financial-locks-reverse_payment(text,text,boolean)",
+    "result": "PASS"
+  },
+  {
+    "name": "candidate-functions.json-guard-before-financial-locks-reverse_play_payment(text)",
+    "result": "PASS"
+  },
+  {
+    "name": "candidate-functions.json-guard-before-financial-locks-reverse_refunded_capture(text)",
+    "result": "PASS"
+  },
+  {
+    "name": "candidate-functions.json-guard-before-financial-locks-settle_play_purchase(uuid,text,text,text,text,timestamp with time zone)",
+    "result": "PASS"
+  },
+  {
+    "name": "candidate-functions.json-guard-before-financial-locks-settle_razorpay_payment(text,text,text,bigint,timestamp with time zone)",
+    "result": "PASS"
+  },
+  {
+    "name": "production-attribution",
+    "result": "PASS"
+  },
+  {
+    "name": "production-49-razorpay-pricing",
+    "result": "PASS",
+    "actual": {
+      "ok": true,
+      "title": "Seed product",
+      "amount": 41.65,
+      "order_id": "7b25ce7a-2bac-412e-b386-609686c56eba",
+      "list_price": 49.0,
+      "wallet_amount": 0.0,
+      "timeout_seconds": 1800,
+      "referral_discount": 7.35
+    }
+  },
+  {
+    "name": "production-50-reward-1-day-hold-30-day-policy",
+    "result": "PASS",
+    "actual": {
+      "reward": 50.0,
+      "hold_seconds": 86400.0,
+      "expiry_duration": 2592000.0,
+      "status": "pending",
+      "first_available": null,
+      "effective_expiry": null
+    }
+  },
+  {
+    "name": "production-cap-attribution-2",
+    "result": "PASS",
+    "status": "success"
+  },
+  {
+    "name": "production-cap-attribution-3",
+    "result": "PASS",
+    "status": "success"
+  },
+  {
+    "name": "production-cap-attribution-4",
+    "result": "PASS",
+    "status": "success"
+  },
+  {
+    "name": "production-cap-attribution-5",
+    "result": "PASS",
+    "status": "success"
+  },
+  {
+    "name": "production-cap-attribution-6",
+    "result": "PASS",
+    "status": "referrer_limit_reached"
+  },
+  {
+    "name": "repeatable-read-is-outside-contract",
+    "result": "PASS",
+    "output": "{\"sub\":\"a02882f5-3037-4951-b92e-f0ea618e61b7\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "error": "WARNING: password file \"/dev/null\" is not a plain file\n",
+    "negative_control": true
+  },
+  {
+    "name": "six-argument-play-ownership-enforced",
+    "result": "PASS"
+  },
+  {
+    "name": "play-long-token-needs-digest-separately",
+    "result": "PASS",
+    "error": "WARNING: password file \"/dev/null\" is not a plain file\nERROR:  index row size 3856 exceeds btree version 4 maximum 2704 for index \"payments_play_purchase_token_unique\"\nDETAIL:  Index row references tuple (0,3) in relation \"payments\".\nHINT:  Values larger than 1/3 of a buffer page cannot be indexed.\nConsider a function index of an MD5 hash of the value, or use full text indexing.\nCONTEXT:  SQL statement \"insert into public.payments(order_id,user_id,product_id,amount,provider,purchase_token,play_sku,status,verified_at)\n  values(v_order.id,v_order.user_id,v_order.product_id,v_order.amount,'play',p_purchase_token,v_order.play_sku,'success',now())\"\nPL/pgSQL function settle_play_purchase(uuid,text,text,text,text,timestamp with time zone) line 37 at SQL statement\n",
+    "negative_control": true
+  },
+  {
+    "name": "later-play-migration-20261126190200_play_token_digest_indexes.sql",
+    "result": "PASS",
+    "sha256": "0c5b045228e1cc4cb57c68aeb5667b5e16db580da459bd64fba9b9cedc3d5aa5"
+  },
+  {
+    "name": "later-play-migration-20261127090000_play_order_lane_isolation.sql",
+    "result": "PASS",
+    "sha256": "bb2ffdcfc206cee2ef2879d26b9378775b8da9df7c0af26173590ccc07862451"
+  },
+  {
+    "name": "later-play-old-order-remains-unknown",
+    "result": "PASS"
+  },
+  {
+    "name": "later-play-play_order_lane_checks.sql",
+    "result": "PASS",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "name": "two-play-migrations-reproduce-separate-analytics-gap",
+    "result": "PASS",
+    "error": "WARNING: password file \"/dev/null\" is not a plain file\nERROR:  explicit paid test order inflated production revenue\nCONTEXT:  PL/pgSQL function inline_code_block line 86 at ASSERT\n",
+    "expected_failure": true
+  },
+  {
+    "name": "separate-analytics-prerequisite-resolves-full-suite",
+    "result": "PASS",
+    "exit": 0
+  },
+  {
+    "name": "later-play-play_duplicate_settlement_checks.sql",
+    "result": "PASS",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "name": "later-play-preserves-apply_referral_code(text)",
+    "result": "PASS"
+  },
+  {
+    "name": "later-play-preserves-wallet_lock_order_parties(text)",
+    "result": "PASS"
+  },
+  {
+    "name": "later-play-preserves-finish_razorpay_compensation(text,uuid,text)",
+    "result": "PASS"
+  }
+]

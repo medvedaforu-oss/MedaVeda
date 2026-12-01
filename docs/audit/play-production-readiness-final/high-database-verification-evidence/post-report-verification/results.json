@@ -1,0 +1,46 @@
+[
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit": 0,
+    "log": "0.log"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/check-play-release-contracts.cjs"
+    ],
+    "exit": 0,
+    "log": "1.log"
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/play-release-contracts-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "2.log"
+  },
+  {
+    "command": [
+      "node",
+      "supabase/tests/play-lane-fixtures-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "3.log"
+  },
+  {
+    "command": [
+      "node",
+      "--input-type=module",
+      "-e",
+      "import {readFileSync,existsSync} from 'node:fs'; import {scanSecrets} from './scripts/scan-secrets.mjs'; let findings=0; for(const file of new Set(readFileSync(0,'utf8').split('\\0').filter(Boolean))) { if(!existsSync(file)) continue; for(const hit of scanSecrets(readFileSync(file,'utf8'))) { findings++; console.error(`${file}:${hit.line}: ${hit.kind} (value redacted)`); }} console.log(JSON.stringify({potentialSecrets:findings})); process.exitCode=findings?1:0;"
+    ],
+    "exit": 0,
+    "input": "git ls-files -z --cached --others --exclude-standard",
+    "log": "secret-scan.log"
+  }
+]

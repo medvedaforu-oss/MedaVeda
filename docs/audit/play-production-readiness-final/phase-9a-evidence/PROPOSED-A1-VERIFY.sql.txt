@@ -1,0 +1,22 @@
+BEGIN READ ONLY;
+SET LOCAL statement_timeout='15s'; SET LOCAL lock_timeout='2s';
+SELECT clock_timestamp() AS observed_at,current_database() AS database,
+ current_setting('transaction_read_only') AS read_only;
+SELECT id,new_orders_enabled FROM public.purchase_settings WHERE id=true;
+SELECT pg_get_userbyid(proowner) AS owner,proacl::text AS acl,
+ encode(extensions.digest(pg_get_functiondef(oid),'sha256'),'hex') AS definition_sha256,
+ has_function_privilege('service_role',oid,'EXECUTE') AS service_execute,
+ has_function_privilege('authenticated',oid,'EXECUTE') AS authenticated_execute,
+ has_function_privilege('anon',oid,'EXECUTE') AS anon_execute
+FROM pg_proc WHERE oid=to_regprocedure('public.create_play_order(uuid,text)');
+SELECT p.oid::regprocedure::text AS signature,
+ has_function_privilege('service_role',p.oid,'EXECUTE') AS service_execute,
+ encode(extensions.digest(pg_get_functiondef(p.oid),'sha256'),'hex') AS definition_sha256
+FROM pg_proc p WHERE p.oid IN (
+ to_regprocedure('public.settle_play_purchase(uuid,text,text,text,text,timestamptz)'),
+ to_regprocedure('public.settle_razorpay_payment(text,text,text,bigint,timestamptz)'),
+ to_regprocedure('public.reverse_play_payment(text)'),
+ to_regprocedure('public.get_my_play_fulfillment(text)'));
+SELECT jobname,active,schedule FROM cron.job
+WHERE jobname LIKE 'play-%' OR jobname='razorpay-compensation' ORDER BY jobname;
+ROLLBACK;

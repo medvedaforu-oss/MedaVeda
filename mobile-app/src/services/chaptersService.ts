@@ -6,6 +6,9 @@ import {
 } from "../repositories/chaptersRepository";
 import { logDebug } from "../utils/logger";
 import { isNonplayTestBuild } from "../config/paymentProvider";
+import { isChapterUnlocked } from "./purchasesService";
+import type { OwnedScope } from "../types/purchase";
+import type { Chapter } from "../types/chapter";
 
 export type { Chapter } from "../types/chapter";
 
@@ -34,19 +37,27 @@ export async function fetchLatestChapters(max = 6, courseId?: string) {
   }
 }
 
-// Simple "Recommended for you" heuristic for the dashboard: chapters the
-// user does not already own, preferring the ones the caller marks as
-// same-year as the student's most recent activity. Real personalization
-// can replace this later without changing the dashboard's contract.
-export async function fetchRecommendedChapters(
-  ownedChapterIds: Set<string>,
+// Public metadata only. Ownership refreshes can refilter this bounded sample
+// locally without another catalog request. This never authorizes content access.
+export async function fetchRecommendationCandidates(courseId: string) {
+  return getActiveChapters(30, courseId);
+}
+
+export function selectRecommendedChapters(
+  candidates: Chapter[],
+  ownedScopes: OwnedScope[],
   preferredYearId?: string,
   max = 6,
   courseId?: string
 ) {
-  const all = await getActiveChapters(30, courseId);
-
-  const notOwned = all.filter((c) => !ownedChapterIds.has(c.id));
+  if (!courseId || !Number.isSafeInteger(max) || max <= 0) return [];
+  const scopes = ownedScopes.filter(scope => scope.courseId === courseId);
+  const seen = new Set<string>();
+  const notOwned = candidates.filter(c => {
+    if (!c.id || !c.active || c.courseId !== courseId || seen.has(c.id)) return false;
+    seen.add(c.id);
+    return !isChapterUnlocked(scopes, c);
+  });
 
   const sorted = preferredYearId
     ? [

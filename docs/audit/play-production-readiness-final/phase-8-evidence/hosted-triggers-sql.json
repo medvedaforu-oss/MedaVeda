@@ -1,0 +1,3 @@
+{
+  "query": "BEGIN READ ONLY; SET LOCAL statement_timeout='15s'; SET LOCAL lock_timeout='2s';\nSELECT n.nspname AS schema,c.relname AS relation,t.tgname AS name,\n t.tgenabled AS enabled,pg_catalog.pg_get_triggerdef(t.oid) AS definition\n FROM pg_catalog.pg_trigger AS t JOIN pg_catalog.pg_class AS c ON c.oid=t.tgrelid\n JOIN pg_catalog.pg_namespace AS n ON n.oid=c.relnamespace\n WHERE n.nspname IN ('public','storage') AND NOT t.tgisinternal ORDER BY n.nspname,c.relname,t.tgname;\nROLLBACK;"
+}

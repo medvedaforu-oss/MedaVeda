@@ -123,6 +123,8 @@ export type RootStackParamList = {
     orderId?: string;
   };
   PaymentFailed: {
+    state?: import("../screens/payment/PaymentFailedScreen").PaymentFailureState;
+    authRequired?: boolean;
     provider?: "play" | "razorpay";
     title?: string;
     reason?: string;

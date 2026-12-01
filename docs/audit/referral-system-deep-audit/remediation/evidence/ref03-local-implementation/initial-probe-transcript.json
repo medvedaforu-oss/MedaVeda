@@ -1,0 +1,273 @@
+[
+  {
+    "query": "create database ap_ci_ref03_probe_ebcc5e53 template ap_ci_ref03_baseline;",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "update public.referral_settings set enabled=true,friend_discount_percent=10,friend_discount_max=100,referrer_credit_amount=50,credit_hold_days=7,credit_expiry_days=null,wallet_max_percent=50,require_verified_phone=false,max_referrals_per_user=1000 where id=true;",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "create or replace function public.apply_referral_code(p_code text)\nreturns jsonb\nlanguage plpgsql\nsecurity definer\nset search_path = public\nas $$\ndeclare\n  v_uid uuid := auth.uid();\n  v_settings public.referral_settings%rowtype;\n  v_referrer public.profiles%rowtype;\n  v_caller public.profiles%rowtype;\n  v_referral_count integer;\n  v_code text;\nbegin\n  if v_uid is null then\n    return jsonb_build_object('status', 'error', 'message', 'Not authenticated.');\n  end if;\n  if p_code is null or length(trim(p_code)) = 0 then\n    return jsonb_build_object('status', 'invalid_code', 'message', 'Please enter a referral code.');\n  end if;\n  v_code := upper(trim(p_code));\n\n  -- 10 attempts per user per hour: enough for typos, useless for guessing codes.\n  if not public.rate_limit_hit('apply-referral:' || v_uid::text, 10, 3600) then\n    return jsonb_build_object('status', 'rate_limited', 'message', 'Too many attempts. Please try again later.');\n  end if;\n\n  select * into v_settings from public.referral_settings where id = true;\n  if v_settings is null or not v_settings.enabled then\n    return jsonb_build_object('status', 'disabled', 'message', 'Referrals are not available right now.');\n  end if;\n\n  select * into v_caller from public.profiles where id = v_uid;\n  if v_caller is null then\n    return jsonb_build_object('status', 'error', 'message', 'Profile not found.');\n  end if;\n  if v_settings.require_verified_phone and not v_caller.mobile_verified then\n    return jsonb_build_object('status', 'phone_not_verified', 'message', 'Verify your mobile number to use a referral code.');\n  end if;\n\n  select * into v_referrer from public.profiles where referral_code = v_code;\n  if v_referrer is null then\n    return jsonb_build_object('status', 'invalid_code', 'message', 'That referral code was not found.');\n  end if;\n  if v_referrer.id = v_uid then\n    return jsonb_build_object('status', 'self_referral', 'message', 'You cannot refer yourself.');\n  end if;\n  if v_referrer.blocked then\n    return jsonb_build_object('status', 'referrer_blocked', 'message', 'That referral code is no longer active.');\n  end if;\n  -- An unverified referrer's code behaves exactly like an unknown one.\n  if v_settings.require_verified_phone and not v_referrer.mobile_verified then\n    return jsonb_build_object('status', 'invalid_code', 'message', 'That referral code was not found.');\n  end if;\n  if exists (select 1 from public.referrals where referred_id = v_uid) then\n    return jsonb_build_object('status', 'already_referred', 'message', 'A referral code has already been applied to your account.');\n  end if;\n  if v_caller.created_at < now() - make_interval(days => v_settings.apply_window_days) then\n    return jsonb_build_object('status', 'too_late', 'message', 'Referral codes can only be used when you sign up.');\n  end if;\n  if exists (select 1 from public.purchases where user_id = v_uid and status = 'success')\n     or exists (select 1 from public.orders where user_id = v_uid and status = 'paid') then\n    return jsonb_build_object('status', 'already_purchased', 'message', 'Referral codes must be applied before your first purchase.');\n  end if;\n\n  -- same email / phone already bought under another (maybe deleted) account: not a first purchase\n  if public.has_prior_purchase_identity(v_uid) then\n    return jsonb_build_object('status', 'already_purchased', 'message', 'Referral codes must be applied before your first purchase.');\n  end if;\n\n  if v_settings.max_referrals_per_user is not null then\n    -- One applier at a time per referrer, so the count below cannot go stale.\n    perform pg_advisory_xact_lock(hashtextextended('referrer:' || v_referrer.id::text, 0));\n    select count(*) into v_referral_count from public.referrals\n     where referrer_id = v_referrer.id and status <> 'rejected';\n    if v_referral_count >= v_settings.max_referrals_per_user then\n      return jsonb_build_object('status', 'referrer_limit_reached', 'message', 'That referral code has reached its usage limit.');\n    end if;\n  end if;\n\n  insert into public.referrals (referrer_id, referred_id, code_used, status)\n  values (v_referrer.id, v_uid, v_code, 'pending');\n\n  return jsonb_build_object('status', 'success', 'message', 'Referral applied successfully.');\nexception\n  when unique_violation then\n    return jsonb_build_object('status', 'already_referred', 'message', 'A referral code has already been applied to your account.');\nend;\n$$;\n",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "create or replace function public.wallet_lock_order_parties(p_order text)\nreturns void language plpgsql security definer set search_path=public as $$\ndeclare u uuid;\nbegin\n for u in select uid from (\n  select user_id uid from public.orders where id=p_order\n  union select r.referrer_id from public.referrals r join public.orders o on o.user_id=r.referred_id where o.id=p_order\n  union select user_id from public.wallet_ledger where order_id=p_order and entry_type='credit' and source='referral_reward'\n ) parties where uid is not null order by uid\n loop perform pg_advisory_xact_lock(hashtextextended('wallet:'||u::text,0)); end loop;\nend $$;\n",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "insert into auth.users(id,email) values('10000000-0000-0000-0000-1f8c011d67a2','ref03-10000000-0000-0000-0000-1f8c011d67a2@example.invalid');update public.profiles set course_id='bams' where id='10000000-0000-0000-0000-1f8c011d67a2';",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "select exists(select 1 from public.profiles where id='f0000000-0000-0000-0000-f5dd71e8b171');",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "f\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "insert into auth.users(id,email) values('f0000000-0000-0000-0000-f5dd71e8b171','ref03-f0000000-0000-0000-0000-f5dd71e8b171@example.invalid');update public.profiles set course_id='bams' where id='f0000000-0000-0000-0000-f5dd71e8b171';",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('ref03_b233191edfcd','Synthetic REF03','chapter',99,'seed_c','bams',true,'notes');",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "select referral_code from public.profiles where id='10000000-0000-0000-0000-1f8c011d67a2';",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "3BQD3H8\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "select public.create_priced_order('f0000000-0000-0000-0000-f5dd71e8b171','ref03_b233191edfcd',false);",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic REF03\", \"amount\": 99.00, \"order_id\": \"ade81183-05cd-4a7f-8cdc-cd01626b4b55\", \"list_price\": 99.00, \"wallet_amount\": 0.00, \"timeout_seconds\": 1800, \"referral_discount\": 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "update public.orders set razorpay_order_id='order_ade81183-05cd-4a7f-8cdc-cd01626b4b55' where id='ade81183-05cd-4a7f-8cdc-cd01626b4b55';",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "update public.referral_settings set max_referrals_per_user=1000 where id=true;",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "start": "begin;do $$begin perform pg_advisory_xact_lock(hashtextextended('referrer:10000000-0000-0000-0000-1f8c011d67a2',0)); end$$;select 'READY';",
+    "app": "original_razorpay_cap_attribution_first_1cap"
+  },
+  {
+    "start": "begin;select set_config('request.jwt.claims','{\"sub\":\"f0000000-0000-0000-0000-f5dd71e8b171\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('3BQD3H8');commit;",
+    "app": "original_razorpay_cap_attribution_first_1A"
+  },
+  {
+    "query": "select exists(select 1 from pg_stat_activity where datname='ap_ci_ref03_probe_ebcc5e53' and application_name='original_razorpay_cap_attribution_first_1A' and wait_event_type='Lock');",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "f\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "select exists(select 1 from pg_stat_activity where datname='ap_ci_ref03_probe_ebcc5e53' and application_name='original_razorpay_cap_attribution_first_1A' and wait_event_type='Lock');",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "f\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "select exists(select 1 from pg_stat_activity where datname='ap_ci_ref03_probe_ebcc5e53' and application_name='original_razorpay_cap_attribution_first_1A' and wait_event_type='Lock');",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "f\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "select exists(select 1 from pg_stat_activity where datname='ap_ci_ref03_probe_ebcc5e53' and application_name='original_razorpay_cap_attribution_first_1A' and wait_event_type='Lock');",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "f\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "select exists(select 1 from pg_stat_activity where datname='ap_ci_ref03_probe_ebcc5e53' and application_name='original_razorpay_cap_attribution_first_1A' and wait_event_type='Lock');",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "f\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "select exists(select 1 from pg_stat_activity where datname='ap_ci_ref03_probe_ebcc5e53' and application_name='original_razorpay_cap_attribution_first_1A' and wait_event_type='Lock');",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "f\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "select exists(select 1 from pg_stat_activity where datname='ap_ci_ref03_probe_ebcc5e53' and application_name='original_razorpay_cap_attribution_first_1A' and wait_event_type='Lock');",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "t\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "select json_build_object('pid',pid,'event',wait_event,'blockers',pg_blocking_pids(pid)) from pg_stat_activity where datname='ap_ci_ref03_probe_ebcc5e53' and application_name='original_razorpay_cap_attribution_first_1A' and wait_event_type='Lock';",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "{\"pid\" : 172648, \"event\" : \"advisory\", \"blockers\" : [172645]}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "observed_wait": "original_razorpay_cap_attribution_first_1A",
+    "details": {
+      "pid": 172648,
+      "event": "advisory",
+      "blockers": [
+        172645
+      ]
+    }
+  },
+  {
+    "query": "select public.settle_razorpay_payment('evt_ade81183-05cd-4a7f-8cdc-cd01626b4b55','order_ade81183-05cd-4a7f-8cdc-cd01626b4b55','pay_ade81183-05cd-4a7f-8cdc-cd01626b4b55',9900,now());",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "worker": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    }
+  },
+  {
+    "worker": {
+      "exit": 0,
+      "stdout": "{\"sub\":\"f0000000-0000-0000-0000-f5dd71e8b171\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+      "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+    }
+  },
+  {
+    "query": "select json_build_object('purchases',(select count(*) from public.purchases where order_id='ade81183-05cd-4a7f-8cdc-cd01626b4b55' and status='success'),'payments',(select count(*) from public.payments where order_id='ade81183-05cd-4a7f-8cdc-cd01626b4b55'),'rewards',(select count(*) from public.wallet_ledger where order_id='ade81183-05cd-4a7f-8cdc-cd01626b4b55' and source='referral_reward'),'referrals',(select count(*) from public.referrals where referred_id='f0000000-0000-0000-0000-f5dd71e8b171'),'first_order',coalesce((select first_order_id='ade81183-05cd-4a7f-8cdc-cd01626b4b55' from public.referrals where referred_id='f0000000-0000-0000-0000-f5dd71e8b171'),false),'discount',(select referral_discount from public.orders where id='ade81183-05cd-4a7f-8cdc-cd01626b4b55'));",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "{\"purchases\" : 1, \"payments\" : 1, \"rewards\" : 0, \"referrals\" : 1, \"first_order\" : false, \"discount\" : 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "insert into auth.users(id,email) values('10000000-0000-0000-0000-a99589de9ca2','ref03-10000000-0000-0000-0000-a99589de9ca2@example.invalid');update public.profiles set course_id='bams' where id='10000000-0000-0000-0000-a99589de9ca2';",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "select exists(select 1 from public.profiles where id='f0000000-0000-0000-0000-fb7669ea4f9b');",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "f\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "insert into auth.users(id,email) values('f0000000-0000-0000-0000-fb7669ea4f9b','ref03-f0000000-0000-0000-0000-fb7669ea4f9b@example.invalid');update public.profiles set course_id='bams' where id='f0000000-0000-0000-0000-fb7669ea4f9b';",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('ref03_e8ce3a7d5dcd','Synthetic REF03','chapter',99,'seed_c','bams',true,'notes');",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "select referral_code from public.profiles where id='10000000-0000-0000-0000-a99589de9ca2';",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "BQXDC4J\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "select public.create_priced_order('f0000000-0000-0000-0000-fb7669ea4f9b','ref03_e8ce3a7d5dcd',false);",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic REF03\", \"amount\": 99.00, \"order_id\": \"528a76c3-74d8-4009-983c-11266976351e\", \"list_price\": 99.00, \"wallet_amount\": 0.00, \"timeout_seconds\": 1800, \"referral_discount\": 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "update public.orders set razorpay_order_id='order_528a76c3-74d8-4009-983c-11266976351e' where id='528a76c3-74d8-4009-983c-11266976351e';",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "update public.referral_settings set max_referrals_per_user=1000 where id=true;",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "start": "begin;do $$begin perform pg_advisory_xact_lock(hashtextextended('referrer:10000000-0000-0000-0000-a99589de9ca2',0)); end$$;select 'READY';",
+    "app": "original_razorpay_cap_attribution_first_2cap"
+  },
+  {
+    "start": "begin;select set_config('request.jwt.claims','{\"sub\":\"f0000000-0000-0000-0000-fb7669ea4f9b\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('BQXDC4J');commit;",
+    "app": "original_razorpay_cap_attribution_first_2A"
+  },
+  {
+    "query": "select exists(select 1 from pg_stat_activity where datname='ap_ci_ref03_probe_ebcc5e53' and application_name='original_razorpay_cap_attribution_first_2A' and wait_event_type='Lock');",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "f\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "select exists(select 1 from pg_stat_activity where datname='ap_ci_ref03_probe_ebcc5e53' and application_name='original_razorpay_cap_attribution_first_2A' and wait_event_type='Lock');",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "t\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "query": "select json_build_object('pid',pid,'event',wait_event,'blockers',pg_blocking_pids(pid)) from pg_stat_activity where datname='ap_ci_ref03_probe_ebcc5e53' and application_name='original_razorpay_cap_attribution_first_2A' and wait_event_type='Lock';",
+    "app": "controller",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  }
+]

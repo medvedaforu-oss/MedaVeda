@@ -1,5 +1,6 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { View, Text, StyleSheet, TouchableOpacity, AppState } from "react-native";
+import { ScrollView, View, Text, StyleSheet, TouchableOpacity, AppState } from "react-native";
 
 import { useRoute, useNavigation, useFocusEffect, CommonActions } from "@react-navigation/native";
 
@@ -11,12 +12,9 @@ import { SHADOW } from "../../theme/shadows";
 import { getCurrentUser } from "../../services/authState";
 import { recoverPayment } from "../../services/paymentService";
 
-// Reached via normal in-app navigation - either from
-// PaymentCheckoutScreen (Razorpay reported a failure, or verify-payment
-// rejected the payment) or from usePurchase.ts (checkout couldn't be
-// started at all). Used to be reached via a medveda://payment-failed
-// deep link from an external browser page; see PaymentSuccessScreen.tsx
-// for why that page never actually worked.
+// Shared recovery route. Current Razorpay checkout supplies explicit state hints;
+// historical Play routes use My Purchases and its build-gated restoration flow.
+// Navigation parameters select presentation only, never payment/access authority.
 //
 // PENDING/CONFIRMING MODE: when PaymentCheckoutScreen couldn't get a
 // definite verdict in time (verify-payment call dropped, e.g. from the
@@ -33,17 +31,40 @@ import { recoverPayment } from "../../services/paymentService";
 const POLL_INTERVAL_MS = 8000;
 const MAX_POLL_MINUTES = 10;
 
+export type PaymentFailureState = "cancelled" | "pending" | "verification_timeout" |
+  "network_interruption" | "provider_failure" | "uncertain" | "completed" |
+  "recoverable" | "support_required";
+
+// Navigation hints select copy only. They never establish payment or access.
+export function describePaymentState(input: { state?: PaymentFailureState; pending?: boolean; authRequired?: boolean }) {
+  const state = input.pending ? (input.state === "network_interruption" ? "network_interruption" :
+    input.state === "verification_timeout" ? "verification_timeout" : "pending") : input.state ?? "uncertain";
+  const copy: Record<PaymentFailureState, { title: string; message: string }> = {
+    cancelled: { title: "Checkout cancelled", message: "Checkout was closed. If you approved a payment or money was deducted, check My Purchases before starting another checkout." },
+    pending: { title: "Confirming Your Payment", message: "Your payment is still being confirmed. Notes unlock only after the server confirms your purchase and access." },
+    verification_timeout: { title: "Payment confirmation delayed", message: "The verification wait ended before payment could be confirmed. Payment may still complete." },
+    network_interruption: { title: "Payment status unavailable", message: "The connection was interrupted. Payment may have completed even though its confirmation did not reach this app." },
+    provider_failure: { title: "Payment provider reported a problem", message: "The provider could not complete this checkout attempt. Check My Purchases and contact support if money was deducted." },
+    uncertain: { title: "Payment status needs checking", message: "We cannot confirm the payment outcome yet. Check your existing purchase before making another payment." },
+    completed: { title: "Check your completed purchase", message: "This purchase was reported as completed or already owned. Open My Purchases to confirm access. Contact support about any extra charge." },
+    recoverable: { title: "Recover your purchase", message: "Your existing purchase needs another status check. Use My Purchases to recover access without starting a new payment." },
+    support_required: { title: "Payment update", message: "This payment has not confirmed Notes access. Contact support with the order ID to review the payment or refund before paying again." },
+  };
+  const selected = Object.prototype.hasOwnProperty.call(copy, state) ? copy[state] : copy.uncertain;
+  return { ...selected, title: input.authRequired ? "Sign in to Check Payment" : selected.title };
+}
+
 export default function PaymentFailedScreen() {
+  const insets = useSafeAreaInsets();
   const route = useRoute<any>();
   const navigation = useNavigation<any>();
 
-  const { title, reason, pending, verifyUrl, internalOrderId, paymentId, provider, authRequired } = route.params ?? {};
+  const { title, reason, pending, verifyUrl, internalOrderId, paymentId, provider, authRequired, state } = route.params ?? {};
 
   const recoveryOwner = useRef(getCurrentUser()?.id);
   const authPaused = useRef(!!authRequired);
-  const [authMessage, setAuthMessage] = useState<string | null>(authRequired ? reason : null);
+  const [authMessage, setAuthMessage] = useState<string | null>(authRequired ? reason || "Sign in to the account used for this payment, then check My Purchases. Do not pay again." : null);
   const [terminalReason, setTerminalReason] = useState<string | null>(null);
-  const stillConfirming = !!pending && !terminalReason;
   const resolvedRef = useRef(false);
   const pollCountRef = useRef(0);
   const focused = useRef(false);
@@ -130,133 +151,48 @@ export default function PaymentFailedScreen() {
     return () => sub.remove();
   }, [pending, provider, checkStatus]);
 
-  // Earlier Play orders remain visible in server history. Never initialize
-  // native Billing or retry a historical Play payment through Razorpay.
-  if (provider === "play") {
-    return (
-      <View style={styles.container}>
-        <Text style={styles.title}>Earlier Google Play payment</Text>
-        <Text style={styles.subtitle}>
-          Google Play Billing is retired in this app. Check My Purchases or contact support about this earlier payment. Do not pay again.
-        </Text>
-        <View style={styles.reasonCard}>
-          <Text style={styles.reasonText}>
-            {title || "Earlier purchase"}
-            {internalOrderId ? ` Order ID: ${internalOrderId}` : ""}
-            {paymentId ? ` Payment ID: ${paymentId}` : ""}
-          </Text>
-        </View>
-        <TouchableOpacity style={styles.primaryButton} onPress={() => goTo("MyPurchases")}>
-          <Text style={styles.primaryButtonText}>Check My Purchases</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.secondaryButton} onPress={() => goTo("Contact")}>
-          <Text style={styles.secondaryButtonText}>Contact Support</Text>
-        </TouchableOpacity>
-      </View>
-    );
-  }
-
-  if (stillConfirming) {
-    return (
-      <View style={styles.container}>
-        <View style={[styles.iconCircle, { backgroundColor: `${COLORS.warning}1F` }]}>
-          <Text style={styles.icon}>⏳</Text>
-        </View>
-
-        <Text style={styles.title}>{authMessage ? "Sign in to Check Payment" : "Confirming Your Payment"}</Text>
-        <Text style={styles.subtitle}>
-          {title
-            ? `We're still confirming your payment for "${title}". Notes will unlock after the server confirms your purchase and Notes access.`
-            : "We're still confirming your payment. Notes will unlock after the server confirms your purchase and Notes access."}
-        </Text>
-
-        <View style={styles.reasonCard}>
-          <Text style={styles.reasonLabel}>Details</Text>
-          <Text style={styles.reasonText}>
-            {authMessage || "Payment may have succeeded but verification could not be confirmed yet"}
-            {paymentId ? `. Payment ID: ${paymentId}` : "."}
-            {internalOrderId ? ` Order ID: ${internalOrderId}` : ""}
-          </Text>
-        </View>
-
-        <Text style={styles.note}>
-          No need to pay again. Check My Purchases in a few minutes. If it is
-          still locked after {MAX_POLL_MINUTES} minutes, contact support with
-          the order or payment ID above.
-        </Text>
-
-        <TouchableOpacity
-          style={styles.primaryButton}
-          activeOpacity={0.85}
-          onPress={() => {
-            resolvedRef.current = true;
-            goTo("MyPurchases");
-          }}
-        >
-          <Text style={styles.primaryButtonText}>Check My Purchases</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.secondaryButton}
-          activeOpacity={0.85}
-          onPress={() => {
-            resolvedRef.current = true;
-            goTo("Contact");
-          }}
-        >
-          <Text style={styles.secondaryButtonText}>Contact Support</Text>
-        </TouchableOpacity>
-      </View>
-    );
-  }
-
+  const presentation = describePaymentState({ state: terminalReason ? "support_required" : state,
+    pending: !!pending && !terminalReason, authRequired: !!authMessage });
+  const play = provider === "play";
   return (
-    <View style={styles.container}>
-      <View style={styles.iconCircle}>
-        <Text style={styles.icon}>❌</Text>
+    <ScrollView style={styles.screen} contentContainerStyle={[styles.container, {paddingTop: insets.top + SPACING.xl, paddingBottom: insets.bottom + SPACING.xl}]}>
+      <Text accessibilityRole="header" style={styles.title}>{presentation.title}</Text>
+      <Text style={styles.subtitle}>{presentation.message}</Text>
+      {play && <Text style={styles.subtitle}>
+        For a supported Google Play build, use Restore Purchases in My Purchases with the original Google Play and MedVeda accounts. For an earlier order or unavailable restore, contact support. Do not pay again.
+      </Text>}
+      <View style={styles.reasonCard}>
+        <Text style={styles.reasonLabel}>Details</Text>
+        <Text style={styles.reasonText}>
+          {title || "Your purchase"}
+          {authMessage ? `. ${authMessage}` : !play && statusReason ? `. ${statusReason}` : ""}
+          {internalOrderId ? ` Order ID: ${internalOrderId}` : ""}
+          {paymentId ? ` Payment ID: ${paymentId}` : ""}
+        </Text>
       </View>
-
-      <Text style={styles.title}>{terminalReason ? "Payment update" : "Payment Failed"}</Text>
-      <Text style={styles.subtitle}>
-        {terminalReason ? "This payment has not unlocked the Notes. See the details below." : title
-          ? `Your payment for "${title}" could not be completed.`
-          : "Your payment could not be completed."}
-      </Text>
-
-      {statusReason && (
-        <View style={styles.reasonCard}>
-          <Text style={styles.reasonLabel}>Reason</Text>
-          <Text style={styles.reasonText}>{statusReason}</Text>
-        </View>
-      )}
-
       <Text style={styles.note}>
-        {terminalReason ? "Check the payment or refund status with support before paying again."
-          : "If money was deducted, check My Purchases or contact support before paying again."}
+        No need to pay again while the outcome is uncertain. Check My Purchases. If access is still unavailable after {MAX_POLL_MINUTES} minutes, contact support with the order or payment ID.
       </Text>
-
-      <TouchableOpacity
-        style={styles.primaryButton}
-        activeOpacity={0.85}
-        onPress={() => goTo(terminalReason ? "MyPurchases" : "Store")}
-      >
-        <Text style={styles.primaryButtonText}>{terminalReason ? "My Purchases" : "Try Again"}</Text>
+      <TouchableOpacity accessibilityRole="button" style={styles.primaryButton} onPress={() => {
+        resolvedRef.current = true;
+        goTo("MyPurchases");
+      }}>
+        <Text style={styles.primaryButtonText}>Check My Purchases</Text>
       </TouchableOpacity>
-
-      <TouchableOpacity
-        style={styles.secondaryButton}
-        activeOpacity={0.85}
-        onPress={() => goTo("Contact")}
-      >
+      <TouchableOpacity accessibilityRole="button" style={styles.secondaryButton} onPress={() => {
+        resolvedRef.current = true;
+        goTo("Contact");
+      }}>
         <Text style={styles.secondaryButtonText}>Contact Support</Text>
       </TouchableOpacity>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
+  screen: {flex:1, backgroundColor:COLORS.background},
   container: {
-    flex: 1,
+    flexGrow: 1,
     backgroundColor: COLORS.background,
     alignItems: "center",
     justifyContent: "center",
@@ -333,7 +269,8 @@ const styles = StyleSheet.create({
   },
 
   primaryButtonText: {
-    color: COLORS.white,
+    color: COLORS.background,
+    textAlign: "center",
     fontSize: FONT.body,
     fontWeight: "700",
   },

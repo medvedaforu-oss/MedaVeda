@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-11-30T17:37:16.363843+00:00",
+  "frozen_upload_inputs_checked": 494,
+  "frozen_drift": [],
+  "broken_report_links": [],
+  "changed_existing_files": [
+    "mobile-app/app.json",
+    "mobile-app/package-lock.json",
+    "mobile-app/package.json",
+    "mobile-app/scripts/play-billing-tests/routing.cjs"
+  ],
+  "report_sha256": "030f7958f64f3b7dc0b3c30899cb8329502d7c495930c4ec4092a57cb02a2c55",
+  "unauthorized_production_changes": 0,
+  "remote_version_changes": 0,
+  "cloud_builds": 0,
+  "new_aab_generated": false
+}

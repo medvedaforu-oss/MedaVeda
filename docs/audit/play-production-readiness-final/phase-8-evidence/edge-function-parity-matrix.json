@@ -1,0 +1,2361 @@
+{
+  "captured_at_utc": "2026-11-27T16:54:05.855864+00:00",
+  "functions": [
+    {
+      "function": "create-play-order",
+      "status": "DRIFT",
+      "hosted_metadata": {
+        "id": "26f68e95-1270-4a51-8e34-ebb982cc10a0",
+        "slug": "create-play-order",
+        "name": "create-play-order",
+        "status": "ACTIVE",
+        "version": 7,
+        "created_at": 1792259108507,
+        "updated_at": 1792259108507,
+        "verify_jwt": true,
+        "import_map": false,
+        "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_26f68e95-1270-4a51-8e34-ebb982cc10a0_1/source/supabase/functions/create-play-order/index.ts",
+        "ezbr_sha256": "741dca94778da063a30abe7d2e196d05e9d06d4fc5d03b6702d020f3175206c2"
+      },
+      "expected_verify_jwt": true,
+      "jwt_flag_matches": true,
+      "local_bundle_sha256": "25e8a6dc8ccba3c110cb12b383f7042f8dfe8b84009edd5c0457c40dfa5425c6",
+      "hosted_archive_sha256": "a17e7637424053def5a714ab9c5518caf972c229e5c0808d17ea22e1f7a45556",
+      "complete_parsed_archive": true,
+      "first_party_original_sources": [
+        {
+          "path": "supabase/functions/create-play-order/index.ts",
+          "original_sha256": "87da25d46953334b0a235e0560a92d58b2352ad9acdc81d4388446242f0f971f",
+          "compiled_sha256": "0d46fe7b3dfc8983d386e38ddd5584422ede4c1e40d0a5013ce6c9f692efa007",
+          "sourcemap_sha256": "e2e846409a8e2de5485fcc6b8629af14404c3e10fc4c5ef5bda77b3e58aeb997",
+          "local_sha256": "0fa272b69df0f51b0affddcc314a9e4ea2fb0db7a166a151fedfaee0f1a96398",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/cors.ts",
+          "original_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "compiled_sha256": "df2f0aaa8eb6e04d305793e69c1dfc6c2a59dd338d38a77d2424ad1272129f36",
+          "sourcemap_sha256": "f64ef6e6398bff07be8b538e3137efc8277ef3246bc485d0287e99b6ceba73f1",
+          "local_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/supabaseAdmin.ts",
+          "original_sha256": "6ef7980900206f1ac91b07bf371f6794c17930d30c6c1a16a1097331f040b2da",
+          "compiled_sha256": "f2c0cb21389432233dd50eb23381c4b10f30de99590838f4e501ad1aa4785269",
+          "sourcemap_sha256": "2533d07314f9598bcd4a875fbfd00ab6ad94292ab6be5270856bedba3eb41b04",
+          "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/rateLimit.ts",
+          "original_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+          "compiled_sha256": "f8ae3ac3af993d3e8c05b445d38f33c3ccc11ebd49202551d95ea8ee084aed95",
+          "sourcemap_sha256": "a2f6307967b76ba90aaa34e7a6360c32f670775a181065a101a485d4ab9b2e57",
+          "local_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+          "original_hash_limit": null
+        }
+      ],
+      "module_comparisons": [
+        {
+          "path": "supabase/functions/_shared/cors.ts",
+          "expected_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "hosted_original_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/_shared/newOrderGate.ts",
+          "expected_sha256": "d16531069cfff621e0e28bb056302468d58d36b447145010c7cff9b44f5cdfd7",
+          "hosted_original_sha256": null,
+          "status": "MISSING_MODULE"
+        },
+        {
+          "path": "supabase/functions/_shared/notesChoiceGate.ts",
+          "expected_sha256": "c2e5893b648583c99522ac4734f25a363c419919490f60e15b99fa6786753f33",
+          "hosted_original_sha256": null,
+          "status": "MISSING_MODULE"
+        },
+        {
+          "path": "supabase/functions/_shared/rateLimit.ts",
+          "expected_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+          "hosted_original_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/_shared/supabaseAdmin.ts",
+          "expected_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "hosted_original_sha256": "6ef7980900206f1ac91b07bf371f6794c17930d30c6c1a16a1097331f040b2da",
+          "status": "DRIFT"
+        },
+        {
+          "path": "supabase/functions/create-play-order/index.ts",
+          "expected_sha256": "0fa272b69df0f51b0affddcc314a9e4ea2fb0db7a166a151fedfaee0f1a96398",
+          "hosted_original_sha256": "87da25d46953334b0a235e0560a92d58b2352ad9acdc81d4388446242f0f971f",
+          "status": "DRIFT"
+        }
+      ],
+      "extra_first_party_modules": [],
+      "expected_environment_variable_names": [
+        "APP_ENV",
+        "ENABLE_PLAY_CHOICE_CHECKOUT",
+        "ENABLE_PLAY_CHOICE_TEST",
+        "PLAY_CHOICE_TEST_ACCEPTED",
+        "PLAY_CHOICE_TEST_USER_IDS",
+        "PLAY_INDIA_UCB_ENROLLED",
+        "SUPABASE_SERVICE_ROLE_KEY",
+        "SUPABASE_URL"
+      ],
+      "rpc_calls": [
+        {
+          "source": "supabase/functions/_shared/rateLimit.ts",
+          "rpc": "rate_limit_hit",
+          "arguments": [
+            "p_key",
+            "p_limit",
+            "p_window_seconds"
+          ],
+          "definition": {
+            "name": "rate_limit_hit",
+            "signature": "rate_limit_hit(text,integer,integer)",
+            "types": [
+              "text",
+              "integer",
+              "integer"
+            ],
+            "parameters": [
+              {
+                "name": "p_key",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_limit",
+                "type": "integer",
+                "optional": false
+              },
+              {
+                "name": "p_window_seconds",
+                "type": "integer",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20260924140000_auth_rate_limits.sql",
+            "body_sha256": "1e706844448e6593831280debaafe2e9c78dfe702c4215c06e4fe74dad27dedd",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/create-play-order/index.ts",
+          "rpc": "create_play_order",
+          "arguments": [
+            "p_order_lane",
+            "p_product_id",
+            "p_user_id"
+          ],
+          "definition": {
+            "name": "create_play_order",
+            "signature": "create_play_order(uuid,text,text)",
+            "types": [
+              "uuid",
+              "text",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_user_id",
+                "type": "uuid",
+                "optional": false
+              },
+              {
+                "name": "p_product_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_order_lane",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261127090000_play_order_lane_isolation.sql",
+            "body_sha256": "600bb34296d1908290a90a8b6bde424446644bbf17da3ffb77dbf7c896efc1bc",
+            "security_definer": true
+          }
+        }
+      ],
+      "source_evidence": "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-create-play-order-extracted.json",
+      "limit": "Archive SHA is a hash of the downloaded deployed archive, not directly comparable to the local path/hash-map bundle SHA. Embedded ESZIP checksums are disabled; no signed build provenance is inferred."
+    },
+    {
+      "function": "create-standalone-play-order",
+      "status": "DRIFT",
+      "hosted_metadata": {
+        "id": "b631fd3a-3910-4cda-8049-a4c2972ce463",
+        "slug": "create-standalone-play-order",
+        "name": "create-standalone-play-order",
+        "status": "ACTIVE",
+        "version": 4,
+        "created_at": 1795443687849,
+        "updated_at": 1795443687849,
+        "verify_jwt": true,
+        "import_map": true,
+        "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_b631fd3a-3910-4cda-8049-a4c2972ce463_1/source/functions/create-standalone-play-order/index.ts",
+        "import_map_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_b631fd3a-3910-4cda-8049-a4c2972ce463_1/source/deno.json",
+        "ezbr_sha256": "07878be672b83e77abce5585356583601b10a42374803b8b012e713de39e1d7e"
+      },
+      "expected_verify_jwt": true,
+      "jwt_flag_matches": true,
+      "local_bundle_sha256": "09c291d6e2577564786d33fad47b690718e9b0a1a7c5ad531606ccffb1030381",
+      "hosted_archive_sha256": "c2421f9d4a34883e4a6c91577b7bfe7327155259dd86b8ea6edbfbcd4d385f8a",
+      "complete_parsed_archive": true,
+      "first_party_original_sources": [
+        {
+          "path": "supabase/functions/create-standalone-play-order/index.ts",
+          "original_sha256": "ffd0294b03787d14d63779fc0e4f9994273d49e19cf0582b4f1e33285d929d67",
+          "compiled_sha256": "ed7532ef89a174afff027184105e7f7b345ee24e002c30ccf614746183e66e81",
+          "sourcemap_sha256": "26e040d2cec49053ae1213de60c339a7258f045d4ae97b5af3c2e67d3255fa38",
+          "local_sha256": "b8176e8c7a26d131a7b4899d3125eef35345b7339f08e46795a22f59aa601e7d",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/newOrderGate.ts",
+          "original_sha256": "d16531069cfff621e0e28bb056302468d58d36b447145010c7cff9b44f5cdfd7",
+          "compiled_sha256": "3c581e82424b2b79710b6f4a1f8851ab8f0fe18ae80067f507f478dac7539006",
+          "sourcemap_sha256": "e3ba126b9f141fb87a301a19309ca2e975c6067a0ceb31a37fce11a5fbf2e9a6",
+          "local_sha256": "d16531069cfff621e0e28bb056302468d58d36b447145010c7cff9b44f5cdfd7",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/cors.ts",
+          "original_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "compiled_sha256": "df2f0aaa8eb6e04d305793e69c1dfc6c2a59dd338d38a77d2424ad1272129f36",
+          "sourcemap_sha256": "b82da5f23ad3338ed26c3655f352db9b211181ac5e76ef937953241ba4cf4edd",
+          "local_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/supabaseAdmin.ts",
+          "original_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "compiled_sha256": "9002b799a5bb65c2fb4a418f1d276aab766997538b1252c0bb0086bd1c60de48",
+          "sourcemap_sha256": "2268700f538022d865d49db075195fb5ff7ea61d96bed7f5e2d7e6a92bea7b81",
+          "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/rateLimit.ts",
+          "original_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+          "compiled_sha256": "f8ae3ac3af993d3e8c05b445d38f33c3ccc11ebd49202551d95ea8ee084aed95",
+          "sourcemap_sha256": "24cad0194a1c12eead2c8dfc2250f36ee0ab14f501bc91073be9b13832c55f2c",
+          "local_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+          "original_hash_limit": null
+        }
+      ],
+      "module_comparisons": [
+        {
+          "path": "supabase/functions/_shared/cors.ts",
+          "expected_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "hosted_original_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/_shared/newOrderGate.ts",
+          "expected_sha256": "d16531069cfff621e0e28bb056302468d58d36b447145010c7cff9b44f5cdfd7",
+          "hosted_original_sha256": "d16531069cfff621e0e28bb056302468d58d36b447145010c7cff9b44f5cdfd7",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/_shared/rateLimit.ts",
+          "expected_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+          "hosted_original_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/_shared/supabaseAdmin.ts",
+          "expected_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "hosted_original_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/create-standalone-play-order/index.ts",
+          "expected_sha256": "b8176e8c7a26d131a7b4899d3125eef35345b7339f08e46795a22f59aa601e7d",
+          "hosted_original_sha256": "ffd0294b03787d14d63779fc0e4f9994273d49e19cf0582b4f1e33285d929d67",
+          "status": "DRIFT"
+        }
+      ],
+      "extra_first_party_modules": [],
+      "expected_environment_variable_names": [
+        "PLAY_STANDALONE_TEST_ENABLED",
+        "PLAY_STANDALONE_TEST_USER_IDS",
+        "SUPABASE_SERVICE_ROLE_KEY",
+        "SUPABASE_URL"
+      ],
+      "rpc_calls": [
+        {
+          "source": "supabase/functions/_shared/rateLimit.ts",
+          "rpc": "rate_limit_hit",
+          "arguments": [
+            "p_key",
+            "p_limit",
+            "p_window_seconds"
+          ],
+          "definition": {
+            "name": "rate_limit_hit",
+            "signature": "rate_limit_hit(text,integer,integer)",
+            "types": [
+              "text",
+              "integer",
+              "integer"
+            ],
+            "parameters": [
+              {
+                "name": "p_key",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_limit",
+                "type": "integer",
+                "optional": false
+              },
+              {
+                "name": "p_window_seconds",
+                "type": "integer",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20260924140000_auth_rate_limits.sql",
+            "body_sha256": "1e706844448e6593831280debaafe2e9c78dfe702c4215c06e4fe74dad27dedd",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/create-standalone-play-order/index.ts",
+          "rpc": "create_play_order",
+          "arguments": [
+            "p_order_lane",
+            "p_product_id",
+            "p_user_id"
+          ],
+          "definition": {
+            "name": "create_play_order",
+            "signature": "create_play_order(uuid,text,text)",
+            "types": [
+              "uuid",
+              "text",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_user_id",
+                "type": "uuid",
+                "optional": false
+              },
+              {
+                "name": "p_product_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_order_lane",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261127090000_play_order_lane_isolation.sql",
+            "body_sha256": "600bb34296d1908290a90a8b6bde424446644bbf17da3ffb77dbf7c896efc1bc",
+            "security_definer": true
+          }
+        }
+      ],
+      "source_evidence": "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-create-standalone-play-order-full.json",
+      "limit": "Archive SHA is a hash of the downloaded deployed archive, not directly comparable to the local path/hash-map bundle SHA. Embedded ESZIP checksums are disabled; no signed build provenance is inferred."
+    },
+    {
+      "function": "verify-play-purchase",
+      "status": "DRIFT",
+      "hosted_metadata": {
+        "id": "2a705e42-40cc-4b66-a41c-877bd616e09b",
+        "slug": "verify-play-purchase",
+        "name": "verify-play-purchase",
+        "status": "ACTIVE",
+        "version": 7,
+        "created_at": 1792259116603,
+        "updated_at": 1792259116603,
+        "verify_jwt": true,
+        "import_map": false,
+        "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_2a705e42-40cc-4b66-a41c-877bd616e09b_1/source/supabase/functions/verify-play-purchase/index.ts",
+        "ezbr_sha256": "6dd4a7d25fb53d39d00ed56d3104825cb851336dedaaf5bf64b329ebe8740d4f"
+      },
+      "expected_verify_jwt": true,
+      "jwt_flag_matches": true,
+      "local_bundle_sha256": "f73fb74830de3f43e9d5db91924faffb20a0618707bfd7317d6cf154cbbed6e8",
+      "hosted_archive_sha256": "2029d2e962a6f8c9ed3af80480a53d5136367729a8e891f1b07b9cf95229478b",
+      "complete_parsed_archive": true,
+      "first_party_original_sources": [
+        {
+          "path": "supabase/functions/verify-play-purchase/index.ts",
+          "original_sha256": "51956e614a3f00eb6d9be94b41f8e101e242812beab003f8e3f950a3be01448a",
+          "compiled_sha256": "d01bdd61fecedc8495288f0803fcbb4a84b7f6a6d2d34390077697792031a1b9",
+          "sourcemap_sha256": "04a4bbd46099232c6ca40f91358c9e2de0eb38f8b00d64d4ff7ca961355bca16",
+          "local_sha256": "31d5223ac79a024012d016615f6c60ada6723d32342ed2ccfac97a518eb76ddf",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/cors.ts",
+          "original_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "compiled_sha256": "df2f0aaa8eb6e04d305793e69c1dfc6c2a59dd338d38a77d2424ad1272129f36",
+          "sourcemap_sha256": "f64ef6e6398bff07be8b538e3137efc8277ef3246bc485d0287e99b6ceba73f1",
+          "local_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/supabaseAdmin.ts",
+          "original_sha256": "6ef7980900206f1ac91b07bf371f6794c17930d30c6c1a16a1097331f040b2da",
+          "compiled_sha256": "f2c0cb21389432233dd50eb23381c4b10f30de99590838f4e501ad1aa4785269",
+          "sourcemap_sha256": "2533d07314f9598bcd4a875fbfd00ab6ad94292ab6be5270856bedba3eb41b04",
+          "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/rateLimit.ts",
+          "original_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+          "compiled_sha256": "f8ae3ac3af993d3e8c05b445d38f33c3ccc11ebd49202551d95ea8ee084aed95",
+          "sourcemap_sha256": "a2f6307967b76ba90aaa34e7a6360c32f670775a181065a101a485d4ab9b2e57",
+          "local_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/googlePlay.ts",
+          "original_sha256": null,
+          "compiled_sha256": "b4547e5a24e58f2a0941b8d8c35cfa092272e107177253b5436b5629f7c2357b",
+          "sourcemap_sha256": "254c153c40b789719d840a46269ff2e5049e68e353f31dbd6671f67e26eb18f8",
+          "local_sha256": "5c4052bd959e3a85c26a1326422f5dbaf0afea795efbde09ebfbb1881b82094d",
+          "original_hash_limit": "Original content was redacted before raw-source hashing in initial extractor; compiled hash remains available. No hash match is claimed."
+        },
+        {
+          "path": "supabase/functions/_shared/playPurchaseValidation.ts",
+          "original_sha256": "cfa1a8af6c409fdc5f140f0379d17ffe554af4bf361e296ed0a600de273f1924",
+          "compiled_sha256": "6a266e96f2945f14f1b146188a4d89111d41175befa49f4d5a4b81923a933f74",
+          "sourcemap_sha256": "51da9fa4207ebe947b09bbc02e00d5569452755791a8bb315dd43d71fdaba61b",
+          "local_sha256": "4c280a035e6a406a0f35dd388f9d2d765e73f3bad3a670c974e8a5f7de6facd3",
+          "original_hash_limit": null
+        }
+      ],
+      "module_comparisons": [
+        {
+          "path": "supabase/functions/_shared/cors.ts",
+          "expected_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "hosted_original_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/_shared/googlePlay.ts",
+          "expected_sha256": "5c4052bd959e3a85c26a1326422f5dbaf0afea795efbde09ebfbb1881b82094d",
+          "hosted_original_sha256": null,
+          "status": "NOT VERIFIED"
+        },
+        {
+          "path": "supabase/functions/_shared/playPurchaseValidation.ts",
+          "expected_sha256": "4c280a035e6a406a0f35dd388f9d2d765e73f3bad3a670c974e8a5f7de6facd3",
+          "hosted_original_sha256": "cfa1a8af6c409fdc5f140f0379d17ffe554af4bf361e296ed0a600de273f1924",
+          "status": "DRIFT"
+        },
+        {
+          "path": "supabase/functions/_shared/rateLimit.ts",
+          "expected_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+          "hosted_original_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/_shared/supabaseAdmin.ts",
+          "expected_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "hosted_original_sha256": "6ef7980900206f1ac91b07bf371f6794c17930d30c6c1a16a1097331f040b2da",
+          "status": "DRIFT"
+        },
+        {
+          "path": "supabase/functions/verify-play-purchase/index.ts",
+          "expected_sha256": "31d5223ac79a024012d016615f6c60ada6723d32342ed2ccfac97a518eb76ddf",
+          "hosted_original_sha256": "51956e614a3f00eb6d9be94b41f8e101e242812beab003f8e3f950a3be01448a",
+          "status": "DRIFT"
+        }
+      ],
+      "extra_first_party_modules": [],
+      "expected_environment_variable_names": [
+        "GOOGLE_PLAY_PACKAGE_NAME",
+        "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON",
+        "SUPABASE_SERVICE_ROLE_KEY",
+        "SUPABASE_URL"
+      ],
+      "rpc_calls": [
+        {
+          "source": "supabase/functions/_shared/rateLimit.ts",
+          "rpc": "rate_limit_hit",
+          "arguments": [
+            "p_key",
+            "p_limit",
+            "p_window_seconds"
+          ],
+          "definition": {
+            "name": "rate_limit_hit",
+            "signature": "rate_limit_hit(text,integer,integer)",
+            "types": [
+              "text",
+              "integer",
+              "integer"
+            ],
+            "parameters": [
+              {
+                "name": "p_key",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_limit",
+                "type": "integer",
+                "optional": false
+              },
+              {
+                "name": "p_window_seconds",
+                "type": "integer",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20260924140000_auth_rate_limits.sql",
+            "body_sha256": "1e706844448e6593831280debaafe2e9c78dfe702c4215c06e4fe74dad27dedd",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/verify-play-purchase/index.ts",
+          "rpc": "play_duplicate_recorded",
+          "arguments": [
+            "p_order_id",
+            "p_token"
+          ],
+          "definition": {
+            "name": "play_duplicate_recorded",
+            "signature": "play_duplicate_recorded(text,text)",
+            "types": [
+              "text",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_order_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_token",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261124063324_play_terminal_recovery.sql",
+            "body_sha256": "aa6354feb88dd38b1a064338bf9b819a893dbf54ec995c57e24ab8a0a872c501",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/verify-play-purchase/index.ts",
+          "rpc": "play_entitlement_committed",
+          "arguments": [
+            "p_order_id",
+            "p_token"
+          ],
+          "definition": {
+            "name": "play_entitlement_committed",
+            "signature": "play_entitlement_committed(text,text)",
+            "types": [
+              "text",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_order_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_token",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261111110000_phase_c_play_entitlement_snapshot.sql",
+            "body_sha256": "880ddc61e6b9f3b4c3fbb0ae7590f6e5c771dd60969f39d3505d46f2fd7bab2f",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/verify-play-purchase/index.ts",
+          "rpc": "settle_play_purchase",
+          "arguments": [
+            "p_order_id",
+            "p_order_lane",
+            "p_paid_at",
+            "p_play_sku",
+            "p_product_id",
+            "p_purchase_token",
+            "p_user_id"
+          ],
+          "definition": {
+            "name": "settle_play_purchase",
+            "signature": "settle_play_purchase(uuid,text,text,text,text,timestamptz,text)",
+            "types": [
+              "uuid",
+              "text",
+              "text",
+              "text",
+              "text",
+              "timestamptz",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_user_id",
+                "type": "uuid",
+                "optional": false
+              },
+              {
+                "name": "p_order_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_product_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_play_sku",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_purchase_token",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_paid_at",
+                "type": "timestamptz",
+                "optional": false
+              },
+              {
+                "name": "p_order_lane",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261127090000_play_order_lane_isolation.sql",
+            "body_sha256": "cc82fa165384492604b3c6d9cc057c9a196d60beb2a6d313079adafdff342f72",
+            "security_definer": true
+          }
+        }
+      ],
+      "source_evidence": "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-verify-play-purchase-extracted.json",
+      "limit": "Archive SHA is a hash of the downloaded deployed archive, not directly comparable to the local path/hash-map bundle SHA. Embedded ESZIP checksums are disabled; no signed build provenance is inferred."
+    },
+    {
+      "function": "verify-standalone-play-purchase",
+      "status": "DRIFT",
+      "hosted_metadata": {
+        "id": "87ecfa75-7424-4eb8-ab4e-d483ebef82c2",
+        "slug": "verify-standalone-play-purchase",
+        "name": "verify-standalone-play-purchase",
+        "status": "ACTIVE",
+        "version": 4,
+        "created_at": 1795443700465,
+        "updated_at": 1795443700465,
+        "verify_jwt": true,
+        "import_map": true,
+        "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_87ecfa75-7424-4eb8-ab4e-d483ebef82c2_1/source/functions/verify-standalone-play-purchase/index.ts",
+        "import_map_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_87ecfa75-7424-4eb8-ab4e-d483ebef82c2_1/source/deno.json",
+        "ezbr_sha256": "4d6c937b72ea1805388a3d1e506e6fe2da96328731e5e9b079279cd8873d2229"
+      },
+      "expected_verify_jwt": true,
+      "jwt_flag_matches": true,
+      "local_bundle_sha256": "455eca46904a3193ce0a14b1a8750eb2a25c40c338da403accd4f60fb7a91719",
+      "hosted_archive_sha256": "0ea2010b2b223e7d3b529987f572dba4aa2dfde0eab71727a4b5c989b1dd1ca1",
+      "complete_parsed_archive": true,
+      "first_party_original_sources": [
+        {
+          "path": "supabase/functions/verify-standalone-play-purchase/index.ts",
+          "original_sha256": "75ccef50f7f66754647e76c4305094cf2c17c85c9f4607904192626451a7037f",
+          "compiled_sha256": "d69a35e23688f557c7f8076cb2ba1c5983197b5641ec815f8fcee004b4603779",
+          "sourcemap_sha256": "95df3a12aa142abebbad7bf90a7304d1ac350bff91af6e870a4b86014e456580",
+          "local_sha256": "a947d11f9aaabab7456895ac8a923562cbb14e5ab84f0d97ca955d1db954da4c",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/cors.ts",
+          "original_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "compiled_sha256": "df2f0aaa8eb6e04d305793e69c1dfc6c2a59dd338d38a77d2424ad1272129f36",
+          "sourcemap_sha256": "b82da5f23ad3338ed26c3655f352db9b211181ac5e76ef937953241ba4cf4edd",
+          "local_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/supabaseAdmin.ts",
+          "original_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "compiled_sha256": "9002b799a5bb65c2fb4a418f1d276aab766997538b1252c0bb0086bd1c60de48",
+          "sourcemap_sha256": "2268700f538022d865d49db075195fb5ff7ea61d96bed7f5e2d7e6a92bea7b81",
+          "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/rateLimit.ts",
+          "original_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+          "compiled_sha256": "f8ae3ac3af993d3e8c05b445d38f33c3ccc11ebd49202551d95ea8ee084aed95",
+          "sourcemap_sha256": "24cad0194a1c12eead2c8dfc2250f36ee0ab14f501bc91073be9b13832c55f2c",
+          "local_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/googlePlay.ts",
+          "original_sha256": "9a3791f6ecb3375d57a64f1b7ac796650a717238a188dacedef6c165d4fc7470",
+          "compiled_sha256": "4e19be709d9b2b3451d304ae5e7b9d8028e0f0e808582f16c331ff223508786e",
+          "sourcemap_sha256": "5671d5b4f84ddc7e2364cb9de1d511a41b317bdc695057733cbf3850d8fa27ca",
+          "local_sha256": "5c4052bd959e3a85c26a1326422f5dbaf0afea795efbde09ebfbb1881b82094d",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/playPurchaseValidation.ts",
+          "original_sha256": "cfa1a8af6c409fdc5f140f0379d17ffe554af4bf361e296ed0a600de273f1924",
+          "compiled_sha256": "6a266e96f2945f14f1b146188a4d89111d41175befa49f4d5a4b81923a933f74",
+          "sourcemap_sha256": "42671023c6c7c818c849d2f3bd4a1fe8fb4303acb732fbf873df91d92f15748a",
+          "local_sha256": "4c280a035e6a406a0f35dd388f9d2d765e73f3bad3a670c974e8a5f7de6facd3",
+          "original_hash_limit": null
+        }
+      ],
+      "module_comparisons": [
+        {
+          "path": "supabase/functions/_shared/cors.ts",
+          "expected_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "hosted_original_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/_shared/googlePlay.ts",
+          "expected_sha256": "5c4052bd959e3a85c26a1326422f5dbaf0afea795efbde09ebfbb1881b82094d",
+          "hosted_original_sha256": "9a3791f6ecb3375d57a64f1b7ac796650a717238a188dacedef6c165d4fc7470",
+          "status": "DRIFT"
+        },
+        {
+          "path": "supabase/functions/_shared/playPurchaseValidation.ts",
+          "expected_sha256": "4c280a035e6a406a0f35dd388f9d2d765e73f3bad3a670c974e8a5f7de6facd3",
+          "hosted_original_sha256": "cfa1a8af6c409fdc5f140f0379d17ffe554af4bf361e296ed0a600de273f1924",
+          "status": "DRIFT"
+        },
+        {
+          "path": "supabase/functions/_shared/rateLimit.ts",
+          "expected_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+          "hosted_original_sha256": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/_shared/supabaseAdmin.ts",
+          "expected_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "hosted_original_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/verify-standalone-play-purchase/index.ts",
+          "expected_sha256": "a947d11f9aaabab7456895ac8a923562cbb14e5ab84f0d97ca955d1db954da4c",
+          "hosted_original_sha256": "75ccef50f7f66754647e76c4305094cf2c17c85c9f4607904192626451a7037f",
+          "status": "DRIFT"
+        }
+      ],
+      "extra_first_party_modules": [],
+      "expected_environment_variable_names": [
+        "GOOGLE_PLAY_PACKAGE_NAME",
+        "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON",
+        "PLAY_STANDALONE_TEST_ENABLED",
+        "PLAY_STANDALONE_TEST_USER_IDS",
+        "SUPABASE_SERVICE_ROLE_KEY",
+        "SUPABASE_URL"
+      ],
+      "rpc_calls": [
+        {
+          "source": "supabase/functions/_shared/rateLimit.ts",
+          "rpc": "rate_limit_hit",
+          "arguments": [
+            "p_key",
+            "p_limit",
+            "p_window_seconds"
+          ],
+          "definition": {
+            "name": "rate_limit_hit",
+            "signature": "rate_limit_hit(text,integer,integer)",
+            "types": [
+              "text",
+              "integer",
+              "integer"
+            ],
+            "parameters": [
+              {
+                "name": "p_key",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_limit",
+                "type": "integer",
+                "optional": false
+              },
+              {
+                "name": "p_window_seconds",
+                "type": "integer",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20260924140000_auth_rate_limits.sql",
+            "body_sha256": "1e706844448e6593831280debaafe2e9c78dfe702c4215c06e4fe74dad27dedd",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/verify-standalone-play-purchase/index.ts",
+          "rpc": "play_duplicate_recorded",
+          "arguments": [
+            "p_order_id",
+            "p_token"
+          ],
+          "definition": {
+            "name": "play_duplicate_recorded",
+            "signature": "play_duplicate_recorded(text,text)",
+            "types": [
+              "text",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_order_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_token",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261124063324_play_terminal_recovery.sql",
+            "body_sha256": "aa6354feb88dd38b1a064338bf9b819a893dbf54ec995c57e24ab8a0a872c501",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/verify-standalone-play-purchase/index.ts",
+          "rpc": "play_entitlement_committed",
+          "arguments": [
+            "p_order_id",
+            "p_token"
+          ],
+          "definition": {
+            "name": "play_entitlement_committed",
+            "signature": "play_entitlement_committed(text,text)",
+            "types": [
+              "text",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_order_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_token",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261111110000_phase_c_play_entitlement_snapshot.sql",
+            "body_sha256": "880ddc61e6b9f3b4c3fbb0ae7590f6e5c771dd60969f39d3505d46f2fd7bab2f",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/verify-standalone-play-purchase/index.ts",
+          "rpc": "settle_play_purchase",
+          "arguments": [
+            "p_order_id",
+            "p_order_lane",
+            "p_paid_at",
+            "p_play_sku",
+            "p_product_id",
+            "p_purchase_token",
+            "p_user_id"
+          ],
+          "definition": {
+            "name": "settle_play_purchase",
+            "signature": "settle_play_purchase(uuid,text,text,text,text,timestamptz,text)",
+            "types": [
+              "uuid",
+              "text",
+              "text",
+              "text",
+              "text",
+              "timestamptz",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_user_id",
+                "type": "uuid",
+                "optional": false
+              },
+              {
+                "name": "p_order_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_product_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_play_sku",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_purchase_token",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_paid_at",
+                "type": "timestamptz",
+                "optional": false
+              },
+              {
+                "name": "p_order_lane",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261127090000_play_order_lane_isolation.sql",
+            "body_sha256": "cc82fa165384492604b3c6d9cc057c9a196d60beb2a6d313079adafdff342f72",
+            "security_definer": true
+          }
+        }
+      ],
+      "source_evidence": "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-verify-standalone-play-purchase-full.json",
+      "limit": "Archive SHA is a hash of the downloaded deployed archive, not directly comparable to the local path/hash-map bundle SHA. Embedded ESZIP checksums are disabled; no signed build provenance is inferred."
+    },
+    {
+      "function": "play-payment-worker",
+      "status": "DRIFT",
+      "hosted_metadata": {
+        "id": "68c7064c-489d-4e50-9315-88e8cf82af1f",
+        "slug": "play-payment-worker",
+        "name": "play-payment-worker",
+        "status": "ACTIVE",
+        "version": 7,
+        "created_at": 1792259132736,
+        "updated_at": 1792259132736,
+        "verify_jwt": false,
+        "import_map": false,
+        "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_68c7064c-489d-4e50-9315-88e8cf82af1f_1/source/supabase/functions/play-payment-worker/index.ts",
+        "ezbr_sha256": "27c88fc007237798492b4b659652b3f7bef8135c9476ffdc3b412e40b353285a"
+      },
+      "expected_verify_jwt": false,
+      "jwt_flag_matches": true,
+      "local_bundle_sha256": "416e706dc5c51be86f9f8dc4c467a9ee72b7608fa63da5360ad7a47aa18c63b8",
+      "hosted_archive_sha256": "1825202efec2c9b965f233ffd76cd98af04c8fd96900ce26c5ffa180848dcea1",
+      "complete_parsed_archive": true,
+      "first_party_original_sources": [
+        {
+          "path": "supabase/functions/play-payment-worker/index.ts",
+          "original_sha256": "d53528998caf0dd8ae7bdcc9a24ca53e912fbbb979460d63cbb867b0d68c0458",
+          "compiled_sha256": "883a89030a306efef71148bbf00020480da2f05db9a0a7d21ea1421628706682",
+          "sourcemap_sha256": "612995effaa55a95e2f6a9c7d2fd06e5359f57cb46a25cd50c28006b68d752b3",
+          "local_sha256": "c1eb4199afc96cfe2b88761040a1d48df4c7f50d20b256d6fd1db5922ba5b627",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/cors.ts",
+          "original_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "compiled_sha256": "df2f0aaa8eb6e04d305793e69c1dfc6c2a59dd338d38a77d2424ad1272129f36",
+          "sourcemap_sha256": "f64ef6e6398bff07be8b538e3137efc8277ef3246bc485d0287e99b6ceba73f1",
+          "local_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/supabaseAdmin.ts",
+          "original_sha256": "6ef7980900206f1ac91b07bf371f6794c17930d30c6c1a16a1097331f040b2da",
+          "compiled_sha256": "f2c0cb21389432233dd50eb23381c4b10f30de99590838f4e501ad1aa4785269",
+          "sourcemap_sha256": "2533d07314f9598bcd4a875fbfd00ab6ad94292ab6be5270856bedba3eb41b04",
+          "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/googlePlay.ts",
+          "original_sha256": null,
+          "compiled_sha256": "b4547e5a24e58f2a0941b8d8c35cfa092272e107177253b5436b5629f7c2357b",
+          "sourcemap_sha256": "254c153c40b789719d840a46269ff2e5049e68e353f31dbd6671f67e26eb18f8",
+          "local_sha256": "5c4052bd959e3a85c26a1326422f5dbaf0afea795efbde09ebfbb1881b82094d",
+          "original_hash_limit": "Original content was redacted before raw-source hashing in initial extractor; compiled hash remains available. No hash match is claimed."
+        },
+        {
+          "path": "supabase/functions/_shared/paymentQueue.ts",
+          "original_sha256": "28c20b2eb6e8481f0cc658af9707f4c48e54c2fc7f360f4f34a032be82000714",
+          "compiled_sha256": "40dde234ad6cb0385d380293a52adbf73c963f4c7573873b75c99c9f90c66dc6",
+          "sourcemap_sha256": "34b166fea31dcd1953479dbcf7b565a559a31d5b4a3fe682cb0c90a54e642022",
+          "local_sha256": "28c20b2eb6e8481f0cc658af9707f4c48e54c2fc7f360f4f34a032be82000714",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/ucbAlert.ts",
+          "original_sha256": "c1b7ebba7ed4a75ad3570ac4b9c2998d87d6e1974375c91d176d8b42ca298ef8",
+          "compiled_sha256": "98ed25d61c291c81a37e66ca1234581ecbd9713cbf3a8201d675ae0c1044e026",
+          "sourcemap_sha256": "f7f4cc0811e9595ee5f86766e731bb5312ca6b73e0ab0f308d8de60fdac5ce0f",
+          "local_sha256": "c1b7ebba7ed4a75ad3570ac4b9c2998d87d6e1974375c91d176d8b42ca298ef8",
+          "original_hash_limit": null
+        }
+      ],
+      "module_comparisons": [
+        {
+          "path": "supabase/functions/_shared/cors.ts",
+          "expected_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "hosted_original_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/_shared/googlePlay.ts",
+          "expected_sha256": "5c4052bd959e3a85c26a1326422f5dbaf0afea795efbde09ebfbb1881b82094d",
+          "hosted_original_sha256": null,
+          "status": "NOT VERIFIED"
+        },
+        {
+          "path": "supabase/functions/_shared/paymentQueue.ts",
+          "expected_sha256": "28c20b2eb6e8481f0cc658af9707f4c48e54c2fc7f360f4f34a032be82000714",
+          "hosted_original_sha256": "28c20b2eb6e8481f0cc658af9707f4c48e54c2fc7f360f4f34a032be82000714",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/_shared/playPurchaseValidation.ts",
+          "expected_sha256": "4c280a035e6a406a0f35dd388f9d2d765e73f3bad3a670c974e8a5f7de6facd3",
+          "hosted_original_sha256": null,
+          "status": "MISSING_MODULE"
+        },
+        {
+          "path": "supabase/functions/_shared/supabaseAdmin.ts",
+          "expected_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "hosted_original_sha256": "6ef7980900206f1ac91b07bf371f6794c17930d30c6c1a16a1097331f040b2da",
+          "status": "DRIFT"
+        },
+        {
+          "path": "supabase/functions/_shared/ucbAlert.ts",
+          "expected_sha256": "c1b7ebba7ed4a75ad3570ac4b9c2998d87d6e1974375c91d176d8b42ca298ef8",
+          "hosted_original_sha256": "c1b7ebba7ed4a75ad3570ac4b9c2998d87d6e1974375c91d176d8b42ca298ef8",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/play-payment-worker/index.ts",
+          "expected_sha256": "c1eb4199afc96cfe2b88761040a1d48df4c7f50d20b256d6fd1db5922ba5b627",
+          "hosted_original_sha256": "d53528998caf0dd8ae7bdcc9a24ca53e912fbbb979460d63cbb867b0d68c0458",
+          "status": "DRIFT"
+        }
+      ],
+      "extra_first_party_modules": [],
+      "expected_environment_variable_names": [
+        "GOOGLE_PLAY_PACKAGE_NAME",
+        "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON",
+        "PLAY_PAYMENT_CRON_SECRET",
+        "SUPABASE_SERVICE_ROLE_KEY",
+        "SUPABASE_URL",
+        "UCB_SENTRY_DSN"
+      ],
+      "rpc_calls": [
+        {
+          "source": "supabase/functions/play-payment-worker/index.ts",
+          "rpc": "claim_play_payment_jobs",
+          "arguments": [
+            "p_kind",
+            "p_limit"
+          ],
+          "definition": {
+            "name": "claim_play_payment_jobs",
+            "signature": "claim_play_payment_jobs(text,integer)",
+            "types": [
+              "text",
+              "integer"
+            ],
+            "parameters": [
+              {
+                "name": "p_kind",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_limit",
+                "type": "integer",
+                "optional": true
+              }
+            ],
+            "migration": "supabase/migrations/20261127120000_worker_crash_retry_fences.sql",
+            "body_sha256": "4f3c84ccddec6d4f8a4c253389d9c1f736b2a72fa175cdfef01ca60e6ccb00bb",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/play-payment-worker/index.ts",
+          "rpc": "claim_play_recovery_cursor",
+          "arguments": [],
+          "definition": {
+            "name": "claim_play_recovery_cursor",
+            "signature": "claim_play_recovery_cursor()",
+            "types": [],
+            "parameters": [],
+            "migration": "supabase/migrations/20261015100000_play_payment_jobs.sql",
+            "body_sha256": "f56d9776cb988bb5d96e26803a97a64176836cdc1a07d60b2f9bb365c34e0008",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/play-payment-worker/index.ts",
+          "rpc": "enqueue_play_payment_jobs",
+          "arguments": [],
+          "definition": {
+            "name": "enqueue_play_payment_jobs",
+            "signature": "enqueue_play_payment_jobs()",
+            "types": [],
+            "parameters": [],
+            "migration": "supabase/migrations/20261015100000_play_payment_jobs.sql",
+            "body_sha256": "8b4244b75e0f9ca092adc0698df1e19b9cfa8b365cc4b8ba8de41f5598b5f108",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/play-payment-worker/index.ts",
+          "rpc": "finish_play_payment_job",
+          "arguments": [
+            "p_error",
+            "p_kind",
+            "p_lease_id",
+            "p_order_id",
+            "p_success"
+          ],
+          "definition": {
+            "name": "finish_play_payment_job",
+            "signature": "finish_play_payment_job(text,text,uuid,boolean,text)",
+            "types": [
+              "text",
+              "text",
+              "uuid",
+              "boolean",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_kind",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_order_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_lease_id",
+                "type": "uuid",
+                "optional": false
+              },
+              {
+                "name": "p_success",
+                "type": "boolean",
+                "optional": false
+              },
+              {
+                "name": "p_error",
+                "type": "text",
+                "optional": true
+              }
+            ],
+            "migration": "supabase/migrations/20261015100000_play_payment_jobs.sql",
+            "body_sha256": "8b736b713ad0dc231412ed8c5be51fe03154272415818af9430273a7a930180b",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/play-payment-worker/index.ts",
+          "rpc": "finish_play_recovery_cursor",
+          "arguments": [
+            "p_error",
+            "p_lease_id",
+            "p_next_page_token",
+            "p_success"
+          ],
+          "definition": {
+            "name": "finish_play_recovery_cursor",
+            "signature": "finish_play_recovery_cursor(uuid,boolean,text,text)",
+            "types": [
+              "uuid",
+              "boolean",
+              "text",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_lease_id",
+                "type": "uuid",
+                "optional": false
+              },
+              {
+                "name": "p_success",
+                "type": "boolean",
+                "optional": false
+              },
+              {
+                "name": "p_next_page_token",
+                "type": "text",
+                "optional": true
+              },
+              {
+                "name": "p_error",
+                "type": "text",
+                "optional": true
+              }
+            ],
+            "migration": "supabase/migrations/20261015100000_play_payment_jobs.sql",
+            "body_sha256": "17aa876ddae941b9d335489e27f2ea120672aaf4b4699796791bae778d875573",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/play-payment-worker/index.ts",
+          "rpc": "play_entitlement_committed",
+          "arguments": [
+            "p_order_id",
+            "p_token"
+          ],
+          "definition": {
+            "name": "play_entitlement_committed",
+            "signature": "play_entitlement_committed(text,text)",
+            "types": [
+              "text",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_order_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_token",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261111110000_phase_c_play_entitlement_snapshot.sql",
+            "body_sha256": "880ddc61e6b9f3b4c3fbb0ae7590f6e5c771dd60969f39d3505d46f2fd7bab2f",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/play-payment-worker/index.ts",
+          "rpc": "record_play_void_tokens",
+          "arguments": [
+            "p_tokens"
+          ],
+          "definition": {
+            "name": "record_play_void_tokens",
+            "signature": "record_play_void_tokens(text[])",
+            "types": [
+              "text[]"
+            ],
+            "parameters": [
+              {
+                "name": "p_tokens",
+                "type": "text[]",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261015100000_play_payment_jobs.sql",
+            "body_sha256": "d12f9e80065bd45c2eeac6a665aa550e3baa9d2ceee088a2ade30f092142e9d9",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/play-payment-worker/index.ts",
+          "rpc": "reverse_play_payment",
+          "arguments": [
+            "p_purchase_token"
+          ],
+          "definition": {
+            "name": "reverse_play_payment",
+            "signature": "reverse_play_payment(text)",
+            "types": [
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_purchase_token",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+            "body_sha256": "ffd677769489848171565bd002a9229c4a676a1c2fe26cabba16743ecd11ccbf",
+            "security_definer": true
+          }
+        }
+      ],
+      "source_evidence": "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-play-payment-worker-extracted.json",
+      "limit": "Archive SHA is a hash of the downloaded deployed archive, not directly comparable to the local path/hash-map bundle SHA. Embedded ESZIP checksums are disabled; no signed build provenance is inferred."
+    },
+    {
+      "function": "sync-play-catalog",
+      "status": "DRIFT",
+      "hosted_metadata": {
+        "id": "f0e3d974-a8e8-436c-9063-6943e4b36a08",
+        "slug": "sync-play-catalog",
+        "name": "sync-play-catalog",
+        "status": "ACTIVE",
+        "version": 10,
+        "created_at": 1792259125241,
+        "updated_at": 1793128973060,
+        "verify_jwt": false,
+        "import_map": false,
+        "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_f0e3d974-a8e8-436c-9063-6943e4b36a08_6/source/supabase/functions/sync-play-catalog/index.ts",
+        "ezbr_sha256": "047fdb4f69edfa83af1c0314b1a716158b08b655ec95ae0db56ca28c7a4efef5"
+      },
+      "expected_verify_jwt": false,
+      "jwt_flag_matches": true,
+      "local_bundle_sha256": "dcdb1b783cf344e5b7d701581119a33b143aeb3953295c62fb74bda76b8f289d",
+      "hosted_archive_sha256": "29a8508ca1c72521453b664a7ccfb54c10d6933b10e35b05c38a007086d41f3f",
+      "complete_parsed_archive": true,
+      "first_party_original_sources": [
+        {
+          "path": "supabase/functions/sync-play-catalog/index.ts",
+          "original_sha256": "8a58e6b33fb5004fa40ad50cfef49b081f41f57f25d1a54825bfc272245bfc62",
+          "compiled_sha256": "f5a5095d27c8e04864c350676cecd35824e2c5b9a5f55a0ee106c78a4dc9de8f",
+          "sourcemap_sha256": "031ca8a83befd040a9f751cdb0d7f5ee2028b2cbb8b438fbcd5bbb319e2498c9",
+          "local_sha256": "eacf3384191f2d9d357a0062ef4a6ae93a0f9a762a7f40a5029f771092961ba1",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/cors.ts",
+          "original_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "compiled_sha256": "df2f0aaa8eb6e04d305793e69c1dfc6c2a59dd338d38a77d2424ad1272129f36",
+          "sourcemap_sha256": "f64ef6e6398bff07be8b538e3137efc8277ef3246bc485d0287e99b6ceba73f1",
+          "local_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/supabaseAdmin.ts",
+          "original_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "compiled_sha256": "9002b799a5bb65c2fb4a418f1d276aab766997538b1252c0bb0086bd1c60de48",
+          "sourcemap_sha256": "075b939b0500dd441ea0e3d09a06c3a633315297fec0e767f5d32dbfe72fd57a",
+          "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/googlePlay.ts",
+          "original_sha256": null,
+          "compiled_sha256": "4e19be709d9b2b3451d304ae5e7b9d8028e0f0e808582f16c331ff223508786e",
+          "sourcemap_sha256": "94600c020ebdb24fbb625f96962f3ef016fd20e0ff5ff48560687a7c2f293ce0",
+          "local_sha256": "5c4052bd959e3a85c26a1326422f5dbaf0afea795efbde09ebfbb1881b82094d",
+          "original_hash_limit": "Original content was redacted before raw-source hashing in initial extractor; compiled hash remains available. No hash match is claimed."
+        },
+        {
+          "path": "supabase/functions/_shared/playCatalog.ts",
+          "original_sha256": "d9e9ae8a593cbf09e8857ca1300b648d307ee2f6fd68d84f337b19e38609c091",
+          "compiled_sha256": "64a9233fb3d4e068154de9fe42beca29a3404110082678dac199c6a9a334a255",
+          "sourcemap_sha256": "866d5ef4488fac2d9206b65083fda994f821b5b60096b676b67c953fad0b752a",
+          "local_sha256": "d9e9ae8a593cbf09e8857ca1300b648d307ee2f6fd68d84f337b19e38609c091",
+          "original_hash_limit": null
+        }
+      ],
+      "module_comparisons": [
+        {
+          "path": "supabase/functions/_shared/cors.ts",
+          "expected_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "hosted_original_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/_shared/googlePlay.ts",
+          "expected_sha256": "5c4052bd959e3a85c26a1326422f5dbaf0afea795efbde09ebfbb1881b82094d",
+          "hosted_original_sha256": null,
+          "status": "NOT VERIFIED"
+        },
+        {
+          "path": "supabase/functions/_shared/playCatalog.ts",
+          "expected_sha256": "d9e9ae8a593cbf09e8857ca1300b648d307ee2f6fd68d84f337b19e38609c091",
+          "hosted_original_sha256": "d9e9ae8a593cbf09e8857ca1300b648d307ee2f6fd68d84f337b19e38609c091",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/_shared/supabaseAdmin.ts",
+          "expected_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "hosted_original_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/sync-play-catalog/index.ts",
+          "expected_sha256": "eacf3384191f2d9d357a0062ef4a6ae93a0f9a762a7f40a5029f771092961ba1",
+          "hosted_original_sha256": "8a58e6b33fb5004fa40ad50cfef49b081f41f57f25d1a54825bfc272245bfc62",
+          "status": "DRIFT"
+        }
+      ],
+      "extra_first_party_modules": [],
+      "expected_environment_variable_names": [
+        "GOOGLE_PLAY_PACKAGE_NAME",
+        "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON",
+        "PLAY_CATALOG_CRON_SECRET",
+        "PLAY_CATALOG_REGIONS_VERSION",
+        "PLAY_CATALOG_WRITE_APPROVALS",
+        "SUPABASE_SERVICE_ROLE_KEY",
+        "SUPABASE_URL"
+      ],
+      "rpc_calls": [
+        {
+          "source": "supabase/functions/sync-play-catalog/index.ts",
+          "rpc": "claim_play_price_sync",
+          "arguments": [],
+          "definition": {
+            "name": "claim_play_price_sync",
+            "signature": "claim_play_price_sync()",
+            "types": [],
+            "parameters": [],
+            "migration": "supabase/migrations/20261127120000_worker_crash_retry_fences.sql",
+            "body_sha256": "1f99381d9a1df45188a3a0ea063b2c388701de136c564826bca5fdda8338088f",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/sync-play-catalog/index.ts",
+          "rpc": "fail_play_price_sync",
+          "arguments": [
+            "p_lease",
+            "p_price",
+            "p_reason",
+            "p_retry"
+          ],
+          "definition": {
+            "name": "fail_play_price_sync",
+            "signature": "fail_play_price_sync(numeric,uuid,text,boolean)",
+            "types": [
+              "numeric",
+              "uuid",
+              "text",
+              "boolean"
+            ],
+            "parameters": [
+              {
+                "name": "p_price",
+                "type": "numeric",
+                "optional": false
+              },
+              {
+                "name": "p_lease",
+                "type": "uuid",
+                "optional": false
+              },
+              {
+                "name": "p_reason",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_retry",
+                "type": "boolean",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261019150000_play_catalog_queue_fences.sql",
+            "body_sha256": "87a48e0707a05a3fc0d7c46e9aa6685cecc4f40f522aa34ae2b129ded8349a66",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/sync-play-catalog/index.ts",
+          "rpc": "finish_play_price_sync",
+          "arguments": [
+            "p_lease",
+            "p_option",
+            "p_price",
+            "p_sku"
+          ],
+          "definition": {
+            "name": "finish_play_price_sync",
+            "signature": "finish_play_price_sync(numeric,uuid,text,text)",
+            "types": [
+              "numeric",
+              "uuid",
+              "text",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_price",
+                "type": "numeric",
+                "optional": false
+              },
+              {
+                "name": "p_lease",
+                "type": "uuid",
+                "optional": false
+              },
+              {
+                "name": "p_sku",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_option",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261016100000_play_catalog_sync.sql",
+            "body_sha256": "3b9ae1e44bf872f6170721bcbd1b3240bd4336892e33aa9bbd6858e9feccde05",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/sync-play-catalog/index.ts",
+          "rpc": "play_price_has_eligible_product",
+          "arguments": [
+            "p_price"
+          ],
+          "definition": {
+            "name": "play_price_has_eligible_product",
+            "signature": "play_price_has_eligible_product(numeric)",
+            "types": [
+              "numeric"
+            ],
+            "parameters": [
+              {
+                "name": "p_price",
+                "type": "numeric",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261124142010_play_india_price_validation.sql",
+            "body_sha256": "f412b9978de1eec62955ba7d93cf99f22c876e2d5a22f9ef16141544f005ad0b",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/sync-play-catalog/index.ts",
+          "rpc": "play_price_validation",
+          "arguments": [
+            "p_price"
+          ],
+          "definition": {
+            "name": "play_price_validation",
+            "signature": "play_price_validation(numeric)",
+            "types": [
+              "numeric"
+            ],
+            "parameters": [
+              {
+                "name": "p_price",
+                "type": "numeric",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261124142010_play_india_price_validation.sql",
+            "body_sha256": "163d5a194aae3bdf318362e735d75fba0611193f0184ec685770b0bf12d4ae2f",
+            "security_definer": false
+          }
+        },
+        {
+          "source": "supabase/functions/sync-play-catalog/index.ts",
+          "rpc": "requeue_stale_play_price_sync",
+          "arguments": [],
+          "definition": {
+            "name": "requeue_stale_play_price_sync",
+            "signature": "requeue_stale_play_price_sync()",
+            "types": [],
+            "parameters": [],
+            "migration": "supabase/migrations/20261127120000_worker_crash_retry_fences.sql",
+            "body_sha256": "d851ccf83786ec771e2b051441f9f6f24dc8bed84188de7af5fa0db52d199005",
+            "security_definer": true
+          }
+        }
+      ],
+      "source_evidence": "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-sync-play-catalog-extracted.json",
+      "limit": "Archive SHA is a hash of the downloaded deployed archive, not directly comparable to the local path/hash-map bundle SHA. Embedded ESZIP checksums are disabled; no signed build provenance is inferred."
+    },
+    {
+      "function": "razorpay-compensation-worker",
+      "status": "DRIFT",
+      "hosted_metadata": {
+        "id": "e6fffe8a-c5fb-42e2-b82b-02d64e684b0f",
+        "slug": "razorpay-compensation-worker",
+        "name": "razorpay-compensation-worker",
+        "status": "ACTIVE",
+        "version": 3,
+        "created_at": 1795689762854,
+        "updated_at": 1795689762854,
+        "verify_jwt": false,
+        "import_map": false,
+        "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_e6fffe8a-c5fb-42e2-b82b-02d64e684b0f_1/source/supabase/functions/razorpay-compensation-worker/index.ts",
+        "ezbr_sha256": "2cc11251d8ba1ea6f8e7d35b8bb6886527522f3e0c48063ca80294157f3e21f5"
+      },
+      "expected_verify_jwt": false,
+      "jwt_flag_matches": true,
+      "local_bundle_sha256": "43e7d8ae2c9ea4903af36bb6a658fa0f6e44a6b5d5199c2e9d217e5d859333e4",
+      "hosted_archive_sha256": "43b1614894fd81b76514e1ac557a840a5025136bac2ced21e0e82d4337b60fe4",
+      "complete_parsed_archive": true,
+      "first_party_original_sources": [
+        {
+          "path": "supabase/functions/razorpay-compensation-worker/index.ts",
+          "original_sha256": "a54ddcd9752b8339cc8552405624cd18c68a955d82f5c6076d5555540152fb01",
+          "compiled_sha256": "b352bc51ff4691b65182c6ef36c0c63f1c985fbed4755f9e2f760f7c02f46465",
+          "sourcemap_sha256": "171973d77fa4b7bd16278cc4b2c8bbed598c16639f6ea8cb28599bb1394e2f59",
+          "local_sha256": "07ce0b3bbcc55e5481d70f1558a79fa43bc1f1c20bbb6b79709c915e39740b3c",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/cors.ts",
+          "original_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "compiled_sha256": "df2f0aaa8eb6e04d305793e69c1dfc6c2a59dd338d38a77d2424ad1272129f36",
+          "sourcemap_sha256": "f64ef6e6398bff07be8b538e3137efc8277ef3246bc485d0287e99b6ceba73f1",
+          "local_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/supabaseAdmin.ts",
+          "original_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "compiled_sha256": "9002b799a5bb65c2fb4a418f1d276aab766997538b1252c0bb0086bd1c60de48",
+          "sourcemap_sha256": "075b939b0500dd441ea0e3d09a06c3a633315297fec0e767f5d32dbfe72fd57a",
+          "local_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/razorpayCompensation.ts",
+          "original_sha256": "01ec4e232a43c0fc1af4b13c3003779e6c2ae3bba432a00099288b63f4b44bf9",
+          "compiled_sha256": "552e31396cba4026eac5cd98c0daebb5965014aeb49400d362b671d1c4405d13",
+          "sourcemap_sha256": "ea8ce5ca17763132d9708a3836dbcd9a7bfbe4774e559d20b91d82e726298dd2",
+          "local_sha256": "01ec4e232a43c0fc1af4b13c3003779e6c2ae3bba432a00099288b63f4b44bf9",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/_shared/razorpay.ts",
+          "original_sha256": "84e91ee2d49062b84f3b1022c2b167544e24142051829111c168931459fcc786",
+          "compiled_sha256": "e16f6dd1faafcaedd2880a61114166e1cac4dcb196c2bb1ef5a6cd081cabdd68",
+          "sourcemap_sha256": "99b38ebc0ae07da758c7a7856a69ecf07d6dab6bf1f35e4219b8656dac6dc961",
+          "local_sha256": "84e91ee2d49062b84f3b1022c2b167544e24142051829111c168931459fcc786",
+          "original_hash_limit": null
+        }
+      ],
+      "module_comparisons": [
+        {
+          "path": "supabase/functions/_shared/cors.ts",
+          "expected_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "hosted_original_sha256": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/_shared/razorpay.ts",
+          "expected_sha256": "84e91ee2d49062b84f3b1022c2b167544e24142051829111c168931459fcc786",
+          "hosted_original_sha256": "84e91ee2d49062b84f3b1022c2b167544e24142051829111c168931459fcc786",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/_shared/razorpayCompensation.ts",
+          "expected_sha256": "01ec4e232a43c0fc1af4b13c3003779e6c2ae3bba432a00099288b63f4b44bf9",
+          "hosted_original_sha256": "01ec4e232a43c0fc1af4b13c3003779e6c2ae3bba432a00099288b63f4b44bf9",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/_shared/supabaseAdmin.ts",
+          "expected_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "hosted_original_sha256": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/razorpay-compensation-worker/index.ts",
+          "expected_sha256": "07ce0b3bbcc55e5481d70f1558a79fa43bc1f1c20bbb6b79709c915e39740b3c",
+          "hosted_original_sha256": "a54ddcd9752b8339cc8552405624cd18c68a955d82f5c6076d5555540152fb01",
+          "status": "DRIFT"
+        }
+      ],
+      "extra_first_party_modules": [],
+      "expected_environment_variable_names": [
+        "APP_ENV",
+        "RAZORPAY_COMPENSATION_AFTER",
+        "RAZORPAY_COMPENSATION_ENABLED",
+        "RAZORPAY_COMPENSATION_WORKER_SECRET",
+        "RAZORPAY_KEY_ID",
+        "RAZORPAY_KEY_SECRET",
+        "SUPABASE_SERVICE_ROLE_KEY",
+        "SUPABASE_URL"
+      ],
+      "rpc_calls": [
+        {
+          "source": "supabase/functions/razorpay-compensation-worker/index.ts",
+          "rpc": "claim_razorpay_compensation",
+          "arguments": [
+            "p_after"
+          ],
+          "definition": {
+            "name": "claim_razorpay_compensation",
+            "signature": "claim_razorpay_compensation(timestamptz)",
+            "types": [
+              "timestamptz"
+            ],
+            "parameters": [
+              {
+                "name": "p_after",
+                "type": "timestamptz",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261126084815_razorpay_compensation_consumer_fence.sql",
+            "body_sha256": "517be75e83871f6c237c1a59e6aedf816349f9ed49e80287d355adfe6ffff7f8",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/razorpay-compensation-worker/index.ts",
+          "rpc": "finish_razorpay_compensation",
+          "arguments": [
+            "p_lease_id",
+            "p_payment_id",
+            "p_refund_id"
+          ],
+          "definition": {
+            "name": "finish_razorpay_compensation",
+            "signature": "finish_razorpay_compensation(text,uuid,text)",
+            "types": [
+              "text",
+              "uuid",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_payment_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_lease_id",
+                "type": "uuid",
+                "optional": false
+              },
+              {
+                "name": "p_refund_id",
+                "type": "text",
+                "optional": true
+              }
+            ],
+            "migration": "supabase/migrations/20261127120000_worker_crash_retry_fences.sql",
+            "body_sha256": "a6666a7dcce951edd60f809c1253701631b9e0f55d9eefd7e88ca37974944eef",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/razorpay-compensation-worker/index.ts",
+          "rpc": "finish_razorpay_compensation",
+          "arguments": [
+            "p_lease_id",
+            "p_payment_id",
+            "p_refund_id"
+          ],
+          "definition": {
+            "name": "finish_razorpay_compensation",
+            "signature": "finish_razorpay_compensation(text,uuid,text)",
+            "types": [
+              "text",
+              "uuid",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_payment_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_lease_id",
+                "type": "uuid",
+                "optional": false
+              },
+              {
+                "name": "p_refund_id",
+                "type": "text",
+                "optional": true
+              }
+            ],
+            "migration": "supabase/migrations/20261127120000_worker_crash_retry_fences.sql",
+            "body_sha256": "a6666a7dcce951edd60f809c1253701631b9e0f55d9eefd7e88ca37974944eef",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/razorpay-compensation-worker/index.ts",
+          "rpc": "prepare_razorpay_compensation",
+          "arguments": [
+            "p_dispatch",
+            "p_lease_id",
+            "p_payment_id"
+          ],
+          "definition": {
+            "name": "prepare_razorpay_compensation",
+            "signature": "prepare_razorpay_compensation(text,uuid,boolean)",
+            "types": [
+              "text",
+              "uuid",
+              "boolean"
+            ],
+            "parameters": [
+              {
+                "name": "p_payment_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_lease_id",
+                "type": "uuid",
+                "optional": false
+              },
+              {
+                "name": "p_dispatch",
+                "type": "boolean",
+                "optional": true
+              }
+            ],
+            "migration": "supabase/migrations/20261126084815_razorpay_compensation_consumer_fence.sql",
+            "body_sha256": "9befdc406949813c533b4933e7d4abadf3160f4b884c252158f7aa1e4eaab2b8",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/razorpay-compensation-worker/index.ts",
+          "rpc": "prepare_razorpay_compensation",
+          "arguments": [
+            "p_dispatch",
+            "p_lease_id",
+            "p_payment_id"
+          ],
+          "definition": {
+            "name": "prepare_razorpay_compensation",
+            "signature": "prepare_razorpay_compensation(text,uuid,boolean)",
+            "types": [
+              "text",
+              "uuid",
+              "boolean"
+            ],
+            "parameters": [
+              {
+                "name": "p_payment_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_lease_id",
+                "type": "uuid",
+                "optional": false
+              },
+              {
+                "name": "p_dispatch",
+                "type": "boolean",
+                "optional": true
+              }
+            ],
+            "migration": "supabase/migrations/20261126084815_razorpay_compensation_consumer_fence.sql",
+            "body_sha256": "9befdc406949813c533b4933e7d4abadf3160f4b884c252158f7aa1e4eaab2b8",
+            "security_definer": true
+          }
+        }
+      ],
+      "source_evidence": "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-razorpay-compensation-worker-extracted.json",
+      "limit": "Archive SHA is a hash of the downloaded deployed archive, not directly comparable to the local path/hash-map bundle SHA. Embedded ESZIP checksums are disabled; no signed build provenance is inferred."
+    },
+    {
+      "function": "question-paper-access",
+      "status": "DRIFT",
+      "hosted_metadata": {
+        "id": "6ebf1dce-83da-4d69-9d19-58029140d067",
+        "slug": "question-paper-access",
+        "name": "question-paper-access",
+        "status": "ACTIVE",
+        "version": 7,
+        "created_at": 1795285667661,
+        "updated_at": 1795680771016,
+        "verify_jwt": true,
+        "import_map": false,
+        "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_6ebf1dce-83da-4d69-9d19-58029140d067_4/source/supabase/functions/question-paper-access/index.ts",
+        "ezbr_sha256": "3370d05cd14161f473d578a2d1fd1b24509a52a1feaafa4fb2e8a4a8aedf4331"
+      },
+      "expected_verify_jwt": true,
+      "jwt_flag_matches": true,
+      "local_bundle_sha256": "1cdd05160c5ac965d98e0784ff0ec9366ffa07db4ebe46541cc1c006d6acc5b2",
+      "hosted_archive_sha256": "5e836ac5865442ab4afdb61f5e5a599bbfa0686193f5619daf15070f12261ca2",
+      "complete_parsed_archive": true,
+      "first_party_original_sources": [
+        {
+          "path": "supabase/functions/question-paper-access/index.ts",
+          "original_sha256": "4e9d11ae1b26455c53c54abbb50722df45692d9db26e04ea63e04c42517a60d5",
+          "compiled_sha256": "a248e945b86b675937795fa19449fb5bbd393a5c798407b3bc581d68f2482ddb",
+          "sourcemap_sha256": "0aa2e5a3b142636f32dbe1dd1e8d169a3095b6d9e93b8945f71d4d3ab2501cf0",
+          "local_sha256": "4e9d11ae1b26455c53c54abbb50722df45692d9db26e04ea63e04c42517a60d5",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/question-paper-access/handler.ts",
+          "original_sha256": "a913f60653e3bac62a1fa6dd23c91479b80d02dfee490c208784a9ecc1bbbace",
+          "compiled_sha256": "5a3e091d5d29615d194e93e277c1e26593e0ba7e821aa92329ce818612dcf39f",
+          "sourcemap_sha256": "a0a2c18ef216ef1a7e1cfa4ba4818c00fbc844c346f3adfd8d97d9c38586504a",
+          "local_sha256": "5710ec51e56b8a25699a6de41729d883083377e76aa5facbe3bd6acf477c1064",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/question-paper-access/validate.ts",
+          "original_sha256": "9eb409fca4a5304f71f74a0f52feff148e7dc1be53e080f81a8b87fa36453176",
+          "compiled_sha256": "ec88b754b429e25ac4987a39bea71ba2c2fe529c92746cace32e623d1fccce4a",
+          "sourcemap_sha256": "e88725449baeef3a859ebea5dc672ae0ea22576454e35567168d674d6d848108",
+          "local_sha256": "9eb409fca4a5304f71f74a0f52feff148e7dc1be53e080f81a8b87fa36453176",
+          "original_hash_limit": null
+        },
+        {
+          "path": "supabase/functions/question-paper-access/boundedParser.ts",
+          "original_sha256": "39cddf8b7094125d92e5806ec6e2e4a104b0b42fda9b185f8c6efa3b2d91c8d1",
+          "compiled_sha256": "fa52a5665f261003b164fdf697cb024d3caf71caae588161ef163bb39165c1f0",
+          "sourcemap_sha256": "67577347a3ea1329fcf55ba11aba1efc21907bfd62b9e8a683727de3db968f48",
+          "local_sha256": "39cddf8b7094125d92e5806ec6e2e4a104b0b42fda9b185f8c6efa3b2d91c8d1",
+          "original_hash_limit": null
+        }
+      ],
+      "module_comparisons": [
+        {
+          "path": "supabase/functions/question-paper-access/boundedParser.ts",
+          "expected_sha256": "39cddf8b7094125d92e5806ec6e2e4a104b0b42fda9b185f8c6efa3b2d91c8d1",
+          "hosted_original_sha256": "39cddf8b7094125d92e5806ec6e2e4a104b0b42fda9b185f8c6efa3b2d91c8d1",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/question-paper-access/handler.ts",
+          "expected_sha256": "5710ec51e56b8a25699a6de41729d883083377e76aa5facbe3bd6acf477c1064",
+          "hosted_original_sha256": "a913f60653e3bac62a1fa6dd23c91479b80d02dfee490c208784a9ecc1bbbace",
+          "status": "DRIFT"
+        },
+        {
+          "path": "supabase/functions/question-paper-access/index.ts",
+          "expected_sha256": "4e9d11ae1b26455c53c54abbb50722df45692d9db26e04ea63e04c42517a60d5",
+          "hosted_original_sha256": "4e9d11ae1b26455c53c54abbb50722df45692d9db26e04ea63e04c42517a60d5",
+          "status": "MATCH"
+        },
+        {
+          "path": "supabase/functions/question-paper-access/validate.ts",
+          "expected_sha256": "9eb409fca4a5304f71f74a0f52feff148e7dc1be53e080f81a8b87fa36453176",
+          "hosted_original_sha256": "9eb409fca4a5304f71f74a0f52feff148e7dc1be53e080f81a8b87fa36453176",
+          "status": "MATCH"
+        }
+      ],
+      "extra_first_party_modules": [],
+      "expected_environment_variable_names": [
+        "SUPABASE_ANON_KEY",
+        "SUPABASE_SERVICE_ROLE_KEY",
+        "SUPABASE_URL"
+      ],
+      "rpc_calls": [
+        {
+          "source": "supabase/functions/question-paper-access/handler.ts",
+          "rpc": "am_i_admin",
+          "arguments": [],
+          "definition": {
+            "name": "am_i_admin",
+            "signature": "am_i_admin()",
+            "types": [],
+            "parameters": [],
+            "migration": "supabase/migrations/20261127132000_admin_policy_fail_closed.sql",
+            "body_sha256": "4fab2b4b2909c751c2c771c1f9df8bd830464d5b629bd211960570d4c1652067",
+            "security_definer": true
+          }
+        }
+      ],
+      "source_evidence": "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-question-paper-access-normalized.json",
+      "limit": "Archive SHA is a hash of the downloaded deployed archive, not directly comparable to the local path/hash-map bundle SHA. Embedded ESZIP checksums are disabled; no signed build provenance is inferred."
+    }
+  ],
+  "all_hosted": [
+    {
+      "id": "6ebf1dce-83da-4d69-9d19-58029140d067",
+      "slug": "question-paper-access",
+      "name": "question-paper-access",
+      "status": "ACTIVE",
+      "version": 7,
+      "created_at": 1795285667661,
+      "updated_at": 1795680771016,
+      "verify_jwt": true,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_6ebf1dce-83da-4d69-9d19-58029140d067_4/source/supabase/functions/question-paper-access/index.ts",
+      "ezbr_sha256": "3370d05cd14161f473d578a2d1fd1b24509a52a1feaafa4fb2e8a4a8aedf4331"
+    },
+    {
+      "id": "688e6c25-e200-4caa-8f9a-854ab6f52b9e",
+      "slug": "get-note-url",
+      "name": "get-note-url",
+      "status": "ACTIVE",
+      "version": 24,
+      "created_at": 1789917471671,
+      "updated_at": 1792781231359,
+      "verify_jwt": true,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_688e6c25-e200-4caa-8f9a-854ab6f52b9e_19/source/supabase/functions/get-note-url/index.ts",
+      "ezbr_sha256": "8ff16efbb4c7f3de042cce2987f1941796f88ac5919b0851161bfe8e2a4543d6"
+    },
+    {
+      "id": "d0799f59-a2a2-48f2-a382-20e04537111f",
+      "slug": "razorpay-webhook-nonplay-test",
+      "name": "razorpay-webhook-nonplay-test",
+      "status": "ACTIVE",
+      "version": 5,
+      "created_at": 1794821182113,
+      "updated_at": 1794821182113,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_d0799f59-a2a2-48f2-a382-20e04537111f_1/source/supabase/functions/razorpay-webhook-nonplay-test/index.ts",
+      "ezbr_sha256": "157cbf263db159550e1d268f965c188b7f59882a54a874916774c5c997827ee6"
+    },
+    {
+      "id": "8e21ed2a-9fb4-4ced-a7e2-98ba104a7d92",
+      "slug": "razorpay-webhook",
+      "name": "razorpay-webhook",
+      "status": "ACTIVE",
+      "version": 56,
+      "created_at": 1785077854510,
+      "updated_at": 1794824264671,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///home/ganeshp8545/AyurPulse/supabase/functions/razorpay-webhook/index.ts",
+      "ezbr_sha256": "9f2602c9c2020536b24651d146bf71d6f90746121e70524561e1f81593bc3f73"
+    },
+    {
+      "id": "7dcff37f-2625-43a8-9bfb-be370ebf9488",
+      "slug": "verify-payment-nonplay-test",
+      "name": "verify-payment-nonplay-test",
+      "status": "ACTIVE",
+      "version": 5,
+      "created_at": 1794821182113,
+      "updated_at": 1794821182113,
+      "verify_jwt": true,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_7dcff37f-2625-43a8-9bfb-be370ebf9488_1/source/supabase/functions/verify-payment-nonplay-test/index.ts",
+      "ezbr_sha256": "9383e2c5e3eff2b0cd1d08512ea24b3a8023267dd6cca42b2cc5a3fe757b9da8"
+    },
+    {
+      "id": "7d2ebf45-1931-4ffa-a163-8dc58adf1964",
+      "slug": "diagnose-play-pricing",
+      "name": "diagnose-play-pricing",
+      "status": "ACTIVE",
+      "version": 6,
+      "created_at": 1792481330217,
+      "updated_at": 1792481330217,
+      "verify_jwt": true,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_7d2ebf45-1931-4ffa-a163-8dc58adf1964_1/source/supabase/functions/diagnose-play-pricing/index.ts",
+      "ezbr_sha256": "7a993631b80d8836e70cca6da913ad3ec5255cfefb322b8a7ed9b3168207dff4"
+    },
+    {
+      "id": "0b8665cb-42fe-4a1b-b143-b93f3b2d9b15",
+      "slug": "create-order-nonplay-test",
+      "name": "create-order-nonplay-test",
+      "status": "ACTIVE",
+      "version": 5,
+      "created_at": 1794821182113,
+      "updated_at": 1794821182113,
+      "verify_jwt": true,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_0b8665cb-42fe-4a1b-b143-b93f3b2d9b15_1/source/supabase/functions/create-order-nonplay-test/index.ts",
+      "ezbr_sha256": "e84673a4ab16f12ea4e73089b1eb95fd233fb6ca50cd6bdb2284c8cf99dd6c3e"
+    },
+    {
+      "id": "e6fffe8a-c5fb-42e2-b82b-02d64e684b0f",
+      "slug": "razorpay-compensation-worker",
+      "name": "razorpay-compensation-worker",
+      "status": "ACTIVE",
+      "version": 3,
+      "created_at": 1795689762854,
+      "updated_at": 1795689762854,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_e6fffe8a-c5fb-42e2-b82b-02d64e684b0f_1/source/supabase/functions/razorpay-compensation-worker/index.ts",
+      "ezbr_sha256": "2cc11251d8ba1ea6f8e7d35b8bb6886527522f3e0c48063ca80294157f3e21f5"
+    },
+    {
+      "id": "66a0320b-d6c6-43d4-ba5d-9b81f45e39dd",
+      "slug": "request-password-reset-by-mobile",
+      "name": "request-password-reset-by-mobile",
+      "status": "ACTIVE",
+      "version": 22,
+      "created_at": 1789917493015,
+      "updated_at": 1789990100784,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_66a0320b-d6c6-43d4-ba5d-9b81f45e39dd_7/source/supabase/functions/request-password-reset-by-mobile/index.ts",
+      "ezbr_sha256": "5c29e7bfb3d38fff47d63328c534af9728861b88240bd2db1cc7b75c838d7d60"
+    },
+    {
+      "id": "ca496caf-aa4e-4649-bf68-e691b9ea183d",
+      "slug": "get-note-url-nonplay-test",
+      "name": "get-note-url-nonplay-test",
+      "status": "ACTIVE",
+      "version": 5,
+      "created_at": 1794821182113,
+      "updated_at": 1794821182113,
+      "verify_jwt": true,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_ca496caf-aa4e-4649-bf68-e691b9ea183d_1/source/supabase/functions/get-note-url-nonplay-test/index.ts",
+      "ezbr_sha256": "b56372eb10d67ca64ec8ab8beb313da5abdb30bdc742863bd58d9479d8fc2da6"
+    },
+    {
+      "id": "bfa8aef4-acbe-4f9e-93b9-cbba99af5e74",
+      "slug": "upload-note-pdf",
+      "name": "upload-note-pdf",
+      "status": "ACTIVE",
+      "version": 7,
+      "created_at": 1792337319782,
+      "updated_at": 1792338990701,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_bfa8aef4-acbe-4f9e-93b9-cbba99af5e74_2/source/supabase/functions/upload-note-pdf/index.ts",
+      "ezbr_sha256": "8b51d39dbd79852d383450443590afac754a52089f55975ab7371efe08f492af"
+    },
+    {
+      "id": "76016ea1-691c-4724-bcf5-a11dbd095f22",
+      "slug": "login-with-mobile",
+      "name": "login-with-mobile",
+      "status": "ACTIVE",
+      "version": 23,
+      "created_at": 1789917486028,
+      "updated_at": 1795680794643,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_76016ea1-691c-4724-bcf5-a11dbd095f22_20/source/supabase/functions/login-with-mobile/index.ts",
+      "ezbr_sha256": "3681826eea2482ea5945b00561ac540f87d438bef757da86fc6454a82022b9ce"
+    },
+    {
+      "id": "8471b099-4f4d-4391-a17c-118f010b7a38",
+      "slug": "delete-account",
+      "name": "delete-account",
+      "status": "ACTIVE",
+      "version": 23,
+      "created_at": 1789896585559,
+      "updated_at": 1789896585559,
+      "verify_jwt": true,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_8471b099-4f4d-4391-a17c-118f010b7a38_1/source/supabase/functions/delete-account/index.ts",
+      "ezbr_sha256": "d2422e8b7f719c425cdcca3735097a9266c99c97ef9e375526af61a2b8150f55"
+    },
+    {
+      "id": "7a040048-e8a0-4d28-9025-51c03c982870",
+      "slug": "diagnose-play-service-account",
+      "name": "diagnose-play-service-account",
+      "status": "ACTIVE",
+      "version": 6,
+      "created_at": 1792470057269,
+      "updated_at": 1792470057269,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_7a040048-e8a0-4d28-9025-51c03c982870_1/source/supabase/functions/diagnose-play-service-account/index.ts",
+      "ezbr_sha256": "09630d382e0222321ea892208b25a41e407d4ece72e01b6f99eee1262a46c577"
+    },
+    {
+      "id": "b631fd3a-3910-4cda-8049-a4c2972ce463",
+      "slug": "create-standalone-play-order",
+      "name": "create-standalone-play-order",
+      "status": "ACTIVE",
+      "version": 4,
+      "created_at": 1795443687849,
+      "updated_at": 1795443687849,
+      "verify_jwt": true,
+      "import_map": true,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_b631fd3a-3910-4cda-8049-a4c2972ce463_1/source/functions/create-standalone-play-order/index.ts",
+      "import_map_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_b631fd3a-3910-4cda-8049-a4c2972ce463_1/source/deno.json",
+      "ezbr_sha256": "07878be672b83e77abce5585356583601b10a42374803b8b012e713de39e1d7e"
+    },
+    {
+      "id": "73328343-9a93-44ae-9363-6c130b479af6",
+      "slug": "get-video-url",
+      "name": "get-video-url",
+      "status": "ACTIVE",
+      "version": 24,
+      "created_at": 1789917478195,
+      "updated_at": 1792781236152,
+      "verify_jwt": true,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_73328343-9a93-44ae-9363-6c130b479af6_19/source/supabase/functions/get-video-url/index.ts",
+      "ezbr_sha256": "e7467d99db3e4fbbee543c54ccc1e7f27aa63410376cd1063ea4a9e12aaa20e2"
+    },
+    {
+      "id": "26f68e95-1270-4a51-8e34-ebb982cc10a0",
+      "slug": "create-play-order",
+      "name": "create-play-order",
+      "status": "ACTIVE",
+      "version": 7,
+      "created_at": 1792259108507,
+      "updated_at": 1792259108507,
+      "verify_jwt": true,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_26f68e95-1270-4a51-8e34-ebb982cc10a0_1/source/supabase/functions/create-play-order/index.ts",
+      "ezbr_sha256": "741dca94778da063a30abe7d2e196d05e9d06d4fc5d03b6702d020f3175206c2"
+    },
+    {
+      "id": "fb987504-12a8-4cc9-8c9a-df9b4e6d0bf7",
+      "slug": "nonplay-test-catalog",
+      "name": "nonplay-test-catalog",
+      "status": "ACTIVE",
+      "version": 5,
+      "created_at": 1794821182113,
+      "updated_at": 1794821182113,
+      "verify_jwt": true,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_fb987504-12a8-4cc9-8c9a-df9b4e6d0bf7_1/source/supabase/functions/nonplay-test-catalog/index.ts",
+      "ezbr_sha256": "2495803ad43bd6c0ae5fcf3590363decc4144ce37514361edaf5181da4a01725"
+    },
+    {
+      "id": "55980b4a-db14-42dc-8502-52250200620b",
+      "slug": "verify-payment",
+      "name": "verify-payment",
+      "status": "ACTIVE",
+      "version": 74,
+      "created_at": 1784464810707,
+      "updated_at": 1794824203281,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///home/ganeshp8545/AyurPulse/supabase/functions/verify-payment/index.ts",
+      "ezbr_sha256": "a529e906ce8e1712f6ee4891e399f35a493b3ce4c0c56a52af18b4739c86396b"
+    },
+    {
+      "id": "68c7064c-489d-4e50-9315-88e8cf82af1f",
+      "slug": "play-payment-worker",
+      "name": "play-payment-worker",
+      "status": "ACTIVE",
+      "version": 7,
+      "created_at": 1792259132736,
+      "updated_at": 1792259132736,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_68c7064c-489d-4e50-9315-88e8cf82af1f_1/source/supabase/functions/play-payment-worker/index.ts",
+      "ezbr_sha256": "27c88fc007237798492b4b659652b3f7bef8135c9476ffdc3b412e40b353285a"
+    },
+    {
+      "id": "f0e3d974-a8e8-436c-9063-6943e4b36a08",
+      "slug": "sync-play-catalog",
+      "name": "sync-play-catalog",
+      "status": "ACTIVE",
+      "version": 10,
+      "created_at": 1792259125241,
+      "updated_at": 1793128973060,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_f0e3d974-a8e8-436c-9063-6943e4b36a08_6/source/supabase/functions/sync-play-catalog/index.ts",
+      "ezbr_sha256": "047fdb4f69edfa83af1c0314b1a716158b08b655ec95ae0db56ca28c7a4efef5"
+    },
+    {
+      "id": "2a705e42-40cc-4b66-a41c-877bd616e09b",
+      "slug": "verify-play-purchase",
+      "name": "verify-play-purchase",
+      "status": "ACTIVE",
+      "version": 7,
+      "created_at": 1792259116603,
+      "updated_at": 1792259116603,
+      "verify_jwt": true,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_2a705e42-40cc-4b66-a41c-877bd616e09b_1/source/supabase/functions/verify-play-purchase/index.ts",
+      "ezbr_sha256": "6dd4a7d25fb53d39d00ed56d3104825cb851336dedaaf5bf64b329ebe8740d4f"
+    },
+    {
+      "id": "bfc0b0c6-225a-4e9a-a3f2-d62631ce4c02",
+      "slug": "diagnose-play-matrix",
+      "name": "diagnose-play-matrix",
+      "status": "ACTIVE",
+      "version": 7,
+      "created_at": 1792486474142,
+      "updated_at": 1792486574836,
+      "verify_jwt": true,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_bfc0b0c6-225a-4e9a-a3f2-d62631ce4c02_2/source/supabase/functions/diagnose-play-matrix/index.ts",
+      "ezbr_sha256": "559d11e203ac8c04ec67ea77e63457143ba4b13a7144ce1237550dff03aa16ea"
+    },
+    {
+      "id": "87ecfa75-7424-4eb8-ab4e-d483ebef82c2",
+      "slug": "verify-standalone-play-purchase",
+      "name": "verify-standalone-play-purchase",
+      "status": "ACTIVE",
+      "version": 4,
+      "created_at": 1795443700465,
+      "updated_at": 1795443700465,
+      "verify_jwt": true,
+      "import_map": true,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_87ecfa75-7424-4eb8-ab4e-d483ebef82c2_1/source/functions/verify-standalone-play-purchase/index.ts",
+      "import_map_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_87ecfa75-7424-4eb8-ab4e-d483ebef82c2_1/source/deno.json",
+      "ezbr_sha256": "4d6c937b72ea1805388a3d1e506e6fe2da96328731e5e9b079279cd8873d2229"
+    },
+    {
+      "id": "799fff0b-ad1f-4e98-860b-c915bca7b0df",
+      "slug": "create-order",
+      "name": "create-order",
+      "status": "ACTIVE",
+      "version": 28,
+      "created_at": 1789917449761,
+      "updated_at": 1794824180657,
+      "verify_jwt": true,
+      "import_map": false,
+      "entrypoint_path": "file:///home/ganeshp8545/AyurPulse/supabase/functions/create-order/index.ts",
+      "ezbr_sha256": "ebd37d3074b3d2b38315881f7ebca1c37e372ad096ac6247aa7f3280d09b1e65"
+    },
+    {
+      "id": "e93ba1a7-05b6-43f7-a313-8866a648e903",
+      "slug": "send-push-notification",
+      "name": "send-push-notification",
+      "status": "ACTIVE",
+      "version": 56,
+      "created_at": 1784464890088,
+      "updated_at": 1795680784600,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_xbvenkfmesugrbjuufyw_e93ba1a7-05b6-43f7-a313-8866a648e903_53/source/supabase/functions/send-push-notification/index.ts",
+      "ezbr_sha256": "1b68351aebe98a5fd495c4ac834d50e59c511d05e315d14b27e1f5e3228e4662"
+    }
+  ],
+  "deployed_only": [
+    "diagnose-play-matrix",
+    "diagnose-play-pricing",
+    "diagnose-play-service-account"
+  ],
+  "local_only": [
+    "attach-external-token",
+    "create-order-play-choice",
+    "report-external-transaction"
+  ],
+  "counts": {
+    "DRIFT": 8
+  },
+  "other_source_inspected": [
+    "upload-note-pdf",
+    "diagnose-play-service-account",
+    "diagnose-play-pricing",
+    "diagnose-play-matrix"
+  ],
+  "uninspected_other_source": [
+    "create-order",
+    "create-order-nonplay-test",
+    "delete-account",
+    "get-note-url",
+    "get-note-url-nonplay-test",
+    "get-video-url",
+    "login-with-mobile",
+    "nonplay-test-catalog",
+    "razorpay-webhook",
+    "razorpay-webhook-nonplay-test",
+    "request-password-reset-by-mobile",
+    "send-push-notification",
+    "verify-payment",
+    "verify-payment-nonplay-test"
+  ]
+}

@@ -1,0 +1,3 @@
+{
+  "query": "BEGIN READ ONLY;\nSET LOCAL statement_timeout='10s';\nSET LOCAL lock_timeout='2s';\nSELECT current_user AS role, session_user AS session_role,\n pg_catalog.current_database() AS database,\n pg_catalog.current_setting('transaction_read_only') AS transaction_read_only,\n pg_catalog.current_setting('server_version') AS server_version,\n r.rolsuper, r.rolbypassrls, r.rolcreaterole, r.rolcreatedb,\n pg_catalog.clock_timestamp() AS observed_at\nFROM pg_catalog.pg_roles AS r WHERE r.rolname=current_user;\nROLLBACK;"
+}

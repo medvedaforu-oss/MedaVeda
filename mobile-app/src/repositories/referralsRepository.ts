@@ -31,10 +31,24 @@ export async function getMyReferrals(): Promise<ReferralHistoryItem[]> {
   return (data ?? []).map((row: any) => toCamelCase<ReferralHistoryItem>(row));
 }
 
-export async function applyReferralCode(code: string): Promise<ApplyReferralCodeResult> {
-  const { data, error } = await supabase.rpc("apply_referral_code", { p_code: code });
-  if (error) throw error;
-  return data as ApplyReferralCodeResult;
+export async function applyReferralCode(code: string, expectedOwnerId?: string): Promise<ApplyReferralCodeResult> {
+  // Pin this attribution to the checked session. A subsequent account switch
+  // must not cause the SDK to send the code using the new account's token.
+  const { data: auth, error: authError } = await supabase.auth.getSession();
+  if (authError) throw authError;
+  const session = auth.session;
+  if (!session || (expectedOwnerId && session.user.id !== expectedOwnerId)) {
+    throw new Error("Referral session changed");
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15_000);
+  try {
+    const { data, error } = await supabase.rpc("apply_referral_code", { p_code: code })
+      .setHeader("Authorization", `Bearer ${session.access_token}`)
+      .abortSignal(controller.signal);
+    if (error) throw error;
+    return data as ApplyReferralCodeResult;
+  } finally { clearTimeout(timer); }
 }
 
 export async function getMyWallet(): Promise<WalletSummary> {

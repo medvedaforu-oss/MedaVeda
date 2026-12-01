@@ -1,0 +1,39 @@
+# Feature audit and acceptance coverage
+
+| Component | Status | Actual issues / available evidence | Required changes / acceptance | Build blocker | Release blocker |
+|---|---|---|---|---|---|
+| Authentication | CONDITIONAL GO (source); runtime UNVERIFIED | Email/mobile password login; existing-user email OTP; registration/verification/recovery/session/blocked/logout code and retained tests. OTP is email, not invented SMS. | G04, G03 | No demonstrated compiler blocker | Open acceptance |
+| Startup, home and navigation | CONDITIONAL GO | Retryable local initialization, maintenance/update gates; auth-keyed stack; route inventory and current types/lint. | G03 | No demonstrated compiler blocker | Open acceptance |
+| Store and search | CONDITIONAL GO | Course-aware discovery and owner-safe retained local tests; production Play catalog unavailable. | PB-03, G05, G10 | No demonstrated compiler blocker | Open acceptance |
+| Free and paid Notes | CONDITIONAL GO | Private signed-URL contract and independent server entitlement; paid Notes ONLINE ONLY. | G03, G05 | No demonstrated compiler blocker | Open acceptance |
+| Question Papers | CONDITIONAL GO | Free signed-in course-scoped access, sessions and native/web PDF/export source; prior source-bound tests. | G03, G05 | No demonstrated compiler blocker | Open acceptance |
+| Videos | CONDITIONAL GO | Free subject-scoped lectures; safe YouTube link parsing and handoff fallbacks. | G03 | No demonstrated compiler blocker | Open acceptance |
+| Quiz and results | CONDITIONAL GO | Public questions exclude keys; server scoring; answers/outbox transaction and interrupted-attempt recovery source. | G03, G05 | No demonstrated compiler blocker | Open acceptance |
+| Profile, settings, support | CONDITIONAL GO | Profile ownership, current local types/lint, retained save/recovery tests; legal links in source. | G03, G04, G07 | No demonstrated compiler blocker | Open acceptance |
+| Downloads and offline | CONDITIONAL GO | Account-isolated local queues; paid Note enqueue/resume/read denied; permitted previews and queued quiz answers only. | G03, G05 | No demonstrated compiler blocker | Open acceptance |
+| Notifications and reminders | CONDITIONAL GO | Optional push initialization, token ownership and cleanup; retained source evidence. | G03, G04 | No demonstrated compiler blocker | Open acceptance |
+| My Purchases and restore | CONDITIONAL GO | Fresh mock history/navigation pass; shared RPCs installed in saved metadata; owner-bound restore/proof architecture. | G05, G12 | No demonstrated compiler blocker | Open acceptance |
+| Razorpay | CONDITIONAL GO locally | Fresh security/routing pass; protected implementation preserved; production settlement/recovery not newly accepted. | G06 | No demonstrated compiler blocker | Open acceptance |
+| Wallet | CONDITIONAL GO locally | 125 historical financial assertions bound to unchanged source; fresh terms checks; configured live settings unknown. | G06 | No demonstrated compiler blocker | Open acceptance |
+| Referral | CONDITIONAL GO locally | Fresh account-bound persistence; historical reward/duplicate/wallet checks; Play reward interaction preserved. | G06 | No demonstrated compiler blocker | Open acceptance |
+| Admin panel | CONDITIONAL GO | 18 named routes, server-admin RPC/MFA boundaries; current two TS checks/lint pass. | G05, G07 | No demonstrated compiler blocker | Open acceptance |
+| Website and policies | CONDITIONAL GO locally | 20 built pages/53 installation links pass local checks; current public deployment/Console not inspected. | G07, G08 | No demonstrated compiler blocker | Open acceptance |
+
+
+The table covers all 16 groups; it does not mean every screen was opened on Android. The [route/screen inventory](evidence/feature-route-inventory.json) lists every current registered route and platform screen file. The maximum source inventory is 42 stack routes plus maintenance/update gates = 44 destinations; the production Play variant excludes `PaymentCheckout` and uses `PlayOrderSummary` for `OrderSummary`. 47 screen implementation files include native/web variants. Native destinations exercised in this audit: **0**.
+
+## Authentication and account lifecycle
+
+`features/auth/authService.ts` registers email/password plus name/mobile metadata, uses password login by email or `login-with-mobile`, and uses email OTP with `shouldCreateUser:false`. Password recovery uses HTTPS website handoff and the installed recovery scheme. Do not infer SMS OTP support. `authState.ts` serializes offline ownership, tracks auth epochs and invalidates stale account results. Logout attempts push unregister first, propagates sign-out failure, and clears account-owned data on success. Registration double-submit/loading cleanup is implemented. Actual configured mail, OTP templates, allowed redirects, session expiry, blocked-account lifecycle and account deletion remain G04/G05.
+
+## Content, reliability and offline behavior
+
+- **Notes:** `secureNotesService.ts:10` sets paid Notes offline access false; offline requests are denied at line39. `downloadManager.ts` filters/rejects/resume-denies/cleans legacy paid copies. `get-note-url` verifies bearer/AAL entitlement and signs private Storage paths for120 seconds. Source/retained tests support entitlement and expiry-retry design; actual file availability, signing and native PDF rendering are not established.
+- **Papers:** free signed-in authorized course discovery and exam sessions; `usePaperPdf` scopes requests by owner/course/paper/link revision, cancels export on invalidation, bounds viewer initialization, and supports retry. Export uses native SAF/device share or web download; cancellation is not a successful save. No in-app paid/offline entitlement is added. Large/corrupt PDFs and OS picker/native permissions remain device acceptance.
+- **Videos:** always free subject-scoped lectures. `videoLink.ts` validates/parses a YouTube URL, then native intent, HTTPS and browser fallbacks with retry/copy feedback. No paid-video requirement is invented from old schemas.
+- **Quiz:** `quizRepository.ts` uses public quiz RPCs without answer keys. `quizAttempts.ts` atomically stores answers/attempt ID and outbox and clears recovered session; actual grade is server-side. Local practice scores are not authoritative. Existing recovery/idempotency/source-bound tests are retained; live server grading, revision changes, duplicate/offline submission and process death remain acceptance.
+- **Home/search/profile:** course/year and account epochs, retryable load resources and mounted/generation guards are reflected in existing changes. Current compile/lint pass does not prove keyboard layout, missing images, slow-network feedback or rendering on every size.
+- **Purchases:** fresh mocked history/navigation checks pass. History RPC returns owner-scoped token-free purchase/order statuses with keyset pagination; the client aggregates/sorts. Destination RPC requires successful owner entitlement, paid order when present and matching selected course. Open navigation is metadata, never authorization to the PDF. Restore uses existing billing proof/recovery architecture; G05/G12 remain open.
+- **Downloads/notifications:** ownership admission stays closed until purge/claim succeeds. Reminders and push are optional startup work with catches and listener cleanup; permission denial, background delivery and process restart need native checks.
+
+All loading/empty/error/retry/network/account-switch claims are restricted to inspected source and retained executable cases. No measured startup latency, memory/performance result, native visual correctness, TalkBack pass or universal absence of infinite loading is claimed. G03 lists the exact remaining device matrix. No new confirmed application defect is established here; PB-01/PB-04 concern verification/documentation.

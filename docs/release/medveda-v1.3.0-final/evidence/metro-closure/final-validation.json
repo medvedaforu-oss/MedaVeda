@@ -1,0 +1,21 @@
+{
+  "observed_at": "2026-11-30T18:08:40.930548+00:00",
+  "diagnostic_helper_syntax": "PASS",
+  "json_parse": "PASS",
+  "report_continuation_links": "PASS",
+  "source_freeze_494_unchanged": true,
+  "fresh_config_matches_accepted": true,
+  "production_export": "TIMEOUT_INCOMPLETE_NO_BUNDLE",
+  "config_probe": {
+    "sandbox_exit_code": 124,
+    "unrestricted_exit_code": 0
+  },
+  "eas_remote_version_code": 17,
+  "approved_remote_code": null,
+  "console_upload_certificate_verified": false,
+  "cloud_builds_started": 0,
+  "artifact": null,
+  "public_production": "NO_GO",
+  "unauthorized_production_changes": 0,
+  "full_audit_repeated": false
+}

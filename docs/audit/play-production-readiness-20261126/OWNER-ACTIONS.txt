@@ -1,0 +1,251 @@
+MEDVEDA GOOGLE PLAY BILLING — OWNER RUNBOOK, 2026-11-26 UTC
+Prepared instructions only. No hosted action below has been executed.
+
+1. Establish current evidence before any deployment
+
+Use the project's existing authenticated Supabase owner/CLI/CI deployment mechanism
+and the app owner's Play Console session. Do not send credentials through chat.
+Confirm Supabase project xbvenkfmesugrbjuufyw and Android package in.medveda.app.
+Record live migration versions, six function versions/source hashes, Play-only
+cron active states, queue metrics and current catalog mappings. Do not dump Vault
+values, cron HTTP headers, purchase tokens, customer records or environment values.
+Compare the function dependency closure with deployment-manifest.json.
+
+Current hosted state is NOT VERIFIED. Dated November 24 evidence and the previous
+report are historical evidence, not a successful fresh administrative read.
+
+2. Review migration dependencies; do not apply migrations automatically
+
+The three pre-existing unapplied candidates, in timestamp order, are:
+  20261126190000_private_purchase_history.sql
+  20261126190100_private_payment_tokens.sql
+  20261126190200_play_token_digest_indexes.sql
+
+No migration was added or edited by this task. Production history must establish
+which earlier prerequisites actually exist. Never replay all local migrations
+against production merely because the disposable-database run passed.
+
+1900 adds an owner-scoped, token-free history RPC used by the existing mobile
+source/AAB. It reads shared purchase/order history, including the other provider.
+1901 changes SELECT grants on shared orders/payments for all client providers.
+1902 rebuilds token indexes on shared tables and changes the private Play void
+token primary key. It does not reassign purchase ownership or regrant access.
+
+These are NOT certified as Play-only production changes under the current strict
+Razorpay protection. The shared grant/history changes require a separate review
+and explicit authorization covering their existing other-provider clients.
+Do not change their source or apply them as part of this task. Deploy compatible
+explicit-projection clients before any approved grant restriction; apply the
+history RPC before releasing its dependent mobile client. Assess locks/table sizes,
+backup/restore and a maintenance window. The non-concurrent index builds and
+generated stored column do not have a demonstrated zero-downtime guarantee.
+
+3. Function deployment order, after schema and owner authorization
+
+Deploy the existing functions with their reviewed local dependency bundles:
+  sync-play-catalog                    verify_jwt=false, private cron header
+  play-payment-worker                  verify_jwt=false, private cron header
+  create-play-order                    verify_jwt=true
+  verify-play-purchase                 verify_jwt=true
+  create-standalone-play-order         verify_jwt=true
+  verify-standalone-play-purchase       verify_jwt=true
+
+The last two are the standalone tester lane. The general create-play-order lane
+retains its existing billing-choice enrollment gates; do not enable that lane.
+Leave both Play-only cron groups inactive and the standalone tester flag disabled
+through deployment. Deploy the verifiers before exposing new tester orders.
+Do not deploy any Razorpay, shared reporting, or other-provider function.
+
+Postdeployment: compare deployed source/config hashes, gateway JWT enforcement,
+and application auth checks; verify unauthenticated 401, unauthorized 403,
+malformed 400, limiter failure 429, Google outage 503 and safe retry behavior.
+Run this first in an owner-approved isolated environment with synthetic users.
+Do not interpret a gateway rejection alone as proof of downstream handler parity.
+
+4. Required server configuration (types; no secret values supplied here)
+
+PLAY_STANDALONE_TEST_ENABLED
+  String; only literal true enables the gate. Missing/false/other strings deny.
+PLAY_STANDALONE_TEST_USER_IDS
+  Comma-separated Supabase Auth UUID strings for explicitly approved real users.
+  Case-insensitive; surrounding whitespace is trimmed. Every entry must match
+  UUID syntax. Empty entries/trailing commas invalidate the entire list.
+  Not Google emails; not values submitted by the mobile client. No UUIDs were
+  supplied/authorized in this session, so this file contains no live allowlist.
+GOOGLE_PLAY_PACKAGE_NAME
+  Exact string in.medveda.app; any other package is rejected by the API helper.
+GOOGLE_PLAY_SERVICE_ACCOUNT_JSON
+  Server secret JSON using the established service-account mechanism, containing
+  client_email/private_key. Verify Android Publisher API and app-scoped purchase,
+  voids and catalog permissions. Keep it out of clients, source and chat.
+PLAY_CATALOG_CRON_SECRET
+  Private string at least 32 characters. Edge and exactly one same-named Vault
+  record must match. Used in x-play-catalog-cron-secret.
+PLAY_PAYMENT_CRON_SECRET
+  Independent private string at least 32 characters. Edge/Vault must match.
+  Used in x-play-payment-cron-secret.
+PLAY_CATALOG_REGIONS_VERSION
+  Explicit reviewed string 2022/02 for approved provisioning. This is the current
+  source allowlist, not proof of current Google acceptance; verify before use.
+PLAY_CATALOG_WRITE_APPROVALS
+  NEW optional server-only JSON array; default [] means no Google catalog writes.
+  Each approved entry contains sku (existing actual reserved SKU string),
+  purchaseOptionId (actual BUY option string), priceInr (decimal string).
+  Every entry must validate, and the exact SKU/option/price must match the job.
+  Never fill this from invented IDs. Leave absent/[] for verification only.
+  An approval permits creation of a missing exact reserved SKU and activation
+  of its matching draft option. Existing mismatches never rotate or reprice.
+  Only configure actual approvals after separate explicit catalog authorization;
+  remove approvals after approved provisioning/readback. No production approval
+  has been granted or configured by this task.
+SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY
+  Existing platform-injected server configuration. Never request, print, expose
+  to the Android client or replace these to get a failing function working.
+
+Do not set any PLAY_* privileged value under EXPO_PUBLIC_. Do not alter Razorpay
+flags/keys or shared pricing. Inspect purchase_settings.new_orders_enabled using
+an authorized read: the standalone creator still honors the global sales stop.
+If it is false, do not enable it merely to enable testers; that could affect the
+other provider. Keep that particular activation blocked for separate review.
+Receipt verification/recovery is not blocked by the new-order sales switch.
+
+5. Product remediation and authoritative readback
+
+Use product-remediation.csv for all 13 captured backend UUIDs. They are NOT Google
+product IDs. Read the actual reserved/mapped play_sku/purchase_option_id for each
+price, then obtain Google oneTimeProducts GET data and device ProductDetails.
+Verify one ACTIVE BUY option, no rent/multi-quantity ambiguity, region IN available,
+INR exact price, real Notes entitlement scope and a fresh verified backend tier.
+The existing backend policy requires INR 4.00–84,000.00, at most two decimals.
+This task did not independently establish the current Google minimum-price table.
+
+Eleven captured prices are INR 1/2, two are INR 5; no tier was verified at capture.
+The two INR 5 products lack qualifying Notes in the captured scopes. Genuine
+content is required; do not fabricate PDFs/Notes or reclassify arbitrary products.
+Bundles need qualifying content in every included year. Actual publication,
+regions, type, mapping, current eligibility and purchase availability remain
+NOT VERIFIED until authenticated readback. Historical catalog HTTP 403 is not
+evidence of a current permission repair.
+
+A shared backend product-price change can alter the other provider's quotes.
+It is outside this task's protection boundary, even if it would unblock Play.
+Do not change production prices/IDs, create replacement SKUs, or globally enable
+catalog writing in an attempt to make this report green.
+
+6. Google Play Console owner checklist — no release action authorized
+
+Open the existing in.medveda.app app. Verify app identity, latest used version
+codes and the current track releases before deciding whether version code 17 can
+be uploaded. Compare the local public signer fingerprint with the registered
+UPLOAD certificate under App integrity/App signing; the Play APP SIGNING
+certificate is distinct. Record both without exporting private signing keys.
+
+The current local artifact is a standalone license-testing build. The existing
+production/internal-testing EAS profiles still use the other provider and were
+preserved. Do not use those profiles or relabel this test artifact as production
+Play readiness. A production Play rollout needs a separately reviewed distribution
+and release policy, after test acceptance, within a scope protecting Razorpay.
+
+License testing: follow Google's current documented location:
+Manage account > Play apps settings > Monetization settings > License testing.
+Select the approved Google account list/group and save only with owner approval.
+This is separate from Supabase UUID authorization and track tester access.
+
+App > Test and release > Testing > Internal testing: verify existing release,
+tester email/group membership, opt-in URL and account installation eligibility.
+Closed testing: verify the selected closed track, tester list/group, countries,
+opt-in state, installed version and all release warnings independently.
+Do not upload, create/publish a release or promote a track under this task.
+
+Monetization > Products > One-time products: inspect existing exact IDs/options,
+published/active states, IN availability, pricing and account permissions. Products
+must be published to test them; this report does not authorize publishing them.
+The code contains no subscription lifecycle and should not be tested as one.
+
+Review Dashboard and App content: required store listing, screenshots/contact,
+content rating, audience/ads declarations, app access for reviewers, public privacy
+policy and Data safety answers against actual SDK behavior and the existing
+mobile-app/src/constants/privacyInventory.ts. Do not change declarations or
+disclosures without evidence. Inspect account-specific testing prerequisites,
+target API/permissions/Billing SDK warnings, pre-launch reports and policy notices.
+
+For personal accounts created after November 13, 2023, Google currently documents
+12 continuously opted-in closed testers for 14 days before applying for production
+access. Verify whether that rule applies to this account; do not assert it does.
+
+7. Controlled acceptance testing — separate explicit authorization required
+
+Use an approved Supabase tester UUID AND approved Google license-testing account
+AND track access. Install the exact intended build; confirm package/version and
+the Google account shown in checkout. Confirm Google's test purchase notice and
+test instrument before proceeding. Track membership alone does not prevent charges.
+Do not perform real purchases or refunds under this task.
+
+Record redacted evidence for: success, decline, cancellation, slow pending success,
+pending cancellation, app restart/resume, offline/timeout retry, lost response after
+settlement, duplicate callback, concurrent verification, cross-user rejection,
+restore before/after server consumption, owner-only history, committed entitlement
+before consumption, consumption acknowledgement, and authoritative test refund/
+revocation. Confirm no paid/revoked order is revived and API errors preserve access.
+Check service logs/SQL metrics without printing purchase tokens or identity data.
+Actual Android/Google acceptance remains blocked until these steps are performed.
+
+8. Scheduled jobs — activate only after dependency verification and authorization
+
+Existing definitions, all once per minute (* * * * *), 90,000 ms HTTP timeout:
+play-catalog-sync -> sync-play-catalog
+play-consume      -> play-payment-worker {phase:consume}
+play-reconcile    -> play-payment-worker {phase:reconcile}
+play-voids        -> play-payment-worker {phase:voids}
+
+Use supabase/play_catalog_cron_setup.sql and supabase/play_payment_cron_setup.sql
+only after separately approved activation. These files ENABLE jobs when executed.
+Verify pg_cron/pg_net/Vault, exactly one matching secret per name, function hashes,
+service credentials, schema/RPC grants and a healthy fresh catalog first.
+Catalog checks must leave write approvals empty unless specific writes are approved.
+Enable consumption recovery only after verified committed entitlement proof; enable
+reconciliation/void processing only after owner-approved reversal testing. Do not
+run these operations on customer purchases as a smoke test.
+
+Inspect only the four named jobs' schedule/active state, safe HTTP status, run
+history and public.play_recovery_metrics. Monitor parked_count, backlog age,
+cursor lag/failures and play_price_sync status/logs. No live activation was done.
+Leases are three minutes; stale leases recover. Payment retries back off to one
+hour and park after 12 attempts. Catalog retryable failures back off; terminal
+configuration/approval failures require reviewed explicit retry. Voids retain
+observed tokens, fence cursor completion and overlap history for idempotent replay.
+
+9. Rollback and impact
+
+Keep an owner-approved snapshot of currently DEPLOYED function/config bytes before
+deployment; git HEAD is not established deployment parity. The catalog guard
+intentionally parks unapproved provisioning and existing catalog mismatches. The
+limiter change intentionally rejects Play attempts during limiter outages. Worker
+ownership mismatches retry/park instead of revoking or consuming an uncertain
+receipt. Monitor for legacy receipts missing obfuscated ownership fields.
+
+To stop new standalone testing, set only PLAY_STANDALONE_TEST_ENABLED=false and
+remove its UUID allowlist via the secure secret mechanism. This also blocks that
+endpoint's verification; plan an approved recovery window for outstanding valid
+test purchases before disabling it. Never solve this by bypassing verification.
+Remove catalog write approvals and pause only the affected named Play cron jobs.
+Do not disable unrelated payment recovery or any Razorpay job/configuration.
+
+Prefer a Play-only forward fix to reverting security guards. Any code rollback
+requires explicit owner approval and reviewed deployed snapshots. Preserve all
+orders, tokens, entitlement proof and void evidence for later reconciliation.
+Migration rollback is not automatic: removing the history RPC breaks dependent
+clients; restoring broad SELECT re-exposes tokens; raw token indexes can fail once
+long tokens exist. Use a separately reviewed forward migration/compatible client
+strategy and backups. No data deletion/reset/reassignment is a rollback strategy.
+
+Official references checked during this task:
+https://developer.android.com/google/play/billing/test
+https://developer.android.com/google/play/billing/security
+https://developer.android.com/google/play/billing/lifecycle/one-time
+https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.productsv2
+https://developers.google.com/android-publisher/api-ref/rest/v3/monetization.onetimeproducts
+https://support.google.com/googleplay/android-developer/answer/6062777
+https://support.google.com/googleplay/android-developer/answer/9845334
+https://support.google.com/googleplay/android-developer/answer/9842756
+https://support.google.com/googleplay/android-developer/answer/14151465

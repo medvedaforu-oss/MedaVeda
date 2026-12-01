@@ -1,0 +1,11 @@
+{
+  "started_at_utc": "2026-11-27T16:46:39.073234+00:00",
+  "method": "GET",
+  "endpoint": "/v1/projects/xbvenkfmesugrbjuufyw/functions/diagnose-play-pricing/body",
+  "credential_source": "existing CLI account credential, memory only",
+  "query_sha256": null,
+  "http_status": 200,
+  "content_type": "application/octet-stream",
+  "result": "SUCCESS",
+  "finished_at_utc": "2026-11-27T16:47:29.547411+00:00"
+}

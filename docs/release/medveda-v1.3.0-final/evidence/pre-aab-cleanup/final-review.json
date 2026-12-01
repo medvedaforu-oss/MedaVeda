@@ -1,0 +1,27 @@
+{
+  "observed_at": "2026-11-30T19:20:12.979281+00:00",
+  "report_sha256": "e0b9cdd7a779745345a8d9b883bd0d773590b4087e244b69a92b210725335f1f",
+  "manifest_file_sha256": "739af680a79675dd39ea7b43dceb3490d73a41fc85a31943b4f0540b03bcc8b7",
+  "manifest_aggregate_sha256": "d4e11bca77a4e4506071aeec22dd272ecb2c11ad4b712705234a845bbd3ac124",
+  "input_count": 494,
+  "modified_inputs": [
+    "mobile-app/src/components/ContinueLearningCard.tsx",
+    "mobile-app/src/components/GradientBackground.tsx",
+    "mobile-app/src/components/OptionCard.tsx",
+    "mobile-app/src/components/ProgressRing.tsx",
+    "mobile-app/src/components/Skeleton.tsx",
+    "mobile-app/src/components/StreakBadge.tsx",
+    "mobile-app/src/components/YearCard.tsx"
+  ],
+  "broken_report_links": [],
+  "unexpected_new_files": [],
+  "evidence_files_created": 71,
+  "final_distinct_local_regression_commands_pass": 34,
+  "types_mobile_admin": "PASS",
+  "lint": "PASS384_FILES_ZERO_ERRORS",
+  "independent_qa": "PASS_ADVISORY_NO_REPOSITORY_EXECUTION",
+  "cloud_builds": 0,
+  "unauthorized_production_changes": 0,
+  "new_build_authorization": "PENDING_EXPLICIT_OWNER_APPROVAL",
+  "public_production": "NO_GO"
+}

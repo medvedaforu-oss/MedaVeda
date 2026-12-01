@@ -10,9 +10,16 @@ export async function shareLink(title: string, message: string, url: string) {
   if (sharing) return;
   sharing = true;
   try {
-    if (Platform.OS === 'web' && (typeof navigator === 'undefined' || !navigator.share)) await copyLink(url);
-    else await Share.share(Platform.OS === 'ios' ? { title, message, url } : { title, message });
+    if (Platform.OS === 'web') {
+      const data = { title, text: message, url };
+      if (typeof navigator === 'undefined' || typeof navigator.share !== 'function' ||
+          (navigator.canShare && !navigator.canShare(data))) await copyLink(url);
+      else await navigator.share(data);
+    } else await Share.share(Platform.OS === 'ios' ? { title, message, url } : { title, message });
   } catch (error) {
-    if (!(error instanceof Error && error.name === 'AbortError')) Alert.alert('Sharing unavailable');
+    if (!(error instanceof Error && error.name === 'AbortError')) {
+      if (Platform.OS === 'web') await copyLink(url);
+      else Alert.alert('Sharing unavailable');
+    }
   } finally { sharing = false; }
 }

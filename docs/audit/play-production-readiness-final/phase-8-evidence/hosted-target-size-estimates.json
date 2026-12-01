@@ -1,0 +1,20 @@
+[
+  {
+    "relname": "orders",
+    "heap_bytes": 24576,
+    "total_bytes": 196608,
+    "estimated_rows": 27
+  },
+  {
+    "relname": "payments",
+    "heap_bytes": 8192,
+    "total_bytes": 106496,
+    "estimated_rows": 14
+  },
+  {
+    "relname": "play_void_tokens",
+    "heap_bytes": 0,
+    "total_bytes": 16384,
+    "estimated_rows": -1
+  }
+]

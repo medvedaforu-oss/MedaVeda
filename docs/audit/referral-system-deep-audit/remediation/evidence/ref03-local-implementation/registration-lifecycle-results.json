@@ -1,0 +1,18 @@
+[
+  {
+    "scenario_id": "REGISTRATION-INTERRUPTION-RESTORE",
+    "result": "PASS",
+    "actual": {
+      "persistedBeforeRemoteRequest": true,
+      "recovered": true
+    }
+  },
+  {
+    "scenario_id": "REGISTRATION-NO-CODE-REMOVES-STALE",
+    "result": "PASS",
+    "actual": {
+      "persistedBeforeRemoteRequest": true,
+      "recovered": false
+    }
+  }
+]

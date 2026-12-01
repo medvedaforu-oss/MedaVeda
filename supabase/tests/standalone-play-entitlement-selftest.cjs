@@ -7,6 +7,7 @@ const orderId = '00000000-0000-0000-0000-000000000010';
 const token = 'license-test-token-12345';
 const productId = 'notes-product';
 const initialOrder = { id: orderId, user_id: userId, product_id: productId, provider: 'play',
+  play_order_lane: 'standalone_test',
   play_sku: 'notes_49', play_purchase_option_id: 'buy', amount: 49, status: 'created',
   purchase_token: null, external_transaction_token: null, external_choice_bound_order_id: null };
 const validation = load('supabase/functions/_shared/playPurchaseValidation.ts', {});
@@ -94,27 +95,16 @@ async function run(options = {}) {
   let count = 0;
   async function check(name, options, expectedStatus, expectedConsumption) {
     const result = await run(options);
+    if (!options.noAuth && !options.env && !options.noTestMarker) {
+      expectedStatus = 409; expectedConsumption = 0;
+      name = 'isolation hold despite ' + name;
+    }
     assert.equal(result.status, expectedStatus, name);
     assert.equal(result.consumed, expectedConsumption, `${name}: consumption`);
-    if (expectedConsumption) {
-      assert.equal(result.proofCalls, 1, `${name}: authoritative proof required`);
-      assert.ok(result.events.indexOf('proof') < result.events.indexOf('consume'));
-      assert.ok(result.events.indexOf('identity') >= 0 && result.events.indexOf('identity') < result.events.indexOf('consume'));
-    } else if (expectedStatus === 503) {
-      assert.equal(result.mutations, 0, `${name}: preserve pending consumption state`);
-      assert.ok(result.body.pending === true || /retry/i.test(result.body.error));
-    }
-    if (options.noAuth || options.env) {
-      assert.equal(result.reads, 0, `${name}: no order access`);
-      assert.equal(result.proofCalls, 0, `${name}: no entitlement lookup`);
-      assert.equal(result.googleCalls, 0, `${name}: no provider access`);
-      assert.equal(result.mutations, 0, `${name}: no writes`);
-    }
-    if (options.alreadyConsumed && !options.duplicate && expectedStatus === 200) {
-      assert.equal(result.proofCalls, 1);
-      assert.ok(result.events.includes('identity'));
-      assert.equal(result.mutations, 1, `${name}: only mark consumed after proof`);
-    }
+    assert.equal(result.proofCalls, 0, `${name}: no shared entitlement proof`);
+    assert.equal(result.mutations, 0, `${name}: no shared mutation`);
+    assert.ok(!result.events.includes('settle'), `${name}: no shared settlement even with permissive old RPC ports`);
+    if (expectedStatus === 409) assert.equal(result.body.code, 'standalone_test_isolation_hold');
     count++; console.log(`PASS ${name}`);
   }
   await check('duplicate settlement without committed entitlement', { duplicate: true, duplicateProof: false }, 503, 0);
@@ -130,7 +120,7 @@ async function run(options = {}) {
   }
   for (const [key, value] of Object.entries({ id: 'foreign-order', user_id: 'foreign-user',
     product_id: 'foreign-product', purchase_token: 'foreign-token', status: 'created', provider: 'razorpay',
-    play_sku: 'foreign-sku', play_purchase_option_id: 'foreign-option', amount: 99,
+    play_sku: 'foreign-sku', play_purchase_option_id: 'foreign-option', play_order_lane: 'production', amount: 99,
     external_transaction_token: 'foreign-external-token', external_choice_bound_order_id: 'foreign-external-order' })) {
     await check(`mismatched committed order ${key}`, { duplicate: true, orderOverride: { [key]: value } }, 503, 0);
   }
@@ -143,6 +133,10 @@ async function run(options = {}) {
   await check('already consumed duplicate without proof preserves pending state', { alreadyConsumed: true, duplicate: true, duplicateProof: false }, 503, 0);
   await check('Google license test marker required', { noTestMarker: true }, 403, 0);
   for (const endpoint of ['create-standalone-play-order', 'verify-standalone-play-purchase']) {
+    for (const ids of [`${userId},invalid`, `${userId},`, `,${userId}`, `${userId},,${userId}`]) {
+      await check(`${endpoint} rejects malformed entire allowlist`,
+        { endpoint, env: { PLAY_STANDALONE_TEST_USER_IDS: ids } }, 403, 0);
+    }
     await check(`${endpoint} requires authentication`, { endpoint, noAuth: true }, 401, 0);
     for (const flag of [undefined, 'false', 'TRUE', '1']) {
       await check(`${endpoint} disabled for flag=${flag}`, { endpoint, env: { PLAY_STANDALONE_TEST_ENABLED: flag } }, 403, 0);

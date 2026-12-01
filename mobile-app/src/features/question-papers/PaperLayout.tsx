@@ -22,7 +22,7 @@ export const paperStyles = StyleSheet.create({
   cardContent: { flex: 1, minWidth: 0 },
   cardTitle: { fontSize: FONT.body, fontWeight: '700', color: COLORS.text },
   subtitle: { fontSize: FONT.small, lineHeight: 20, color: COLORS.subtitle, marginTop: SPACING.xs },
-  button: { minHeight: 44, borderRadius: RADIUS.md, paddingHorizontal: SPACING.md, paddingVertical: SPACING.sm,
+  button: { minHeight: 48, maxWidth: '100%', borderRadius: RADIUS.md, paddingHorizontal: SPACING.md, paddingVertical: SPACING.sm,
     alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.primary },
   secondaryButton: { backgroundColor: COLORS.surfaceMuted, borderWidth: 1, borderColor: COLORS.border },
   buttonText: { fontSize: FONT.small, fontWeight: '600', color: COLORS.textOnPrimary },

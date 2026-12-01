@@ -43,7 +43,12 @@ Deno.serve(async (req: Request) => {
   if (claimError) {
     return jsonResponse({ error: "Compensation queue unavailable." }, 503);
   }
-  if (!job) return jsonResponse({ ok: true, processed: 0 });
+  if (job === null) return jsonResponse({ ok: true, processed: 0 });
+  if (!job || typeof job !== "object" || Array.isArray(job) ||
+      typeof job.payment_id !== "string" || !/^pay_[a-zA-Z0-9]+$/.test(job.payment_id) ||
+      typeof job.worker_lease_id !== "string" ||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(job.worker_lease_id))
+    return jsonResponse({ error: "Compensation queue response invalid." }, 503);
   const identity = {
     p_payment_id: job.payment_id,
     p_lease_id: job.worker_lease_id,

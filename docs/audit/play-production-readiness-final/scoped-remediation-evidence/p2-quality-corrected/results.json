@@ -1,0 +1,8 @@
+{
+  "command": [
+    "node",
+    "scripts/p2-quality-selftest.cjs"
+  ],
+  "exit": 0,
+  "seconds": 2.31
+}

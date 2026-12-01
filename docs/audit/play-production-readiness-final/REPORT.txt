@@ -1,0 +1,423 @@
+MEDVEDA FINAL GOOGLE PLAY BILLING / RELEASE AUDIT
+2026-11-27 UTC | package in.medveda.app
+
+Scope: read-only repository/artifact audit, synthetic local tests, official Google
+documentation, and this report. No app/backend/configuration/migration was edited.
+No AAB build, deployment, production query, secret/configuration change, catalog
+write, job activation, purchase, consumption of a real receipt, upload or release
+was performed. All provider/database operations in tests were mocked.
+
+Starting state: branch main; HEAD dbae295073f6e62a8e4fc3d50e3e8983d34a4bc6;
+48 tracked files modified, zero staged changes, plus pre-existing untracked files.
+Recent commits inspected: dbae295, 7767795, d4be1c8, 78a189f, 5fefc6a, 5e2c8ae,
+9ea6537, ee738d5. Relevant working diffs and the latest readiness REPORT.txt and
+OWNER-ACTIONS.txt were read. Their results were treated as historical claims.
+Task-start SHA-256 values for 1,560 tracked/nonignored untracked files were held
+in memory before tests/writes. Existing changes were preserved.
+
+A. RELEASE VERDICTS
+
+Creating a new AAB: NO-GO / unnecessary now. No current source/build/signing
+change requiring a replacement test artifact was identified. Retain version 17.
+Console, catalog and backend problems do not by themselves require rebuilding it.
+
+Uploading to Closed Testing: NO-GO on current evidence. The artifact passes the
+fresh local checks below, but its registered upload certificate, version-code
+usability, merchant/catalog readiness, track access and hosted dependencies are
+NOT VERIFIED. The backend test-isolation gap C4.1 also needs resolution/review.
+This is an audit readiness decision, not evidence that Google rejected an upload.
+Actual purchase acceptance is a subsequent test gate; it cannot be inferred from
+successful compilation or required to have occurred before the first test upload.
+
+Production release: NO-GO. This AAB deliberately selects a license-test-only
+client/backend lane. There is no reviewed production Play build lane, no live
+administrative verification, and no actual purchase/acknowledgement evidence.
+
+B. EXISTING AAB AND REBUILD DECISION
+
+Retained candidate:
+  build/medveda-remediation-20261126/MedVeda-1.2.3-17-remediation.aab
+  bytes: 85,401,676
+  SHA-256: a96195c247bb9c727c9f1d8f461e0fae3721737880ae114e6412b20cdd2b4e94
+  embedded package/version: in.medveda.app / 1.2.3 / versionCode 17
+  minSdk 24; targetSdk 36; Billing Library 8.3.0; BILLING permission present
+  debuggable=false; allowBackup=false; usesCleartextTraffic=false; OTA=false
+  embedded routing: provider=play; distribution=google-play-testing;
+    target=play-testing; profile=play-billing-testing
+  1,348 signature-verified payload entries; zero unsigned or duplicate entries
+  public signer certificate SHA-256:
+    8c9598e4ea0722bcd6f2690b1060b001d9fff619f7c18b4b3bb5b092a4cbf300
+  R8: 8,877 mapped classes; 7,521 renamed; 65 Billing classes
+  all 54 ELF64 arm64/x86_64 libraries pass static 16KB LOAD alignment checks
+
+Fresh hashing confirms all 316 paths in
+docs/audit/billing-remediation-20261126/mobile-source-manifest.json match current
+bytes. All six local function dependency bundles match the retained deployment
+manifest too. Backend fixes do not alter this AAB. Provenance is an uncommitted
+source manifest, not a reproducible-build/embedded-commit attestation.
+
+Fresh direct decoding of the AAB manifest independently confirms the facts above.
+Nine raw-string differences from the historical bundletool-rendered XML were
+examined: enum/flag names versus numeric rendering (orientation, launch mode,
+configChanges, protectionLevel, soft-input mode); no other attributes differed.
+The historical bundletool validation was NOT rerun: its referenced /tmp jar is
+absent. No tool was downloaded. APK packaging alignment, device installation,
+16KB runtime, current EAS remote version/signing settings and Play acceptance are
+NOT VERIFIED. Static ELF alignment alone does not prove all of these.
+
+Conclusion: existing AAB remains a locally valid standalone testing candidate;
+no rebuild is currently justified. Reconsider only on a concrete client/native/
+build/signing change, or a Console finding that code 17 cannot serve the intended
+track and a new code is necessary. If the identical artifact is already accepted,
+review selecting it from the bundle library rather than uploading it again.
+
+C. FINDINGS AND BLOCKERS BY CATEGORY
+
+Classification: BLOCKER = a demonstrated defect or unresolved deployment boundary;
+REQUIRED BEFORE TEST = evidence/configuration needed before controlled checkout;
+REQUIRED BEFORE PRODUCTION = release gate after testing; NON-BLOCKING = verified
+local observation or limitation that does not itself require a code change.
+
+C1. Play Console / merchant payments profile
+
+C1.1 REQUIRED BEFORE TEST: developer/merchant account eligibility, linked payments
+profile, verification/holds, bank/tax prompts and app monetization permissions:
+NOT VERIFIED. No authenticated Console session was inspected. There is no evidence
+here that a profile is missing, suspended, unverified, or already approved.
+Owner must inspect the actual account and satisfy only its displayed requirements.
+
+C1.2 REQUIRED BEFORE PRODUCTION: Dashboard production access, applicable account
+testing requirements, App content declarations, listing/privacy/Data safety/app
+access, policy notices and release warnings: NOT VERIFIED. Do not infer account
+type or applicability of Google's personal-account testing prerequisite.
+
+C2. Play Billing product/catalog setup
+
+C2.1 REQUIRED BEFORE TEST: actual Google product IDs/options, published/ACTIVE
+state, IN availability, INR price, account eligibility, device ProductDetails,
+backend tier freshness and genuine Notes entitlement targets: NOT VERIFIED.
+Backend product UUIDs are not Google SKUs. Current source obtains SKU/BUY option
+from the server; it does not hardcode the live catalog. SQL reserves candidate
+IDs as notes_<two-decimal-price-with-underscore>_v_<random-uuid-without-hyphens>;
+the default option is buy. These patterns are not actual verified live IDs.
+
+Source requires one standard one-time BUY offer, exact server price, INR/IN,
+quantity one, no rental/preorder/discount ambiguity, and an active verified tier
+less than 24 hours old. Permanent Notes access uses reusable consumed price-tier
+SKUs; restoration therefore depends on server entitlement history. No subscription
+implementation was established.
+
+The retained November 24 inventory covers 13 backend products: eleven INR 1/2,
+two INR 5, no verified tiers at capture; only two year scopes had qualifying Notes
+at capture. Current source's paid-price policy is INR 4.00-84,000.00 with <=2
+decimals (20261124142010_play_india_price_validation.sql). This is the local rule,
+not a freshly verified Google minimum-price table. Current product state remains
+NOT VERIFIED. Shared repricing, reclassification or replacement IDs are outside
+this audit; do not use the dated CSV as authority to change them.
+
+C3. Tester and license-testing setup
+
+C3.1 REQUIRED BEFORE TEST: Google license-test membership, closed-track membership,
+opt-in, countries/device eligibility, correct Play Store account, installed build
+17 and backend-approved authenticated tester UUIDs: NOT VERIFIED. These are
+separate gates. Track membership does not itself make a purchase free. Verify
+the Google test notice/instrument before any future checkout. [G1][G2]
+
+C4. Backend / hosted configuration
+
+C4.1 BLOCKER: standalone test restrictions are not enforced across the general
+Play verifier. verify-play-purchase/index.ts:11 authenticates, :23-29 checks order
+ownership, and :33-38 validates a v2 receipt, but never checks the standalone flag,
+UUID allowlist or Google testPurchaseContext. Both creators use create_play_order;
+its current schema records no standalone origin discriminator. In contrast,
+verify-standalone-play-purchase/index.ts:23 and :45-49 enforce those restrictions.
+
+Fresh synthetic reproduction, using real handlers/auth-helper/limiter/validator:
+same owned BUY-option order, valid receipt without testPurchaseContext, standalone
+flag=false and empty allowlist -> standalone endpoint 403, no settlement/consume;
+general endpoint 200/success=true, settlement and consume both called on mocks.
+The executable diagnostic PASSED reproducing the condition; the intended global
+test-only isolation property FAILS. This does not bypass ownership or fabricate a
+Google receipt. It means an otherwise legitimate non-test receipt can use the
+general path, including after standalone access is removed. Live deployed exposure
+is NOT VERIFIED. Existing tests verify endpoint-specific gates but miss this path.
+
+Required future engineering review: distinguish/restrict standalone orders at
+all relevant verification entrypoints while preserving authorized historical
+general Play recovery. Do not globally disable receipt recovery or remove ownership
+checks. No code/schema fix was made; any shared-schema approach needs separate
+review. A backend-only correction does not require an AAB rebuild.
+
+C4.2 REQUIRED BEFORE TEST: hosted source/config/schema parity is NOT VERIFIED.
+Review exactly these six existing functions and their dependencies:
+  create-play-order; verify-play-purchase;
+  create-standalone-play-order; verify-standalone-play-purchase;
+  sync-play-catalog; play-payment-worker.
+Local config requires gateway JWT for the four user endpoints. Auth helpers also
+call Auth.getUser; body identity is not authoritative. Creator limits are 10/600s;
+verifier limits 60/600s; limiter DB failures deny attempts. Standalone flags require
+literal true and a wholly valid UUID allowlist. New orders honor the shared sales
+stop. Do not turn that shared switch on just to unblock this audit.
+
+Inspect, through the owner's secure mechanism, presence/correctness without
+printing values: GOOGLE_PLAY_PACKAGE_NAME=in.medveda.app, server service-account
+configuration, enabled Android Publisher API and app-scoped purchases/catalog/
+void permissions, standalone gate/approved UUIDs, and the two independent cron
+secrets (>=32 characters). No live values or configuration were inspected here.
+Catalog creation requires reviewed region version 2022/02 and exact per-SKU/BUY/
+price PLAY_CATALOG_WRITE_APPROVALS; missing approvals permit no catalog writes.
+Existing SKU mismatches park rather than silently rotate/reprice. Keep approvals
+absent/empty unless separately authorized catalog work requires them.
+
+C4.3 BLOCKER: migration/deployment dependencies cross shared purchase boundaries.
+Three untracked migration candidates exist; whether hosted DB has applied them
+or earlier prerequisites is NOT VERIFIED:
+  20261126190000_private_purchase_history.sql: creates owner-scoped token-free
+    history RPC reading shared purchases/orders across providers; AAB source calls
+    get_my_purchase_history. Missing RPC can break My Purchases/history.
+  20261126190100_private_payment_tokens.sql: revokes broad SELECT on shared
+    orders/payments and grants explicit non-token columns to authenticated users;
+    affects every provider's clients, including older select('*') clients.
+  20261126190200_play_token_digest_indexes.sql: replaces token uniqueness indexes
+    on shared orders/payments, adds hash lookup indexes and a stored digest/primary
+    key on play_void_tokens. No explicit historical financial-row DML, but physical
+    table/index work and locking implications exist.
+These are not certified Play-only deployment changes. Do not apply them in this
+audit or replay all migrations. Separately review shared client/grant compatibility,
+existing deployment history, locks and recovery before any future authorization.
+
+C4.4 REQUIRED BEFORE TEST: recovery scheduler configuration/health is NOT VERIFIED.
+Jobs play-catalog-sync, play-consume, play-reconcile and play-voids map to the two
+workers, not four missing functions. Local definitions use minute schedules and
+90s HTTP timeouts. Source uses dedicated constant-time secret-header comparison,
+service-only RPCs, leases/concurrency bounds, retries/parking and void-cursor
+fences. No per-user worker rate limiter is expected; possession of the server cron
+secret authorizes invocation. Verify only these jobs, Vault/Edge secret matching,
+queue freshness/parked counts and recovery health. Setup SQL activates jobs and
+was not executed. Actual acknowledgement recovery cannot depend on a job whose
+deployment/activation has never been verified.
+
+C5. App code / build / signing
+
+C5.1 NON-BLOCKING: current local test artifact/source checks passed (B and F).
+app.json/package versions are 1.2.3; EAS appVersionSource is remote, so the repo
+alone cannot establish the next versionCode. play-billing-testing is store/AAB,
+remote credentials, autoIncrement=false, preview environment, isolated runtime,
+OTA disabled. The app's root Android Gradle project is generated/not present.
+expo-iap is pinned at 3.4.4; EAS-only prepare-play-native removes its autolinking
+exclusion in the cloud builder. That mutating hook was inspected, never executed.
+The artifact itself establishes Billing Library 8.3.0. Google's currently published
+v8 update deadline is August 31, 2027; no Billing SDK upgrade is justified by this
+audit date. Console-specific SDK warnings remain NOT VERIFIED. [G3]
+
+C5.2 REQUIRED BEFORE TEST: compare B's public signer to the registered UPLOAD
+certificate, inspect Play App Signing and code 17's availability/track precedence.
+These are NOT VERIFIED. A valid local signature does not establish registration.
+Do not confuse upload and app-signing certificates or regenerate credentials. [G4]
+
+C5.3 REQUIRED BEFORE PRODUCTION: app.config.js, scripts/play-build-config.cjs and
+src/config/paymentProvider.ts only admit Play under the exact testing profile;
+the client calls standalone endpoints, and the standalone verifier rejects real
+receipts. A production Play distribution requires a separately reviewed client/
+build/backend policy. Standard EAS profiles are not a production Play solution.
+Do not weaken test gates or repurpose protected payment profiles. Only an approved
+concrete client/build change would justify a future production AAB rebuild.
+
+C6. Actual purchase and acknowledgement verification
+
+C6.1 REQUIRED BEFORE TEST: prove external prerequisites C1-C5 before checkout.
+C6.2 REQUIRED BEFORE PRODUCTION: actual Play acceptance is NOT VERIFIED for
+success, decline, cancellation, slow pending success/cancel, duplicate callback,
+process death/resume, timeout/lost response, account switch, owner-only restore/
+history before and after server consumption, durable entitlement before consume,
+consumption/acknowledgement readback, retry recovery, and test refund/revocation.
+Record redacted device/Google/backend evidence; local fixtures are not acceptance.
+Verify acknowledgement immediately after durable grant, including recovery within
+the license-test deadline: Google documents auto-refund after about three minutes
+for unacknowledged license-test one-time purchases. [G1]
+
+Source lifecycle review: listeners initialize before checkout, durable owner/order
+hints precede dispatch, obfuscated hashes bind buyer/order, pending grants nothing,
+15s deadlines retain ambiguous purchases for retry, account epochs suppress stale
+success, and resume/My Purchases trigger restoration. After Google verification,
+SQL settlement uses locks/token uniqueness and immutable entitlement scope; the
+handler rechecks committed identity and strict entitlement proof before consuming.
+Duplicate charges are recorded without another grant/consume; API outages preserve
+recoverable access. Client does not also finishTransaction. Consumed receipts can
+restore through owner-scoped fulfillment proof. Workers only consume after proof
+and reverse on authoritative refund/void evidence. These are locally inspected/
+fixture-tested safeguards; hosted SQL transaction/concurrency behavior was NOT
+rerun against a database and is NOT VERIFIED in this audit. Backend consumption
+acknowledges a consumable; it follows entitlement, not PENDING. [G5]
+
+D/E. EXACT OWNER CONSOLE ACTIONS (MANUAL, FUTURE; NONE EXECUTED)
+
+1. Manage account > Play apps settings > Monetization settings > Payments profile:
+   inspect the linked merchant profile and displayed verification/holds; complete
+   required legal, payment-method/bank or tax prompts securely if shown. Do not
+   assume a missing profile or create a duplicate. Google's multi-entity UI may
+   label this Google Play billing. [G6][G7]
+2. Select the existing in.medveda.app app > Test and release > App integrity >
+   App signing: compare the UPLOAD certificate with B; review Play App Signing.
+   Test and release > Latest releases and bundles: inspect code 17 and all relevant
+   track versions before deciding on artifact reuse. [G4][G8]
+3. App > Monetize with Play > Products > One-time products: inspect the actual
+   reserved/mapped IDs and their BUY options, publication/active state, IN regional
+   availability and exact price. Reconcile against backend tier/content evidence.
+   Product publication is needed for testing; this audit does not authorize any
+   publication, pricing or product mutation. [G2][G9]
+4. Manage account > Play apps settings > Monetization settings > License testing:
+   review/select the approved account list or Google Group. Separately, app >
+   Test and release > Testing > Closed testing > Manage track > Testers: review
+   the list/group, opt-in URL and actual opt-in. Inspect Countries/regions and
+   Releases. Check whether internal-track enrollment shadows closed-track access.
+   Have the tester install using the intended account and confirm version 17.
+   Membership changes/saving are owner work after the owner chooses to proceed.
+   Do not upload, roll out or promote anything as part of this audit. [G2][G10]
+5. App Dashboard and Policy/App content: inspect current required declarations,
+   reviewer access, privacy/Data safety consistency and all release errors. Under
+   Test and release > Production, verify production access. If this is a personal
+   account created after November 13, 2023, Google documents 12 continuously opted-
+   in closed testers for at least 14 days before applying; applicability and
+   completion for this account are NOT VERIFIED. [G11]
+6. Play Console > Users and permissions: inspect the existing service account's
+   app access and purchase/catalog/void permissions; check API enablement in its
+   Google Cloud project through the existing owner workflow. Do not export its
+   private key or send account/user/order details into chat.
+
+F. COMMANDS / TEST RESULTS FROM THIS AUDIT
+
+Repository inspection: pwd; git status --short; git branch --show-current;
+git log -8 --oneline; git diff --stat; git diff --cached --stat; git rev-parse HEAD;
+git ls-files -z --cached --others --exclude-standard; relevant git diff -- <paths>.
+PASS, dirty state recorded above. Reads used rg, cat, sed, nl, find and Python JSON
+inspection; these were not tests. Initial login-shell discovery returned 127;
+non-login bash resolved rg and subsequent searches succeeded. No source was edited.
+
+PASS (exit 0):
+  git diff --quiet --cached
+  git diff --check -- supabase/functions/create-play-order/index.ts
+    supabase/functions/create-standalone-play-order/index.ts
+    supabase/functions/verify-play-purchase/index.ts
+    supabase/functions/verify-standalone-play-purchase/index.ts
+    supabase/functions/sync-play-catalog/index.ts
+    supabase/functions/play-payment-worker/index.ts
+  (The latter was one command with all six paths.)
+  cd mobile-app && node node_modules/typescript/bin/tsc --noEmit --incremental false
+  java -XX:-UsePerfData mobile-app/scripts/VerifyAndroidBundleSignature.java
+    build/medveda-remediation-20261126/MedVeda-1.2.3-17-remediation.aab
+  sha256sum build/medveda-remediation-20261126/MedVeda-1.2.3-17-remediation.aab
+  unzip -t build/medveda-remediation-20261126/MedVeda-1.2.3-17-remediation.aab | tail -1
+
+The following exact Node stdin runner was executed from repository root. All 16
+entrypoints completed, exit 0. It blocks filesystem mutators, child processes and
+live network ports; their database/Google calls run in synthetic fixture contexts.
+Counts explicitly reported: 31 lifecycle tests; 41 authorization/boundary cases;
+29 worker-boundary cases; 173 catalog-creation scenarios; 20 catalog-worker cases;
+56 standalone regression cases; 26 settlement-effect/proof cases. No aggregate
+case total is inferred because fixtures overlap. Negative-path mock error logs
+were expected. Passing these suites does not cover C4.1, reproduced separately.
+
+node - <<'JS'
+const fs=require('node:fs'),path=require('node:path'),Module=require('node:module');
+for(const name of ['writeFile','writeFileSync','appendFile','appendFileSync','mkdir','mkdirSync','mkdtemp','mkdtempSync','rename','renameSync','rm','rmSync','unlink','unlinkSync','copyFile','copyFileSync','createWriteStream','truncate','truncateSync','symlink','symlinkSync','chmod','chmodSync']) fs[name]=()=>{throw Error('Audit forbids filesystem mutation: '+name)};
+for(const name of ['writeFile','appendFile','mkdir','mkdtemp','rename','rm','unlink','copyFile','truncate','symlink','chmod']) fs.promises[name]=async()=>{throw Error('Audit forbids filesystem mutation: '+name)};
+for(const name of ['spawn','spawnSync','exec','execSync','execFile','execFileSync','fork']) require('node:child_process')[name]=()=>{throw Error('Audit forbids child processes')};
+for(const mod of ['node:http','node:https','node:net','node:tls']) for(const name of ['request','get','connect','createConnection']) if(require(mod)[name]) require(mod)[name]=()=>{throw Error('Audit forbids network')};
+global.fetch=async()=>{throw Error('Audit forbids live fetch')};
+const files=['mobile-app/scripts/play-billing-tests/backend.cjs','mobile-app/scripts/play-billing-tests/routing.cjs','mobile-app/scripts/play-billing-tests/summary.cjs','mobile-app/scripts/play-billing-tests/verification.cjs','mobile-app/scripts/play-billing-tests/lifecycle.test.cjs','supabase/tests/play-test-boundary-selftest.cjs','supabase/tests/play-worker-boundary-selftest.cjs','supabase/tests/play-catalog-creation-selftest.cjs','supabase/tests/play-catalog-worker-selftest.cjs','supabase/tests/play-order-selftest.cjs','supabase/tests/play-body-selftest.cjs','supabase/tests/play-payment-worker-selftest.cjs','supabase/tests/play-consumption-selftest.cjs','supabase/tests/play-consumption-guards-selftest.cjs','supabase/tests/play-reconcile-fairness-selftest.cjs','supabase/tests/standalone-play-entitlement-selftest.cjs'];
+for(const file of files){ console.log('AUDIT ENTRYPOINT '+file);require(path.resolve(file)); }
+JS
+
+Exact C4.1 diagnostic (exit 0 = reproduction confirmed; isolation expectation FAIL):
+
+node - <<'JS'
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),{createRequire}=require('node:module'),assert=require('node:assert/strict');
+const file=path.resolve('supabase/tests/play-test-boundary-selftest.cjs');
+const source=fs.readFileSync(file,'utf8');const marker=source.indexOf('(async () => {');assert.ok(marker>0);
+const mod={exports:{}};vm.runInNewContext(source.slice(0,marker)+'\nmodule.exports = setup;',{module:mod,exports:mod.exports,require:createRequire(file),Request,Response,Date,console});
+(async()=>{for(const endpoint of ['verify-standalone-play-purchase','verify-play-purchase']){
+ const f=mod.exports(endpoint,{purchase:{testPurchaseContext:null},env:{PLAY_STANDALONE_TEST_ENABLED:'false',PLAY_STANDALONE_TEST_USER_IDS:''}});
+ const r=await f.invoke();console.log(JSON.stringify({endpoint,status:r.status,success:r.body.success===true,settled:f.events.includes('settle_play_purchase'),consumed:f.events.includes('consume')}));
+ assert.equal(r.status,endpoint==='verify-play-purchase'?200:403);
+}console.log('CONFIRMED: general verifier accepts the same owned BUY-option order and valid non-test receipt while standalone testing is disabled (synthetic ports only)');})().catch(e=>{console.error(e);process.exitCode=1});
+JS
+
+Additional python3 - stdin checks (all exit 0, no file output): hashlib comparisons
+of the historical protection/mobile/deployment manifests; direct ZIP CRC/AAPT
+protobuf manifest, embedded routing, R8 mapping and ELF64 LOAD alignment assertions;
+and raw/rendered manifest comparison. Evidence/results are in B/G. The protobuf
+reader followed AOSP XmlNode/XmlElement/XmlAttribute field definitions [G12].
+The raw/rendered equality check initially returned false; a subsequent exhaustive
+comparison identified exactly the nine enum/flag rendering differences in B.
+No broader bundletool validation is claimed.
+
+NOT RUN / NOT VERIFIED: database integration/concurrency/grant checks, Deno suites,
+Android export/prebuild/Gradle/EAS build, build-inputs.cjs (creates temporary files),
+inspect-android-bundle.py/verify-artifact.py/verify-preservation.py as executables
+(write evidence files), full run-all/source suites, hosted calls and all device/
+Play purchases. Existing SQL/local cluster tests were inspected as available tests,
+not rerun. No old logs were promoted to fresh PASS. Bundletool jar existence check
+failed (absent); the one-time-product Help page initially timed out; neither is
+evidence of an app/Console failure.
+
+G. RAZORPAY PRESERVATION PROOF AND FILE OUTPUT
+
+Fresh direct SHA-256 comparison against
+docs/audit/play-production-readiness-20261126/razorpay-inventory.json:
+429/429 protected files unchanged, including all 39 protected migration files.
+This includes the retained payment dependency closure and shared configuration.
+The inventory's sorted path + NUL + SHA256 + newline aggregate SHA-256 is:
+80eeeb920beb71e63cf56fc1d9b17aabada380827d53468436d809fff1ba6419
+The comparison was implemented in memory; the old preservation script was not run
+because it overwrites preservation-result.json. Final task-start comparison: PASS,
+all 1,560 captured existing files unchanged, HEAD unchanged, and exactly one new
+nonignored file: this report. Pre-existing dirty files are not audit changes.
+
+This independently proves byte preservation for the enumerated local files, not
+the contents/state of ignored credentials or hosted secrets, products, purchase
+history or grants. Those have no current task-start hosted snapshot and their
+preservation cannot be independently proven here. No credentialed hosted operation
+or production write was performed; no protected local file was changed.
+
+Files created: docs/audit/play-production-readiness-final/REPORT.txt only.
+
+H. SMALLEST SAFE NEXT STEPS
+
+Manual owner actions, first:
+1. Read-only Console checks D/E plus a secure read-only hosted migration/function/
+   schema/config/job/catalog inventory. Record redacted evidence and the actual
+   SKU/BUY option mappings. Resolve whether code 17/certificate are already usable.
+2. Obtain a separate shared-history/grants migration compatibility decision; do not
+   apply these candidates or change shared sales/prices to unblock Play testing.
+3. After C4.1 is addressed and backend prerequisites verified under separate
+   authorization, review the exact six-function deployment/configuration plan and
+   verify its deployed parity. Leave other payment handlers/flows untouched.
+4. Configure approved license/track/tester access and, only after readiness gates
+   clear, select/reuse the existing AAB for the intended test track. Any upload or
+   rollout is a later manual action, not authorized/performed by this audit.
+5. Perform authorized Google license-test acceptance and acknowledgement readback
+   in C6 with synthetic/approved test accounts, then reassess production gates.
+
+Future code changes, separately scoped:
+- Investigate/fix the demonstrated cross-endpoint standalone isolation gap with
+  regressions, retaining legitimate historical recovery and all ownership checks.
+  Prefer a Play-only backend solution; shared schema effects need explicit review.
+- No immediate mobile/build/signing change or test AAB rebuild is required by the
+  current evidence. A future production Play build lane requires a specific
+  reviewed client/build policy change first; do not rebuild merely to change
+  merchant, catalog, tester or hosted configuration.
+
+Official sources consulted (public guidance, never account-specific evidence):
+[G1] [Billing test instruments/acknowledgement](https://developer.android.com/google/play/billing/test)
+[G2] [License testing setup](https://support.google.com/googleplay/android-developer/answer/6062777)
+[G3] [Billing Library deadlines](https://developer.android.com/google/play/billing/deprecation-faq)
+[G4] [Upload versus app-signing keys](https://support.google.com/googleplay/android-developer/answer/9842756)
+[G5] [Server verification and consumption](https://developer.android.com/google/play/billing/security)
+[G6] [Payments profile navigation](https://support.google.com/googleplay/android-developer/answer/7161426)
+[G7] [Developer/payment verification](https://support.google.com/googleplay/android-developer/answer/13628312)
+[G8] [Release/bundle navigation](https://support.google.com/googleplay/android-developer/answer/9859152)
+[G9] [One-time product model](https://support.google.com/googleplay/android-developer/answer/16430488?hl=en)
+[G10] [Closed testers and track precedence](https://support.google.com/googleplay/android-developer/answer/9845334)
+[G11] [Personal-account production access](https://support.google.com/googleplay/android-developer/answer/14151465)
+[G12] [AOSP XML protobuf schema](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/tools/aapt2/Resources.proto)

@@ -1,0 +1,809 @@
+[
+  {
+    "cmd": "ALL",
+    "qual": "am_i_admin()",
+    "roles": [
+      "public"
+    ],
+    "tablename": "admins",
+    "permissive": "PERMISSIVE",
+    "policyname": "admins_admin_only",
+    "schemaname": "public",
+    "with_check": "am_i_admin()"
+  },
+  {
+    "cmd": "INSERT",
+    "qual": null,
+    "roles": [
+      "anon",
+      "authenticated"
+    ],
+    "tablename": "analytics_events",
+    "permissive": "PERMISSIVE",
+    "policyname": "analytics_insert_own_or_anon",
+    "schemaname": "public",
+    "with_check": "((user_id IS NULL) OR (user_id = ( SELECT auth.uid() AS uid)))"
+  },
+  {
+    "cmd": "DELETE",
+    "qual": "am_i_admin()",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "app_config",
+    "permissive": "PERMISSIVE",
+    "policyname": "app_config_admin_delete",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "INSERT",
+    "qual": null,
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "app_config",
+    "permissive": "PERMISSIVE",
+    "policyname": "app_config_admin_insert",
+    "schemaname": "public",
+    "with_check": "am_i_admin()"
+  },
+  {
+    "cmd": "UPDATE",
+    "qual": "am_i_admin()",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "app_config",
+    "permissive": "PERMISSIVE",
+    "policyname": "app_config_admin_update",
+    "schemaname": "public",
+    "with_check": "am_i_admin()"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "true",
+    "roles": [
+      "anon",
+      "authenticated"
+    ],
+    "tablename": "app_config",
+    "permissive": "PERMISSIVE",
+    "policyname": "app_config_public_read",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "UPDATE",
+    "qual": "am_i_admin()",
+    "roles": [
+      "public"
+    ],
+    "tablename": "app_settings",
+    "permissive": "PERMISSIVE",
+    "policyname": "app_settings_admin_update",
+    "schemaname": "public",
+    "with_check": "am_i_admin()"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
+    "roles": [
+      "public"
+    ],
+    "tablename": "app_settings",
+    "permissive": "PERMISSIVE",
+    "policyname": "public read app_settings",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "ALL",
+    "qual": "am_i_admin()",
+    "roles": [
+      "public"
+    ],
+    "tablename": "chapters",
+    "permissive": "PERMISSIVE",
+    "policyname": "chapters_admin_write",
+    "schemaname": "public",
+    "with_check": "am_i_admin()"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "((active = true) AND has_content_access(course_id, year_id))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "chapters",
+    "permissive": "PERMISSIVE",
+    "policyname": "chapters_public_read_active",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "(am_i_admin() OR (active AND content_is_published(course_id, year_id, subject_id, id)))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "chapters",
+    "permissive": "RESTRICTIVE",
+    "policyname": "chapters_published_ancestry",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "ALL",
+    "qual": "am_i_admin()",
+    "roles": [
+      "public"
+    ],
+    "tablename": "courses",
+    "permissive": "PERMISSIVE",
+    "policyname": "courses_admin_write",
+    "schemaname": "public",
+    "with_check": "am_i_admin()"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "((active = true) OR am_i_admin())",
+    "roles": [
+      "public"
+    ],
+    "tablename": "courses",
+    "permissive": "PERMISSIVE",
+    "policyname": "courses_public_read_active",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "ALL",
+    "qual": "am_i_admin()",
+    "roles": [
+      "public"
+    ],
+    "tablename": "notes",
+    "permissive": "PERMISSIVE",
+    "policyname": "notes_admin_write",
+    "schemaname": "public",
+    "with_check": "am_i_admin()"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "((active = true) AND has_content_access(course_id, year_id))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "notes",
+    "permissive": "PERMISSIVE",
+    "policyname": "notes_public_read_active",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "(am_i_admin() OR (active AND content_is_published(course_id, year_id, NULL::text, chapter_id)))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "notes",
+    "permissive": "RESTRICTIVE",
+    "policyname": "notes_published_ancestry",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "ALL",
+    "qual": "am_i_admin()",
+    "roles": [
+      "public"
+    ],
+    "tablename": "notifications",
+    "permissive": "PERMISSIVE",
+    "policyname": "notifications_admin_write",
+    "schemaname": "public",
+    "with_check": "am_i_admin()"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "((active = true) OR am_i_admin())",
+    "roles": [
+      "public"
+    ],
+    "tablename": "notifications",
+    "permissive": "PERMISSIVE",
+    "policyname": "notifications_public_read_active",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "am_i_admin()",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "order_review_flags",
+    "permissive": "PERMISSIVE",
+    "policyname": "order_review_flags_admin_select",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "((user_id = ( SELECT auth.uid() AS uid)) OR am_i_admin())",
+    "roles": [
+      "public"
+    ],
+    "tablename": "orders",
+    "permissive": "PERMISSIVE",
+    "policyname": "orders_select_own_or_admin",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "((user_id = ( SELECT auth.uid() AS uid)) OR am_i_admin())",
+    "roles": [
+      "public"
+    ],
+    "tablename": "payment_sessions",
+    "permissive": "PERMISSIVE",
+    "policyname": "payment_sessions_select_own",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "(( SELECT auth.uid() AS uid) = user_id)",
+    "roles": [
+      "public"
+    ],
+    "tablename": "payments",
+    "permissive": "PERMISSIVE",
+    "policyname": "Users can view own payments",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "am_i_admin()",
+    "roles": [
+      "public"
+    ],
+    "tablename": "payments",
+    "permissive": "PERMISSIVE",
+    "policyname": "payments_admin_read",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "am_i_admin()",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "play_price_sync",
+    "permissive": "PERMISSIVE",
+    "policyname": "admin_read_play_sync",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "am_i_admin()",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "play_price_tiers",
+    "permissive": "PERMISSIVE",
+    "policyname": "admin_read_play_tiers",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "ALL",
+    "qual": "am_i_admin()",
+    "roles": [
+      "public"
+    ],
+    "tablename": "products",
+    "permissive": "PERMISSIVE",
+    "policyname": "products_admin_write",
+    "schemaname": "public",
+    "with_check": "am_i_admin()"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "((active = true) AND (am_i_admin() OR ((scope = 'bundle'::text) AND has_content_access(course_id, NULL::text)) OR ((scope = 'year'::text) AND has_content_access(course_id, year_id)) OR ((scope = 'subject'::text) AND (EXISTS ( SELECT 1\n   FROM subjects s\n  WHERE ((s.id = products.subject_id) AND has_content_access(products.course_id, s.year_id))))) OR ((scope = 'chapter'::text) AND (EXISTS ( SELECT 1\n   FROM chapters c\n  WHERE ((c.id = products.chapter_id) AND has_content_access(products.course_id, c.year_id)))))))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "products",
+    "permissive": "PERMISSIVE",
+    "policyname": "products_public_read_active",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "(am_i_admin() OR (active AND\nCASE scope\n    WHEN 'chapter'::text THEN (EXISTS ( SELECT 1\n       FROM chapters c\n      WHERE ((c.id = products.chapter_id) AND content_is_published(products.course_id, c.year_id, c.subject_id, c.id))))\n    WHEN 'subject'::text THEN (EXISTS ( SELECT 1\n       FROM subjects s\n      WHERE ((s.id = products.subject_id) AND content_is_published(products.course_id, s.year_id, s.id))))\n    WHEN 'year'::text THEN ((year_id IS NOT NULL) AND content_is_published(course_id, year_id))\n    WHEN 'bundle'::text THEN (content_is_published(course_id, NULL::text) AND (cardinality(year_ids) > 0) AND (NOT (EXISTS ( SELECT 1\n       FROM unnest(products.year_ids) y(id)\n      WHERE ((y.id IS NULL) OR (NOT content_is_published(products.course_id, y.id)))))))\n    ELSE false\nEND))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "products",
+    "permissive": "RESTRICTIVE",
+    "policyname": "products_published_ancestry",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "ALL",
+    "qual": "am_i_admin()",
+    "roles": [
+      "public"
+    ],
+    "tablename": "profiles",
+    "permissive": "PERMISSIVE",
+    "policyname": "profiles_admin_all",
+    "schemaname": "public",
+    "with_check": "am_i_admin()"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "((id = ( SELECT auth.uid() AS uid)) OR am_i_admin())",
+    "roles": [
+      "public"
+    ],
+    "tablename": "profiles",
+    "permissive": "PERMISSIVE",
+    "policyname": "profiles_select_own_or_admin",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "UPDATE",
+    "qual": "(id = ( SELECT auth.uid() AS uid))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "profiles",
+    "permissive": "PERMISSIVE",
+    "policyname": "profiles_update_own",
+    "schemaname": "public",
+    "with_check": "(id = ( SELECT auth.uid() AS uid))"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "((user_id = ( SELECT auth.uid() AS uid)) OR am_i_admin())",
+    "roles": [
+      "public"
+    ],
+    "tablename": "purchases",
+    "permissive": "PERMISSIVE",
+    "policyname": "purchases_select_own_or_admin",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "ALL",
+    "qual": "((user_id = ( SELECT auth.uid() AS uid)) OR am_i_admin())",
+    "roles": [
+      "public"
+    ],
+    "tablename": "push_tokens",
+    "permissive": "PERMISSIVE",
+    "policyname": "push_tokens_own",
+    "schemaname": "public",
+    "with_check": "((user_id = ( SELECT auth.uid() AS uid)) OR am_i_admin())"
+  },
+  {
+    "cmd": "ALL",
+    "qual": "( SELECT am_i_admin() AS am_i_admin)",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "question_papers",
+    "permissive": "PERMISSIVE",
+    "policyname": "question_papers_admin",
+    "schemaname": "public",
+    "with_check": "( SELECT am_i_admin() AS am_i_admin)"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "(published AND (( SELECT auth.uid() AS uid) IS NOT NULL) AND (NOT (COALESCE((( SELECT auth.jwt() AS jwt) ->> 'is_anonymous'::text), 'false'::text))::boolean) AND (EXISTS ( SELECT 1\n   FROM ((subjects s\n     JOIN years y ON ((y.id = s.year_id)))\n     JOIN courses c ON ((c.id = y.course_id)))\n  WHERE ((s.id = question_papers.subject_id) AND s.active AND y.active AND c.active))))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "question_papers",
+    "permissive": "PERMISSIVE",
+    "policyname": "question_papers_published",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "ALL",
+    "qual": "((user_id = ( SELECT auth.uid() AS uid)) OR am_i_admin())",
+    "roles": [
+      "public"
+    ],
+    "tablename": "quiz_scores",
+    "permissive": "PERMISSIVE",
+    "policyname": "quiz_scores_own_or_admin",
+    "schemaname": "public",
+    "with_check": "((user_id = ( SELECT auth.uid() AS uid)) OR am_i_admin())"
+  },
+  {
+    "cmd": "ALL",
+    "qual": "am_i_admin()",
+    "roles": [
+      "public"
+    ],
+    "tablename": "quiz_tests",
+    "permissive": "PERMISSIVE",
+    "policyname": "quiz_tests_admin_write",
+    "schemaname": "public",
+    "with_check": "am_i_admin()"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "((active = true) AND has_content_access(course_id, year_id))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "quiz_tests",
+    "permissive": "PERMISSIVE",
+    "policyname": "quiz_tests_public_read_active",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "(am_i_admin() OR (active AND content_is_published(course_id, year_id, subject_id)))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "quiz_tests",
+    "permissive": "RESTRICTIVE",
+    "policyname": "quiz_tests_published_ancestry",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "ALL",
+    "qual": "am_i_admin()",
+    "roles": [
+      "public"
+    ],
+    "tablename": "referral_settings",
+    "permissive": "PERMISSIVE",
+    "policyname": "referral_settings_admin_write",
+    "schemaname": "public",
+    "with_check": "am_i_admin()"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "true",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "referral_settings",
+    "permissive": "PERMISSIVE",
+    "policyname": "referral_settings_read_authenticated",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "am_i_admin()",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "referral_settings_audit",
+    "permissive": "PERMISSIVE",
+    "policyname": "referral_settings_audit_admin_read",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "ALL",
+    "qual": "am_i_admin()",
+    "roles": [
+      "public"
+    ],
+    "tablename": "referrals",
+    "permissive": "PERMISSIVE",
+    "policyname": "referrals_admin_write",
+    "schemaname": "public",
+    "with_check": "am_i_admin()"
+  },
+  {
+    "cmd": "ALL",
+    "qual": "am_i_admin()",
+    "roles": [
+      "public"
+    ],
+    "tablename": "subjects",
+    "permissive": "PERMISSIVE",
+    "policyname": "subjects_admin_write",
+    "schemaname": "public",
+    "with_check": "am_i_admin()"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "((active = true) AND has_content_access(course_id, year_id))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "subjects",
+    "permissive": "PERMISSIVE",
+    "policyname": "subjects_public_read_active",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "(am_i_admin() OR (active AND content_is_published(course_id, year_id, id)))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "subjects",
+    "permissive": "RESTRICTIVE",
+    "policyname": "subjects_published_ancestry",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "((user_id = ( SELECT auth.uid() AS uid)) OR ( SELECT am_i_admin() AS am_i_admin))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "verified_quiz_attempts",
+    "permissive": "PERMISSIVE",
+    "policyname": "verified_quiz_attempts_read",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "ALL",
+    "qual": "am_i_admin()",
+    "roles": [
+      "public"
+    ],
+    "tablename": "videos",
+    "permissive": "PERMISSIVE",
+    "policyname": "videos_admin_write",
+    "schemaname": "public",
+    "with_check": "am_i_admin()"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "((active = true) AND has_content_access(course_id, year_id))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "videos",
+    "permissive": "PERMISSIVE",
+    "policyname": "videos_public_read_active",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "(am_i_admin() OR (active AND content_is_published(course_id, year_id, subject_id)))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "videos",
+    "permissive": "RESTRICTIVE",
+    "policyname": "videos_published_ancestry",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "am_i_admin()",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "wallet_ledger",
+    "permissive": "PERMISSIVE",
+    "policyname": "wallet_ledger_select_admin",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "(user_id = ( SELECT auth.uid() AS uid))",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "wallet_ledger",
+    "permissive": "PERMISSIVE",
+    "policyname": "wallet_ledger_select_own",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "ALL",
+    "qual": "am_i_admin()",
+    "roles": [
+      "public"
+    ],
+    "tablename": "years",
+    "permissive": "PERMISSIVE",
+    "policyname": "years_admin_write",
+    "schemaname": "public",
+    "with_check": "am_i_admin()"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "(((active = true) AND (EXISTS ( SELECT 1\n   FROM courses c\n  WHERE ((c.id = years.course_id) AND (c.active = true))))) OR am_i_admin())",
+    "roles": [
+      "public"
+    ],
+    "tablename": "years",
+    "permissive": "PERMISSIVE",
+    "policyname": "years_public_read_active",
+    "schemaname": "public",
+    "with_check": null
+  },
+  {
+    "cmd": "ALL",
+    "qual": "(bucket_id <> 'nonplay-test-notes'::text)",
+    "roles": [
+      "anon",
+      "authenticated"
+    ],
+    "tablename": "objects",
+    "permissive": "RESTRICTIVE",
+    "policyname": "nonplay_test_no_direct_storage",
+    "schemaname": "storage",
+    "with_check": "(bucket_id <> 'nonplay-test-notes'::text)"
+  },
+  {
+    "cmd": "ALL",
+    "qual": "(bucket_id <> 'note-quarantine'::text)",
+    "roles": [
+      "public"
+    ],
+    "tablename": "objects",
+    "permissive": "RESTRICTIVE",
+    "policyname": "note_quarantine_private",
+    "schemaname": "storage",
+    "with_check": "(bucket_id <> 'note-quarantine'::text)"
+  },
+  {
+    "cmd": "ALL",
+    "qual": "((bucket_id = 'notes'::text) AND am_i_admin())",
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "objects",
+    "permissive": "PERMISSIVE",
+    "policyname": "notes_admin_write",
+    "schemaname": "storage",
+    "with_check": "((bucket_id = 'notes'::text) AND am_i_admin())"
+  },
+  {
+    "cmd": "DELETE",
+    "qual": "(bucket_id <> 'notes'::text)",
+    "roles": [
+      "public"
+    ],
+    "tablename": "objects",
+    "permissive": "RESTRICTIVE",
+    "policyname": "notes_server_delete_only",
+    "schemaname": "storage",
+    "with_check": null
+  },
+  {
+    "cmd": "INSERT",
+    "qual": null,
+    "roles": [
+      "public"
+    ],
+    "tablename": "objects",
+    "permissive": "RESTRICTIVE",
+    "policyname": "notes_server_insert_only",
+    "schemaname": "storage",
+    "with_check": "(bucket_id <> 'notes'::text)"
+  },
+  {
+    "cmd": "UPDATE",
+    "qual": "(bucket_id <> 'notes'::text)",
+    "roles": [
+      "public"
+    ],
+    "tablename": "objects",
+    "permissive": "RESTRICTIVE",
+    "policyname": "notes_server_update_only",
+    "schemaname": "storage",
+    "with_check": "(bucket_id <> 'notes'::text)"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "((bucket_id <> 'notes'::text) OR am_i_admin())",
+    "roles": [
+      "public"
+    ],
+    "tablename": "objects",
+    "permissive": "RESTRICTIVE",
+    "policyname": "notes_service_reads_only",
+    "schemaname": "storage",
+    "with_check": null
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "(bucket_id = 'thumbnails'::text)",
+    "roles": [
+      "public"
+    ],
+    "tablename": "objects",
+    "permissive": "PERMISSIVE",
+    "policyname": "public read thumbnails",
+    "schemaname": "storage",
+    "with_check": null
+  },
+  {
+    "cmd": "DELETE",
+    "qual": "(bucket_id <> 'question-papers'::text)",
+    "roles": [
+      "public"
+    ],
+    "tablename": "objects",
+    "permissive": "RESTRICTIVE",
+    "policyname": "question_papers_storage_delete_guard",
+    "schemaname": "storage",
+    "with_check": null
+  },
+  {
+    "cmd": "INSERT",
+    "qual": null,
+    "roles": [
+      "authenticated"
+    ],
+    "tablename": "objects",
+    "permissive": "PERMISSIVE",
+    "policyname": "question_papers_storage_insert",
+    "schemaname": "storage",
+    "with_check": "((bucket_id = 'question-papers'::text) AND ( SELECT am_i_admin() AS am_i_admin) AND (name ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.pdf$'::text))"
+  },
+  {
+    "cmd": "INSERT",
+    "qual": null,
+    "roles": [
+      "public"
+    ],
+    "tablename": "objects",
+    "permissive": "RESTRICTIVE",
+    "policyname": "question_papers_storage_insert_guard",
+    "schemaname": "storage",
+    "with_check": "((bucket_id <> 'question-papers'::text) OR ((( SELECT auth.uid() AS uid) IS NOT NULL) AND ( SELECT am_i_admin() AS am_i_admin) AND (name ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.pdf$'::text)))"
+  },
+  {
+    "cmd": "SELECT",
+    "qual": "(bucket_id <> 'question-papers'::text)",
+    "roles": [
+      "public"
+    ],
+    "tablename": "objects",
+    "permissive": "RESTRICTIVE",
+    "policyname": "question_papers_storage_read_guard",
+    "schemaname": "storage",
+    "with_check": null
+  },
+  {
+    "cmd": "UPDATE",
+    "qual": "(bucket_id <> 'question-papers'::text)",
+    "roles": [
+      "public"
+    ],
+    "tablename": "objects",
+    "permissive": "RESTRICTIVE",
+    "policyname": "question_papers_storage_update_guard",
+    "schemaname": "storage",
+    "with_check": "(bucket_id <> 'question-papers'::text)"
+  }
+]

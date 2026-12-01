@@ -1,0 +1,107 @@
+[
+  {
+    "name": "identity",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "postgres",
+      "-c",
+      "select jsonb_build_object('db',current_database(),'user',current_user,'version',current_setting('server_version'),'data_directory',current_setting('data_directory'),'socket',current_setting('unix_socket_directories'),'listen',current_setting('listen_addresses'),'port',current_setting('port'),'server_addr',inet_server_addr(),'system_identifier',(select system_identifier::text from pg_control_system()));"
+    ],
+    "exit": 0,
+    "seconds": 0.05,
+    "log": "identity.log"
+  },
+  {
+    "name": "private_purchase_history_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_medium",
+      "-f",
+      "supabase/tests/private_purchase_history_checks.sql"
+    ],
+    "exit": 0,
+    "seconds": 0.08,
+    "log": "private_purchase_history_checks.log"
+  },
+  {
+    "name": "medium_security_privacy_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_medium",
+      "-f",
+      "supabase/tests/medium_security_privacy_checks.sql"
+    ],
+    "exit": 3,
+    "seconds": 0.07,
+    "log": "medium_security_privacy_checks.log"
+  },
+  {
+    "name": "medium_purchase_destinations_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_medium",
+      "-f",
+      "supabase/tests/medium_purchase_destinations_checks.sql"
+    ],
+    "exit": 0,
+    "seconds": 0.05,
+    "log": "medium_purchase_destinations_checks.log"
+  },
+  {
+    "name": "medium_financial_retention_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_medium",
+      "-f",
+      "supabase/tests/medium_financial_retention_checks.sql"
+    ],
+    "exit": 0,
+    "seconds": 0.05,
+    "log": "medium_financial_retention_checks.log"
+  }
+]

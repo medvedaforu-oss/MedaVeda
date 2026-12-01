@@ -1,6 +1,7 @@
 import React from "react";
 import {
   Modal,
+  ScrollView,
   View,
   Text,
   TouchableOpacity,
@@ -52,6 +53,7 @@ export default function ConfirmationDialog({
       <Pressable accessible={false} style={styles.backdrop} onPress={() => { if (!busy) onCancel(); }}>
         {/* Swallow taps on the card itself so they don't dismiss the dialog */}
         <Pressable accessible={false} accessibilityViewIsModal style={styles.card} onPress={() => {}}>
+          <ScrollView keyboardShouldPersistTaps="handled">
           <Text accessibilityRole="header" style={styles.title}>{title}</Text>
 
           {!!message && <Text style={styles.message}>{message}</Text>}
@@ -80,6 +82,7 @@ export default function ConfirmationDialog({
               <Text style={styles.confirmText}>{confirmLabel}</Text>
             </TouchableOpacity>
           </View>
+          </ScrollView>
         </Pressable>
       </Pressable>
     </Modal>
@@ -98,6 +101,7 @@ const styles = StyleSheet.create({
   card: {
     width: "100%",
     maxWidth: 380,
+    maxHeight: "90%",
     backgroundColor: COLORS.card,
     borderRadius: RADIUS.xl,
     borderWidth: 1,
@@ -134,6 +138,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderRadius: RADIUS.md,
     marginLeft: SPACING.sm,
+    marginTop: SPACING.sm,
+    maxWidth: "100%",
   },
 
   cancelButton: {
@@ -156,6 +162,7 @@ const styles = StyleSheet.create({
 
   confirmText: {
     color: COLORS.background,
+    textAlign: "center",
     fontWeight: "700",
     fontSize: FONT.body,
   },

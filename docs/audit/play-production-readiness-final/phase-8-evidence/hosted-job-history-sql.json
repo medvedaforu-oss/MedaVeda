@@ -1,0 +1,3 @@
+{
+  "query": "BEGIN READ ONLY; SET LOCAL statement_timeout='15s'; SET LOCAL lock_timeout='2s';\nSELECT j.jobname,d.runid,d.jobid,d.status,d.start_time,d.end_time,\n EXTRACT(epoch FROM (d.end_time-d.start_time)) AS execution_seconds,\n CASE WHEN d.status='succeeded' THEN 'SQL succeeded; HTTP/provider outcome separate'\n ELSE 'SQL did not succeed; raw message omitted' END AS outcome_note\n FROM cron.job_run_details AS d JOIN cron.job AS j ON j.jobid=d.jobid\n WHERE d.start_time>now()-interval '7 days'\n AND (j.jobname LIKE 'play-%' OR j.jobname LIKE 'ucb-%' OR j.jobname='razorpay-compensation')\n ORDER BY d.start_time DESC LIMIT 200;\nROLLBACK;"
+}

@@ -1,0 +1,15 @@
+# Verification evidence and failures
+
+[TEST-RESULTS.json](TEST-RESULTS.json) contains exact commands, cwd, exit codes and logs. [Batch results](evidence/checks/results.json) are the raw selected command record. Test files were not modified. Credentials/env files were not passed to Node/Deno checks; Expo dotenv disabled, Deno cached-only. No final native/Metro artifact was generated.
+
+Selected16-command batch:15PASS, one environment-blocked build-input command (exit1, twice). Additional canonical `node scripts/check-play-release-contracts.cjs`:PASS (8 bundles/32 named RPC call contracts). Thus16 fresh passing test commands; one blocked suite. PB-01 is a separately reproduced failing tooling preflight, not a passing financial assertion suite. Current ADB inspection also failed socket startup with EPERM; no device-absence conclusion.
+
+Fresh passing areas: mobile tsc, admin app/node tsc, lint, all26 Edge entrypoints plus PDF worker cached Deno types,20 local website pages/53 installation links, route config, rendered disclosures, Razorpay security/routing, Wallet terms, Referral persistence/account isolation, purchase history/navigation, negative contract mutation matrix and canonical stored manifest. Logs preserve the actual output; top-level command passes do not count as individual UI journeys.
+
+PB-01 diagnosis/control: `evidence/sql-runner-preflight-reproduction.json` records stale root manifest rejection with zero database connections. `evidence/sql-runner-canonical-control.json` records unchanged guard accepting the canonical input in memory. No implementation fix was applied; the checked-in runner still fails. Full CI and `run-all.sh` were not executed.
+
+Supplementary observations are counted separately:2507 Git-visible files pattern-scanned without hits;32 installed Expo-catalog dependency/lock matches;2380 final prior file hashes match;four frozen archives/member/current closures match;two envelope identities match;retained v17AAB hash/ZIP/native-entry count matches. These are integrity/static observations, not additional device/payment tests.
+
+Historical reuse: all29 later evidence references exist; prior final-source hashes match after nine recorded copy changes. Historical81 earlier command checks,29 later command checks and125 SQL Wallet/Referral assertions remain retained, overlapping evidence. They are not added to fresh counts. A passing historical bug-reproduction test is not a claim that the reproduced feature worked. Earlier initial malformed synthetic fixtures, packaging attempts and expected red tests remain recorded in their original reports; no failures were deleted.
+
+Limits: no fresh SQL/concurrency fixture execution, final cloud/native build, runtime payment/worker, current advisory service, hosted auth/RLS/storage/content or Console acceptance. Existing expensive unchanged suites were retained instead of repeated for counts. Historical offline npm audit empty entries do not prove current CVE absence. Environment failures remain disclosed; no test was skipped or weakened to claim a full pass.

@@ -1,0 +1,7 @@
+{
+  "stopped": true,
+  "data_directory_removed": true,
+  "credential_file_removed": true,
+  "socket_removed": true,
+  "unrelated_services_modified": false
+}

@@ -26,7 +26,7 @@ begin
   assert public.finish_play_price_sync(137.25,v_lease,v_new,'buy'), 'new tier completion failed';
   assert (select active from public.play_price_tiers where play_sku=v_sku), 'old tier unexpectedly disabled';
   -- A new order must bind the purchased content, current price, SKU and BUY option.
-  v_result := public.create_play_order('5eed0000-0000-0000-0000-00000000000b','seed_product');
+  v_result := public.create_play_order('5eed0000-0000-0000-0000-00000000000b','seed_product','production');
   assert v_result->>'ok'='true' and v_result->>'play_sku'=v_new
     and v_result->>'purchase_option_id'='buy', 'new order did not bind verified tier';
   assert (select amount=137.25 and product_id='seed_product' and play_purchase_option_id='buy'
@@ -38,7 +38,7 @@ begin
   end;
   update public.play_price_sync set last_synced_at=now()-interval '25 hours' where price_inr=137.25;
   assert public.requeue_stale_play_price_sync()=1, 'stale tier not queued';
-  v_result := public.create_play_order('5eed0000-0000-0000-0000-00000000000b','seed_product');
+  v_result := public.create_play_order('5eed0000-0000-0000-0000-00000000000b','seed_product','production');
   assert v_result->>'code'='price_tier_pending', 'checkout accepted stale tier';
   assert (select count(*)>=4 from public.play_price_sync_logs), 'sync log missing';
 end $$;
@@ -87,7 +87,7 @@ begin
   assert not exists(select 1 from public.play_price_sync where price_inr in (101,102,103,104,105)),
     'legacy/testing/video/empty-PDF price queued';
   foreach v_id in array array['qa_legacy','qa_video_product','qa_wrong_type','qa_testing','qa_empty_pdf'] loop
-    v_result:=public.create_play_order('5eed0000-0000-0000-0000-00000000000b',v_id);
+    v_result:=public.create_play_order('5eed0000-0000-0000-0000-00000000000b',v_id,'production');
     assert v_result->>'code'='not_billable_notes', 'invalid product reached checkout';
   end loop;
   loop
@@ -100,7 +100,7 @@ begin
   end loop;
   foreach v_id in array array['qa_chapter','qa_subject','qa_year','qa_bundle'] loop
     select scope into v_scope from public.products where id=v_id;
-    v_result:=public.create_play_order('5eed0000-0000-0000-0000-00000000000b',v_id);
+    v_result:=public.create_play_order('5eed0000-0000-0000-0000-00000000000b',v_id,'production');
     assert v_result->>'ok'='true', 'notes scope could not create Play order';
     assert (select scope=v_scope and product_id=v_id and amount=(select price from public.products where id=v_id)
       from public.orders where id=v_result->>'order_id'), 'scope or Admin price not snapshotted';
@@ -111,7 +111,7 @@ begin
   end loop;
   update public.products set product_type='other' where id='qa_bundle';
   assert (public.settle_play_purchase('5eed0000-0000-0000-0000-00000000000b',
-    v_last_order,'qa_bundle',v_last_sku,'qa-preserved-play-token-123',now())->>'ok')::boolean,
+    v_last_order,'qa_bundle',v_last_sku,'qa-preserved-play-token-123',now(),'production')->>'ok')::boolean,
     'existing valid Play order could not settle after catalog reclassification';
   assert (select scope='bundle' and year_ids=array['qa_notes_y1','qa_notes_y2']::text[]
     from public.purchases where order_id=v_last_order), 'existing order entitlement changed';

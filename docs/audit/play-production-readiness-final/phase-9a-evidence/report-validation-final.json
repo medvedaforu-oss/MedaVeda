@@ -1,0 +1,24 @@
+{
+  "at_utc": "2026-11-27T17:35:25.918746+00:00",
+  "checks": {
+    "18_sections": true,
+    "24_unique_gates": true,
+    "candidate_1939_unchanged": true,
+    "nine_migrations": true,
+    "eight_bundles": true,
+    "A1_SQL_hash": true,
+    "exact_query_matches": true,
+    "target": true,
+    "A1_mutations_limited": true,
+    "no_placeholders": true,
+    "baseline_unchanged": true,
+    "edge_bracket_stable": true,
+    "no_credential_pattern_hits": true,
+    "all_24_gate_rows_in_report": true,
+    "final_preservation": true,
+    "tracked_diff_check": true,
+    "complete_sql_reproduced": true
+  },
+  "pass": true,
+  "limitations": "Planning/static validation, not SQL deployment/provider/PostgREST/runtime acceptance. Initial validation stopped after successful preservation on list-response wrapper parsing; corrected to functions array without changing evidence."
+}

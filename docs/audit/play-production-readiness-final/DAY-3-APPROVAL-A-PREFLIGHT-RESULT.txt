@@ -1,0 +1,363 @@
+MEDVEDA — DAY 3 APPROVAL A READ-ONLY PREFLIGHT RESULT
+2026-11-27 UTC
+Authority: explicit owner approval of Approval A only.
+Approval source: DAY-3-DEPLOYMENT-APPROVAL-MANIFEST.txt.
+Target: xbvenkfmesugrbjuufyw / Production, identity confirmed below.
+Decision: BLOCKED. The existing four-migration/four-function deployment cannot
+safely proceed on the evidence available. Approval B and Approval C remain
+unauthorized. No deployment or worker operation was performed.
+
+EXECUTION AND EVIDENCE BOUNDARY
+
+All three authorized SQL files were inspected and their actual byte SHA256 hashes
+matched the approval manifest before execution:
+ hosted-01-schema-contracts.sql
+ aa86d2994f7cc4ce959b43723ff837f23ac096572e498009d3a9b97e3425e237
+ hosted-02-legacy-aggregates.sql
+ 82e84d646a8e7ae56b555d2ffee1a7e17370b988be55401520be0728dc11dd27
+ hosted-03-operational-metadata.sql
+ 0779c87a26ab44c4b2d935e150afb7f30aeddf6b10b1952f8c567160494d666f
+
+Their contents comply with Approval A: scoped catalog/ACL/body hashes, relation
+and lock metadata, grouped Play statuses/presence flags, selected job metadata,
+Vault names/counts, queue/cursor aggregates, and public catalog readiness. No
+customer rows, customer identifiers, tokens, personal information, individual
+purchase amounts, financial helper execution or secret values are returned.
+
+The Supabase SQL interface accepted the exact files including BEGIN READ ONLY,
+SET LOCAL lock_timeout='1s', SET LOCAL statement_timeout='15s', and ROLLBACK.
+The approved identity SELECT returned transaction_read_only='on', PostgreSQL 17.6,
+database postgres, and database clock 2026-11-27 20:20:08.428834+00.
+
+Interface limitation: a multi-SELECT script exposes only its last SELECT result.
+To retain all approved results, the existing SELECT statements were also collected
+individually, unchanged, each inside the same BEGIN READ ONLY / two SET LOCAL /
+ROLLBACK wrapper. No SELECT scope was added. All three original files were run
+unchanged as well. There were 24 protected SQL calls yielding all 22 authorized
+result sets; the initial full 01 call supplied its preservation result. No SQL
+error, permission error or timeout occurred. Expected absence of future RPCs was
+reported by the approved catalog query, without invoking or creating those RPCs.
+
+Other hosted access: one exact-project identity read; source/metadata retrieval
+for only the six permitted Play Edge Functions; two exact-project GETs for backup
+metadata and selected Edge secret names. The connector has no backup/secret-name
+operation, so those two GETs used the existing CLI account credential in memory.
+The first network-restricted attempt failed locally with URLError; automatic
+sandbox review allowed the same fixed GET-only collector, which returned HTTP 200
+for both endpoints. No credential was printed or saved. Only the four selected
+secret names were inspected/retained; no secret value or secret digest comparison
+was performed. No new authentication or permission configuration was introduced.
+
+Evidence was collected during this session; platform metadata completed at
+2026-11-27 20:21:53 UTC and the final original SQL-file reads completed by
+20:22:51 UTC. Separate transactions/read requests are separate observations,
+not a global consistent snapshot or a reserved deployment window.
+
+1. EXACT HOSTED PROJECT IDENTITY — CONFIRMED
+
+ Name: MedVeda
+ Project ID and reference: xbvenkfmesugrbjuufyw
+ Organization ID/slug: wkqgfqmqukvhyyrlarzg
+ Region: ap-northeast-2
+ Status: ACTIVE_HEALTHY
+ Database host: db.xbvenkfmesugrbjuufyw.supabase.co
+ Database engine major: 17
+ Control-plane database version: 17.6.1.147; release channel: ga
+ SQL server_version: 17.6
+ Environment designation: owner's explicitly identified Production target.
+
+The project reference, name, organization, region and host match retained target
+identity. Production is the owner's designation; the identity response does not
+supply an independent production-environment label. No different project, account
+profile or organization inventory was queried.
+
+2. CURRENT MIGRATION AND FUNCTION COMPATIBILITY — PREDEPLOY STATE CONFIRMED
+
+The hosted ledger contains 94 versions, latest 20261126160000. Version, name,
+statement count and statement MD5 match all 94 retained Phase 8 ledger entries.
+Fresh SHA256 fingerprints of stored ledger statements are retained. There is no
+new ledger drift in those comparable fields. A ledger entry alone does not prove
+schema or source parity; current contracts were checked separately.
+
+All four proposed migration versions are absent:
+ 20261126190000_private_purchase_history.sql
+ 20261127130000_purchase_content_destinations.sql
+ 20261126190200_play_token_digest_indexes.sql
+ 20261127090000_play_order_lane_isolation.sql
+Their local bytes still match the manifest. All five expressly excluded migration
+versions are absent. Nothing was applied or recorded in the ledger.
+
+Of the 21 prepared Edge/client RPC definitions, 17 current bodies and named input
+contracts match the prepared definitions; four required definitions are absent:
+ create_play_order(uuid,text,text)
+ settle_play_purchase(uuid,text,text,text,text,timestamptz,text)
+ get_my_purchase_history(text)
+ get_my_purchase_destinations(text)
+The future internal renamed settlement function is also absent, as expected before
+the lane migration. orders.play_order_lane and the lane guard/constraint are absent.
+The existing raw-token B-tree uniqueness indexes and play_void_tokens token primary
+key remain; the proposed digest/lookup changes are not installed.
+
+Existing create_play_order(uuid,text) and six-argument settle_play_purchase exist
+and allow service_role execution, with anon/authenticated denied. Current
+get_my_play_fulfillment(text) allows authenticated/service_role and denies anon.
+Operational Play helper rights match the inspected predecessor contracts; the
+internal wallet_lock_order_parties helper denies direct service_role execution.
+No missing permission was repaired or helper called.
+
+Fresh selected Edge metadata:
+ Function                         Version  Status  verify_jwt  Prepared source
+ create-play-order                    7    ACTIVE      true    DIFFERENT
+ verify-play-purchase                 7    ACTIVE      true    DIFFERENT
+ play-payment-worker                  7    ACTIVE     false    DIFFERENT
+ sync-play-catalog                   10    ACTIVE     false    DIFFERENT
+ create-standalone-play-order         4    ACTIVE      true    gates/arity only
+ verify-standalone-play-purchase      4    ACTIVE      true    gates/arity only
+
+All four JWT policies match the proposed policies, but none of the four hosted
+first-party source closures equals the prepared closure. Module-level hashes and
+provider-reported compiled archive hashes are retained in contract-comparison.json;
+source-closure hashes are not equated with compiled archive hashes. All four local
+prepared source closures and source archives still match the approval manifest.
+
+The hosted ordinary creator calls the two-argument creator RPC; the ordinary
+verifier calls the six-argument settlement RPC. The proposed lane migration makes
+these old signatures return play_order_lane_required. New creator/verifier code
+requires the presently absent explicit-lane APIs/column. Therefore deploying new
+code first fails its schema contract, while migration-first leaves a period where
+old code denies calls. Serial deployment is not established as safe.
+
+Both legacy standalone handlers require the existing standalone enable/allowlist
+gate in source; the standalone creator also checks newOrdersEnabled. The standalone
+verifier checks Google's testPurchaseContext on its BUY-option path. Their RPCs
+are still the old two-/six-argument signatures without explicit lane. Gate source
+does not establish current gate values or classify any historical purchase. These
+handlers were inspected only for gates and arity, and were not invoked or changed.
+
+3. AGGREGATE LEGACY PLAY ORDER STATUS — ZERO STORED PLAY ORDERS OBSERVED
+
+The exact hosted-02 query returned zero groups: no stored orders with provider='play'
+were visible to the approved inspection. Thus its paid/pending/created/failed/
+cancelled/refunded groups and linked-success payment/purchase counts contain no
+rows. No individual payment or purchase rows were retrieved. This is the approved
+order-anchored aggregate, not an independent audit of every financial table.
+
+This does not prove absence of Google-side pending receipts, delayed callbacks,
+unrecorded obligations or supported old clients. No historical Play purchase was
+assumed to be testing. Token absence, expiry/cancellation, zero stored orders and
+an empty queue are not accepted as proof of a safe legacy transition.
+
+4. SUPPORTED-CLIENT COMPATIBILITY EVIDENCE — INSUFFICIENT
+
+Retained Day 3 evidence identifies in.medveda.app versionName 1.2.3/versionCode 17,
+artifact MedVeda-1.2.3-17-remediation.aab, SHA256
+a96195c247bb9c727c9f1d8f461e0fae3721737880ae114e6412b20cdd2b4e94,
+as the standalone Play testing route. This is retained artifact evidence, not a
+fresh installed-base observation or proof that its historical receipts were tests.
+The retained profile mapping routes production/internal-testing/razorpay-live-
+testing to Razorpay and identifies play-billing-production as the new local Play
+selector. No new artifact, build, upload or installation was created here.
+
+No authoritative installed/supported package+versionCode+artifact+profile/provider
+inventory by track/distribution was available. Fresh hosted source confirms old
+RPC callers still exist, including both standalone handlers. No existing evidence
+proves they can all be retired without breaking supported checkout or recovery.
+Paid legacy fulfillment remains represented by the unchanged installed fulfillment
+and entitlement RPC contracts; no customer access or binary recovery test was run.
+
+5. IN-FLIGHT REQUEST EVIDENCE — EDGE DRAIN NOT ESTABLISHED
+
+At the approved SQL observation:
+ Other active database sessions: 0
+ Idle-in-transaction sessions: 0
+ Transactions older than 30 seconds: 0
+ Play payment queue groups: 0
+ Recovery cursors: 1; live leases: 0; continuing pages: 0; max attempts: 0
+
+These are database/queue snapshots. They do not measure Edge handlers awaiting
+Google network calls, client callbacks, deployed-version traffic or retry buffers.
+No existing aggregate endpoint/version/Edge-in-flight export was available to this
+preflight. No raw request logs, request bodies, headers, individual events or new
+telemetry were accessed. No function was invoked to test quiescence. The required
+old-route admission/drain proof is unavailable, not inferred from these zero counts.
+
+6. BACKUP AND RECOVERY READINESS — BLOCKED
+
+Fresh GET /v1/projects/xbvenkfmesugrbjuufyw/database/backups returned HTTP 200:
+ region=ap-northeast-2
+ walg_enabled=true
+ pitr_enabled=false
+ physical_backup_data={}
+ backups=[]
+
+No available restorable backup, recovery timestamp, PITR horizon or retention period
+was supplied. walg_enabled=true alone is not a demonstrated recovery point. This
+does not prove that no backup exists elsewhere; no authoritative alternative was
+available. Operator restore permissions/access and an accepted recovery procedure
+against a known recovery point remain unverified. No restore or backup/provider
+configuration change was attempted. The manifest's recovery gate blocks every
+proposed write until authoritative recovery evidence is supplied and accepted.
+
+7. SHARED-TABLE LOCK RISKS — QUIET SNAPSHOT, NO SAFE-WINDOW PROOF
+
+ Relation          Estimated rows   Heap bytes   Total relation bytes
+ orders                        27        24576                 196608
+ payments                      14         8192                 106496
+ play_void_tokens              -1            0                  16384
+Estimated rows are planner statistics, not exact counts; -1 is unknown/unanalysed.
+The scoped relation-lock query returned no lock groups at its observation.
+
+The existing digest migration uses ordinary DROP/CREATE INDEX on shared orders
+and payments and a stored generated digest plus primary-key replacement on
+play_void_tokens. The lane migration alters orders and validates its CHECK while
+holding ACCESS EXCLUSIVE through commit. These operations can block Razorpay and
+Play, including reads once exclusive locks are held. A waiting exclusive lock may
+also delay later traffic. Small relation sizes and one quiet snapshot do not prove
+zero downtime, available disk/WAL headroom or a future uncontended lock window.
+
+No additional capacity query, lock acquisition test or DDL timing probe was added.
+The manifest's proposed lock/statement/elapsed budgets were not used for writes.
+They require an owner-accepted execution window and recovery evidence under a
+separate Approval B; no automatic retry, timeout extension or session termination
+is authorized by this result.
+
+8. RAZORPAY, WALLET AND REFERRAL PRESERVATION — FINGERPRINT MATCH
+
+All 37 approved preservation fingerprints match retained Phase 8 body SHA256,
+search_path and effective anon/authenticated/service_role EXECUTE rights. This
+includes scoped Razorpay creation/settlement/compensation/refund functions, Wallet
+helpers/guards/journal functions, Referral functions, and reverse_play_payment.
+The scoped orders/purchases trigger metadata was collected; all 12 returned
+triggers are enabled. RLS is enabled on orders/payments/purchases; authenticated
+SELECT is present and authenticated INSERT/UPDATE are denied on all three.
+
+No financial helper was executed; balances, rewards, discounts, financial history,
+Razorpay routes/settings and financial holds were not read at customer level or
+changed. Fingerprints establish code/permission preservation against retained
+evidence, not a balance reconciliation or provider acceptance test. The shared
+DDL lock effects in section 7 remain material for Razorpay.
+
+Existing authenticated SELECT rights to orders.purchase_token and
+payments.purchase_token remain under existing RLS. The manifest explicitly defers
+the token-privacy migration. No token values were selected, and privacy hardening
+is not claimed complete. No excluded migration was silently included.
+
+EXISTING JOB, SECRET-NAME AND PUBLIC CATALOG READINESS
+
+All four named jobs exist, run on '* * * * *' when enabled, and are currently
+inactive. Their command metadata targets the exact project, expected worker route,
+dedicated cron header/Vault name and 90000 timeout text. Command MD5 fingerprints:
+ play-catalog-sync  0695ecada930651e3ef5013398b86ee4
+ play-consume       798b0f87023a75f85c4da0e49e9d4501
+ play-reconcile     f7f614c7f54555445f07f51e0084c41e
+ play-voids         c0a5bf045ba423fc018e3ac80900ecdb
+Payment job phase flags match consume/reconcile/voids respectively. These are
+metadata/string checks, not scheduler execution or secret-agreement proof. The
+exact approved query does not return job IDs; none were inferred or queried beyond
+scope. Any later Approval C must identify the exact existing IDs separately.
+
+Vault names PLAY_PAYMENT_CRON_SECRET and PLAY_CATALOG_CRON_SECRET each have one
+entry. Fresh Edge secret-name metadata also contains those names plus
+GOOGLE_PLAY_PACKAGE_NAME and GOOGLE_PLAY_SERVICE_ACCOUNT_JSON. Names do not prove
+values, package correctness, Google permissions or Vault/Edge secret agreement.
+
+The approved public catalog query returned zero play_price_tiers rows. The sync
+status aggregate returned failed=2. Consequently no current active/fresh INR/IN
+SKU/BUY mapping with ready sync status is demonstrated. Failure diagnostics and
+Google-side configuration were not inspected; the cause is unknown. No catalog
+sync, price/SKU/discount change, worker invocation or provider mutation occurred.
+
+9. REMAINING ACTUAL DEPLOYMENT BLOCKERS
+
+ A. No demonstrated restorable recovery point/PITR horizon or operator recovery
+    access. Fresh API metadata lists no backups and PITR is disabled.
+ B. No authoritative supported-client/legacy-route inventory, external pending
+    obligation disposition or old Edge request admission/drain proof. Existing
+    old RPC callers will deny after lane application.
+ C. Four prepared APIs/lane/digest contracts and matching four Edge source
+    closures are not installed. Installation remains separately authorized work,
+    conditional on A/B and an accepted shared-table lock window/capacity decision.
+
+Operational/release gates also remain: zero ready price-tier mappings, two failed
+catalog-sync entries, four inactive jobs, unverified secret agreement/Google
+permissions and separately approved existing-worker acceptance. Those operations
+belong to the later scoped workflow; they were not attempted as part of A.
+
+10. CAN THE EXISTING FOUR-MIGRATION/FOUR-FUNCTION DEPLOYMENT PROCEED? — NO
+
+The payload hashes remain valid and the inspected predecessor ledger/contracts
+are consistent with the prepared baseline. That establishes identifiable inputs,
+not a safe non-atomic transition. Missing recovery evidence alone blocks writes.
+Missing installed-client, obligation and Edge-drain evidence independently blocks
+lane cutover. No safe compatibility solution or permanent existing admission gate
+has been demonstrated. The four unchanged migrations/functions cannot be approved
+for execution merely because stored Play orders and queue groups are empty.
+
+No additional migration, compatibility bridge, backfill, sales disablement, hold
+change, historical reclassification, settlement or refund is proposed as an
+implicitly authorized remedy. Any necessary compatibility work requires a
+specifically scoped owner decision and separate authorization.
+
+11. EXACT REMAINING OWNER DECISIONS
+
+ 1. Supply/accept authoritative recovery metadata: a usable recovery point and
+    timestamp/retention horizon, operator recovery access, and the applicable
+    recovery procedure. If unavailable, keep every hosted write blocked; any
+    recovery-configuration work needs its own explicit scope.
+ 2. Identify supported installed packages/versionCodes/artifacts/profile-provider
+    mappings by track/distribution and authoritative old-route origins. Decide
+    which old callers must continue working, including paid-access recovery.
+ 3. Establish the aggregate status/disposition of legitimate external pending
+    purchases and delayed callbacks from authoritative evidence. Unknown is not
+    testing. Zero stored orders does not waive this decision; no historical
+    modification is authorized.
+ 4. Accept a transition supported by existing admission-gate and Edge-drain
+    evidence. If that cannot be established, separately scope/review the smallest
+    compatible solution before authorizing this deployment. No sales switch or
+    new telemetry is presumed necessary or authorized here.
+ 5. After the above gates pass, accept the manifest's exact shared-table lock
+    window, capacity evidence, timeout/abort limits and four migration/four source
+    payload identities, then explicitly authorize Approval B. This result does
+    not request or grant B while those prerequisites remain unresolved.
+ 6. Separately decide the bounded existing catalog/worker readiness and acceptance
+    work, including the two failed sync entries, ready public mappings, trusted
+    secret-agreement/Google-permission checks and exact existing job IDs. Approval
+    C, invocation and activation remain unauthorized. No pricing/provider changes
+    or Razorpay compensation operation are bundled into that future decision.
+
+Final AAB/device acceptance and production promotion remain separate owner
+approvals after backend and operational gates; no build/release readiness is
+certified by this preflight.
+
+12. HOSTED WRITE CONFIRMATION AND LOCAL OUTPUTS
+
+Hosted writes initiated by this task: ZERO. SQL used read-only transactions ending
+in ROLLBACK; control-plane calls were identity/source reads and fixed metadata GETs.
+No database DDL/DML, migration/ledger write, deployment, Edge/worker invocation,
+scheduler operation, provider mutation, purchase/refund, historical order change,
+financial hold/sales/pricing/discount change or Razorpay/Wallet/Referral change
+occurred. No application source change, AAB/APK build or Git mutation occurred.
+This describes this preflight's actions; unrelated concurrent platform activity
+was not audited or stopped.
+
+Created only this report and supporting local evidence in:
+ docs/audit/play-production-readiness-final/day-3-approval-a-evidence/
+ sql-results.json: exact approved SELECT wrappers and metadata/aggregate results
+ execution.json: original-file execution results and authorization boundary
+ contract-comparison.json: ledger, RPC, selected source and preservation hashes
+ platform-metadata.json: fresh allowed backup metadata and four secret names
+ platform-network-limited-attempt.json: initial failed network attempt metadata
+ capture-platform-metadata.py / compare-contracts.py: reviewed local collectors
+ evidence-sha256.json: evidence file inventory and report checksum
+Earlier approval manifests/reports/evidence and existing dirty owner work were
+not overwritten. Temporary collection files are under /tmp only. No broad audit,
+postdeployment SQL, excluded migration, Approval B or Approval C was executed.
+
+STOP — Approval A is complete. No deployment or worker operation follows this
+result without separate explicit owner authorization.
+
+APPROVAL A PREFLIGHT: BLOCKED
+LEGACY TRANSITION: BLOCKED
+BACKEND DEPLOYMENT: BLOCKED
+HOSTED WRITES: ZERO
+PRODUCTION RELEASE: NO-GO

@@ -1,0 +1,1038 @@
+FOLLOW-UP IMPLEMENTATION AND VERIFICATION — 2026-11-27 UTC
+AUTHORITATIVE CURRENT RESULTS; previous pass record retained below.
+Overall production decision: NO-GO.
+
+This follow-up closes specific local gaps left by the prior pass. It does not
+change a partial status into a fixed status merely because mock checks pass.
+Source defects, dated deployment captures, and current hosted evidence are
+separate throughout. Current hosted behavior is NOT VERIFIED.
+
+H02 — PARTIALLY FIXED
+Unresolved requirement at entry: prove that the source/SQL hold prevents every
+shared financial effect, including paid replay, first-purchase identity, referral
+qualification and wallet credit. New standalone checkout/settlement was already
+blocked in both Edge source and the candidate SQL; investigation found no new
+local route around that hold. No speculative replacement of that code was made.
+The creator rejects before cancellation/insert; the settlement wrapper checks
+immutable lane under lock and rejects test orders before the retained shared
+financial function, including paid callbacks. The internal function is revoked
+from service_role, anon and authenticated. Production handlers reject Google test
+receipts; both lane directions, absent/unknown lanes and permissive old-schema
+ports remain denied. A receipt is not proof of durable entitlement. Recovery and
+compensation handlers require the existing committed payment/grant proof and do
+not turn a failed/unpaid test attempt into a new purchase.
+
+Actual local coverage gap repaired: the whole-financial-state SQL assertion
+previously exercised only a created test order. It now repeats denial three times
+each for created, cancelled and paid fixture states, comparing orders, payments,
+purchases, referrals, wallet, first-purchase identities, discount reservations,
+captures, compensations and worker jobs. These synthetic fixture status changes
+are transaction-local; no historical row is relabeled. The production referral
+credit positive control and single grant/replay checks remain. Files changed:
+  supabase/tests/play_test_financial_isolation_checks.sql
+SQL runtime remains NOT VERIFIED; these are prepared assertions, not a pass.
+Executed handler regressions: 168 boundary cases, 57 standalone cases, all five
+consumption entrypoints, and the Razorpay compensation-worker cases PASS with
+synthetic auth/provider/database ports. Existing source hold was preserved.
+
+Blocker classification: no remaining demonstrated implementation bypass; missing
+prepared database / prohibited migration application blocks actual financial,
+identity, role and lock verification. Hosted installation and any old test-data
+contamination are also unavailable evidence, not automatically remediated data.
+Owner actions/evidence: run the exact candidate on a separately authorized
+DISPOSABLE database and retain the runner's financial-state/production-positive-
+control results and concurrent callback results. Separately inspect hosted source,
+wrapper/internal ACLs and transaction behavior. Review aggregate counts of
+explicit test-lane payments/purchases/wallet rewards and unknown-lane paid rows;
+never infer the origin of NULL lanes. First-purchase identity records do not
+provide an order-id mapping adequate for an automatic historical cleanup. Any
+adjudication needs separately reviewed provider/order evidence and authorization.
+No isolated entitlement system exists; the approved standalone hold stays on.
+
+H04 — PARTIALLY FIXED
+Exact local defects left by the first pass:
+1. The only integrated runner rebuilt a database by applying every migration;
+   there was no prepared-database-only execution path permitted by this task.
+2. The database CI job never installed mobile-app TypeScript, which its Node
+   handler harnesses import. Dependencies from another CI job are unavailable.
+3. A socket-looking PGHOST alone did not protect direct concurrency invocations:
+   inherited PGHOSTADDR/PGSERVICE could redirect libpq. Template names were only
+   prefix-checked before being interpolated into CREATE DATABASE.
+4. SQL results were not uploaded as dedicated CI evidence.
+
+Fixes: new supabase/tests/run-play-lane-checks.py NEVER applies migrations or
+creates/drops databases. It requires an explicit disposable name and a real,
+canonical Unix socket below /tmp, strips libpq redirection/options/password
+inheritance, disables interactive credentials, checks reviewed input hashes and
+runs a READ ONLY preflight. That preflight checks exact six critical function
+body digests, owner consistency, security modes, pinned search paths, application
+and service ACLs, required columns, enabled lane trigger, validated lane CHECK and
+synthetic seed. Missing/incomplete response contracts fail before fixtures. The
+six rollback-only assertion files then run with ON_ERROR_STOP and SQLSTATE-only
+error verbosity. Per-suite output, preflight SQL and exit codes are retained;
+failures never become passing results or overwrite previous evidence.
+Suites: play_order_lane_checks.sql, play_test_financial_isolation_checks.sql,
+play_duplicate_settlement_checks.sql, play_entitlement_snapshot_checks.sql,
+play_terminal_recovery_checks.sql, play_payment_pg_checks.sql.
+
+run-all.sh invokes that runner on pristine seed, avoids duplicate suite runs,
+clears host/service redirection, and runs the manifest mutation regression.
+It STILL applies migrations; IT WAS NOT EXECUTED. The existing independent-session
+concurrency runner now uses the same real-socket/sanitized-environment guard,
+validates its template name, and avoids printing SQL/token exception contents.
+Its clone/drop operations were NOT EXECUTED. CI now installs the exact existing
+mobile lockfile with scripts disabled, checks the source manifest/mutations and
+runner guards, runs its existing disposable DB job, and always uploads Play SQL
+preflight/assertion output. No CI workflow was triggered by this work.
+Files: run-play-lane-checks.py, play_prepared_runner_test.py,
+play-settlement-concurrency-local.py, play-lane-fixtures-selftest.cjs,
+run-all.sh and .github/workflows/ci.yml.
+
+Actual tests: 16 runner/guard regressions PASS using a temporary Unix socket and
+MOCKED psql, including redirect attempts, invalid template injection, missing
+socket, partial preflight, failed assertions and log preservation. These are NOT
+PostgreSQL execution tests. The original restricted-sandbox attempt failed
+EPERM binding the synthetic Unix socket (13 setup errors); that output is retained.
+The permitted rerun outside that socket restriction passed 13 tests, the next
+revision passed 15, and the final revision passed 16. No PostgreSQL server was
+started or contacted. Static guard: 44 positive SQL fixture calls use explicit
+lanes and the new runner/CI wiring matches; PASS. Shell/Python syntax PASS.
+
+Actual prepared runner attempt (and final repeat) exited 2 BEFORE connection:
+  BLOCKED: disposable Unix socket unavailable; no SQL executed; no migrations applied
+SQL tests: NOT EXECUTED. SQL syntax/behavior, grants/RLS, triggers/constraints,
+legacy paid fulfillment, deadlocks, concurrency and CI execution: NOT VERIFIED.
+This is an environment/authorization blocker, not a test pass or code failure.
+
+Exact DB owner next action: provide a separately prepared disposable local DB
+containing the reviewed migration chain plus support/seed.sql. Do not use staging
+or production. If none exists, obtaining authorization to provision one/apply the
+candidate is a prerequisite outside this task. Once available, run:
+  python3 supabase/tests/run-play-lane-checks.py --socket-dir /tmp/medveda-ci-pg --database ap_ci_OWNER --output-dir /tmp/medveda-play-owner-results
+Optional first step: the same command with --preflight-only and a different new
+output directory. No fixtures run in preflight-only mode. Preserve all actual
+psql logs/results.json; any failed preflight blocks fixtures. Then, under separate
+permission for synthetic database clone/drop, run:
+  PGHOST=/tmp/medveda-ci-pg PGPORT=5432 PGUSER=postgres TEMPLATE_DB=ap_ci_OWNER python3 supabase/tests/play-settlement-concurrency-local.py
+Retain eight-session duplicate settlement, rollback/retry, cross-lane paid replay
+and concurrent held-test callback output. Independent sessions and real SQL must
+actually execute before making a database concurrency claim. For CI, inspect the
+real database job and its play-sql-results artifact, not only the source YAML.
+
+H01 — PARTIALLY FIXED
+Remaining local defect: a prose inventory and an old prepared deployment manifest
+did not establish that current transitive bundles, exact named RPC calls, client
+RPCs, JWT policies and SQL prerequisites belonged to one reviewed revision.
+Fix: scripts/check-play-release-contracts.cjs now produces/checks the deterministic
+play-remediation-manifest.json in this audit directory. It traverses all local
+relative imports for six Edge endpoints, matches 26 named RPC call contracts to
+local SQL declarations/defaults, checks the two owner-history/fulfillment client
+RPC contracts, verifies the four JWT-protected endpoints versus two independently
+secret-authenticated workers, and asserts both standalone source holds stay on.
+It records all migration inputs, configuration, Deno lock, cron setup sources,
+transitive source digests and the six critical database definitions/predecessor.
+The renamed six-argument financial body is tied to its actual predecessor bytes.
+Missing lane arguments cannot fall back to the old overloads. Any input drift
+makes the review manifest stale; it never certifies hosted deployment or SQL.
+
+11 deliberate regressions PASS (each rejected): renamed named argument, old
+lane-less overload use, missing new overload, transitive Google/auth helper drift,
+JWT change, hold removal, client history/proof signature drift, cron drift and
+predecessor migration drift. Creator/verifier and both mobile backend/verification
+harnesses PASS; all six Edge functions pass cached/offline Deno type checks.
+No mobile runtime source was modified. New manifest SHA-256:
+  ac755b3792ab3b5baf3b789d87752619ff8b9ab2535d138551b9c6d4716279a1
+The previous manifest and earlier report hashes are historical evidence only.
+
+Blocker classification: local contract/manifest implementation completed; actual
+SQL execution and current hosted parity remain missing evidence. Owner must compare
+CURRENT database ledger, pg_proc definitions/owners/ACLs/search paths, columns,
+constraints, privacy/token indexes and JWT configuration against this exact local
+review manifest, then capture the actual deployed dependency bundles after an
+approved coordinated release. A source inventory digest is not an Edge deployment
+receipt. No live version count or deployment state was inferred from old captures.
+The candidate lane migration is unchanged in this follow-up, remains UNAPPLIED:
+  supabase/migrations/20261127090000_play_order_lane_isolation.sql
+  SHA-256 bb2ffdcfc206cee2ef2879d26b9378775b8da9df7c0af26173590ccc07862451
+No migration was edited, added, applied, pushed, reset or repaired in this follow-up.
+
+H05 — PARTIALLY FIXED
+Original operational issue remains a DATED inactive-job capture. Current job
+activation, secret agreement, delivery and recovery latency are NOT VERIFIED.
+Local investigation found additional concrete reliability defects and fixed them:
+- Null/malformed job queues and recovery cursor claims could become healthy empty
+  work/busy responses. Now exact queue/lease/cursor types are required; duplicate
+  order claims and oversized batches fail with 503 before provider/finish work.
+- Missing or malformed metrics could hide an operational failure behind HTTP 200;
+  valid nonnegative counts, lag and timestamps are now required.
+- An unknown/malformed reverse_play_payment result could be accepted and let the
+  void cursor advance. Only the installed seven reversal outcomes with a valid
+  purchases_revoked count are accepted. Missing/malformed void order lookup rows
+  also retain the cursor instead of becoming an empty successful page. Recorded
+  void tokens remain durable so an interrupted retry can reverse later orders.
+- Catalog stale requeue/claim results were not validated; failure persistence
+  accepted truthy non-boolean acknowledgments. Now invalid contracts fail 503;
+  empty [] is the valid no-work response and fail RPC acknowledgment must be true.
+- Reconcile could claim 20 jobs in five waves; five 15s Publisher waits plus cold
+  OAuth/database work threatened the configured 90s HTTP timeout. Both phases now
+  claim one wave of four. Catalog could need six serial 15s requests; it now stops
+  starting a new provider stage when less than the conservative 30s stage reserve
+  remains in an 80s provider budget and records a retry for the SAME candidate SKU.
+  An interrupted create/activation is resumed through authoritative read-back.
+  This does NOT impose a hard end-to-end deadline on database/network scheduling.
+
+Files: functions/play-payment-worker/index.ts, functions/sync-play-catalog/index.ts;
+tests/play-payment-worker-selftest.cjs, play-worker-boundary-selftest.cjs,
+play-catalog-worker-selftest.cjs, play-catalog-creation-selftest.cjs.
+All below are actual local executions with synthetic ports, not hosted tests:
+  payment worker: 22 printed regression groups PASS, including stale leases,
+    duplicate claims, retries/parking, consume-before-persistence interruption,
+    cancelled/voided/pending/unpaid orders, ownership and commitment proofs.
+  boundary: 77 scenarios PASS (previous pass had 35); malformed claims, metrics,
+    cursor and reversal/order responses deny safely and recover on the next retry.
+  catalog: 189 scenarios PASS (plus worker's 20 provider-status cases and explicit
+    failure-ack/lease tests); new synthetic-clock case defers a slow interrupted
+    create and resumes without a second create or rotated SKU.
+  cached Deno catalog/verification helper tests: 5 PASS, zero failures.
+  static four-job endpoint/phase/header/Vault-name/90s contracts PASS.
+    Cron setup SQL was read only; no setup script/job was invoked or changed.
+  existing consumption and separate external-reconciliation fairness checks PASS.
+
+Remaining verification is operational, not fixable by inventing active jobs.
+Lowering reconcile throughput to four per invocation also requires an owner
+backlog/latency review; at one invocation/minute it processes at most four claims
+per minute per phase, absent additional invocations. Do not raise batch sizes or
+change schedules to hide an unmeasured backlog. Provider/database races and actual
+90s delivery behavior still require real separately authorized acceptance.
+
+PRECISE HOSTED OWNER PROCEDURE (documentation only; nothing below executed)
+1. Obtain separate authorization for a READ-ONLY production evidence capture.
+   Verify intended project identity and UTC; do not use the paused staging project.
+   Compare current function bundles/JWT settings and listed SQL/queue/proof/reversal
+   contracts with the review manifest. Retain deployed revision identifiers and
+   source digests, not secrets or token-bearing request bodies.
+2. Read ONLY these four cron jobs: play-catalog-sync, play-consume, play-reconcile,
+   play-voids. Capture jobid, jobname, schedule, active, command digest and booleans
+   confirming exact endpoint, POST phase, dedicated header, matching Vault name
+   and timeout=90000. Do not export raw command text (it may contain a secret).
+   Expected source schedule is '* * * * *'. Missing/inactive/duplicate/wrong jobs
+   fail the release gate; this procedure does NOT activate or repair them.
+3. In a privileged read-only session, query only COUNT(*) per named Vault secret
+   and BOOL_AND(length(decrypted_secret)>=32) for PLAY_PAYMENT_CRON_SECRET and
+   PLAY_CATALOG_CRON_SECRET. Require exactly one valid value each. Do not select
+   secret values or hashes. Deployment owner must attest equality with the Edge
+   runtime values privately. Presence/length alone is not equality evidence.
+4. Read cron.job_run_details joined to the exact jobids over a recorded observation
+   interval of at least ten intended schedule periods. Retain jobid/runid/status/
+   start_time/end_time and a sanitized error category. Separately correlate the
+   actual pg_net request IDs/status/timed_out with Edge request IDs, endpoint,
+   phase and UTC. Cron success may mean only an HTTP request was queued. Unrelated
+   HTTP 200s, including Razorpay's, do not prove a Play invocation succeeded.
+   Never export raw return_message, request headers/body, pg_net content or provider
+   diagnostics; extract only reviewed counters/status/error categories.
+5. Validate matched responses by endpoint/phase, not by HTTP status alone:
+   catalog empty=200 {processed:0}; completed job=200 {processed:1,status:'ready'}.
+   Catalog 'retry'/'failed' responses are delivery results, not tier readiness.
+   Payment consume/reconcile success=200 {ok:true,phase,claimed,done,retry:0,
+   parked:0,failed:0}, with claimed<=4 and done=claimed. Voids success=200
+   {ok:true,phase:'voids',processed,state:'done'|'busy'}; 'busy' is not proof of
+   cursor progress. Metrics/cursor page tokens are NOT in these response bodies.
+   401/403 means auth/config review; 503/timeout is failure even when cron reports
+   success. A valid empty queue differs from a malformed RPC/metrics response.
+   Read metrics separately from the database. Capture aggregate queue counts by
+   kind/status, expired lease count, oldest
+   eligible/next-attempt ages, retry/park rates, cursor lag/failure counts and
+   catalog ready/stale/failed counts with UTC before/after. Do not export tokens,
+   cursor page tokens, customer rows, raw last_error or payment payloads. Confirm
+   backlog and void lag meet owner-approved limits with the four-job claim size.
+6. Read-only observation cannot prove interrupted consumption/settlement recovery.
+   Under a SEPARATE authorized provider exercise, retain correlation IDs, verified
+   provenance, one committed payment/grant, failed-consume retry, expired lease
+   reclaim, duplicate callback/job, partial void reversal/replay, cancelled/pending
+   and interruption outcomes. Assert one entitlement/settlement and no second
+   consume. Capture aggregate financial/eligibility effects. No test here may
+   bypass the approved standalone hold; an isolated provider test facility or a
+   separately approved legitimate production acceptance plan is a prerequisite.
+   This task does not authorize a real purchase, fault injection, job activation,
+   catalog write or any payment switch. Lack of such evidence keeps H05 partial.
+   If the owner confirms inactive/missing jobs, the operations owner must obtain
+   separate authorization to review/restore only the intended jobs, using
+   supabase/play_payment_cron_setup.sql and supabase/play_catalog_cron_setup.sql
+   as reviewed inputs after schema/function/secrets/provider gates. These scripts
+   ACTIVATE schedules; they were not executed and are not safe read-only checks.
+
+Example restricted owner evidence queries (DOCUMENTATION, NOT EXECUTED):
+  begin read only;
+  select jobid,jobname,schedule,active,
+    encode(sha256(convert_to(command,'UTF8')),'hex') as command_sha256
+  from cron.job where jobname in
+    ('play-catalog-sync','play-consume','play-reconcile','play-voids')
+  order by jobname,jobid;
+  select j.jobname,r.runid,r.status,r.start_time,r.end_time
+  from cron.job_run_details r join cron.job j using(jobid)
+  where j.jobname in ('play-catalog-sync','play-consume','play-reconcile','play-voids')
+    and r.start_time > now()-interval '15 minutes'
+  order by r.start_time,j.jobname;
+  with wanted(name) as (values ('PLAY_PAYMENT_CRON_SECRET'),('PLAY_CATALOG_CRON_SECRET'))
+  select w.name,count(s.name) as entries,
+    coalesce(bool_and(length(s.decrypted_secret)>=32)
+      filter(where s.name is not null),false) as length_valid
+  from wanted w left join vault.decrypted_secrets s on s.name=w.name
+  group by w.name order by w.name;
+  select kind,status,count(*) as jobs,min(next_attempt_at) as earliest_attempt,
+    count(*) filter(where status='leased' and lease_until<now()) as expired_leases
+  from public.play_payment_jobs group by kind,status order by kind,status;
+  select backlog_count,parked_count,oldest_job_at,cursor_lag_seconds,cursor_failures
+  from public.play_recovery_metrics;
+  rollback;
+The query set intentionally omits raw command text, last_error, Vault values,
+purchase tokens and pg_net bodies. Owners must additionally attest command
+semantics privately and correlate actual HTTP/Edge delivery; these SQL summaries
+alone do not establish those facts. If a required table/extension is missing,
+retain the failed check as a blocker rather than installing it in this capture.
+
+H03 — FIXED (local source and relevant tests; native acceptance still required)
+The existing fix was verified, not rewritten. Its core, checkout screen, restore
+screen and lifecycle/UI tests retain their follow-up baseline hashes. All 47
+lifecycle tests PASS (zero failures), checkout summary PASS, and nine restore UI
+cases PASS, including missing callbacks, returned receipts, deadlines, duplicate
+events, cancellation/backgrounding, process restart and recoverable orphan hints.
+Actual billing bridge/Google Play behavior on an installed device is NOT VERIFIED.
+Exact AAB requirement: the retained MedVeda-1.2.3-17-remediation.aab hashes to
+  a96195c247bb9c727c9f1d8f461e0fae3721737880ae114e6412b20cdd2b4e94
+Its associated source manifest has DIFFERENT hashes for all three H03 runtime
+files: playBillingCore.ts, PlayOrderSummaryScreen.tsx, MyPurchasesScreen.tsx.
+See high-followup-evidence/h03-artifact-source-comparison.json for both hashes.
+The play-billing-testing profile disables OTA via app.config.js:65. Therefore a
+new AAB embedding those fixes is REQUIRED to deliver H03 to that distribution.
+Backend-only H01/H02/H04/H05 changes do not themselves require a new AAB. Reuse the
+existing bridge architecture; no native dependency/config change is required by
+this follow-up. A future approved signed build must use the intended package/
+profile and a versionCode above the actual highest Play code, which was NOT read
+here (do not assume 18 is available), then pass installed licensed-device native
+checkout/restore acceptance. The retained artifact remains a standalone test
+candidate and the server hold remains in force. No AAB/build/EAS/Console operation
+was performed, and no new release artifact exists.
+
+REQUIRED FUTURE ORDER (documentation only)
+- First: independent current-state evidence and disposable SQL/race execution.
+  Reconcile each actually missing history/privacy/token-index prerequisite; do
+  not replay all local migrations against a hosted project based on old ledgers.
+- Standalone hard-hold handlers can be released independently of lane DDL to stop
+  shared test financial writes, after their existing auth/schema prerequisites
+  are checked. Do not relax either source hold or SQL hold.
+- In an independently approved maintenance window with sales held closed and
+  support for ambiguous outstanding payments, install reviewed missing schema,
+  then coordinate BOTH production creator and verifier against the new overloads.
+  SQL first denies old arities; new functions first deny missing schema. No zero-
+  downtime claim or insecure fallback exists. Refresh the manifest after any
+  change. Preserve existing paid owner fulfillment/recovery for NULL-lane orders;
+  new settlement of an unknown origin stays pending for separate adjudication.
+- Workers can be deployed independently of lane DDL ONLY after their exact existing
+  queue/catalog/proof/reversal contracts, JWT/secret policies and all shared source
+  dependencies are checked. No schedule activation is part of such a source-only
+  change. History RPC schema must precede a client that requires that API.
+- Finally: separately authorized hosted scheduler/provider acceptance, then mobile
+  native acceptance/new AAB and owner release gates. Forward repair must retain
+  financial idempotency, unknown-lane hold, token privacy and committed ownership.
+
+EVIDENCE, PRESERVATION AND STATUS
+Before edits: 1,569 Git-visible files hashed; existing dirty/untracked work and
+baseline diff retained in /tmp/medveda-high-followup. No existing file deleted.
+The only changed runtime source in this follow-up is the two H05 workers. All
+pre-existing mobile, admin, privacy/lane migrations, old audit evidence and other
+user changes are preserved. The existing report is updated; its prior contents
+are retained below as a historical pass record, not current final results.
+Logs are repository-local in high-followup-evidence/. results.json records exact
+commands, exit codes and log SHA-256. preservation.json verifies the prior report
+was retained verbatim, 1,557 baseline files stayed unchanged and none went missing.
+sha256.json inventories the final changed sources, manifest, report and evidence. The initial socket restriction failure is
+retained alongside the permitted successful runner-port revisions. Runner ports
+mock psql and Node/Deno provider/database ports are synthetic. None are disguised
+as real SQL, hosted Google purchases, database concurrency or scheduler health.
+
+Final statuses:
+  H01 PARTIALLY FIXED — local compatibility/manifest gate completed; real database
+      execution, deployed parity and coordinated acceptance remain unavailable.
+  H02 PARTIALLY FIXED — source hold preserved, broader financial assertions added;
+      actual SQL and historical/hosted financial-isolation evidence unavailable.
+  H03 FIXED — existing local fix verified; new AAB and native acceptance pending.
+  H04 PARTIALLY FIXED — prepared-only runner/CI/dependency/redirect gaps repaired;
+      actual SQL, independent sessions and CI execution NOT VERIFIED.
+  H05 PARTIALLY FIXED — additional worker defects repaired and tested; current
+      hosted jobs/delivery/provider recovery/latency evidence unavailable.
+NO production/staging deployment or data/config/secrets/policies/payment changes,
+no migration application, real purchase, schedule activation, AAB/build, commit or
+push. Production remains NO-GO until every independent release gate is satisfied.
+
+EXACT FOLLOW-UP TEST COMMANDS AND RETAINED RESULTS
+  node supabase/tests/play-test-boundary-selftest.cjs
+    exit 0; h02-boundary.log
+  node supabase/tests/standalone-play-entitlement-selftest.cjs
+    exit 0; h02-standalone.log
+  node supabase/tests/play-consumption-guards-selftest.cjs
+    exit 0; h02-consumption.log
+  node supabase/tests/razorpay-compensation-worker-selftest.cjs
+    exit 0; h02-compensation.log
+  node supabase/tests/play-lane-fixtures-selftest.cjs
+    exit 0; h04-fixtures.log
+  bash -n supabase/tests/run-all.sh
+    exit 0; h04-shell.log
+  python3 -c 'import ast,pathlib; [ast.parse(pathlib.Path(p).read_text()) for p in ['"'"'supabase/tests/run-play-lane-checks.py'"'"','"'"'supabase/tests/play_prepared_runner_test.py'"'"','"'"'supabase/tests/play-settlement-concurrency-local.py'"'"']]; print('"'"'PASS Python syntax only; SQL NOT EXECUTED'"'"')'
+    exit 0; h04-python-syntax.log
+  node scripts/check-play-release-contracts.cjs
+    exit 0; h01-manifest.log
+  node supabase/tests/play-release-contracts-selftest.cjs
+    exit 0; h01-mutations.log
+  node supabase/tests/play-order-selftest.cjs
+    exit 0; h01-creator.log
+  node supabase/tests/play-verification-selftest.cjs
+    exit 0; h01-verifier.log
+  node mobile-app/scripts/play-billing-tests/backend.cjs
+    exit 0; h01-client-backend.log
+  node mobile-app/scripts/play-billing-tests/verification.cjs
+    exit 0; h01-client-verification.log
+  node supabase/tests/play-payment-worker-selftest.cjs
+    exit 0; h05-worker.log
+  node supabase/tests/play-worker-boundary-selftest.cjs
+    exit 0; h05-boundary.log
+  node supabase/tests/play-catalog-worker-selftest.cjs
+    exit 0; h05-catalog-worker.log
+  node supabase/tests/play-catalog-creation-selftest.cjs
+    exit 0; h05-catalog-creation.log
+  node supabase/tests/play-reconcile-fairness-selftest.cjs
+    exit 0; h05-fairness.log
+  node supabase/tests/play-consumption-selftest.cjs
+    exit 0; h05-consumption.log
+  node mobile-app/scripts/play-billing-tests/lifecycle.test.cjs
+    exit 0; h03-lifecycle.log
+  node mobile-app/scripts/play-billing-tests/summary.cjs
+    exit 0; h03-summary.log
+  node mobile-app/scripts/play-billing-tests/restore-summary.cjs
+    exit 0; h03-restore.log
+  deno test --cached-only --no-remote --allow-env supabase/tests/play_catalog_unit_test.ts supabase/tests/play_catalog_api_test.ts
+    exit 0; h05-catalog-deno.log
+  deno check --cached-only --no-remote supabase/functions/create-play-order/index.ts supabase/functions/create-standalone-play-order/index.ts supabase/functions/verify-play-purchase/index.ts supabase/functions/verify-standalone-play-purchase/index.ts supabase/functions/play-payment-worker/index.ts supabase/functions/sync-play-catalog/index.ts
+    exit 0; edge-types.log
+  python3 supabase/tests/run-play-lane-checks.py --socket-dir /tmp/medveda-ci-pg --database ap_ci_high_followup --output-dir /tmp/medveda-high-followup/final-sql-attempt
+    exit 2; sql-attempt.log
+  python3 supabase/tests/play_prepared_runner_test.py
+    exit 1; h04-initial-sandbox.log
+  python3 supabase/tests/play_prepared_runner_test.py
+    exit 0; h04-initial-local.log
+  python3 supabase/tests/play_prepared_runner_test.py
+    exit 0; h04-runner-ports.log
+  python3 supabase/tests/play_prepared_runner_test.py
+    exit 0; h04-runner-ports-final.log
+  python3 supabase/tests/run-play-lane-checks.py --socket-dir /tmp/medveda-ci-pg --database ap_ci_high_followup --output-dir /tmp/medveda-high-followup/sql-final-current
+    exit 2; sql-attempt-final.log
+  git diff --check
+    exit 0; diff-check.log
+  node supabase/tests/play-worker-boundary-selftest.cjs
+    exit 0; h05-boundary-final.log
+  node supabase/tests/play-payment-worker-selftest.cjs
+    exit 0; h05-worker-final.log
+  node scripts/check-play-release-contracts.cjs
+    exit 0; h01-manifest-final.log
+  node supabase/tests/play-release-contracts-selftest.cjs
+    exit 0; h01-mutations-final.log
+  deno check --cached-only --no-remote supabase/functions/play-payment-worker/index.ts supabase/functions/sync-play-catalog/index.ts
+    exit 0; edge-types-final.log
+
+  git diff --check
+    exit 0; final-diff-check.log
+
+The initial 13-error socket-binding test revision is an environment failure,
+not a pass. The final 16-test runner-port revision passed outside that socket
+restriction with no real psql. Both actual prepared SQL attempts remain BLOCKED
+(exit 2), not failed SQL assertions or successful SQL executions. All other final
+listed local checks exited 0. Development smoke commands for the manifest checker
+and worker suites were also run while implementing these fixes; retained final
+results, not those probes, establish the conclusions above.
+
+================ PREVIOUS LOCAL PASS RECORD (HISTORICAL) ================
+Earlier status tables, dependency hashes and test counts below are superseded by
+the follow-up evidence above. They are retained to preserve existing audit work.
+
+MEDVEDA HIGH-SEVERITY LOCAL REMEDIATION — 2026-11-27 UTC
+Overall production status: NO-GO.
+Final consolidated local report. Findings were handled H02 -> H04 -> H01 -> H05 -> H03.
+
+Evidence boundary and preservation
+Repository-only work. Baseline: /tmp/medveda-high-fix/baseline.json,
+baseline-status.txt and baseline.diff. 1,565 Git-visible files hashed before edits.
+Existing dirty files include C4.1 migration/functions/tests, privacy migrations,
+mobile/admin changes and audit evidence. Changes here extend that work.
+No migration applied, no SQL database connected, no provider/hosted application call,
+no deployment, schedule/configuration/payment-switch change, build, commit or push.
+Historical deployment/ledger/scheduler observations in the audit are dated
+captures. Current hosted source, schema, flags and behavior remain NOT VERIFIED.
+
+H02 — PARTIALLY FIXED (local hold; PostgreSQL execution NOT VERIFIED)
+Original: standalone_test settlement delegates into the shared financial body.
+Root cause: lane authentication did not isolate business writes. The retained
+body inserts payments/purchases, records identity, qualifies referrals and can
+credit a non-tester wallet. Test ownership also affects first-purchase eligibility.
+User explicitly selected blocking standalone checkout/settlement until an isolated
+entitlement store exists. No test entitlement policy or historical lane is guessed.
+Patch: 20261127090000_play_order_lane_isolation.sql now rejects standalone
+creation before cancellation/INSERT, and standalone settlement before internal
+financial delegation including paid replay. Creator/verifier map the SQL hold
+to explicit HTTP 409 standalone_test_isolation_hold, with no consume or success.
+Production creation, receipt validation, shared settlement and paid fulfillment
+remain intact; old lane-less calls and unknown/cross-lane orders still deny.
+No isolated test access is granted. Existing paid records are not rewritten.
+Tests: play-test-boundary-selftest adds repeated creation/settlement hold cases
+for created/cancelled/paid orders. Prepared play_test_financial_isolation_checks.sql
+compares whole financial/ownership/referral/wallet/identity/reservation/capture/
+compensation/job state across denied attempts, protects production checkout from
+test cancellation, and asserts clean production grant/replay after test denial.
+Node provider/database ports remain synthetic. Subsequent H01 hard holds also
+stop standalone RPCs with permissive older schema ports; final tests assert this.
+Commands/results:
+  node supabase/tests/play-test-boundary-selftest.cjs — PASS, 171 cases at H02; 168 final cases after source hold
+  node supabase/tests/standalone-play-entitlement-selftest.cjs — PASS, 57 cases
+  node supabase/tests/play-consumption-guards-selftest.cjs — PASS, five entrypoints
+  node supabase/tests/razorpay-compensation-worker-selftest.cjs — PASS
+SQL assertions — NOT EXECUTED. Database/concurrency correctness NOT VERIFIED.
+Residual: historical shared test settlements, if any, need separate evidence and
+owner adjudication; no data cleanup is authorized. This patch cannot undo them.
+
+H04 — PARTIALLY FIXED (fixtures/runner aligned; SQL and CI NOT VERIFIED)
+Root cause: C4.1 changed two RPC signatures while SQL fixtures retained old
+arity; run-all omitted lane assertions and CI TCP conflicted with the socket-only
+Play concurrency guard. No old green database log establishes this schema works.
+Patch: 44 positive SQL calls use explicit lanes; both old-signature negative
+assertions remain. Direct Play fixtures in notes-choice, recovery, phase-C and
+payment-queue suites carry production provenance. Python/shell concurrency calls
+and the publication-audit function lookup use the new signatures. Historical
+migration definitions and retired fixture files remain unchanged.
+run-all.sh now runs lane and financial isolation suites against pristine seed,
+and includes boundary/static guards. CI mounts its disposable service socket at
+/tmp/medveda-ci-pg, matching runner and independent-session guard requirements.
+Prepared races cover mixed-lane paid replay and concurrent held test settlements,
+in addition to existing duplicate, token reuse and interrupted-transaction cases.
+Prepared role attacks actually SET ROLE anon/authenticated/service_role and try
+new RPCs, direct provenance writes and the revoked internal settlement body.
+
+Static schema review: lane has no default/backfill/index (no lane-filtered scan
+requires one); existing order-id PK and token digest uniqueness remain authority.
+New functions are SECURITY DEFINER with pg_catalog,public,pg_temp pinned; guard
+is invoker trigger, execution revoked from application roles. Internal settlement
+is owner-only and now pins that search path too. RPCs grant only service_role;
+RLS is not a substitute for owner checks because service_role bypasses it. No
+new client column/write grant. Existing private-token migration precedes the
+lane column, which current client projections do not request. Wrapper lock order
+wallet parties -> buyer -> order matches predecessor and delegates in the same
+transaction. Candidate DDL now has 5s lock / 2min statement limits. Constraint
+validation still scans and takes locks; production duration is unknown.
+Unknown legacy settlement denies; already-paid proof/fulfillment and worker
+recovery remain intact. No retroactive classification or paid-data mutation.
+Non-idempotent rename requires exact predecessor, owner, no internal-name clash
+and reviewed hosted ACL/definition parity. These are deployment preconditions.
+Commands/results:
+  node supabase/tests/play-lane-fixtures-selftest.cjs — PASS, 44 calls (STATIC)
+  bash -n supabase/tests/run-all.sh supabase/tests/payment-concurrency.sh — PASS
+  python3 AST parse of play-settlement-concurrency-local.py,
+    notes-choice-concurrency.py, run-remaining-audit-local.py — PASS (syntax only)
+  git diff --check — PASS
+NOT EXECUTED: run-all.sh, every .sql suite, race runners and GitHub CI. The full
+runner applies migrations and is prohibited in this task. No already-prepared,
+authorized disposable candidate database was established. Runtime SQL syntax,
+ACLs/ownership/RLS, delegation, locking/concurrency and fixture behavior remain
+NOT VERIFIED. Static checks are not PostgreSQL correctness evidence.
+
+H01 — PARTIALLY FIXED (local contracts and hold reinforced; hosted parity unknown)
+Root cause: new lane column/overloads and purchase-history RPC were assumed by
+source while the prepared deployment manifest predated those bytes. Deploying
+only either side denies legitimate checkout; deploying new source with an older
+C4.1 implementation could still allow test financial effects.
+Patch: standalone creators/verifiers also hard-hold in source, independent of
+schema version and flags. Auth, allowlist, ownership/lane and Google identity
+checks remain. No environment override releases this hold; dead guarded shared
+fulfillment code is retained to minimize changes to prior work and is unreachable
+while the hard hold is present. Any future test implementation needs fresh review.
+Both verifiers now distinguish database/schema read errors (503 pending,
+play_order_unavailable, do-not-pay-again) from an actual owner mismatch (403).
+No missing-schema fallback to old RPCs or inferred lanes was added.
+Tests now assert source holds even with permissive old database ports. The mobile
+verification wrapper preserves the prior 26-case production identity matrix and
+also runs the actual held-handler suite; the general
+verifier suite retains grant, duplicate, proof, consumed-replay and failure tests.
+Boundary tests cover v1/v2 production snapshots, absent/unknown lanes, old-schema
+read failure, cross lanes, cancelled delayed orders and paid replays.
+Commands/results:
+  node supabase/tests/play-test-boundary-selftest.cjs — PASS, 168 final cases
+  node supabase/tests/standalone-play-entitlement-selftest.cjs — PASS, 57 cases
+  node supabase/tests/play-consumption-guards-selftest.cjs — PASS, five entrypoints
+  node supabase/tests/play-verification-selftest.cjs — PASS
+  node supabase/tests/play-order-selftest.cjs — PASS
+  node mobile-app/scripts/play-billing-tests/backend.cjs — PASS
+  node mobile-app/scripts/play-billing-tests/verification.cjs — PASS, 57 cases
+  deno check --cached-only --no-remote
+    supabase/functions/create-play-order/index.ts
+    supabase/functions/create-standalone-play-order/index.ts
+    supabase/functions/verify-play-purchase/index.ts
+    supabase/functions/verify-standalone-play-purchase/index.ts — PASS
+
+Schema/function compatibility contract (local expectations, NOT live assertions)
+- create-play-order / create-standalone-play-order: create_play_order(uuid,text,
+  text), orders.amount/play_sku/play_purchase_option_id/play_order_lane, products
+  active/scope/product_type, play_price_sync.status and purchase_settings gates.
+  Candidate lane creator requires latest lock_checkout_publication, profiles
+  course/blocked, Notes eligibility, ready IN/INR tiers with BUY and verified_at,
+  existing price/scope snapshot triggers and referral checkout expiry settings.
+- verify-play-purchase / verify-standalone-play-purchase: orders owner/product/
+  provider/status/token/SKU/BUY/lane/amount and external-payment exclusion fields;
+  settle_play_purchase(uuid,text,text,text,text,timestamptz,text),
+  play_entitlement_committed(text,text), play_duplicate_recorded(text,text),
+  consumption-status updates and product title read. Underlying shared body uses
+  immutable order entitlement, payments/purchases uniqueness, wallet party locks,
+  record_purchase_identity, referrals/settings/wallet_ledger. Candidate requires
+  exact 20261114090000 predecessor; it renames its six-argument settlement.
+- play-payment-worker: existing paid orders with bound token/SKU/BUY, owner,
+  product, provider, external exclusions, consumption/check/attempt clocks;
+  play_void_tokens, play_recovery_metrics; enqueue/claim/finish_play_payment_jobs,
+  record_play_void_tokens, claim/finish_play_recovery_cursor, reverse_play_payment,
+  play_entitlement_committed. No lane read or unpaid settlement/new grant path.
+  Already-paid legacy recovery does not require lane classification.
+- sync-play-catalog: requeue_stale_play_price_sync, claim_play_price_sync,
+  play_price_validation, play_price_has_eligible_product, finish_play_price_sync,
+  fail_play_price_sync; queue candidate SKU/BUY/price/lease and tier schema.
+  Catalog source never chooses order lanes or grants purchases.
+- report-external-transaction index.ts/index.fix3.ts: retained paid-Play consume
+  and reconcile use existing payment_jobs/void-sweep RPCs and commitment proofs;
+  no lane column or new creation/settlement signature. Other-provider createOrder,
+  settle, notesChoice and externalReporting callers are unchanged. They create
+  Razorpay orders or recover recorded commitments, not unmarked Play orders.
+- mobile purchase history: get_my_purchase_history(text), token-free owner-scoped
+  keyset rows; requires 20261126190000 independently of Edge redeployment. Orders
+  repository uses explicit non-token columns; later lane need not be client-readable.
+- 20261126190100 privacy grants and 20261126190200 digest indexes remain separate
+  pre-existing candidates; validate projections/long tokens and exact definitions
+  before rollout. No broad migration replay or historical version renumbering.
+
+Required future deployment order — DOCUMENTATION ONLY, no authorization implied
+1. Independently inspect intended production identity, CURRENT migration ledger,
+   exact schema/functions/owners/ACLs/indexes/RLS, Edge bundles/JWT settings and
+   legacy outstanding orders. Old captures do not establish current absence.
+2. Execute disposable PostgreSQL assertions/races on exact reviewed schema under
+   separate authorization. Reconcile all pending privacy/history/digest candidates
+   individually; do not blindly apply local filenames.
+3. Standalone hard-hold source can be deployed independently to stop test activity
+   (no deployment here). Keep sales closed through an approved maintenance window;
+   drain current work and plan support for ambiguous/legacy payments. Do not
+   disable legitimate already-paid fulfillment or refunds to force schema parity.
+4. In a separately approved transaction/window, apply ONLY reviewed missing
+   prerequisites and lane DDL, then deploy both production creator/verifier as a
+   coordinated pair. New handlers before schema fail closed; schema before old
+   handlers intentionally denies old arities. This is NOT zero downtime.
+   Update both standalone handlers to preserve the source+SQL hold in that window.
+5. Deploy payment/catalog workers independently ONLY after verifying their listed
+   pre-existing queue/proof/catalog contracts and auth settings; they do not
+   require lane DDL. Shared dependency changes require the whole affected bundle,
+   not just index.ts. Retained external worker has separate prerequisites/secrets.
+6. Validate owner/foreign access, v1/v2 paid recovery, duplicate/refund/void paths,
+   long tokens and receipt provenance, then licensed-device/provider acceptance.
+   Assess scheduler/secret/lease health separately before considering sales.
+7. Release the mobile fix only after history/proof APIs and native acceptance pass.
+Rollback: keep the safe hold and sales closed; prefer forward repair. Do not
+restore lane-less financial APIs, drop provenance/privacy protection, guess NULL
+lanes, or roll back paid commitments. Any schema reversal requires separate review.
+Latest source/dependency SHA-256 inventory is appended after final edits below.
+
+H05 — PARTIALLY FIXED (local reliability improved; operational finding unresolved)
+Original root cause: four Play jobs are inactive in the Nov26 scheduler capture.
+Current hosted configuration/health is NOT VERIFIED. The captured compensation
+HTTP 200 processed=0 does not test Play. Fixing an inactive hosted job requires
+separately authorized operational work, prohibited here; no activation attempted.
+Local scheduler SQL matches worker POST/auth headers and phases consume,
+reconcile,voids; catalog uses its independent Vault/Edge secret. All four jobs
+use minute schedules and 90s HTTP windows. No cron setup file was changed or run.
+Source consumption claims one four-job wave; reconcile claims twenty with four
+workers. Provider calls are individually bounded at 15s; queue leases are 3min.
+These do NOT prove total latency fits 90s (cold OAuth, DB, multi-call catalog,
+alerts and provider contention can exceed it). Interrupted runs must be retried;
+hosted capacity, provider deadlines and timing acceptance remain release gates.
+Confirmed additional local defects: unexpected/null finalization RPC data could
+be reported as successful, malformed page cursors could advance recovery, and
+arbitrary non-Google exception messages were persisted/logged. Patched worker
+requires exact done/pending/parked/retry acknowledgments and bounded string page
+tokens. Unknown errors now use fixed safe categories plus phase/order identity;
+catalog also avoids persisting unknown DB/provider text. Reviewed structured
+Google diagnostic projections remain. No raw token/secret/customer payload added.
+Existing worker behavior: only paid owner/SKU/token-bound commitments can consume;
+Google account+order hashes and full receipt/proof checks precede consumption.
+Pending/failed/cancelled orders are never settled or granted by this worker.
+Known voids/refunds revoke via idempotent RPC; observed tokens persist before
+cursor advance. Lost leases/retry limits/backoff remain. Unknown paid legacy rows
+can recover existing commitments; worker never classifies or grants new access.
+Tests added: unexpected finalizer responses, interrupted consume before DB status
+write (retry consumes once), stale unpaid/failed orders, missing proof, partial
+void reversal failure/replay, malformed page tokens, secret-sentinel logging,
+and static four-job scheduler/handler contracts. Existing duplicate jobs, lease
+expiry, provider retries, refund/void dedup and catalog readback tests retained.
+Commands/results:
+  node supabase/tests/play-payment-worker-selftest.cjs — PASS, 22 groups
+  node supabase/tests/play-worker-boundary-selftest.cjs — PASS, 35 cases + static cron
+  node supabase/tests/play-consumption-guards-selftest.cjs — PASS, five entrypoints
+  node supabase/tests/play-catalog-worker-selftest.cjs — PASS, 20 status cases + fences
+  node supabase/tests/play-catalog-creation-selftest.cjs — PASS, 174 final scenarios
+  deno check --cached-only --no-remote
+    supabase/functions/play-payment-worker/index.ts
+    supabase/functions/sync-play-catalog/index.ts — PASS
+NOT EXECUTED: play-cron-config-selftest.cjs (creates database/executes setup SQL),
+queue SQL, actual concurrent PostgreSQL recovery, hosted jobs/queues/leases,
+Vault/Edge agreement, Google permissions/catalog writes or licensed purchases.
+Future acceptance: independently inspect four job active/command hashes and JWT
+config, response HTTP/body/latency, stale/parked metrics, cursor lag/history range,
+matching secret references (never values in logs), worker leases and Google auth.
+Test controlled interruption/retry, consume conflict, void/refund and catalog
+expiry before any separately approved activation or sales. Never reset a stale
+void cursor blindly past unprocessed history. No scheduler health is certified.
+
+H03 — FIXED — local source and relevant synthetic tests support the fix
+Device, actual Google Play and process-kill acceptance remain NOT VERIFIED.
+Root cause: requestPurchase returned receipts were only observed, never sent
+through verification; an empty resolved dispatch emitted no event and removed
+its deadline. Restore ignored an unresolved hint if native returned no receipts.
+The summary UI waited for an event indefinitely and history ignored restore
+pending/error counts. Listener registration could also leak its first listener
+if registering the second listener threw; durable save lacked a deadline.
+Inspected installed expo-iap 3.4.4 JS requestPurchase/listeners and Kotlin
+ExpoIapModule/ExpoIapHelper. Android normalizes native purchase result variants
+into an array and also emits events, so both paths must be supported. Native
+bridge, dependency versions, native modules and build configuration are unchanged.
+
+Patch files: mobile-app/src/services/playBillingCore.ts;
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx;
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx.
+Returned receipts now use handlePurchase, including account/order/SKU lookup and
+authenticated server verification. Empty/ambiguous results emit pending, retain
+the owner hint and cannot launch a replacement payment. A bounded 64-token
+completion cache scoped by auth epoch suppresses return/listener replays;
+concurrent token guard and server idempotency remain. Restarts use server-owned
+order hashes and receipt verification; local purchased/pending status is never
+proof of entitlement. Structured server holds retain their pending/support text.
+Already-paid recovery continues to require get_my_play_fulfillment proof.
+Listener setup cleans partial registrations. Durable writes use existing 15s
+operation deadlines. Ambiguous/malformed hints survive; no all-zero success or
+automatic cancellation is inferred merely from absent native receipts.
+Restore reports pending retained hints and a separate recoverableErrors count;
+a clean empty restore remains distinguishable from verified and failed recovery.
+Checkout screen has a defensive pending fallback and matches callbacks by owner,
+product AND exact current order. My Purchases shows restore outcomes, Retry Play
+restore and Contact support, guarded by owner/auth epoch/focus cleanup. Existing
+history, status badges, sorting and other-provider behavior are preserved.
+Only these billing/recovery UI surfaces changed; unrelated UI/modules untouched.
+
+Tests: 16 additional lifecycle tests (47 total) cover empty responses, returned
+receipt without callback, callback-before/after/in-flight return, duplicate events,
+client-paid rejection, pending receipt vs cancellation, late callback, orphaned
+hints, empty vs failed restore, restart, late native return after timeout, partial
+listener registration, storage stall, structured hold, malformed hints and app
+background/resume. Existing tests retain auth/account switch, request cancellation,
+HTTP timeout, concurrent restores, terminal refunds/duplicates and paid proof.
+Nine actual-screen restore cases cover verified/empty/pending/errors, retry,
+support navigation and account/epoch/unmount. Checkout test covers missing-event
+fallback, wrong owner AND older order callbacks. Prior ownership/history suites
+remain green; their synthetic screen mocks gained only required new ports.
+The earlier 26-case committed-identity matrix in the mobile verification wrapper
+is preserved and exercised against production handlers; standalone hard-hold
+coverage runs alongside it. No unsafe standalone fulfillment fixture is promoted
+to evidence of allowed SQL settlement.
+Commands/results are in the final command inventory below. TypeScript and targeted
+ESLint passed. One initial ESLint path was invalid (MODULE_NOT_FOUND), then the
+correct linter found an unnecessary hook dependency; it was corrected and the
+final exact command passed. These failed attempts are not called passing tests.
+Limits: native calls cannot be cancelled; JS deadlines settle on a running JS
+thread, and late native/storage work is resolved by guarded restore/support.
+Physical process kill, lifecycle timing, native callbacks and actual Google
+acceptance were not exercised. The hard server test hold is intentional; synthetic
+mobile success tests inject verified responses and do not bypass that server hold.
+
+FINAL VERIFICATION / EXECUTION BOUNDARY
+Final focused batch: 26/26 commands PASS, zero failed final commands. Provider,
+Auth and database ports in Node handler tests are synthetic. No SQL was executed.
+No test was blocked by sandbox EPERM in this run. SQL/runtime/concurrency and
+hosted acceptance were intentionally NOT RUN, not treated as passes. No live
+scheduler, real receipt, payment, entitlement or deployed compatibility certified.
+Relevant Python scripts were checked with ast.parse, not executed. The shell DB
+runner was checked with bash -n, not executed. No full database replay was run.
+The run-remaining audit now tests publication-migration repeatability at its
+pre-lane boundary; replaying an old creator after isolation would replace the
+intentionally denied old overload. Lane SQL also clears synthetic owner JWT claims
+before server settlement and adds NULL/invalid settlement-lane attacks. These are
+static fixture corrections; execution remains NOT VERIFIED.
+
+Failed intermediate commands (recorded honestly, both resolved locally):
+  node mobile-app/node_modules/eslint/bin/eslint.js
+    mobile-app/src/services/playBillingCore.ts
+    mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx
+    mobile-app/src/screens/purchases/MyPurchasesScreen.tsx
+    — exit 1, nonexistent linter path; no dependency installation attempted.
+  node tooling/node_modules/eslint/bin/eslint.js [same three files]
+    — initial exit 1, unnecessary restoreRun hook dependency. Retry-status copy
+      now uses the retry count; exact final command passes with no lint errors.
+Exploratory repository commands included unavailable rg (exit 127), an absent
+supabase/scripts/configure-play-cron.sql path and an absent root package.json.
+These were corrected using existing find/grep and actual repository paths;
+none were interpreted as passing verification or as hosted evidence.
+
+AAB requirement
+YES to deliver H03 to the existing standalone Play-testing artifact: its build
+configuration disables OTA (app.config.js playTesting branch). A new approved
+artifact will be needed later with a separately reviewed versionCode and native
+acceptance. No AAB was created, no version/config/native dependency changed and
+no build triggered. H01/H02/H04/H05 backend-only changes alone do not require an
+AAB. No claim of Google Play upload/distribution acceptance is made.
+
+Remaining blockers / final finding status
+H01 PARTIALLY FIXED — local contract/rollout documented; current deployed parity,
+    schema ownership/ACLs and coordinated acceptance remain unverified.
+H02 PARTIALLY FIXED — source+SQL hold blocks new standalone business effects;
+    PostgreSQL assertions and any historical test contamination need review.
+H03 FIXED — local source and 47 lifecycle + UI/ownership/history tests support fix;
+    device/hosted acceptance remains required for production release.
+H04 PARTIALLY FIXED — signatures/fixtures/CI transport/assertions aligned;
+    actual SQL, migration execution and concurrent sessions NOT VERIFIED.
+H05 PARTIALLY FIXED — local recovery failure paths improved; original scheduler
+    activation/health issue cannot be resolved within the authorized local scope.
+Overall production status: NO-GO until independent database, deployment,
+Google Play/device and hosted scheduler acceptance checks complete.
+
+EXACT FINAL LOCAL COMMAND INVENTORY
+Invoked by: python3 /tmp/medveda-high-fix/final-checks.py
+Each command below returned exit 0; full synthetic logs are under
+/tmp/medveda-high-fix/final-checks. No DB/provider network permissions used.
+PASS | node supabase/tests/play-test-boundary-selftest.cjs | exit=0
+PASS | node supabase/tests/standalone-play-entitlement-selftest.cjs | exit=0
+PASS | node supabase/tests/play-verification-selftest.cjs | exit=0
+PASS | node supabase/tests/play-order-selftest.cjs | exit=0
+PASS | node supabase/tests/play-body-selftest.cjs | exit=0
+PASS | node supabase/tests/play-consumption-selftest.cjs | exit=0
+PASS | node supabase/tests/play-consumption-guards-selftest.cjs | exit=0
+PASS | node supabase/tests/play-lane-fixtures-selftest.cjs | exit=0
+PASS | node supabase/tests/play-payment-worker-selftest.cjs | exit=0
+PASS | node supabase/tests/play-worker-boundary-selftest.cjs | exit=0
+PASS | node supabase/tests/play-catalog-worker-selftest.cjs | exit=0
+PASS | node supabase/tests/play-catalog-creation-selftest.cjs | exit=0
+PASS | node supabase/tests/razorpay-compensation-worker-selftest.cjs | exit=0
+PASS | node mobile-app/scripts/play-billing-tests/backend.cjs | exit=0
+PASS | node mobile-app/scripts/play-billing-tests/verification.cjs | exit=0
+PASS | node mobile-app/scripts/play-billing-tests/lifecycle.test.cjs | exit=0
+PASS | node mobile-app/scripts/play-billing-tests/summary.cjs | exit=0
+PASS | node mobile-app/scripts/play-billing-tests/restore-summary.cjs | exit=0
+PASS | node mobile-app/scripts/play-billing-tests/routing.cjs | exit=0
+PASS | node mobile-app/scripts/mv008-ownership-selftest.cjs | exit=0
+PASS | node mobile-app/scripts/mv012-history-selftest.cjs | exit=0
+PASS | node mobile-app/scripts/purchase-history-selftest.cjs | exit=0
+PASS | node mobile-app/node_modules/typescript/bin/tsc --noEmit -p mobile-app/tsconfig.json | exit=0
+PASS | node tooling/node_modules/eslint/bin/eslint.js mobile-app/src/services/playBillingCore.ts mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx mobile-app/src/screens/purchases/MyPurchasesScreen.tsx | exit=0
+PASS | deno check --cached-only --no-remote supabase/functions/create-play-order/index.ts supabase/functions/create-standalone-play-order/index.ts supabase/functions/verify-play-purchase/index.ts supabase/functions/verify-standalone-play-purchase/index.ts supabase/functions/play-payment-worker/index.ts supabase/functions/sync-play-catalog/index.ts | exit=0
+PASS | bash -n supabase/tests/run-all.sh supabase/tests/payment-concurrency.sh | exit=0
+PASS | git diff --check | exit=0
+PASS | python3 AST checks (syntax only), exact executed command:
+python3 -c "import ast,pathlib; [ast.parse(pathlib.Path(p).read_text()) for p in ['supabase/tests/play-settlement-concurrency-local.py', 'supabase/tests/notes-choice-concurrency.py', 'supabase/tests/run-remaining-audit-local.py', 'scripts/check-readiness-local.py']]"
+
+MIGRATION CHECKSUMS — LOCAL FILES ONLY, NONE APPLIED
+supabase/migrations/20261127090000_play_order_lane_isolation.sql
+  SHA-256 bb2ffdcfc206cee2ef2879d26b9378775b8da9df7c0af26173590ccc07862451
+  CHANGED candidate; baseline SHA-256 78a62c9e99bf50693231f888c353ae60432cf33024e4c22df1d7ef6442024124
+supabase/migrations/20261126190000_private_purchase_history.sql
+  SHA-256 2622a4f4c2860540f77efee20319625fa08f5effc2f4c489fae53a00a20348dd
+  UNCHANGED from session baseline
+supabase/migrations/20261126190100_private_payment_tokens.sql
+  SHA-256 c711ed1f474628a9decd741d7b82ab4c18f3ddcec678ec838275191b00112868
+  UNCHANGED from session baseline
+supabase/migrations/20261126190200_play_token_digest_indexes.sql
+  SHA-256 0c5b045228e1cc4cb57c68aeb5667b5e16db580da459bd64fba9b9cedc3d5aa5
+  UNCHANGED from session baseline
+
+FINAL SOURCE/SCHEMA REVIEW MANIFEST (NOT A DEPLOYMENT RECEIPT)
+hosted_deployment_performed=false; current hosted parity=NOT VERIFIED.
+Old deployment-manifest.json and dated audit evidence are preserved unchanged.
+Bundle digest = SHA-256 of compact sorted JSON mapping local path -> SHA-256.
+All relative TypeScript imports are traversed; npm dependencies are specified
+in source and the local lock/config checksums below. No remote packages fetched.
+create-play-order | verify_jwt=true | bundle SHA-256 25e8a6dc8ccba3c110cb12b383f7042f8dfe8b84009edd5c0457c40dfa5425c6
+  dependencies: supabase/functions/_shared/cors.ts, supabase/functions/_shared/newOrderGate.ts, supabase/functions/_shared/notesChoiceGate.ts, supabase/functions/_shared/rateLimit.ts, supabase/functions/_shared/supabaseAdmin.ts, supabase/functions/create-play-order/index.ts
+create-standalone-play-order | verify_jwt=true | bundle SHA-256 09c291d6e2577564786d33fad47b690718e9b0a1a7c5ad531606ccffb1030381
+  dependencies: supabase/functions/_shared/cors.ts, supabase/functions/_shared/newOrderGate.ts, supabase/functions/_shared/rateLimit.ts, supabase/functions/_shared/supabaseAdmin.ts, supabase/functions/create-standalone-play-order/index.ts
+verify-play-purchase | verify_jwt=true | bundle SHA-256 f73fb74830de3f43e9d5db91924faffb20a0618707bfd7317d6cf154cbbed6e8
+  dependencies: supabase/functions/_shared/cors.ts, supabase/functions/_shared/googlePlay.ts, supabase/functions/_shared/playPurchaseValidation.ts, supabase/functions/_shared/rateLimit.ts, supabase/functions/_shared/supabaseAdmin.ts, supabase/functions/verify-play-purchase/index.ts
+verify-standalone-play-purchase | verify_jwt=true | bundle SHA-256 37c5a0056befcef62005369c78920141c58e82b4df8cdb219993af55ee525076
+  dependencies: supabase/functions/_shared/cors.ts, supabase/functions/_shared/googlePlay.ts, supabase/functions/_shared/playPurchaseValidation.ts, supabase/functions/_shared/rateLimit.ts, supabase/functions/_shared/supabaseAdmin.ts, supabase/functions/verify-standalone-play-purchase/index.ts
+play-payment-worker | verify_jwt=false | bundle SHA-256 f03e509fa230e2b750fdb4baae62c282131974dbb3c57e4ef71d9f903099c96a
+  dependencies: supabase/functions/_shared/cors.ts, supabase/functions/_shared/googlePlay.ts, supabase/functions/_shared/paymentQueue.ts, supabase/functions/_shared/playPurchaseValidation.ts, supabase/functions/_shared/supabaseAdmin.ts, supabase/functions/_shared/ucbAlert.ts, supabase/functions/play-payment-worker/index.ts
+sync-play-catalog | verify_jwt=false | bundle SHA-256 1ba32738f6e2cb1bc5d2f847f116d4aa57bbf153f9e1bcb055c9b2e052113f06
+  dependencies: supabase/functions/_shared/cors.ts, supabase/functions/_shared/googlePlay.ts, supabase/functions/_shared/playCatalog.ts, supabase/functions/_shared/supabaseAdmin.ts, supabase/functions/sync-play-catalog/index.ts
+
+Unique local Edge source hashes:
+b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f  supabase/functions/_shared/cors.ts
+5c4052bd959e3a85c26a1326422f5dbaf0afea795efbde09ebfbb1881b82094d  supabase/functions/_shared/googlePlay.ts
+d16531069cfff621e0e28bb056302468d58d36b447145010c7cff9b44f5cdfd7  supabase/functions/_shared/newOrderGate.ts
+c2e5893b648583c99522ac4734f25a363c419919490f60e15b99fa6786753f33  supabase/functions/_shared/notesChoiceGate.ts
+28c20b2eb6e8481f0cc658af9707f4c48e54c2fc7f360f4f34a032be82000714  supabase/functions/_shared/paymentQueue.ts
+d9e9ae8a593cbf09e8857ca1300b648d307ee2f6fd68d84f337b19e38609c091  supabase/functions/_shared/playCatalog.ts
+4c280a035e6a406a0f35dd388f9d2d765e73f3bad3a670c974e8a5f7de6facd3  supabase/functions/_shared/playPurchaseValidation.ts
+931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3  supabase/functions/_shared/rateLimit.ts
+8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791  supabase/functions/_shared/supabaseAdmin.ts
+c1b7ebba7ed4a75ad3570ac4b9c2998d87d6e1974375c91d176d8b42ca298ef8  supabase/functions/_shared/ucbAlert.ts
+0fa272b69df0f51b0affddcc314a9e4ea2fb0db7a166a151fedfaee0f1a96398  supabase/functions/create-play-order/index.ts
+b8176e8c7a26d131a7b4899d3125eef35345b7339f08e46795a22f59aa601e7d  supabase/functions/create-standalone-play-order/index.ts
+0a04aab78c2daf9fedf21b1f99cbe4ec9c8e4ee1641ad737d9d3ae131d35c75f  supabase/functions/play-payment-worker/index.ts
+f94041e2af0bace88d1e0eaa3a64aca0bb7f8412aee3b89777a90447617b1001  supabase/functions/sync-play-catalog/index.ts
+31d5223ac79a024012d016615f6c60ada6723d32342ed2ccfac97a518eb76ddf  supabase/functions/verify-play-purchase/index.ts
+c9e9e207dc78cb58eeb55b328cd410a289e6cb188a179a69c98a4994a864bf38  supabase/functions/verify-standalone-play-purchase/index.ts
+5f9cadf521a5b0b525ab6ebb965cf65ae9711c9f5058140756159dd3b4926800  supabase/config.toml
+c8db67544fd9a052ae87a644e256402e0a380f2bec03943f79eedfad40d60378  supabase/deno.json
+c9a8200f3c8a3750642f5cbb2eabe6169bde90611e5659871b34e77c3ef92a8c  supabase/deno.lock
+
+PRESERVATION AND FINAL CHANGE INVENTORY
+Baseline Git-visible files: 1565; changed for this task: 42;
+unchanged: 1523; deleted/missing: 0.
+No existing user changes were reset, discarded, committed or pushed. All files
+outside the following task inventory match their baseline bytes. Existing edits
+in touched source/test files were extended; prior positive standalone financial
+fixtures were adapted to the approved hold, and the identity matrix retained.
+Original audit reports, deployment captures/manifests, archives, artifact and
+app/native/build/config/payment switches match the baseline. Local CI YAML is
+the documented source-only exception: tests/socket wiring changed, no CI triggered.
+
+Files changed relative to session baseline (not relative to HEAD):
+.github/workflows/ci.yml
+mobile-app/scripts/mv008-ownership-selftest.cjs
+mobile-app/scripts/mv012-history-selftest.cjs
+mobile-app/scripts/play-billing-tests/backend.cjs
+mobile-app/scripts/play-billing-tests/lifecycle.test.cjs
+mobile-app/scripts/play-billing-tests/summary.cjs
+mobile-app/scripts/play-billing-tests/verification.cjs
+mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx
+mobile-app/src/screens/purchases/MyPurchasesScreen.tsx
+mobile-app/src/services/playBillingCore.ts
+scripts/check-readiness-local.py
+supabase/functions/create-standalone-play-order/index.ts
+supabase/functions/play-payment-worker/index.ts
+supabase/functions/sync-play-catalog/index.ts
+supabase/functions/verify-play-purchase/index.ts
+supabase/functions/verify-standalone-play-purchase/index.ts
+supabase/migrations/20261127090000_play_order_lane_isolation.sql
+supabase/tests/billing-settlement-recovery.sql
+supabase/tests/notes-choice-checkout.sql
+supabase/tests/notes-choice-concurrency.py
+supabase/tests/payment-concurrency.sh
+supabase/tests/phase-c-contracts.sql
+supabase/tests/phase-c-play-duplicates.sql
+supabase/tests/play-catalog-creation-selftest.cjs
+supabase/tests/play-consumption-guards-selftest.cjs
+supabase/tests/play-payment-worker-selftest.cjs
+supabase/tests/play-settlement-concurrency-local.py
+supabase/tests/play-test-boundary-selftest.cjs
+supabase/tests/play-worker-boundary-selftest.cjs
+supabase/tests/play_catalog_failure_access_checks.sql
+supabase/tests/play_catalog_sync_checks.sql
+supabase/tests/play_duplicate_settlement_checks.sql
+supabase/tests/play_entitlement_snapshot_checks.sql
+supabase/tests/play_india_price_validation_checks.sql
+supabase/tests/play_order_lane_checks.sql
+supabase/tests/play_payment_pg_checks.sql
+supabase/tests/play_terminal_recovery_checks.sql
+supabase/tests/referral_switch_off_paths.sql
+supabase/tests/run-all.sh
+supabase/tests/run-remaining-audit-local.py
+supabase/tests/standalone-play-entitlement-selftest.cjs
+supabase/tests/ucb_checks.sql
+
+New files this task:
+docs/audit/play-production-readiness-final/HIGH-BUG-FIX-REPORT.txt
+mobile-app/scripts/play-billing-tests/restore-summary.cjs
+supabase/tests/play-lane-fixtures-selftest.cjs
+supabase/tests/play_test_financial_isolation_checks.sql
+
+PRE-EXISTING GIT STATUS (captured before editing; not a list of this task changes)
+ M admin-panel/src/services/orderService.ts
+ M mobile-app/__tests__/MOB-01.cjs
+ M mobile-app/__tests__/MOB-05.cjs
+ M mobile-app/__tests__/MOB-09.cjs
+ M mobile-app/__tests__/MOB-14-backoff.cjs
+ M mobile-app/__tests__/MOB-14.cjs
+ M mobile-app/__tests__/MOB-17.cjs
+ M mobile-app/modules/medveda-offline-vault/android/.gradle/buildOutputCleanup/buildOutputCleanup.lock
+ M mobile-app/modules/medveda-offline-vault/android/.gradle/buildOutputCleanup/cache.properties
+ M mobile-app/package-lock.json
+ M mobile-app/package.json
+ M mobile-app/scripts/android-bundle-validator-selftest.py
+ M mobile-app/scripts/home-context-selftest.cjs
+ M mobile-app/scripts/inspect-android-bundle.py
+ M mobile-app/scripts/list-states-selftest.cjs
+ M mobile-app/scripts/mv008-ownership-selftest.cjs
+ M mobile-app/scripts/mv012-history-selftest.cjs
+ M mobile-app/scripts/play-billing-tests/backend.cjs
+ M mobile-app/scripts/play-billing-tests/verification.cjs
+ M mobile-app/scripts/quiz-screen-harness.cjs
+ M mobile-app/scripts/startup-web-smoke.cjs
+ M mobile-app/scripts/sync-concurrency-selftest.cjs
+ M mobile-app/src/features/sharing/shareLink.ts
+ M mobile-app/src/hooks/useLoadResource.ts
+ M mobile-app/src/hooks/useQuizStats.ts
+ M mobile-app/src/repositories/ordersRepository.ts
+ M mobile-app/src/repositories/purchasesRepository.ts
+ M mobile-app/src/screens/home/HomeScreen.tsx
+ M mobile-app/src/screens/purchases/MyPurchasesScreen.tsx
+ M mobile-app/src/screens/quiz/QuizInfoScreen.tsx
+ M mobile-app/src/services/purchasesService.ts
+ M mobile-app/src/services/searchService.ts
+ M mobile-app/src/services/syncEngine.ts
+ M scripts/check-readiness-local.py
+ M scripts/p2-quality-selftest.cjs
+ M supabase/config.toml
+ M supabase/functions/.env.example
+ M supabase/functions/_shared/googlePlay.ts
+ M supabase/functions/create-play-order/index.ts
+ M supabase/functions/create-standalone-play-order/index.ts
+ M supabase/functions/play-payment-worker/index.ts
+ M supabase/functions/sync-play-catalog/index.ts
+ M supabase/functions/verify-play-purchase/index.ts
+ M supabase/functions/verify-standalone-play-purchase/index.ts
+ M supabase/tests/f8_checks.sql
+ M supabase/tests/mv006-restoration-selftest.cjs
+ M supabase/tests/play-catalog-creation-selftest.cjs
+ M supabase/tests/play-catalog-worker-selftest.cjs
+ M supabase/tests/play-consumption-guards-selftest.cjs
+ M supabase/tests/play-consumption-selftest.cjs
+ M supabase/tests/play-verification-selftest.cjs
+ M supabase/tests/run-all.sh
+ M supabase/tests/standalone-play-entitlement-selftest.cjs
+?? docs/audit/billing-remediation-20261126/
+?? docs/audit/google-play-catalog-20261124/supported-price-release/release-candidate.tar.gz
+?? docs/audit/play-production-readiness-20261126/
+?? docs/audit/play-production-readiness-final/
+?? docs/audit/question-papers-20261118/executor-remediation-20261121/original.sql
+?? docs/audit/question-papers-20261118/executor-verification-20261121/package/
+?? docs/audit/question-papers-20261118/integration-baseline/
+?? docs/audit/targeted-rollout-20261124/deployed/
+?? docs/audit/targeted-rollout-20261124/release-candidate.tar.gz
+?? mobile-app/docs/play-billing-20261123/app.config.js.before
+?? mobile-app/docs/play-billing-20261123/app.json.before
+?? mobile-app/docs/play-billing-20261123/eas.json.before
+?? mobile-app/docs/play-billing-20261123/package-lock.json.before
+?? mobile-app/docs/play-billing-20261123/package.json.before
+?? mobile-app/modules/medveda-offline-vault/android/.gradle/9.6.1/
+?? mobile-app/modules/medveda-offline-vault/android/.gradle/9.8.1/
+?? mobile-app/modules/medveda-offline-vault/android/.gradle/nb-cache/
+?? mobile-app/scripts/browser-sharing-selftest.cjs
+?? mobile-app/scripts/purchase-history-selftest.cjs
+?? mobile-app/src/services/quizProgressEvents.ts
+?? supabase/migrations/20261126190000_private_purchase_history.sql
+?? supabase/migrations/20261126190100_private_payment_tokens.sql
+?? supabase/migrations/20261126190200_play_token_digest_indexes.sql
+?? supabase/migrations/20261127090000_play_order_lane_isolation.sql
+?? supabase/tests/play-settlement-concurrency-local.py
+?? supabase/tests/play-test-boundary-selftest.cjs
+?? supabase/tests/play-worker-boundary-selftest.cjs
+?? supabase/tests/play_order_lane_checks.sql
+?? supabase/tests/private_purchase_history_checks.sql
+
+FINAL: NO-GO. No migration, deployment, hosted mutation, scheduler activation,
+provider purchase, payment switch, AAB build, commit or push was performed.

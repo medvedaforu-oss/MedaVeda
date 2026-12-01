@@ -1,0 +1,11 @@
+# Wallet and Referral preservation
+
+**Wallet preservation PASS. Referral local GO. Referral production BLOCKED.** REF01/02/03 local corrections, independent local sign-off,300concurrency groups,21financial scenarios before/after, reduced96compatibility, production-parity PASS and local atomic-envelope PASS are accepted prior evidence. No completed Referral audit/concurrency/financial matrix was repeated. Seven affected Play suites in this execution are a different104-migration synthetic fixture, not new certification of the reduced96 deployment.
+
+Observed production settings retained: INR50 referrer reward;15% friend discount cappedINR50; one-day hold;30-day expiry policy duration anchored to existing availability behavior;70% eligible Notes Wallet maximum; zero Google Play checkout discount and Wallet redemption. Eligible production Play settlement retains existing referrer reward. No configuration/default overwrite, financial formula or customer-record change occurred.
+
+Exact REF03 migration `20261129210503_ref03_transaction_coordination.sql` SHA256 `2a4fe2f77bdf33296b51ba9a6747c1906ee75f5294e11d7cb12d4ab06985a878` is unchanged. None of the seven preceding absent versions is a reduced REF03 dependency. Do not add them to its deployment.
+
+Still required: actual authenticated/service invocation READ COMMITTED and wrappers; current deployed worker/ingress identity; effective request/DB/lease/cancellation/contended-wait budgets; durable receipt/replay inputs/owner/capacity; safe admission/cutoff/drain/resumption mechanism; deployment principal and ledger-schema permissions. Client abort does not prove server rollback; zero active transactions is not an admission boundary. No numeric production processing bound can be inferred from local passing concurrency tests.
+
+Use the existing [bounded owner request](../referral-system-deep-audit/remediation/evidence/ref03-runtime-blocker-closure/owner-readonly-request.txt), not another broad audit. [Latest runtime closure](../referral-system-deep-audit/remediation/REF-03-FINAL-RUNTIME-BLOCKER-CLOSURE.txt) supersedes earlier envelope-preparation statements. No hosted check was performed in this execution. If no existing safe boundary is available, remain BLOCKED and obtain an exact separately approved operational mechanism; do not improvise checkout/worker changes.

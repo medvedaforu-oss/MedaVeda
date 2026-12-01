@@ -1,0 +1,1133 @@
+[
+  {
+    "scenario_id": "CALC-razorpay-5",
+    "provider": "razorpay",
+    "expected": {
+      "price": 5,
+      "discount": 0.5,
+      "wallet": 0.0,
+      "payable": 4.5,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 5.0,
+      "discount": 0.5,
+      "wallet": 0.0,
+      "payable": 4.5,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-razorpay_wallet-5",
+    "provider": "razorpay_wallet",
+    "expected": {
+      "price": 5,
+      "discount": 0.5,
+      "wallet": 2.25,
+      "payable": 2.25,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 5.0,
+      "discount": 0.5,
+      "wallet": 2.25,
+      "payable": 2.25,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-play-5",
+    "provider": "play",
+    "expected": {
+      "price": 5,
+      "discount": 0.0,
+      "wallet": 0.0,
+      "payable": 5.0,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 5.0,
+      "discount": 0.0,
+      "wallet": 0.0,
+      "payable": 5.0,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-razorpay-10",
+    "provider": "razorpay",
+    "expected": {
+      "price": 10,
+      "discount": 1.0,
+      "wallet": 0.0,
+      "payable": 9.0,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 10.0,
+      "discount": 1.0,
+      "wallet": 0.0,
+      "payable": 9.0,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-razorpay_wallet-10",
+    "provider": "razorpay_wallet",
+    "expected": {
+      "price": 10,
+      "discount": 1.0,
+      "wallet": 4.5,
+      "payable": 4.5,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 10.0,
+      "discount": 1.0,
+      "wallet": 4.5,
+      "payable": 4.5,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-play-10",
+    "provider": "play",
+    "expected": {
+      "price": 10,
+      "discount": 0.0,
+      "wallet": 0.0,
+      "payable": 10.0,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 10.0,
+      "discount": 0.0,
+      "wallet": 0.0,
+      "payable": 10.0,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-razorpay-49",
+    "provider": "razorpay",
+    "expected": {
+      "price": 49,
+      "discount": 4.9,
+      "wallet": 0.0,
+      "payable": 44.1,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 49.0,
+      "discount": 4.9,
+      "wallet": 0.0,
+      "payable": 44.1,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-razorpay_wallet-49",
+    "provider": "razorpay_wallet",
+    "expected": {
+      "price": 49,
+      "discount": 4.9,
+      "wallet": 22.05,
+      "payable": 22.05,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 49.0,
+      "discount": 4.9,
+      "wallet": 22.05,
+      "payable": 22.05,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-play-49",
+    "provider": "play",
+    "expected": {
+      "price": 49,
+      "discount": 0.0,
+      "wallet": 0.0,
+      "payable": 49.0,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 49.0,
+      "discount": 0.0,
+      "wallet": 0.0,
+      "payable": 49.0,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-razorpay-99",
+    "provider": "razorpay",
+    "expected": {
+      "price": 99,
+      "discount": 9.9,
+      "wallet": 0.0,
+      "payable": 89.1,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 99.0,
+      "discount": 9.9,
+      "wallet": 0.0,
+      "payable": 89.1,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-razorpay_wallet-99",
+    "provider": "razorpay_wallet",
+    "expected": {
+      "price": 99,
+      "discount": 9.9,
+      "wallet": 44.55,
+      "payable": 44.55,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 99.0,
+      "discount": 9.9,
+      "wallet": 44.55,
+      "payable": 44.55,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-play-99",
+    "provider": "play",
+    "expected": {
+      "price": 99,
+      "discount": 0.0,
+      "wallet": 0.0,
+      "payable": 99.0,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 99.0,
+      "discount": 0.0,
+      "wallet": 0.0,
+      "payable": 99.0,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-razorpay-199",
+    "provider": "razorpay",
+    "expected": {
+      "price": 199,
+      "discount": 19.9,
+      "wallet": 0.0,
+      "payable": 179.1,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 199.0,
+      "discount": 19.9,
+      "wallet": 0.0,
+      "payable": 179.1,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-razorpay_wallet-199",
+    "provider": "razorpay_wallet",
+    "expected": {
+      "price": 199,
+      "discount": 19.9,
+      "wallet": 89.55,
+      "payable": 89.55,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 199.0,
+      "discount": 19.9,
+      "wallet": 89.55,
+      "payable": 89.55,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-play-199",
+    "provider": "play",
+    "expected": {
+      "price": 199,
+      "discount": 0.0,
+      "wallet": 0.0,
+      "payable": 199.0,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 199.0,
+      "discount": 0.0,
+      "wallet": 0.0,
+      "payable": 199.0,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-razorpay-499",
+    "provider": "razorpay",
+    "expected": {
+      "price": 499,
+      "discount": 49.9,
+      "wallet": 0.0,
+      "payable": 449.1,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 499.0,
+      "discount": 49.9,
+      "wallet": 0.0,
+      "payable": 449.1,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-razorpay_wallet-499",
+    "provider": "razorpay_wallet",
+    "expected": {
+      "price": 499,
+      "discount": 49.9,
+      "wallet": 224.55,
+      "payable": 224.55,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 499.0,
+      "discount": 49.9,
+      "wallet": 224.55,
+      "payable": 224.55,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-play-499",
+    "provider": "play",
+    "expected": {
+      "price": 499,
+      "discount": 0.0,
+      "wallet": 0.0,
+      "payable": 499.0,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 499.0,
+      "discount": 0.0,
+      "wallet": 0.0,
+      "payable": 499.0,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-razorpay-999",
+    "provider": "razorpay",
+    "expected": {
+      "price": 999,
+      "discount": 99.9,
+      "wallet": 0.0,
+      "payable": 899.1,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 999.0,
+      "discount": 99.9,
+      "wallet": 0.0,
+      "payable": 899.1,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-razorpay_wallet-999",
+    "provider": "razorpay_wallet",
+    "expected": {
+      "price": 999,
+      "discount": 99.9,
+      "wallet": 449.55,
+      "payable": 449.55,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 999.0,
+      "discount": 99.9,
+      "wallet": 449.55,
+      "payable": 449.55,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CALC-play-999",
+    "provider": "play",
+    "expected": {
+      "price": 999,
+      "discount": 0.0,
+      "wallet": 0.0,
+      "payable": 999.0,
+      "reward": 50,
+      "pending": 50,
+      "available": 0
+    },
+    "actual": {
+      "price": 999.0,
+      "discount": 0.0,
+      "wallet": 0.0,
+      "payable": 999.0,
+      "reward": 50.0,
+      "pending": 50.0,
+      "available": 0.0
+    },
+    "reward_base": "not applicable; configured fixed credit",
+    "result": "PASS"
+  },
+  {
+    "scenario_id": "CONC-DUP-SETTLE",
+    "expected": {
+      "payments": 1,
+      "purchases": 1,
+      "rewards": 1
+    },
+    "actual": {
+      "payments": 1,
+      "purchases": 1,
+      "rewards": 1
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "CONC-CROSS-PROVIDER-1",
+    "expected": {
+      "rewards": 1,
+      "first_order_recorded": true,
+      "successes": 2
+    },
+    "actual": {
+      "rewards": 1,
+      "first_order_recorded": true,
+      "successes": 2
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "CONC-CROSS-PROVIDER-2",
+    "expected": {
+      "rewards": 1,
+      "first_order_recorded": true,
+      "successes": 2
+    },
+    "actual": {
+      "rewards": 1,
+      "first_order_recorded": true,
+      "successes": 2
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "CONC-MATURITY-DELAYED-EXPIRY",
+    "expected": {
+      "available": 50,
+      "pending": 0,
+      "policy_duration": 86400,
+      "full_window": true,
+      "credit_count": 1
+    },
+    "actual": {
+      "available": 50.0,
+      "pending": 0.0,
+      "policy_duration": 86400.0,
+      "full_window": true,
+      "credit_count": 1
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "CONC-EXPIRY-IDEMPOTENT",
+    "expected": {
+      "available": 0,
+      "expiry_entries": 1,
+      "expired_amount": 50
+    },
+    "actual": {
+      "available": 0.0,
+      "expiry_entries": 1,
+      "expired_amount": 50.0
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "CONC-CODE-64-REGISTRATIONS",
+    "expected": {
+      "profiles": 64,
+      "unique_codes": 64,
+      "valid_codes": 64
+    },
+    "actual": {
+      "profiles": 64,
+      "unique_codes": 64,
+      "valid_codes": 64
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "REFUND-razorpay-pending",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reversal_entries": 0,
+      "reversed": 0,
+      "unrecovered": 0,
+      "access": 0
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reversal_entries": 0,
+      "reversed": 0,
+      "unrecovered": 0,
+      "access": 0
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "REFUND-razorpay-available",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reversal_entries": 1,
+      "reversed": 50,
+      "unrecovered": 0,
+      "access": 0
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reversal_entries": 1,
+      "reversed": 50.0,
+      "unrecovered": 0,
+      "access": 0
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "REFUND-razorpay-partial_spent",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reversal_entries": 1,
+      "reversed": 30,
+      "unrecovered": 1,
+      "access": 0
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reversal_entries": 1,
+      "reversed": 30.0,
+      "unrecovered": 1,
+      "access": 0
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "REFUND-razorpay-fully_spent",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reversal_entries": 0,
+      "reversed": 0,
+      "unrecovered": 1,
+      "access": 0
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reversal_entries": 0,
+      "reversed": 0,
+      "unrecovered": 1,
+      "access": 0
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "REFUND-play-pending",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reversal_entries": 0,
+      "reversed": 0,
+      "unrecovered": 0,
+      "access": 0
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reversal_entries": 0,
+      "reversed": 0,
+      "unrecovered": 0,
+      "access": 0
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "REFUND-play-available",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reversal_entries": 1,
+      "reversed": 50,
+      "unrecovered": 0,
+      "access": 0
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reversal_entries": 1,
+      "reversed": 50.0,
+      "unrecovered": 0,
+      "access": 0
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "REFUND-play-partial_spent",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reversal_entries": 1,
+      "reversed": 30,
+      "unrecovered": 1,
+      "access": 0
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reversal_entries": 1,
+      "reversed": 30.0,
+      "unrecovered": 1,
+      "access": 0
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "REFUND-play-fully_spent",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reversal_entries": 0,
+      "reversed": 0,
+      "unrecovered": 1,
+      "access": 0
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reversal_entries": 0,
+      "reversed": 0,
+      "unrecovered": 1,
+      "access": 0
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "CONC-REFUND-SETTLE-MATURE-1",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reward_count": 1,
+      "access": 0,
+      "max_reversal": true
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reward_count": 1,
+      "access": 0,
+      "max_reversal": true
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "CONC-REFUND-SETTLE-MATURE-2",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reward_count": 1,
+      "access": 0,
+      "max_reversal": true
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reward_count": 1,
+      "access": 0,
+      "max_reversal": true
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "PENDING-rate_limited-1",
+    "expected": "Keep retryable response; next invocation applies successfully",
+    "actual": {
+      "pending_retained": true,
+      "rpc_calls": 2
+    },
+    "result": "PASS",
+    "issue": "REF-01"
+  },
+  {
+    "scenario_id": "PENDING-rate_limited-2",
+    "expected": "Keep retryable response; next invocation applies successfully",
+    "actual": {
+      "pending_retained": true,
+      "rpc_calls": 2
+    },
+    "result": "PASS",
+    "issue": "REF-01"
+  },
+  {
+    "scenario_id": "PENDING-phone_not_verified-1",
+    "expected": "Keep retryable response; next invocation applies successfully",
+    "actual": {
+      "pending_retained": true,
+      "rpc_calls": 2
+    },
+    "result": "PASS",
+    "issue": "REF-01"
+  },
+  {
+    "scenario_id": "PENDING-phone_not_verified-2",
+    "expected": "Keep retryable response; next invocation applies successfully",
+    "actual": {
+      "pending_retained": true,
+      "rpc_calls": 2
+    },
+    "result": "PASS",
+    "issue": "REF-01"
+  },
+  {
+    "scenario_id": "PENDING-error-1",
+    "expected": "Keep retryable response; next invocation applies successfully",
+    "actual": {
+      "pending_retained": true,
+      "rpc_calls": 2
+    },
+    "result": "PASS",
+    "issue": "REF-01"
+  },
+  {
+    "scenario_id": "PENDING-error-2",
+    "expected": "Keep retryable response; next invocation applies successfully",
+    "actual": {
+      "pending_retained": true,
+      "rpc_calls": 2
+    },
+    "result": "PASS",
+    "issue": "REF-01"
+  },
+  {
+    "scenario_id": "UI-CODE-COPY",
+    "expected": "copy displayed own referral code",
+    "actual": "ABC2345",
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "UI-SHARE",
+    "expected": "shared message contains correct code and store URL",
+    "actual": {
+      "message": "Join me on MedVeda - the study app for Ayurveda students.\n\nSign up with my referral code ABC2345. An eligible first purchase may earn me referral balance under the current program terms.\nGoogle Play purchases have no referral checkout discount or Wallet redemption.\n\nhttps://play.google.com/store/apps/details?id=in.medveda.app"
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "UI-BALANCES",
+    "expected": "show fetched pending, available and earned",
+    "actual": "Eligible referrals may earn \u20b950 Eligible Google Play first purchases may earn referrer rewards. No referral checkout discount or Wallet redemption on Google Play. Your referral code ABC2345 Your wallet Available balance \u20b925 \u20b950 Pending Awaiting release; review or dispute holds may apply \u20b975 Total earned Wallet redemption is not available on Google Play purchases. How it works Your referrals Referral terms & conditions",
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "UI-PLAY-OFFER",
+    "expected": "Play referral messaging discloses no checkout discount or Wallet redemption",
+    "actual": {
+      "text": "Eligible referrals may earn \u20b950 Eligible Google Play first purchases may earn referrer rewards. No referral checkout discount or Wallet redemption on Google Play. Your referral code ABC2345 Your wallet Available balance \u20b925 \u20b950 Pending Awaiting release; review or dispute holds may apply \u20b975 Total earned Wallet redemption is not available on Google Play purchases. How it works Your referrals Referral terms & conditions",
+      "share": "Join me on MedVeda - the study app for Ayurveda students.\n\nSign up with my referral code ABC2345. An eligible first purchase may earn me referral balance under the current program terms.\nGoogle Play purchases have no referral checkout discount or Wallet redemption.\n\nhttps://play.google.com/store/apps/details?id=in.medveda.app",
+      "provider_check_in_source": true
+    },
+    "result": "PASS",
+    "issue": "REF-02"
+  },
+  {
+    "scenario_id": "UI-PLAY-TERMS",
+    "expected": "provider-specific checkout terms reflect Play zero discount and zero Wallet",
+    "actual": {
+      "text": "Referral terms 1 .  Enter a referral code at signup. Interrupted attribution can resume for the same account within the configured undefined-day signup window, before the first purchase. One code per account; self-referral is not allowed. 2 .  Google Play charges the listed price. No referral checkout discount applies to Google Play purchases. 3 .  An eligible first production purchase may earn the referrer \u20b950 of referral balance under the current settings, including eligible Google Play purchases. One reward per friend; test purchases do not qualify. 4 .  New rewards are held for 7 days; a review or a dispute may delay availability. If your friend's payment is refunded during the hold, the reward is cancelled. A refund after release may recover the reward from your available balance. 5 .  Wallet redemption is not available on Google Play purchases. 6 .  Referral balance has no cash value and cannot be withdrawn or transferred. 7 .  Accounts found abusing the program (fake accounts, self-referrals) may lose rewards or be suspended. MedVeda may change or end the program at any time. Expiry changes apply to newly earned credits. Existing credits keep their dates."
+    },
+    "result": "PASS",
+    "issue": "REF-02"
+  },
+  {
+    "scenario_id": "CONC-ATTRIBUTION-AFTER-PURCHASE-1",
+    "result": "PASS",
+    "original_defect_reproduced": [
+      {
+        "scenario_id": "original_razorpay_cap_attribution_first_1",
+        "result": "PASS",
+        "candidate": "original",
+        "provider": "razorpay",
+        "order": "attribution_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 0,
+          "referrals": 1,
+          "first_order": false,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-cdfbfa1c8fad\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+      }
+    ],
+    "fresh_candidate_both_serializations": [
+      {
+        "scenario_id": "guard_razorpay_cap_attribution_first_1",
+        "result": "PASS",
+        "candidate": "guard",
+        "provider": "razorpay",
+        "order": "attribution_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 1,
+          "referrals": 1,
+          "first_order": true,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-9d10d0bdeac7\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+      },
+      {
+        "scenario_id": "guard_razorpay_row_settlement_first_1",
+        "result": "PASS",
+        "candidate": "guard",
+        "provider": "razorpay",
+        "order": "settlement_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 0,
+          "referrals": 0,
+          "first_order": false,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-27bdc4ca4360\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+      }
+    ]
+  },
+  {
+    "scenario_id": "CONC-ATTRIBUTION-AFTER-PURCHASE-2",
+    "result": "PASS",
+    "original_defect_reproduced": [
+      {
+        "scenario_id": "original_razorpay_cap_attribution_first_2",
+        "result": "PASS",
+        "candidate": "original",
+        "provider": "razorpay",
+        "order": "attribution_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 0,
+          "referrals": 1,
+          "first_order": false,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-7c3e857e7b88\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+      }
+    ],
+    "fresh_candidate_both_serializations": [
+      {
+        "scenario_id": "guard_razorpay_cap_attribution_first_2",
+        "result": "PASS",
+        "candidate": "guard",
+        "provider": "razorpay",
+        "order": "attribution_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 1,
+          "referrals": 1,
+          "first_order": true,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-54b03d105828\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+      },
+      {
+        "scenario_id": "guard_razorpay_row_settlement_first_2",
+        "result": "PASS",
+        "candidate": "guard",
+        "provider": "razorpay",
+        "order": "settlement_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 0,
+          "referrals": 0,
+          "first_order": false,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-92162e730e9d\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+      }
+    ]
+  },
+  {
+    "scenario_id": "CONC-DEFAULT-ATTRIBUTION-1",
+    "result": "PASS",
+    "original_defect_reproduced": [
+      {
+        "scenario_id": "original_razorpay_table_attribution_first_1",
+        "result": "PASS",
+        "candidate": "original",
+        "provider": "razorpay",
+        "order": "attribution_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 0,
+          "referrals": 1,
+          "first_order": false,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-77e359df4f0b\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+      }
+    ],
+    "fresh_candidate_both_serializations": [
+      {
+        "scenario_id": "guard_razorpay_table_attribution_first_1",
+        "result": "PASS",
+        "candidate": "guard",
+        "provider": "razorpay",
+        "order": "attribution_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 1,
+          "referrals": 1,
+          "first_order": true,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-bfd78bc751f9\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+      },
+      {
+        "scenario_id": "guard_razorpay_row_settlement_first_1",
+        "result": "PASS",
+        "candidate": "guard",
+        "provider": "razorpay",
+        "order": "settlement_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 0,
+          "referrals": 0,
+          "first_order": false,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-27bdc4ca4360\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+      }
+    ]
+  },
+  {
+    "scenario_id": "CONC-DEFAULT-ATTRIBUTION-2",
+    "result": "PASS",
+    "original_defect_reproduced": [
+      {
+        "scenario_id": "original_razorpay_table_attribution_first_2",
+        "result": "PASS",
+        "candidate": "original",
+        "provider": "razorpay",
+        "order": "attribution_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 0,
+          "referrals": 1,
+          "first_order": false,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-1fc09d1e5f75\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+      }
+    ],
+    "fresh_candidate_both_serializations": [
+      {
+        "scenario_id": "guard_razorpay_table_attribution_first_2",
+        "result": "PASS",
+        "candidate": "guard",
+        "provider": "razorpay",
+        "order": "attribution_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 1,
+          "referrals": 1,
+          "first_order": true,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-16f0af9e74e2\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+      },
+      {
+        "scenario_id": "guard_razorpay_row_settlement_first_2",
+        "result": "PASS",
+        "candidate": "guard",
+        "provider": "razorpay",
+        "order": "settlement_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 0,
+          "referrals": 0,
+          "first_order": false,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-92162e730e9d\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+      }
+    ]
+  }
+]

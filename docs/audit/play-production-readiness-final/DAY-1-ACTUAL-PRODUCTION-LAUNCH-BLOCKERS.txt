@@ -1,0 +1,1365 @@
+MEDVEDA — DAY 1: ACTUAL PRODUCTION LAUNCH BLOCKER IDENTIFICATION
+Date: 2026-11-27 UTC
+Project: /home/ganeshp8545/AyurPulse
+Review mode: READ-ONLY; this report is the only authorized new file.
+Target: production Google Play release of the existing paid Notes application.
+
+1. EXECUTIVE SUMMARY
+
+The existing application does not need a redesign or a new payment architecture.
+The current local candidate has substantial verified remediation. Nevertheless,
+its available Android Play path is explicitly license-test-only, and the hosted
+backend captured in the latest authorized audits lacks contracts required by this
+candidate. These are concrete release problems, not reasons to redo the project.
+
+Exact finding counts (unique IDs D01–D15; do not add repeated matrix entries):
+ P0 — Confirmed essential production launch blocker: 2 (D01, D02).
+ P1 — Actual functional problem that should be resolved before launch: 3 (D03–D05).
+ P2 — Unverified acceptance requirement requiring owner or device evidence: 5 (D06–D10).
+ P3 — Optional improvement or non-blocking issue: 5 (D11–D15).
+ Total: 15. Historical findings closed locally are not counted again.
+
+D01: No supported production Google Play client/build/endpoint route exists.
+D02: Required current-client history/content RPCs and current Play lane contracts
+     are missing from the last observed hosted schema.
+D03: The captured production verifier consumes before checking duplicate disposition,
+     lacks the local independent entitlement proof and does not reject test markers.
+D04: All four existing Play recovery/catalog schedules were captured inactive.
+D05: Captured raw-token B-tree indexes retain a demonstrated long-token input limit;
+     the compatible digest fix exists locally but is not hosted.
+
+No new customer incident, live purchase failure, unauthorized financial credit,
+Google rejection, or current balance problem was reproduced. D01 is reproducible
+locally. D02–D04 are confirmed captured deployment/configuration differences, with
+source-established effects. D05 is a tested synthetic/database boundary, not an
+observation of an actual Google-issued long token failing in production.
+
+The latest hosted observations used here are Phase 8 (16:37–16:54 UTC) and Phase
+9A (17:18–17:22 UTC) on November 27. They are retained evidence, NOT a new live
+inspection. Their applicability must be reconfirmed before any later rollout.
+No new hosted access is authorized or was attempted in Day 1.
+
+Minimum launch scope: establish a production Play route using the existing
+implementation, satisfy its exact backend contracts and consumption/recovery
+requirements, then obtain final artifact/Console/device evidence. Do not deploy
+all nine migrations or every drifted function merely to make parity totals match.
+Do not execute A1, disable sales, remove/activate a financial hold, change prices,
+introduce test financial rules, or modify Razorpay/wallet/referral logic.
+
+Three days is technically plausible if owner approvals, production Console access,
+existing eligible products and provider permissions are already available. It is
+not a guaranteed publication date. D06 can expose a waiting period that engineering
+cannot compress; Google review and merchant verification timing are external.
+
+2. ACTUAL CURRENT APPLICATION STATUS AND EVIDENCE
+
+HEAD is dbae295073f6e62a8e4fc3d50e3e8983d34a4bc6 (main/origin/main).
+HEAD alone is not the candidate: at Day 1 there are 128 modified tracked paths,
+plus existing untracked source/tests/migrations/evidence and generated caches.
+No commit, reset, revert, checkout, cleanup or dependency installation occurred.
+
+Fresh local comparisons:
+ - All 1,939 entries of phase-7-evidence/candidate-source-manifest.json match
+   current bytes; zero missing/changed entries.
+ - All 103 migration hashes match the Phase 9A comparison. The captured hosted
+   ledger has 94 versions, with exactly the nine omissions in section 7.
+ - Retained AAB: 85,401,676 bytes; SHA-256
+   a96195c247bb9c727c9f1d8f461e0fae3721737880ae114e6412b20cdd2b4e94.
+ - Pure local configuration probe: existing play-billing-testing profile accepted;
+   changing the production profile's provider to play causes the existing build
+   guard to throw. No Expo prebuild or build process ran.
+
+Reuse justified by those unchanged hashes:
+ PHASE-7-INDEPENDENT-TARGETED-VERIFICATION.txt: 243/243 commands covered across
+ runs (241/243 initially; two sandbox EPERM failures passed unchanged on permitted
+ reruns), lifecycle 53/53, recovery 42/42, Deno 77/77; independent recovery 39/39.
+ Prior real disposable PostgreSQL: 103 migrations, 55 registered SQL suites,
+ 1,022 focused successful ASSERT executions, 571 older framework checks, worker
+ and settlement races. These were local synthetic-data results, not hosted or
+ Google payment acceptance. None of this suite or replay was repeated for Day 1.
+
+Reviewed evidence and its present interpretation:
+ - REPORT.txt: original release/billing review; original C4.1 bypass assessment
+   predates the lane and hold changes and cannot describe current local code.
+ - COMPLETE-READ-ONLY-AUDIT-20261127.txt: consolidated original High/Medium/Low
+   findings; its H02/H03 failures are historical after the fixes below.
+ - HIGH-BUG-FIX-REPORT.txt and HIGH-BUG-FIX-REPORT-V2.txt: hold, lifecycle,
+   contract/runner and worker corrections, including original failures.
+ - HIGH-BUG-DATABASE-VERIFICATION-REPORT.txt: real SQL/race verification and two
+   new worker/analytics migrations; supersedes earlier 'SQL not executed' labels.
+ - MEDIUM-BUG-FIX-REPORT.txt / LOW-BUG-FIX-REPORT.txt: privacy/destinations,
+   Home/profile/PDF/layout/status and admin-policy corrections; no proof that
+   all those improvements are essential to this production launch.
+ - POST-REMEDIATION-FULL-PROJECT-AUDIT.txt: PA-01 capped-list recovery and PA-02
+   reused web-PDF session defects; both subsequently corrected.
+ - POST-AUDIT-SCOPED-REMEDIATION-REPORT.txt: exact-owner recovery/keyset lookup
+   and keyed web viewer fixes. Phase 7 independently verifies those corrections.
+ - PHASE-8-HOSTED-READ-ONLY-PARITY-AUDIT.txt: actual downloaded hosted modules
+   and schema metadata, rather than inference from migration names.
+ - PHASE-9A-FINANCIAL-SAFETY-CONTAINMENT-PLAN.txt: later retained metadata/source
+   agreement and configuration evidence. Its A1 proposal was UNEXECUTED; its
+   recommended containment is not adopted or authorized by this report.
+ - November 26 billing-remediation changes.json, source/artifact manifests and
+   play-production-readiness preservation records provide earlier provenance.
+
+Current billing coverage (not additional counted findings):
+ Initialization: playBillingCore.ts:398 registers listeners, initializes once,
+ removes failed-init listeners and allows retry. No remaining local init defect
+ demonstrated. Native connection/reconnection acceptance belongs to D08.
+ Product/SKU: playBillingCore.ts:547 and playOfferSelection.ts:16 accept the
+ server-selected SKU and one exact INR standard BUY offer. Not subscriptions.
+ Product availability: SQL creator requires an eligible Notes product, course,
+ publication, unowned scope, ready tier and verification under 24 hours.
+ Purchase initiation: playBillingCore.ts:447 saves owner/order hints and sends
+ obfuscated account/order hashes. Production selection is blocked by D01.
+ Callbacks: :327 and :398 process returned/listener receipts, coalesce duplicate
+ token/state work and protect account epochs; :495 handles late native returns.
+ Verification: verify-play-purchase/index.ts:23,43,81 binds owner/order/SKU/option,
+ region, quantity, time and test classification; SQL settles under locks.
+ Acknowledgement: backend consumes reusable one-time price-tier purchases after
+ proof (:103–129). Consumption acknowledges this model; no missing client
+ finishTransaction or subscription acknowledgement fix is established. D03/D04
+ concern the installed proof/retry behavior, not a need for double acknowledgement.
+ Entitlement: play_entitlement_committed and get_my_play_fulfillment are existing
+ proof APIs; paid status or a client route flag alone never grants Notes access.
+ Restore: :564 reads durable hints, existing commitments and native purchases;
+ :648 rechecks exact owner orders. Capped-list PA-01 is locally closed.
+ Pending: :371,514,627 retains ambiguous hints and offers retry/support; no grant
+ for pending state. Deferred Google payment transitions need D08 device evidence.
+ Duplicate prevention: in-memory coalescing, durable hints, SQL token uniqueness,
+ owned-product checks and duplicate disposition exist. D03 is deployed ordering;
+ D05 concerns accepted token size, not absent duplicate prevention.
+ Account ownership: auth epoch plus Google account/order hashes plus server owner
+ predicates. No new cross-account takeover reproduced.
+ Restart/interruption: existing AsyncStorage hint, startup/resume and My Purchases
+ restore converge on proof; not certified on a physical device (D08).
+ Test/production: present client calls standalone endpoints; production verifier
+ rejects Google test markers. These intentional restrictions cause D01's missing
+ production route; enabling tester secrets does not solve it.
+ RPC/Edge: current named-argument contracts are locally verified; hosted mismatch
+ D02 remains. Build configuration: testing-only IAP runtime, covered by D01/D09.
+
+Official public documentation was read; no project/provider account was accessed:
+ [Google integration](https://developer.android.com/google/play/billing/integrate)
+ requires verification, delivery and acknowledgement; pending is not delivery.
+ [Google testing](https://developer.android.com/google/play/billing/test) distinguishes
+ license tests from real purchases on test tracks; track membership alone does
+ not make a charge a license test. Acceptance must exercise the chosen receipt lane.
+ [Payments policy](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en)
+ requires Play Billing for in-app digital goods unless an applicable exception or
+ enrolled alternative program applies. This report does not certify enrollment.
+ [Billing support timeline](https://developer.android.com/google/play/billing/deprecation-faq)
+ supports Library 8 for new releases through August 31, 2027. Existing 8.3.0 is
+ not a demonstrated version-deprecation blocker on November 27, 2026.
+
+3. PREVIOUSLY INTRODUCED CHANGES — BASELINE AND PAYMENT REGISTER
+
+Baseline method and limitations:
+ Git HEAD provides exact original tracked file contents for this remediation
+ comparison. For all 41 tracked changes in billing-remediation-20261126/changes.json,
+ its before_sha256 matches HEAD bytes. This supports attribution of those deltas
+ to that recorded November 26 remediation, rather than guessing from git status.
+ The next November 26 readiness report/preservation records separately enumerate
+ their six Play handlers/workers. C4.1-LANE-FIX.txt and successive task-relative
+ baseline/preservation manifests establish later changes. /tmp/medveda-high-fix/
+ baseline.diff and changes.json remain available; later baselines are retained
+ in the audit evidence. None was applied to the worktree.
+
+There is no single committed clean pre-remediation release containing every
+untracked file and all intermediate owner changes. A hash proves identity, not
+who authored a change or who approved it. Earlier dirty changes not identified
+by a task-relative manifest remain unattributed. Committed pre-HEAD financial,
+Auth, UI, pricing and business policy are the existing baseline, not newly blamed
+on November 26/27 remediation. Generated Gradle caches have no billing authorship
+or product-behavior attribution.
+
+The November 23 *.before files are historical snapshots, not permission to revert:
+ app.json moved 1.2.2 -> 1.2.3; eas.json gained play-billing-testing;
+ package.json gained expo-iap 3.4.4; app.config.js gained testing-only IAP runtime/
+ plugin handling. These changes already exist in HEAD except the later package
+ metadata alignment. Their author/approval cannot be established from snapshots
+ alone. They explain D01, but are not attributed to the later audit remediation.
+
+Payment change register. 'Local only' means the recorded candidate behavior is
+not established as installed by the latest hosted evidence; old hosted code may
+retain subsets. 'Necessary' is launch necessity, not a deployment authorization.
+Each file listed in an entry shares that entry's impact fields unless specified.
+
+C01 — Google Play Billing / Edge Functions.
+ File: supabase/functions/create-play-order/index.ts:11,27,46.
+ Before: Auth helper errors could escape; non-fail-closed limiter; lane-less SQL
+ creation/readback. The Notes-choice gate already existed.
+ Now: safe Auth failure, fail-closed limiter, explicit production lane, lane readback,
+ distinct parked catalog error. Introduced by Nov26 readiness and C4.1 work.
+ Business: changes denial/availability and requires new SQL arity, not price.
+ Razorpay: no direct path change. Wallet/referral: existing Play settlement later
+ shares them; no new calculation here. Necessary: production route must be compatible;
+ existing UCB-specific gate cannot simply be assumed suitable (D01). Local only.
+
+C02 — Google Play Billing / Edge Functions.
+ File: supabase/functions/verify-play-purchase/index.ts:23,35,47,64,81,91,103,114.
+ Before HEAD: already had independent order/proof/duplicate safeguards locally;
+ before captured hosted revision: consumed on settlement.ok before duplicate check.
+ Now: safe Auth/limiter behavior, production lane requirement, rejects test receipts,
+ exact commitment proof before consumption, terminal duplicate without consume;
+ retains ambiguous DB lookup as pending. Introduced across readiness/receipt-type/
+ lane/High work; proof source predates C4.1 and was preserved.
+ Business: rejects old unknown-lane unpaid orders and test receipts, changes recovery
+ eligibility. Does not change successful production price/reward formula.
+ Razorpay: no direct modification. Wallet/referral: denial prevents shared settlement;
+ valid production still reaches existing business logic. Necessary: D01–D03;
+ old-receipt transition requires D10. Current bundle local only.
+
+C03 — Google Play Billing / existing purchase functionality.
+ File: supabase/functions/create-standalone-play-order/index.ts:8,10,23,38,41.
+ Before: authenticated allowed license testers could create an order through the
+ shared creator; tester list parsing was less strict.
+ Now: wholly valid canonical UUID allowlist, safe Auth/limiter, standalone lane,
+ literal early financial isolation hold before cancellation/insertion.
+ Why: Nov26 authorization hardening, C4.1 provenance, High H02 financial isolation.
+ Business: YES, new standalone test purchases are blocked by existing local code.
+ Razorpay: no direct checkout change. Wallet/referral/first-purchase: blocks test
+ effects by refusing settlement, rather than changing formulas.
+ Necessary for production: this is not the production route. Do not remove its hold
+ or build a new isolated entitlement store for this launch. Current version local only;
+ old hosted tester gate was captured without its enable/allowlist secret names.
+
+C04 — Google Play Billing / existing purchase functionality.
+ File: supabase/functions/verify-standalone-play-purchase/index.ts:7,42,65,82.
+ Before: license-test validation delegated shared settlement; retained unreachable
+ legacy v1 branch. Now: requires standalone lane and BUY option, valid test context,
+ holds before settlement/consume/success; dead legacy v1 branch removed in Low work.
+ Why: H02 then L02. Business: YES, no new test entitlement/reward; legacy test
+ recovery stops at review. Razorpay: no direct change. Wallet/referral/identity:
+ test entry prevented; already-committed historical proof remains separately readable.
+ Necessary: keep this existing boundary intact; it cannot serve ordinary production
+ receipts. Local only; removal is not a proposed launch fix.
+
+C05 — Google Play Billing shared type definitions.
+ File: supabase/functions/_shared/googlePlay.ts:11,321.
+ Before: TS types did not expose purchaseType/testPurchaseContext. Now: fields
+ typed for authoritative Google test classification; no transport/pricing rewrite.
+ Why: receipt-type correction preceding lane work. Business: type declarations
+ alone no; callers now deny test receipts as in C02/C04. Razorpay: no direct use
+ of changed fields. Wallet/referral: indirect denied test settlement. Needed by
+ changed verifiers' types, no standalone deployment; local candidate bundles only.
+
+C06 — Google Play Billing / workers.
+ File: supabase/functions/play-payment-worker/index.ts:42,103,123,214,233,269.
+ Before: looser identity/claim/metrics/void-page handling and up to 20 claims in
+ five waves. Now: strict queue/lease/owner/receipt/proof/reversal/cursor validation,
+ no-progress rejection; at most four claims per invocation phase.
+ Why: Nov26 readiness and High H05/V2 timed-response and false-success defects.
+ Business: successful grant/reversal formulas unchanged; retries, throughput and
+ rejected malformed work change. Razorpay: no direct change. Wallet/referral:
+ legitimate reversal still uses existing reverse_play_payment, potentially reversing
+ prior rewards; unknown responses cannot silently advance the cursor.
+ Necessary: safe consume/reconcile recovery D03/D04; not every diagnostic change
+ independently blocks launch. New bundle local only; scheduler untouched.
+
+C07 — Google Play Billing / catalog worker.
+ File: supabase/functions/sync-play-catalog/index.ts (approval parser, lease/result
+ checks and request-budget branches; see file and High/V2 exact inventories).
+ Before: catalog create/activation did not require exact owner approval entries;
+ truthy acknowledgements and serial requests could obscure failure or overrun.
+ Now: exact SKU/BUY/price approval required for provider writes; existing matching
+ active products may be verified without write approval; candidate identity retained;
+ strict booleans/leases; 80s budget with 30s provider-stage reserve.
+ Why: Nov26 readiness/High H05. Business: catalog mutation authorization and retry
+ timing change, existing prices/SKUs are not rewritten. Razorpay: none directly.
+ Wallet/referral: none directly. Necessary: existing sale products must be verified
+ available (D07); do not auto-create/reprice or install optional catalog tooling
+ solely for parity. Bundle local only; absent write-approval secret is not by
+ itself a blocker for existing correctly published products.
+
+C08 — Mobile Play lifecycle and recovery.
+ Files: mobile-app/src/services/playBillingCore.ts:38,191,270,327,398,447,564,648;
+ mobile-app/src/services/playBillingService.ts:8,14;
+ mobile-app/src/services/ports.ts:22.
+ Before: returned/late receipts could remain unverified without listener callback;
+ empty native return/orphan hint could leave busy or unexplained blocking state;
+ all three recovery paths assumed one capped history list was complete.
+ Now: bounded pending/retry, returned and late receipt verification, pending->paid
+ coalescing, deferred cancellation, epoch checks, exact owner/order read and
+ bounded keyset receipt search. Why: High H03/V2 and scoped PA-01.
+ Business: recovery outcome/UI changes; never grants without server verdict.
+ Razorpay: native IAP stays lazily distribution-gated; no new Razorpay dispatch.
+ Wallet/referral: no direct writes; authenticated verifier remains authoritative.
+ Necessary: ship locally verified lifecycle recovery, adapt endpoint selection only
+ for D01. Local source only; absent from v17 AAB in its current form.
+
+C09 — Shared purchase/order reads.
+ Files: mobile-app/src/repositories/ordersRepository.ts:13,39,58;
+ admin-panel/src/services/orderService.ts:18.
+ Before: wildcard table SELECT; recovery unpaginated. Now: explicit token-free
+ metadata projections; mobile adds owner/provider exact and keyset reads.
+ Why: Nov26 token privacy, later PA-01. Business: no settlement or balance math;
+ read shape/availability changes. Razorpay: shared getOrderById metadata still
+ used; needed columns retained. Wallet/referral: no direct calculation change.
+ Necessary: preserve current compatible projections and recovery. Current clients
+ local only; hosted token grants remain old. Do not deploy privacy revocation
+ against older wildcard clients without D10 compatibility evidence.
+
+C10 — Shared history and ownership reads.
+ Files: mobile-app/src/repositories/purchasesRepository.ts:5;
+ mobile-app/src/services/purchasesService.ts:33;
+ mobile-app/src/services/searchService.ts; mobile-app/src/services/syncEngine.ts.
+ Before: My Purchases reused success-only entitlement reads. Now: owner-session-
+ pinned paginated private history includes pending/refunded/duplicate accounting;
+ ordinary entitlement/search ownership remains success-only; quiz progress event
+ invalidation is independent of financial writes.
+ Why: Nov26 history defects; session pinning prevents mixed-account pagination.
+ Business: history visibility changes, not access/reward qualification.
+ Razorpay: YES shared history dependency; wallet/referral no formula change.
+ Necessary: history RPC D02 for this client. Local only; v17 already expects
+ private history, which is missing in captured hosting.
+
+C11 — Shared purchase navigation / mobile UI.
+ Files: mobile-app/src/services/purchaseNavigation.ts:7;
+ mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:84,109,149,193.
+ Before: history had no Open action; recovery status/retry could be invisible.
+ Now: server-authorized destinations, status/restore feedback, explicit Razorpay
+ recent-status button, account-safe opening. Why: High H03, Medium M02/follow-up.
+ Business: YES new/changed navigation and retry affordances for both providers;
+ no new entitlement grant. Razorpay: YES shared history and status UI.
+ Wallet/referral: no calculation change. Necessary: destination RPC D02 if releasing
+ current source; no further UI work requested. Local only; not in old AAB.
+
+C12 — Razorpay checkout presentation and shared recovery screens.
+ Files: mobile-app/src/screens/payment/PaymentCheckoutScreen.tsx:95,127,206,217;
+ mobile-app/src/screens/payment/PaymentFailedScreen.tsx:34,84,154;
+ mobile-app/src/screens/payment/PaymentSuccessScreen.tsx:85;
+ mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx (bounded events/scroll).
+ Before: generic failed/pending copy; failure primary button could go to Store/
+ Try Again; fixed layouts. Now: explicit state/provider/order hints, nine outcome
+ presentations, Check My Purchases/support navigation, scroll/inset/contrast and
+ full order/title text. Existing Razorpay 8s/10min status polling remains.
+ Why: High recovery, Medium M07, Low L03. Business: YES user journey/design changed
+ by earlier remediation, including Razorpay. No checkout verification URL or capture
+ math change was observed. Wallet/referral: none directly.
+ Necessary: preserve already implemented safeguards; cosmetic changes are not a
+ new mandatory task. Local only; 36 existing synthetic state cases passed.
+
+C13 — Razorpay compensation worker (protected dependency).
+ File: supabase/functions/razorpay-compensation-worker/index.ts:46.
+ Before: every falsy claim could be a healthy empty response; malformed claims
+ could reach preparation. Now: only null is empty; require pay_* identity and
+ UUID lease before provider/preparation. Why: High V2 boundary reproduction.
+ Business: YES malformed-response/retry behavior changes; no refund amount,
+ dispatch fence, provider credentials, eligibility or reward formula change.
+ Razorpay: DIRECT. Wallet/referral: downstream existing refund reversal still used.
+ Necessary for production Play specifically: no; keep protected worker untouched.
+ Local-only delta; captured hosted revision 3 retains old validation. D12.
+
+C14–C22 — Database changes: each exact file, previous/current behavior, business,
+ Razorpay/wallet/referral impact, necessity, hosted status and dependencies are
+ individually recorded in section 7. All nine are local unapplied candidates.
+
+C23 — Build/configuration/tests/documentation.
+ mobile-app/package.json and mobile-app/package-lock.json: version metadata
+ 1.2.2 -> already-established app 1.2.3, Nov26; dependencies were not upgraded.
+ .github/workflows/ci.yml: disposable SQL runner/tool installation/evidence wiring,
+ High H04; no production runtime behavior. Existing CI has not been run here.
+ supabase/config.toml: explicit handler JWT declarations in Nov26/Low work;
+ captured relevant hosted flags match. Do not redeploy unchanged flags just for
+ parity; question-paper-access handler only tightens bearer shape.
+ supabase/functions/.env.example: tester/configuration documentation, not real
+ hosted secret changes. scripts/check-play-release-contracts.cjs and the review
+ manifest enforce existing held-lane contracts; future D01 changes require focused
+ expectation updates, not treating today's testing-only assertions as production
+ approval. All payment SQL/Node/runner test changes listed in the appendix add or
+ adapt synthetic contracts, guards, fixtures and regression coverage. They do not
+ directly execute as app business functionality. Test necessity is relevant
+ regression verification; no need to replay every suite for unchanged code.
+ All documentation/evidence additions are local records, not deployment receipts.
+
+Other mobile/admin/Edge work (full exact source/test inventory follows in appendix):
+ Medium changed Home resource feedback, profile name/load/save consistency,
+ account generations, Question Paper PDF/network/picker deadlines, accessibility
+ and responsive layouts; Low changed recommendation ownership selection and
+ payment copy; Phase 6 keyed the web Notes viewer. Authentication screen diffs
+ include contrast only; authState adds an owner/epoch-pinned profile display name,
+ NOT a new login/registration protocol. Admin upload source now denies missing
+ MFA policy; SQL helper changes are C22 in section 7. Existing explicit MFA-off
+ policy was not changed. None warrants reworking features for this release.
+
+4. CONFIRMED GOOGLE PLAY BILLING PROBLEMS — D01–D05
+
+D01 | P0 — Confirmed essential production launch blocker.
+Type: confirmed reproducible configuration/source limitation.
+ Problem: only isPlayTestingBuild enables Play purchase/restore. Its creator and
+ verifier are standalone/testing endpoints, which accept allowlisted Google test
+ receipts; the current local creator/SQL are held. The normal production EAS
+ profile selects Razorpay. The alternative existing create-play-order endpoint is
+ additionally gated by notesChoiceAllowed/UCB approval, not a ready standard Play
+ production endpoint. Changing one env value cannot produce production checkout.
+ Evidence/anchors: mobile-app/src/config/paymentProvider.ts:26–37;
+ mobile-app/eas.json:42,51,139; mobile-app/scripts/play-build-config.cjs:3–14;
+ mobile-app/app.config.js:24–65,99 (testing plugin/runtime branches);
+ mobile-app/src/services/playBillingCore.ts:202,224;
+ supabase/functions/create-standalone-play-order/index.ts:8,38;
+ supabase/functions/verify-standalone-play-purchase/index.ts:7,73;
+ supabase/functions/_shared/notesChoiceGate.ts:3–11;
+ supabase/functions/create-play-order/index.ts:13.
+ Reproduction: invoke assertPlayBuild with production profile env plus provider=play;
+ it throws 'standalone Play requires the exact isolated testing configuration'.
+ Existing isolated profile returns true. A real payment is not needed to establish
+ this limitation; no actual Google checkout was attempted.
+ Impact: no ordinary production Google Play buyer can complete the intended existing
+ client flow. Enabling tester env or promoting v17 will not make it production.
+ Blocks intended launch: YES. Fixed locally: NO. Hosted update: YES if the selected
+ production endpoint gate/contract must be adapted, not solved by AAB alone.
+ Minimum proposed fix: explicitly support one standard production Play distribution
+ using existing native lifecycle and general verified settlement path; add narrowly
+ scoped distribution/endpoint selection and a compatible production creator gate.
+ Keep Razorpay profile/logic, pricing, wallet/referral formulas and standalone hold
+ unchanged. Do not spoof UCB enrollment or remove test checks to pass acceptance.
+ Exact candidate files for review: paymentProvider.ts, playBillingCore.ts,
+ playBillingService.ts (only if adapter selection needed), app.config.js, eas.json,
+ mobile-app/scripts/play-build-config.cjs, supabase/functions/create-play-order/index.ts;
+ notesChoiceGate.ts is a SHARED read dependency: preserve its existing UCB meaning;
+ any proposed edit there needs separate impact approval. Existing build-input and
+ release-contract assertions need focused corresponding expectations.
+ Razorpay impact: shared provider/config selector; explicit regression must prove
+ existing Razorpay builds still select their existing path. No Razorpay backend edit.
+ Wallet/referral impact: valid production Play already delegates existing accounting;
+ changing eligibility/formulas is outside the minimum fix. Owner acceptance must
+ confirm this existing Play behavior, not silently add wallet redemption/discounts.
+ Estimate: 4–8 engineering hours + 3–5 targeted test hours, dependent on owner route
+ and test acceptance decisions. Not an already implemented config-only toggle.
+
+D02 | P0 — Confirmed essential production launch blocker.
+Type: confirmed source/deployment mismatch, not a live failed purchase reproduction.
+ Problem: current client requires get_my_purchase_history(text) and
+ get_my_purchase_destinations(text); both absent in captured hosting. Current Edge
+ reads play_order_lane and calls three-argument creation/seven-argument settlement;
+ captured hosting lacks those columns/signatures. Deploying either schema or Edge
+ in isolation creates a known incompatible interval. Old hosted pairs still use
+ their older compatible arities; that does NOT imply every present old call fails.
+ Evidence: PHASE-8-HOSTED-READ-ONLY-PARITY-AUDIT.txt:196–240;
+ phase-8-evidence/schema-rpc-parity-matrix-normalized.json and
+ caller-rpc-contract-matrix.json; Phase9A unchanged nine omissions.
+ Source: purchasesRepository.ts:17; purchasesService.ts:37;
+ purchaseNavigation.ts:10; MyPurchasesScreen.tsx:90,193;
+ create-play-order/index.ts:27,47; verify-play-purchase/index.ts:24,81;
+ migration 20261127090000_play_order_lane_isolation.sql:8,35,77,87,94,131.
+ Reproduction: schema/signature comparison already establishes absent contracts.
+ A launched current client history read would have no matching RPC; Open cannot
+ obtain its destinations. Do not invoke hosted RPCs to reproduce under this task.
+ Impact: history unavailable for both providers; current Open flow fails; new Play
+ handlers cannot read/create/settle against the old schema. Existing server-owned
+ entitlements are not shown to have been deleted.
+ Blocks: YES for this current candidate. Fixed locally: schema/client already local
+ and verified; deployment/transition unresolved. Hosted update: YES.
+ Minimum fix: deploy 190000 history and 130000 destinations for current client;
+ coordinate 090000 lane contract with production creator/verifier bundles and
+ supported legacy receipt handling. Do not deploy held standalone bundles as a
+ supposed production solution. Do not assume all nine migrations are dependencies.
+ Razorpay: history/destinations are shared read APIs; lane guard permits unchanged
+ non-Play order insertion. No Razorpay settlement replacement. Wallet/referral:
+ existing production Play financial body preserved; unknown/test denial changes
+ which attempts reach it. Legacy NULL handling must not guess provenance (D10).
+ Estimate: 3–5 hours contract/rollout preparation + 2–4 hours targeted parity and
+ compatibility verification after separate hosted authority. Old in-flight calls
+ cannot be promised uninterrupted by applying the existing lane migration serially;
+ resolve transition explicitly, without treating a sales stop as preauthorized.
+
+D03 | P1 — Actual functional problem that should be resolved before launch.
+Type: confirmed deployed source ordering defect; duplicate trigger locally tested;
+no actual customer duplicate charge/consumption reproduced here.
+ Problem: captured verify-play-purchase revision 7 calls consume after settlement.ok,
+ then checks duplicate. It has no independent current commitment proof reread, and
+ lacks the current Google test-marker rejection. A valid license-test receipt
+ bound to a general owned order is not isolated from shared financial settlement
+ by that old code. The disabled standalone env gate does not guard this separate
+ general endpoint. Current local checks reject v2 test context/v1 purchaseType=0.
+ Duplicate disposition intentionally grants no additional access; consuming it first
+ acknowledges delivery before that disposition and removes native receipt recovery.
+ Evidence: phase-8-evidence/deployed-source-verify-play-purchase-extracted.json,
+ first_party_sources entry for supabase/functions/verify-play-purchase/index.ts,
+ original_source_candidates[0] source lines 60–81 (consume line 72, duplicate line 80).
+ PHASE-8 report:340–347. Current local correction: index.ts:91–118,123.
+ Reproduction condition: owned product + second separately bound valid purchase
+ producing settlement {ok:true,duplicate:true}; follow captured source's consume
+ ordering. Existing local consumption/standalone regression evidence uses synthetic
+ ports and proves the corrected path does not consume; no live test was performed.
+ Impact: extra charge can be consumed although no extra entitlement is delivered;
+ paid status alone can be treated as enough without independent proof. If a genuine
+ license test reaches the general old route, existing referral/first-purchase/wallet
+ effects are reachable under their normal gates. This is a confirmed conditional
+ source path, not evidence of historical contamination or an arbitrary fake receipt
+ obtaining money. No separate financial hold or cleanup is proposed.
+ Blocks: should resolve for the production Play verifier; counts as P1, not a newly
+ demonstrated P0 customer exploit. Fixed locally: YES. Hosted update: YES.
+ Minimum: deploy the existing proof/duplicate ordering and Google test-marker
+ rejection (verify-play-purchase/index.ts:47,64) with matching D02 lane contracts;
+ retain worker commitment proof in play-payment-worker/index.ts:123–138.
+ Razorpay: no direct change. Wallet/referral: existing duplicate/settlement formulas
+ stay intact; no financial correction/backfill proposed.
+ Estimate: 0.5–1.5 hours reviewing exact bundle and 1–2 hours targeted duplicate,
+ proof failure, consume failure/replay verification; overlaps D02 deployment work.
+
+D04 | P1 — Actual functional problem that should be resolved before launch.
+Type: confirmed captured operational configuration; incident frequency unknown.
+ Problem: play-catalog-sync, play-consume, play-reconcile and play-voids were inactive.
+ Immediate verifier can consume a normal purchase, but a failed consume has no
+ active scheduled retry; automatic refund/void reconciliation and tier freshness
+ also have no active schedule. There is no verified alternative operational path.
+ Evidence: PHASE-8 report:420–479; Phase9A schema-jobs-decoded.json. Source
+ verify-play-purchase/index.ts:125–129 records failed consumption for retry;
+ play-payment-worker/index.ts:74–155 supplies consume/reconcile recovery.
+ Setup sources: supabase/play_payment_cron_setup.sql and
+ supabase/play_catalog_cron_setup.sql; no setup was executed.
+ Reproduction: metadata active=false is enough to establish those scheduled paths
+ do not run. No real failed-consume/refund was induced. Secret agreement was NOT
+ verified; existence of a header/Vault name or HTTP 200/no-work is not agreement.
+ Impact: paid receipt acknowledgement may remain incomplete; refunded access may
+ remain until another recovery action; existing 24h tier gate may stop later sales.
+ Blocks: resolve before relying on unattended production paid operations. Fixed
+ locally: worker source corrections exist; operational state unresolved.
+ Hosted update: separately authorized scheduler/worker verification/activation as
+ actually required. Minimum: use existing four jobs after safe contract/provider
+ readiness; verify header/secret match and completion. No new scheduler/infrastructure.
+ Razorpay: separate compensation job stays untouched and active as observed.
+ Wallet/referral: existing legitimate reversal can reverse credits; do not change
+ reversal business rules or manually adjust balances. Estimate: 1–2 hours preparation
+ + 1–3 hours observed authorized acceptance, excluding provider delays.
+
+D05 | P1 — Actual functional problem that should be resolved before launch.
+Type: confirmed valid-input database boundary; actual Google token occurrence unknown.
+ Problem: verifier/SQL permit opaque receipt tokens up to 4096 characters, while
+ captured hosted order/payment uniqueness and void PK use raw B-tree token values.
+ A sufficiently long incompressible accepted token can exceed B-tree tuple size.
+ Evidence: verify-play-purchase/index.ts:20; existing settlement migration
+ 20261114090000_fix5_wallet_expiry_facts.sql:849;
+ 20261126190200_play_token_digest_indexes.sql:5–18;
+ MEDIUM-BUG-FIX-REPORT.txt:75–113 and original Nov26 remediation report confirm
+ actual disposable PostgreSQL tests of 4096-character incompressible tokens,
+ settlement, replay, uniqueness and void storage. Phase8 report:245–253 confirms
+ raw hosted indexes. This is not a finding that a current customer's Google token
+ is long or that arbitrary synthetic text is a valid Google receipt.
+ Reproduction: isolated database raw-token unique index plus incompressible
+ 4096-character token; index insertion can fail. Existing corrected-schema results
+ are reused; no DB replay or customer-token inspection today.
+ Impact: verification/void persistence for this accepted input can fail, leaving
+ paid access or reversal pending. No evidence ordinary short tokens fail.
+ Blocks: P1 robustness of the stated accepted receipt contract, not unconditional
+ present P0 outage. Fixed locally: YES. Hosted update: YES for the existing fix.
+ Minimum: existing 190200 digest/hash index migration after reviewing index locks;
+ preserve raw tokens for provider recovery; no shortening or token rewriting.
+ Razorpay: no pricing/settlement change; indexes on shared tables must be checked
+ for deployment locks. Wallet/referral: no formula/data rewrite. Void recovery can
+ invoke existing downstream reversal. Estimate: 0.5–1 hour index review + 1 hour
+ targeted token/replay/lookup checks, plus actual DDL time/locks if later approved.
+
+5. RAZORPAY IMPACT ASSESSMENT
+
+Verdict for prior remediation: OBSERVED CHANGES. A claim of 'no Razorpay changes'
+would be inaccurate even though core charging logic was preserved.
+
+Fresh exact HEAD comparisons found unchanged bytes in:
+ supabase/functions/create-order/index.ts
+ supabase/functions/verify-payment/index.ts
+ supabase/functions/razorpay-webhook/index.ts
+ supabase/functions/_shared/createOrderHandler.ts
+ supabase/functions/_shared/settle.ts
+ supabase/functions/_shared/razorpay.ts
+ supabase/functions/_shared/razorpayCompensation.ts
+ mobile-app/src/services/paymentService.ts
+ mobile-app/src/hooks/usePurchase.ts
+All tracked preexisting migration files remain unchanged versus HEAD; nine new
+migrations do not mean old financial rules were rewritten in place.
+
+Observed differences requiring owner awareness:
+ - Checkout now sends presentation/state/provider hints (C12), and failure UI
+   replaces the prior Try Again/Store primary action with My Purchases. This is
+   a real customer journey change, not merely test coverage.
+ - Shared My Purchases now uses the missing private history API and adds status
+   retry/Open content (C09–C11). Hosted current-client compatibility is D02.
+ - Compensation worker stricter claim validation (C13) is a direct local change.
+ - 120000 worker migration also replaces finish_razorpay_compensation: expired
+   failure completion can no longer clear a lease. The actual defect/reproduction
+   is documented in the DB report:326–357. Provider dispatch fence and refund
+   reversal behavior remain unchanged. This migration is not Play-only.
+ - Shared token grants/projections and optional admin policy helpers touch
+   cross-provider data/admin read access. Do not treat them as isolated Play edits.
+
+No altered Razorpay purchase amount, reward percentage, wallet redemption cap,
+refund amount, checkout provider credentials or financial cutoff was observed
+in these task-relative deltas. No customer records were inspected to establish
+actual settlement correctness. Hosted core Razorpay source parity was not fully
+reverified in Day 1; retained Phase9A nonplay handler source is evidence only.
+
+Minimum Play work does NOT require deploying/modifying C13, Razorpay webhook/
+verification or its compensation scheduler. The bundled 120000 migration must
+not be included as a routine Play prerequisite without specific owner approval.
+
+6. WALLET AND REFERRAL IMPACT ASSESSMENT
+
+Verdict for prior remediation: OBSERVED CHANGES in which test/legacy paths may
+reach the existing accounting; NO OBSERVED formula/percentage/redemption rewrite.
+This distinction matters more than a blanket 'unaffected' assertion.
+
+Exact preserved predecessor: 20261114090000_fix5_wallet_expiry_facts.sql:840–928.
+The lane migration renames that installed Play body and wraps it. The existing
+production body still records payment/purchase/first-purchase identity, qualifies
+referrals and credits referrers under existing settings. Its amount check already
+requires list_price=amount, wallet_amount=0, referral_discount=0 (:875–877).
+Play wallet redemption/first-purchase discounts were NOT added or removed by
+November 26/27 lane remediation; those zeros are preexisting Play behavior.
+Razorpay has its own existing wallet/discount flow and remains unchanged.
+
+Prior changes and their precise effects:
+ - Standalone source/SQL hold: local held test attempts cannot now create a shared production
+   reward, purchase identity, discount reservation or entitlement. This changes
+   test-lane business reachability, including possible non-tester referrer rewards.
+ - Immutable lane/unknown rejection: newly settling legacy NULL-lane orders is
+   denied; already committed paid access remains readable through proof API.
+   This can affect outstanding obligations, hence D10, not automatic backfill.
+ - Explicit-test analytics exclusion changes displayed totals only, not ledger,
+   eligibility, redemption or existing successful grants.
+ - Compensation lease finalization changes retry metadata; its successful refund
+   branch still calls reverse_refunded_capture, including existing wallet/referral
+   effects. It is not a new reward rule.
+ - Shared privacy/history/navigation alter read paths, not credit calculations.
+
+Latest retained Phase9A configuration: referral enabled, qualification first_purchase,
+reward credit, hold one day, wallet cap 70%. This report does not change those
+settings or assert specific customer balances. The prior local whole-state tests
+show held tests leave financial fixtures unchanged and valid production grants/
+referrer credit occur once. They do not prove absence of historical hosted test
+contamination. No historical cleanup is mandatory without actual evidence of an
+incident; no NULL provenance is guessed and no individual records were inspected.
+
+Any fix requiring shared SQL/functions must identify this indirect accounting
+reach. No modification, disablement, financial hold activation, cleanup, new
+referral rule or wallet adjustment is authorized by this report.
+
+7. NINE PENDING MIGRATIONS — INDIVIDUAL NECESSITY/DEPENDENCIES
+
+All paths below start at supabase/migrations/. All nine are absent in the last
+captured hosted ledger and unchanged locally. 'Required mobile' means this exact
+current client, not every historical released binary. None is applied here.
+
+M1 20261126190000_private_purchase_history.sql (:4–29)
+ Purpose/before->after: success-only table reads -> new token-free, owner-derived,
+ paginated all-status history; no financial DML.
+ Required Play: current history/recovery UX yes, not Google's receipt protocol.
+ Required mobile: YES, purchasesRepository.ts:17 calls it unconditionally for history.
+ Razorpay: shared history YES; wallet/referral: read-only indirect metadata.
+ Business behavior: history visibility/status changes; no amount/access grant.
+ Essential: YES for current source/v17 history (D02). Safe to defer: NO for that
+ client; would require separately approved client scope change, not a fallback leak.
+ Dependencies: existing purchases/orders/products/Auth schema already in 94-chain;
+ no lane/destination/privacy/digest dependency. Can be deployed independently as
+ an additive API subject to approval. Deferral leaves My Purchases RPC unresolved.
+
+M2 20261126190100_private_payment_tokens.sql (:4–15)
+ Purpose: replace broad SELECT with explicit non-token column grants.
+ Required Play: NO receipt-processing dependency; service_role remains unchanged.
+ Required mobile: NO new RPC; current explicit projections are compatible.
+ Razorpay: shared order/payment client reads YES, especially older wildcard clients.
+ Wallet/referral: no math or data update. Business: data visibility changes.
+ Essential before launch: not demonstrated for payment functionality (D11).
+ Safe to defer: functionally YES while owner-scoped RLS remains, with known token
+ privacy exposure; not a security certification or a claim policy needs no review.
+ Dependencies: supported clients using explicit projections must precede revocation.
+ M1 alone does not fix older wildcard callers. Apply before M4 if retaining the
+ candidate's non-readable lane policy; its dynamic grant enumerates existing
+ columns and would otherwise grant newly-added play_order_lane too. Current Edge
+ must not depend on client access to that field. No reason to deploy all nine.
+
+M3 20261126190200_play_token_digest_indexes.sql (:5–18)
+ Purpose: raw-token uniqueness/void PK -> fixed SHA-256 uniqueness and hash lookups.
+ Required Play: required for stated 4096-token boundary, D05; not a new SKU rule.
+ Required mobile: transparent; no client RPC change.
+ Razorpay: shared-table DDL lock surface; does not change Razorpay transaction IDs,
+ pricing or rewards. Wallet/referral: no DML/calculation change.
+ Essential: P1 before launch recommended; not proof all current purchases fail.
+ Safe to defer: only by consciously accepting D05's valid-input limitation; no
+ unconditional 'safe' guarantee for opaque future token sizes.
+ Dependencies: pgcrypto/extension digest and existing raw indexes/void table in
+ captured 94-chain. Independent of lane/history/privacy/destinations. Consider
+ actual table/index lock durations; no production row inventory was inspected.
+
+M4 20261127090000_play_order_lane_isolation.sql (:8,35,77,87,94,131)
+ Purpose: immutable endpoint provenance; explicit new creator/settler signatures;
+ legacy overloads deny; internal retained settlement owner-only; test lane held.
+ Required Play: YES for current creator/verifier source, D02. Required mobile:
+ indirectly through endpoints, not direct lane SELECT.
+ Razorpay: shared orders trigger runs but only requires a lane for provider=play;
+ Razorpay settlement/rewards are not replaced.
+ Wallet/referral: YES eligibility reachability for test/unknown Play; production
+ accounting body unchanged. Business: YES old lane-less/NULL new settlement fails.
+ Essential: YES for this candidate's backend. Safe to defer: NO if deploying current
+ lane-aware endpoints; old endpoint/schema pair alone does not provide D01 solution.
+ Dependencies: exact predecessor settlement/creator and locks in existing chain;
+ compatible endpoint bundles, ACLs, client/version/legacy-obligation plan (D10).
+ Cannot be safely rolled out serially with old handlers accepting in-flight work
+ without an explicitly tested transition. M2-before-M4 preserves intended grant
+ policy, but is not a receipt-processing mathematical dependency. M3 independent.
+ Do not activate sales stop or any new hold as an inferred transition step.
+
+M5 20261127120000_worker_crash_retry_fences.sql (:5,31,63,75,89)
+ Purpose: stop expired exhausted claims exceeding 12 attempts, bounded catalog
+ reset and deny expired Razorpay failure finalization. SQL signatures unchanged.
+ Required Play: NO new mobile/RPC signature requirement; worker fault handling only.
+ Required mobile: NO. Razorpay: DIRECT finish_razorpay_compensation replacement.
+ Wallet/referral: existing successful refund reversal reachable, no new formula.
+ Business: YES retry/parking/lease behavior, not price or entitlement semantics.
+ Essential: not independently established for initial successful checkout; D12.
+ Safe to defer: for minimum Play contract deployment YES with known crash/retry
+ limitations; keep the protected Razorpay change out of an automatic launch batch.
+ Dependencies: installed queues/claim/fence helpers and am_i_admin already in
+ 94-chain; no lane column or M1/M3/M6/M7 needed. Existing full replay proves the
+ full chain, NOT isolated subset runtime verification. The file cannot be applied
+ 'Play part only' without creating a separately reviewed new migration, which is
+ neither authorized nor a current mandatory task.
+
+M6 20261127121000_explicit_test_analytics_isolation.sql (:6–23)
+ Purpose: exclude only explicit standalone_test order facts from admin aggregates.
+ Required Play: NO purchase dependency. Required mobile: NO.
+ Razorpay: shared analytics output remains same for Razorpay rows; wallet/referral:
+ no data/math update. Business: reporting definition YES; no lane backfill.
+ Essential: NO demonstrated affected historical rows; D13.
+ Safe to defer: YES for paid launch if no accepted explicit-test production revenue
+ is being claimed; does not cure any unknown historical contamination.
+ Dependencies: M4's orders.play_order_lane MUST exist before the replacement is
+ exercised. Existing admin helper available; M9 not required for valid policy row.
+ Deferral retains existing totals. Do not deploy M6 before M4 just because function
+ creation may defer statement validation until execution.
+
+M7 20261127130000_purchase_content_destinations.sql (:5–44)
+ Purpose: owner-success entitlement -> authorized content route metadata.
+ Required Play: current Open journey yes; not acknowledgement protocol.
+ Required mobile: YES, purchaseNavigation.ts:10 and MyPurchasesScreen.tsx:193.
+ Razorpay: YES shared Open action. Wallet/referral: no balance/qualification DML.
+ Business: read-only navigation addition, not new paid access authorization.
+ Essential: YES for current client Open (part of D02). Safe to defer: NO for current
+ UI expectation; content may still open through catalog, but the shipped button
+ would fail. Do not introduce an insecure route/URL fallback.
+ Dependencies: existing purchases/orders/catalog/profiles/Auth in 94-chain. No SQL
+ call to M1, no lane column, privacy or retention dependency. M1 needed by current
+ screen to load rows, so both are launch client prerequisites. No M4 dependency.
+
+M8 20261127131000_financial_retention_review_only.sql (:5,26,64)
+ Purpose: two RLS service-only review/audit tables and reporting RPCs; NO expiry,
+ anonymization, deletion, schedule or approved retention duration.
+ Required Play: NO. Required mobile: NO. Razorpay/wallet/referral: read inventory
+ only through later explicit service use; no existing balances/eligibility updates.
+ Business: creates optional administrative review workflow, not payment rules.
+ Essential: NO for Billing (D15). Safe to defer: YES for payment function; accurate
+ current disclosures remain D06 responsibility. Installing it would not itself
+ satisfy a legal retention lifecycle promise.
+ Dependencies: existing 20 finance table families; no lane/M1/M7/M9 requirement.
+ Deferral leaves review infrastructure absent; does not authorize financial purge.
+
+M9 20261127132000_admin_policy_fail_closed.sql (:5–25)
+ Purpose: missing singleton policy denies instead of implicitly MFA-off; existing
+ require_mfa=false/true semantics retained; hardened helper search_path.
+ Required Play: NO direct purchase dependency. Required mobile: NO.
+ Razorpay/wallet/referral: indirect admin RLS/access helper surface, not formulas.
+ Business: missing-policy failure behavior YES; does not enable/disable MFA.
+ Essential: NO observed missing/null policy row; explicit false is valid (D14).
+ Safe to defer: for the demonstrated current policy condition YES, retaining known
+ dormant missing-policy failure mode. No permission to change MFA policy.
+ Dependencies: existing admin_settings/admins/Auth; deploy matching upload-note-pdf
+ fail-closed behavior only if separately approved. Independent of M1–M8.
+
+Dependency conclusions:
+ - Minimum current-client additive APIs: M1 + M7.
+ - Current lane-aware production handlers: M4 + coordinated matching handlers;
+   preserve M2-before-M4 grant intention or explicitly review equivalent privileges.
+ - D05 boundary fix: M3; no reason to drag M5/M6/M8/M9 into its batch.
+ - M6 depends on M4. M5 is a mixed Play/Razorpay file. M8/M9 independent.
+ - M2 client sequencing and M4 old-request compatibility prevent a blanket claim
+   that any subset/order is safe. Source-level prerequisites were traced above;
+   isolated subset database execution has NOT been performed. Reuse complete-chain
+   tests as regression evidence, then verify only the approved subset's contracts.
+ - Neither blanket 'deploy all nine' nor blanket 'defer all nine' is supported.
+
+8. EXISTING AAB AND PRODUCTION BUILD READINESS
+
+Artifact: build/medveda-remediation-20261126/MedVeda-1.2.3-17-remediation.aab.
+Package in.medveda.app; versionName 1.2.3; versionCode 17. minSdk 24, targetSdk 36.
+Billing Library 8.3.0; permission present. expo-iap 3.4.4/OpenIAP Google 1.3.26.
+No dependency/native SDK upgrade is demonstrated necessary.
+
+Historical decoded manifest/signature evidence, reused because fresh hash matches:
+ nondebuggable, backup off, cleartext off, OTA off; 1,348 signature-verified payload
+ entries; 54 arm64/x86_64 ELF64 libraries statically aligned for 16KB LOAD pages.
+ Upload signer SHA-256:
+ 8c9598e4ea0722bcd6f2690b1060b001d9fff619f7c18b4b3bb5b092a4cbf300.
+ Static ELF and ZIP/signature checks do not establish Play-installed APK alignment,
+ device operation or registration of this certificate in Console.
+
+Embedded lane: provider=play, distribution=google-play-testing,
+target=play-testing, profile=play-billing-testing; runtime standalone-play-testing.
+This is a testing candidate, not a production Play distribution. OTA is disabled;
+backend changes cannot deliver the current client fixes into it.
+
+Artifact-associated 316-file source manifest versus current: 272 same, 44 changed.
+Notably changed: playBillingCore, PlayOrderSummaryScreen, MyPurchasesScreen,
+ordersRepository and many medium UI/profile/PDF files. New purchaseNavigation/
+profile/deadline helper paths were not in that older manifest. The manifest is
+source association, not a reproducible-build or embedded commit attestation.
+
+A new AAB is genuinely required for D01's production route and to ship current
+H03/PA-01 client corrections. A backend-only history/index deployment would not
+by itself need an AAB; the reason here is concrete client/config differences.
+The original REPORT.txt's 'no rebuild justified' conclusion was for its earlier
+unchanged 316-file test candidate and cannot be applied to today's production goal.
+
+Existing EAS facts:
+ - Ten profiles. production/internal-testing use Razorpay, not production Play.
+ - play-billing-testing is store/app-bundle/remote credentials, preview environment,
+   autoIncrement=false; exact testing env required by guard.
+ - appVersionSource=remote; app.json has version 1.2.3, no authoritative current
+   remote versionCode value can be inferred. Do not assume 18 is available.
+ - Both existing submit.production and submit.internal-testing target internal.
+   That is not a production release failure: a deliberate internal upload followed
+   by Console promotion is possible once a suitable artifact exists. Do not change
+   submission configuration solely because its profile is named production.
+ - app.config conditionally enables native IAP only in testing; merely adding an
+   EAS label is insufficient. D01 includes plugin/runtime/provider selection.
+
+D09 owner/Console evidence required: current upload-key certificate registration,
+Play App Signing identity versus upload signer distinction, signing access via
+existing EAS remote credentials, availability of chosen versionCode, package/track
+acceptance and final Play-installed artifact. Do not generate/download private
+keys, rotate signing or edit versionCode in Day 1. No AAB/APK/export/prebuild ran.
+
+9. CONFIRMED LAUNCH BLOCKERS AND DECISION
+
+P0 D01 and D02 prohibit a GO for the intended production Play candidate today.
+P1 D03–D05 should be addressed by the already-local minimum fixes/operations and
+narrow acceptance. They are not five new architectural projects.
+P2 D06–D10 are open evidence gates, not confirmed faulty merchant/catalog/devices.
+No P3 task belongs in the mandatory three-day engineering plan.
+
+Unknown customer finance is not declared corrupt; no historical cleanup is ordered.
+Missing retention review infrastructure, explicit admin MFA-off, dormant standalone
+hold parity and every hash difference are not automatically production blockers.
+Conversely, an old internally consistent deployment does not satisfy the new
+client's missing APIs or transform the testing-only AAB into production Play.
+
+10. UNVERIFIED ACCEPTANCE REQUIREMENTS — D06–D10
+
+D06 | P2 — Unverified acceptance requirement requiring owner or device evidence.
+ Console production access, merchant/payments profile and applicable listing,
+ app-content/privacy/Data safety/account-deletion/app-access requirements are not
+ established. No rejection/hold is claimed. For alternative Razorpay billing on
+ Google Play, actual enrollment/eligibility and required choice/reporting acceptance
+ must be evidenced; userChoiceBillingEnabled is false in current client. This does
+ not question standalone non-Play Razorpay functionality.
+ Source: paymentProvider.ts:37; Phase8 report:788 onward; no Console session.
+ Minimum: owner provides actual current Console status for intended release.
+ Impact: external release gate. Local fix: none demonstrated. Hosted update: only
+ if actual Console finding requires it; do not invent policy toggles. Razorpay/
+ wallet/referral: none now, chosen distribution eligibility may constrain routing.
+ Estimate: 30–60 minutes owner review; external approval timing unbounded.
+ Google states qualifying new personal accounts need 12 testers opted in for
+ 14 continuous days before applying for production access:
+ [Account testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en).
+ Account applicability/completion is UNKNOWN. If applicable and not already met,
+ a launch in three days is impossible for this precise external reason.
+
+D07 | P2 — Unverified acceptance requirement requiring owner or device evidence.
+ Actual sale-product -> INR price tier -> Google SKU/BUY option, ACTIVE/IN availability,
+ service-account Publisher permissions and fresh verified backend tier are not
+ proven. Phase8 captured two failed sync entries with no successful last_synced_at;
+ this does not establish that every intended product is unsellable or which price
+ each entry represents. Missing optional catalog write approval is not proof a
+ published product needs creation. No price/SKU change is proposed.
+ Source: lane migration:59–63; playOfferSelection.ts:16; Phase8 report:462–477.
+ Minimum: owner metadata/device evidence for actual launch products and exact price;
+ verify existing products before proposing any catalog mutation. Local code:
+ no mapping defect demonstrated; hosted update conditional on actual mismatch.
+ Impact: could block checkout if required tier unready. Razorpay: no intended effect;
+ wallet/referral: no formula change. Estimate: 1–2 hours for existing catalog evidence,
+ plus actual Google propagation time. No provider call was made today.
+
+D08 | P2 — Unverified acceptance requirement requiring owner or device evidence.
+ No final-production-route physical-device purchase, consume acknowledgement
+ readback, paid Notes opening, restore after process death, account switch,
+ pending->purchased/cancel, callback loss/network interruption or duplicate replay
+ acceptance is recorded. Reused synthetic tests support local logic only.
+ Source: playBillingCore.ts:327,398,447,564,648; Phase7 report:18–37.
+ Minimum: separately authorized acceptance on Play-installed final candidate,
+ original MedVeda/Google account binding and one actual intended Notes scope.
+ Current production verifier deliberately rejects license-test markers; the held
+ standalone path cannot certify successful production delivery. Agree test method
+ before Day 3: existing valid evidence if available, or a separately authorized
+ controlled genuine purchase. Track membership does not avoid charges. Do not
+ remove the hold or add test-money architecture merely to create a passing test.
+ Hosted update: only approved D01–D04 path readiness; no new feature prerequisite.
+ Razorpay/wallet/referral: verify preserved existing outcome; no data adjustment.
+ Estimate: 3–5 hours focused device acceptance plus pending-state/provider waits.
+
+D09 | P2 — Unverified acceptance requirement requiring owner or device evidence.
+ Final signing/upload/versionCode/Play-installed 16KB runtime not established,
+ as detailed in section 8. Existing local signer/hash checks pass within their scope;
+ no claim that Play Console accepted v17 or that its version can be reused.
+ Minimum: final artifact inspection + owner Console/signing proof after separate
+ build authorization. Local fix: none demonstrated for signing. Hosted update:
+ none inherently. Razorpay/wallet/referral: none directly; artifact must preserve
+ correct distribution selector. Estimate: 1–2 hours review plus EAS queue/build
+ and Play processing times; build itself belongs only to Day 3.
+
+D10 | P2 — Unverified acceptance requirement requiring owner or device evidence.
+ Supported installed versions, outstanding legacy Play obligations and safe old/new
+ request transition are not established. NULL-lane settlement is deliberately denied;
+ older wildcard clients can fail after privacy grants change. These code consequences
+ are confirmed; existence/count of affected customers is UNVERIFIED.
+ Source: lane migration:75–82,113–117,131–139; privacy migration:4;
+ Phase8 report:538–579. Current get_my_play_fulfillment supports known committed
+ paid legacy access, but workers cannot grant an unpaid unknown-lane order.
+ Minimum: owner-supported-version inventory and evidence of treatment for legitimate
+ pending legacy receipts. No guessing lanes, backfill, automatic refund, balance
+ correction or full customer financial review is proposed. If actual affected
+ obligations exist, approve their specific compatible handling before lane rollout.
+ Local fix: not automatically required; hosted transition may require separate work.
+ Razorpay: older shared history/wildcard client compatibility; wallet/referral:
+ possible old eligibility/accounting dependency, no alteration authorized.
+ Estimate: 1–2 hours inventory/contract review; per-incident work cannot be estimated
+ without actual permitted evidence. A zero-row queue is not proof no old obligation.
+
+11. OPTIONAL WORK THAT CAN BE DEFERRED — D11–D15
+
+D11 | P3 — Optional improvement or non-blocking issue.
+ Owner/admin RLS still permits authenticated SELECT of own order/payment token
+ columns in captured hosting. Candidate M2 narrows grants; no cross-owner disclosure
+ or entitlement bypass was demonstrated. This is confirmed privacy-contract drift,
+ not a reproduced financial exploit. Keep current explicit projections; broader
+ grant hardening can be deferred for billing function subject to supported-client
+ review. Files: 190100 privacy migration; ordersRepository.ts:13;
+ orderService.ts:18. Local fix exists; hosted update optional for minimal Billing
+ scope. Razorpay: shared read permissions. Wallet/referral: no math change.
+ Estimate if later approved: 1–2 hours compatibility/role verification, not this task.
+
+D12 | P3 — Optional improvement or non-blocking issue.
+ Worker crash-budget and expired compensation-failure completion defects were
+ actually reproduced on synthetic local SQL before M5. Existing old retry/fence
+ behavior remains hosted. Exceeding retry budget/clearing an expired old lease is
+ operationally incorrect, but no lost/duplicate financial dispatch or current queue
+ incident was established; dispatch fence is preserved. This is not downgraded to
+ an imaginary defect, nor inflated into a demonstrated present P0 financial loss.
+ M5 and compensation-worker/index.ts:46 are local fixes. Bundled protected Razorpay
+ changes are unnecessary for the minimum Play signature deployment; defer without
+ claiming the fault paths are corrected in hosting. Razorpay impact direct for
+ lease/validation; wallet/referral only existing reversal. Estimate if later approved:
+ 1–2 hours review + 1–2 hours focused crash/lease regression; no scheduler work now.
+
+D13 | P3 — Optional improvement or non-blocking issue.
+ Explicit-test analytics exclusion M6 is local; hosted get_admin_analytics lacks it.
+ Local synthetic paid standalone_test fixtures proved inflated totals before the
+ correction. No real historical test rows are established, and held new test
+ attempts do not create them. Reporting correction can be deferred; it cannot
+ adjudicate NULL provenance. No wallet/referral changes, Razorpay totals otherwise
+ preserved. Requires M4 column; estimate 0.5–1 hour focused report checks later.
+
+D14 | P3 — Optional improvement or non-blocking issue.
+ Missing-policy fail-open branch in hosted admin helpers/upload handler differs
+ from M9/local upload-note-pdf/index.ts:36–50. Captured singleton exists with boolean
+ require_mfa=false; no malformed/missing current policy or unauthorized access was
+ demonstrated. Enabling MFA is an owner setting choice, not a minimum Billing fix.
+ Defer this independent hardening in the Play launch batch; do not alter protected
+ admin policy. A later deployment affects shared admin/RLS, no reward formula.
+ Estimate if approved: 1–2 hours policy/admin session checks.
+
+D15 | P3 — Optional improvement or non-blocking issue.
+ Review-only retention infrastructure M8 and a complete lifecycle proposal are
+ absent hosted. Neither is called by purchase/restore or required to acknowledge
+ Google purchases. Do not make a new financial retention system mandatory in a
+ three-day billing plan. This report does not certify existing legal disclosures;
+ actual declared obligations remain D06, and installing M8 would not prove expiry.
+ No expiry/deletion/scheduler/hold-policy implementation is authorized. No payment,
+ wallet/referral calculation change. Estimate for optional review deployment is
+ irrelevant to minimum launch; policy work depends on owner, not an engineering fix.
+
+Already corrected/non-counted history: H03 callback/late-return stall, PA-01
+capped-list restore, PA-02 web viewer reuse, Medium Home/profile/PDF state issues,
+Low payment copy/recommendation issues. Preserve existing fixes; do not reopen
+those as mandatory projects without new failing evidence. Extra dashboards,
+capacity architecture, RTDN addition, dependencies upgrades, native SDK migration,
+full audit/replay, UI redesign and automated historical finance cleanup have no
+new demonstrated necessity in this targeted review.
+
+12. MINIMUM REQUIRED FIXES WITH EXACT AFFECTED FILES
+
+F1 (D01): production route/config selection using existing code. Exact review paths:
+ mobile-app/src/config/paymentProvider.ts
+ mobile-app/src/services/playBillingCore.ts
+ mobile-app/src/services/playBillingService.ts (only if adapter must select route)
+ mobile-app/app.config.js
+ mobile-app/eas.json
+ mobile-app/scripts/play-build-config.cjs
+ supabase/functions/create-play-order/index.ts
+ supabase/functions/_shared/notesChoiceGate.ts is a shared dependency; do not edit
+ its UCB behavior without explicit impact approval. Test expectations in
+ mobile-app/scripts/play-billing-tests/build-inputs.cjs and
+ scripts/check-play-release-contracts.cjs must distinguish approved production
+ configuration from the existing held testing invariant. No dependency upgrade.
+
+F2 (D02): hosted additive current-client contracts:
+ supabase/migrations/20261126190000_private_purchase_history.sql
+ supabase/migrations/20261127130000_purchase_content_destinations.sql
+ plus coordinated lane contract:
+ supabase/migrations/20261127090000_play_order_lane_isolation.sql
+ supabase/functions/create-play-order/index.ts
+ supabase/functions/verify-play-purchase/index.ts
+ Reviewed transitive imports and existing worker proof must be packaged exactly;
+ no blanket deployment of all drifted functions. M2's grant ordering/current-client
+ compatibility must be explicitly resolved if included; M6/M8/M9 are not prerequisites.
+ F2 cannot be executed safely with a generic migration push and no D10 transition.
+
+F3 (D03): use existing local verify-play-purchase/index.ts proof/duplicate ordering
+ and play-payment-worker/index.ts committed consumption proof; reuse existing
+ play-consumption/verification and duplicate SQL evidence, verify affected contracts.
+ This is not a Razorpay worker/settlement change.
+
+F4 (D04): separately authorized operation of the EXISTING named Play jobs and
+ corresponding existing workers. No new job, new secret naming scheme or provider
+ webhook architecture is necessary. Validate operational acceptance before activating;
+ no scheduler change is included in Day 1 authority.
+
+F5 (D05): existing 20261126190200_play_token_digest_indexes.sql, targeted accepted
+ token/uniqueness/lookup checks and DDL lock review. No financial row rewrite.
+
+A final AAB is a Day 3 output after fixes/acceptance prerequisites, not a Day 1 fix.
+Do not revert previous UI changes or deploy optional M5/M6/M8/M9 simply to achieve
+an identical full-chain migration count. Preserve protected live systems.
+
+13. REALISTIC THREE-DAY PLAN (UTC; PROPOSAL ONLY)
+
+Day 1 — November 27: this report, baseline/provenance comparison, billing trace,
+ migration dependency matrix and protected-system impact assessment. Completed.
+ No remediation or new hosted inspection. Owner can assess F1–F5 separately.
+
+Day 2 — November 28, only following explicit owner approvals:
+ - First 30–60m: owner provides D06/D07/D09/D10 evidence already available. Surface
+   Console access or legacy obligations early; do not spend the day on optional UI.
+ - F1 production Play routing/config and targeted selector/lifecycle tests: 7–13h
+   including verification, depending on approved test route. This is the main work.
+ - F2/F3 backend contract/proof rollout preparation and targeted verification: 5–9h,
+   partly overlaps F1 contract review. Any hosted change/access needs its separate
+   permission; stage only the essential reviewed subset. No implicit purchase stop.
+ - F5 index boundary review/checks: 1.5–2h, overlapping backend review.
+ - F4 existing-job operational readiness: 2–5h once backend/catalog ready; owner
+   must separately authorize scheduler changes/acceptance. No Razorpay job change.
+ - Reuse unchanged test evidence; run only directly affected production selector,
+   receipt classification, duplicate/proof, shared history and preserved Razorpay/
+   wallet/referral regression cases. No full 243-command/103-migration rerun by default.
+
+Combined F1–F5 estimate is roughly 16–26 engineer-hours with review/testing overlap,
+not five independent serial days. One engineer may need part of Day 3 before the
+build. The lower bound assumes all Console/catalog/credential/legacy evidence is
+already favorable. Do not claim all work fits an eight-hour Day 2 or start an
+unrequested architecture project to hit the date.
+
+Day 3 — November 29, separately authorized:
+ - Final source identity and appropriate versionCode/signing decision (30–60m).
+ - Build ONE approved production AAB (allow ~1–3h including queue/build/inspection;
+   external service time may exceed estimate). Do not rebuild retained v17 unchanged.
+ - Play test-track/install processing, device/provider acceptance D08/D09 (3–5h
+   hands-on plus propagation/pending waits). Real-money/provider actions require
+   separate explicit authorization and bounded test scope; no assumption here.
+ - Verify preserved Razorpay build routing/shared history and existing financial
+   behavior with approved evidence; no balances, rewards or business rules changed.
+ - Release decision only on the exact accepted artifact/backend and Console status.
+   If any P0 remains or essential acceptance fails, NO-GO for this paid Play release.
+
+Reasons three days may be impossible: unmet applicable 14-day account test rule;
+merchant/account verification or Google review not completed; no compatible way
+to handle evidenced pending legacy payments without a separately approved change;
+required catalog availability/provider permission delayed; F1/test routing requires
+more work than the narrow existing-code adaptation; final device acceptance fails.
+None of those account/provider conditions is asserted present without evidence.
+Optional P3 work must not consume this schedule or be turned into launch conditions.
+
+14. OWNER APPROVAL REQUIRED FOR EACH PROPOSED FIX
+
+No approval question is needed to finish this report; no remediation is executed.
+These are separate future scopes, not a request for blanket approval:
+ F1: approve exact production Google Play distribution/endpoint behavior and focused
+     build/config/client changes; Razorpay profiles/business semantics preserved.
+ F2: approve exact additive APIs, lane schema/Edge transition and supported-version/
+     old-receipt handling. No automatic sales stop, blanket nine-migration push,
+     historical backfill, standalone hold change or protected-system rewrite.
+ F3: approve exact verifier/Play-worker bundle deployment with proof/duplicate behavior.
+ F4: approve specific existing Play scheduler changes and provider/secret agreement
+     verification after readiness. Separate from all Razorpay compensation operations.
+ F5: approve exact digest/hash index DDL and targeted verification/lock plan.
+ D06–D10: owner supplies existing acceptance evidence or separately authorizes any
+     needed account/device/hosted/provider access. No inferred access authorization.
+ Day 3: approve final AAB build, signing/version choice, upload/acceptance transactions
+     and eventual release as distinct actions. Existing signing credentials are used
+     only after authorization; no rotation or default profile assumptions.
+ Optional M2/M5/M6/M8/M9 or protected Razorpay/admin changes require their own
+ approval and are excluded from F1–F5 unless expressly added after impact review.
+
+15. PRESERVATION CONFIRMATION AND STOP
+
+Only this new report is written. Existing source, tests, migrations, configuration,
+prior reports/evidence and existing owner changes are preserved. No database,
+Edge Function, sales switch, pricing/catalog, scheduler, authentication/MFA,
+wallet/referral/discount, Razorpay or Google provider operation was performed.
+No live purchase/refund, customer financial inspection, dependency install, build,
+commit/push/reset/revert or destructive cleanup. A1 was not executed or adopted.
+No new financial hold was introduced or activated. The previously local hold is
+reported as existing behavior, not a newly authorized launch policy.
+
+Preservation baseline: 6,546 Git-visible/prior-audit files, excluding this requested
+new report, hashed before review operations. Aggregate SHA-256 of sorted path/hash
+map: 9be7a0ce2777696c18c5651738ccf99bc777d0ef736f299e9910bce9b208f14c.
+Final comparison and exact change inventory follow. No raw secret, receipt, balance,
+individual financial record or credential is included.
+
+APPENDIX A — EXACT LOCAL CHANGE INVENTORY AND ATTRIBUTION
+
+The following inventory identifies all 128 modified tracked paths plus 46 new
+source/test/migration paths relative to HEAD. It excludes thousands of audit
+payloads, historical deployed-package copies and generated untracked Gradle/
+Python caches; those are evidence/generated artifacts, not new runtime behavior.
+Audit additions reside under docs/audit/billing-remediation-20261126/,
+docs/audit/play-production-readiness-20261126/ and this final audit directory.
+Existing archive/snapshot additions in other audit directories are not assigned
+to a remediation phase without a corresponding record. November23 *.before files
+are historical inputs; no reversal is implied.
+
+Labels: N26 = Nov26 billing-remediation changes manifest; R26 = Nov26 readiness
+preservation; C4 = receipt/lane record; H = initial High; HF = High follow-up;
+HV2 = High V2; DB = High database verification; M = Medium; L = Low;
+S6 = scoped Phase6. Multiple labels identify successive recorded touches;
+they do not claim each phase authored the entire final file. 'Unattributed' means
+no task-relative authorship proof; do not blame that owner/generated delta on fixes.
+
+MOD | .github/workflows/ci.yml | Build configuration | H,HF
+MOD | admin-panel/src/services/orderService.ts | Admin application; Shared payment logic | N26
+MOD | mobile-app/__tests__/MOB-01.cjs | Tests and documentation | N26
+MOD | mobile-app/__tests__/MOB-05.cjs | Tests and documentation | N26
+MOD | mobile-app/__tests__/MOB-09.cjs | Tests and documentation | N26
+MOD | mobile-app/__tests__/MOB-14-backoff.cjs | Tests and documentation | N26
+MOD | mobile-app/__tests__/MOB-14.cjs | Tests and documentation | N26
+MOD | mobile-app/__tests__/MOB-17.cjs | Tests and documentation | N26
+MOD | mobile-app/__tests__/audit-harness.cjs | Tests and documentation | M
+MOD | mobile-app/modules/medveda-offline-vault/android/.gradle/buildOutputCleanup/buildOutputCleanup.lock | Build configuration (generated cache) | Unattributed; preserve existing owner/generated change
+MOD | mobile-app/modules/medveda-offline-vault/android/.gradle/buildOutputCleanup/cache.properties | Build configuration (generated cache) | Unattributed; preserve existing owner/generated change
+MOD | mobile-app/package-lock.json | Build configuration | N26
+MOD | mobile-app/package.json | Build configuration | N26
+MOD | mobile-app/scripts/android-bundle-validator-selftest.py | Tests and documentation | N26
+MOD | mobile-app/scripts/audit-remediation-export-selftest.cjs | Tests and documentation | M
+NEW | mobile-app/scripts/browser-sharing-selftest.cjs | Tests and documentation | N26
+MOD | mobile-app/scripts/course-year-confirmation-selftest.cjs | Tests and documentation | M
+MOD | mobile-app/scripts/course-year-selection-selftest.cjs | Tests and documentation | M
+MOD | mobile-app/scripts/final-play-launch-selftest.cjs | Tests and documentation | HV2
+MOD | mobile-app/scripts/home-context-selftest.cjs | Tests and documentation | N26,M,L
+MOD | mobile-app/scripts/inspect-android-bundle.py | Tests and documentation | N26
+MOD | mobile-app/scripts/list-states-selftest.cjs | Tests and documentation | N26
+NEW | mobile-app/scripts/low-payment-states-selftest.cjs | Tests and documentation | L
+NEW | mobile-app/scripts/low-recommendations-selftest.cjs | Tests and documentation | L
+NEW | mobile-app/scripts/medium-home-states-selftest.cjs | Tests and documentation | M,L
+NEW | mobile-app/scripts/medium-layout-accessibility-selftest.cjs | Tests and documentation | M
+NEW | mobile-app/scripts/medium-paper-deadlines-selftest.cjs | Tests and documentation | M
+NEW | mobile-app/scripts/medium-profile-loading-selftest.cjs | Tests and documentation | M
+NEW | mobile-app/scripts/medium-purchase-navigation-selftest.cjs | Tests and documentation | M
+NEW | mobile-app/scripts/medium-purchases-screen-selftest.cjs | Tests and documentation | M
+MOD | mobile-app/scripts/mv008-ownership-selftest.cjs | Tests and documentation | N26,H,M
+MOD | mobile-app/scripts/mv012-history-selftest.cjs | Tests and documentation | N26,H,M
+MOD | mobile-app/scripts/payment-verdict-selftest.cjs | Tests and documentation | L
+MOD | mobile-app/scripts/play-billing-tests/backend.cjs | Tests and documentation | N26,H
+MOD | mobile-app/scripts/play-billing-tests/lifecycle.test.cjs | Tests and documentation | H,HV2,S6
+NEW | mobile-app/scripts/play-billing-tests/restore-summary.cjs | Tests and documentation | H,M
+MOD | mobile-app/scripts/play-billing-tests/summary.cjs | Tests and documentation | H
+MOD | mobile-app/scripts/play-billing-tests/verification.cjs | Tests and documentation | H
+NEW | mobile-app/scripts/play-recovery-pagination-selftest.cjs | Tests and documentation | S6
+MOD | mobile-app/scripts/profile-save-selftest.cjs | Tests and documentation | M
+NEW | mobile-app/scripts/purchase-history-selftest.cjs | Tests and documentation | N26
+MOD | mobile-app/scripts/question-papers-download-selftest.cjs | Tests and documentation | M
+MOD | mobile-app/scripts/question-papers-lifecycle-selftest.cjs | Tests and documentation | M
+MOD | mobile-app/scripts/question-papers-ui-selftest.cjs | Tests and documentation | M
+MOD | mobile-app/scripts/quiz-screen-harness.cjs | Tests and documentation | N26
+MOD | mobile-app/scripts/startup-web-smoke.cjs | Tests and documentation | N26
+MOD | mobile-app/scripts/sync-concurrency-selftest.cjs | Tests and documentation | N26
+MOD | mobile-app/scripts/ui-harness.cjs | Tests and documentation | M
+NEW | mobile-app/scripts/web-notes-document-selftest.cjs | Tests and documentation | S6
+MOD | mobile-app/src/components/BottomNav.tsx | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/components/ConfirmationDialog.tsx | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/components/ErrorBoundary.tsx | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/components/HomeHeader.tsx | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/components/LoadError.tsx | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/components/ProductPosterCard.tsx | Mobile application; nonpayment feature/UI | M
+NEW | mobile-app/src/components/SectionFeedback.tsx | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/components/StudentProfileCard.tsx | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/features/question-papers/PaperLayout.tsx | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/features/question-papers/PaperReaderToolbar.tsx | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/features/question-papers/download.native.ts | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/features/question-papers/download.web.ts | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/features/question-papers/screens/QuestionPaperPdfScreen.native.tsx | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/features/question-papers/screens/QuestionPaperPdfScreen.web.tsx | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/features/question-papers/service.ts | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/features/question-papers/usePaperPdf.ts | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/features/question-papers/usePaperResource.ts | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/features/question-papers/usePaperWebPreview.ts | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/features/sharing/shareLink.ts | Mobile application; nonpayment feature/UI | N26
+NEW | mobile-app/src/hooks/useAccountProfile.ts | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/hooks/useDashboardResource.ts | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/hooks/useLoadResource.ts | Mobile application; nonpayment feature/UI | N26
+MOD | mobile-app/src/hooks/useQuizStats.ts | Mobile application; nonpayment feature/UI | N26,M
+MOD | mobile-app/src/repositories/ordersRepository.ts | Mobile application; Shared payment logic | N26,S6
+MOD | mobile-app/src/repositories/purchasesRepository.ts | Mobile application; Shared payment logic | N26
+MOD | mobile-app/src/repositories/usersRepository.ts | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/screens/auth/ForgotPasswordScreen.tsx | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/screens/auth/LoginScreen.tsx | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/screens/auth/ResetPasswordScreen.tsx | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/screens/home/HomeScreen.tsx | Mobile application; nonpayment feature/UI | N26,M,L
+MOD | mobile-app/src/screens/payment/PaymentCheckoutScreen.tsx | Mobile application; Shared payment logic | L
+MOD | mobile-app/src/screens/payment/PaymentFailedScreen.tsx | Mobile application; Shared payment logic | M,L
+MOD | mobile-app/src/screens/payment/PaymentSuccessScreen.tsx | Mobile application; Shared payment logic | M
+MOD | mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx | Mobile application; Google Play Billing | H,M
+MOD | mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx | Mobile application; nonpayment feature/UI | S6
+MOD | mobile-app/src/screens/profile/EditProfileScreen.tsx | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/screens/profile/ProfileScreen.tsx | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/screens/purchases/MyPurchasesScreen.tsx | Mobile application; Shared payment logic | N26,H,M
+MOD | mobile-app/src/screens/quiz/QuizInfoScreen.tsx | Mobile application; nonpayment feature/UI | N26,M
+MOD | mobile-app/src/screens/quiz/QuizScreen.tsx | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/services/authState.ts | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/services/chaptersService.ts | Mobile application; nonpayment feature/UI | L
+MOD | mobile-app/src/services/notificationsService.ts | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/services/playBillingCore.ts | Mobile application; Google Play Billing | H,HV2,S6
+MOD | mobile-app/src/services/playBillingService.ts | Mobile application; Google Play Billing | S6
+MOD | mobile-app/src/services/ports.ts | Mobile application; Google Play Billing | S6
+NEW | mobile-app/src/services/purchaseNavigation.ts | Mobile application; Shared payment logic | M
+MOD | mobile-app/src/services/purchasesService.ts | Mobile application; Shared payment logic | N26
+NEW | mobile-app/src/services/quizProgressEvents.ts | Mobile application; nonpayment feature/UI | N26
+MOD | mobile-app/src/services/searchService.ts | Mobile application; nonpayment feature/UI | N26
+MOD | mobile-app/src/services/syncEngine.ts | Mobile application; nonpayment feature/UI | N26
+MOD | mobile-app/src/services/usersService.ts | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/types/navigation.ts | Mobile application; nonpayment feature/UI | L
+NEW | mobile-app/src/utils/deadline.ts | Mobile application; nonpayment feature/UI | M
+MOD | mobile-app/src/utils/recentActivity.ts | Mobile application; nonpayment feature/UI | M
+NEW | scripts/check-play-release-contracts.cjs | Tests and documentation | HV2,DB,M,L,S6
+MOD | scripts/check-readiness-local.py | Tests and documentation | N26,H
+MOD | scripts/p2-quality-selftest.cjs | Tests and documentation | N26,S6
+MOD | supabase/config.toml | Build configuration | N26,L
+MOD | supabase/functions/.env.example | Edge Functions; Mobile application | N26
+MOD | supabase/functions/_shared/googlePlay.ts | Edge Functions; Google Play Billing | C4
+MOD | supabase/functions/create-play-order/index.ts | Edge Functions; Google Play Billing | R26,C4
+MOD | supabase/functions/create-standalone-play-order/index.ts | Edge Functions; Google Play Billing | N26,R26,C4,H
+MOD | supabase/functions/play-payment-worker/index.ts | Edge Functions; Google Play Billing | R26,H,HF,HV2
+MOD | supabase/functions/question-paper-access/handler.ts | Edge Functions; Mobile application | L
+MOD | supabase/functions/razorpay-compensation-worker/index.ts | Edge Functions; Razorpay Billing | HV2
+MOD | supabase/functions/sync-play-catalog/index.ts | Edge Functions; Google Play Billing | R26,H,HF
+MOD | supabase/functions/upload-note-pdf/index.ts | Edge Functions; Admin application | M
+MOD | supabase/functions/verify-play-purchase/index.ts | Edge Functions; Google Play Billing | R26,C4,H
+MOD | supabase/functions/verify-standalone-play-purchase/index.ts | Edge Functions; Google Play Billing | N26,R26,C4,H,L
+NEW | supabase/migrations/20261126190000_private_purchase_history.sql | Database migrations; Shared payment logic | N26
+NEW | supabase/migrations/20261126190100_private_payment_tokens.sql | Database migrations; Shared payment logic | N26
+NEW | supabase/migrations/20261126190200_play_token_digest_indexes.sql | Database migrations; Google Play Billing | N26
+NEW | supabase/migrations/20261127090000_play_order_lane_isolation.sql | Database migrations; Google Play Billing | C4,H
+NEW | supabase/migrations/20261127120000_worker_crash_retry_fences.sql | Database migrations; Razorpay Billing; Wallet; Referral; Google Play Billing | DB
+NEW | supabase/migrations/20261127121000_explicit_test_analytics_isolation.sql | Database migrations; Google Play Billing | DB
+NEW | supabase/migrations/20261127130000_purchase_content_destinations.sql | Database migrations; Shared payment logic | M
+NEW | supabase/migrations/20261127131000_financial_retention_review_only.sql | Database migrations; Tests and documentation / optional administrative review | M
+NEW | supabase/migrations/20261127132000_admin_policy_fail_closed.sql | Database migrations; Admin application | M
+MOD | supabase/tests/billing-settlement-recovery.sql | Tests and documentation | H
+NEW | supabase/tests/disposable-db-env.sh | Tests and documentation | HV2
+MOD | supabase/tests/f8_checks.sql | Tests and documentation | N26,M
+NEW | supabase/tests/medium-upload-auth-selftest.cjs | Tests and documentation | M
+NEW | supabase/tests/medium_admin_policy_checks.sql | Tests and documentation | M
+NEW | supabase/tests/medium_financial_retention_checks.sql | Tests and documentation | M
+NEW | supabase/tests/medium_purchase_destinations_checks.sql | Tests and documentation | M
+NEW | supabase/tests/medium_question_paper_sessions_checks.sql | Tests and documentation | M
+NEW | supabase/tests/medium_security_privacy_checks.sql | Tests and documentation | M
+MOD | supabase/tests/mv006-restoration-selftest.cjs | Tests and documentation | N26
+MOD | supabase/tests/notes-choice-checkout.sql | Tests and documentation | H
+MOD | supabase/tests/notes-choice-concurrency.py | Tests and documentation | H
+MOD | supabase/tests/payment-concurrency.sh | Tests and documentation | H,HV2
+MOD | supabase/tests/phase-c-contracts.sql | Tests and documentation | H
+MOD | supabase/tests/phase-c-play-duplicates.sql | Tests and documentation | H
+MOD | supabase/tests/play-catalog-creation-selftest.cjs | Tests and documentation | R26,H,HF
+MOD | supabase/tests/play-catalog-worker-selftest.cjs | Tests and documentation | N26,HF
+MOD | supabase/tests/play-consumption-guards-selftest.cjs | Tests and documentation | H
+MOD | supabase/tests/play-consumption-selftest.cjs | Tests and documentation | Unattributed; preserve existing owner/generated change
+NEW | supabase/tests/play-lane-fixtures-selftest.cjs | Tests and documentation | H,HF,HV2,DB
+MOD | supabase/tests/play-payment-worker-selftest.cjs | Tests and documentation | H,HF
+NEW | supabase/tests/play-release-contracts-selftest.cjs | Tests and documentation | HV2,DB,M,L,S6
+NEW | supabase/tests/play-settlement-concurrency-local.py | Tests and documentation | N26,H,HF
+NEW | supabase/tests/play-test-boundary-selftest.cjs | Tests and documentation | H,L
+MOD | supabase/tests/play-verification-selftest.cjs | Tests and documentation | Unattributed; preserve existing owner/generated change
+NEW | supabase/tests/play-worker-boundary-selftest.cjs | Tests and documentation | H,HF,HV2
+NEW | supabase/tests/play-worker-concurrency-local.py | Tests and documentation | DB
+MOD | supabase/tests/play_catalog_failure_access_checks.sql | Tests and documentation | H
+MOD | supabase/tests/play_catalog_sync_checks.sql | Tests and documentation | H
+MOD | supabase/tests/play_duplicate_settlement_checks.sql | Tests and documentation | H
+MOD | supabase/tests/play_entitlement_snapshot_checks.sql | Tests and documentation | H
+MOD | supabase/tests/play_india_price_validation_checks.sql | Tests and documentation | H
+NEW | supabase/tests/play_order_lane_checks.sql | Tests and documentation | H
+MOD | supabase/tests/play_payment_pg_checks.sql | Tests and documentation | H
+NEW | supabase/tests/play_prepared_runner_test.py | Tests and documentation | HV2,DB
+MOD | supabase/tests/play_terminal_recovery_checks.sql | Tests and documentation | H
+NEW | supabase/tests/play_test_financial_isolation_checks.sql | Tests and documentation | H,HF,HV2,DB
+NEW | supabase/tests/private_purchase_history_checks.sql | Tests and documentation | N26,HV2
+MOD | supabase/tests/question-paper-access-test.ts | Tests and documentation | L
+MOD | supabase/tests/razorpay-compensation-worker-selftest.cjs | Tests and documentation | HV2
+MOD | supabase/tests/referral_switch_off_paths.sql | Tests and documentation | H
+MOD | supabase/tests/run-all.sh | Tests and documentation | N26,H,HF,HV2,DB,M
+NEW | supabase/tests/run-play-lane-checks.py | Tests and documentation | HV2
+MOD | supabase/tests/run-remaining-audit-local.py | Tests and documentation | H
+MOD | supabase/tests/standalone-play-entitlement-selftest.cjs | Tests and documentation | N26,H
+MOD | supabase/tests/ucb_checks.sql | Tests and documentation | H
+
+Payment-test/documentation change semantics (applies to every exact test path above):
+ Previous behavior: synthetic fixtures/assertions reflected the predecessor endpoint,
+ RPC, UI, history or worker contract and lacked the newly recorded failure case.
+ Current behavior: fixtures use explicit lanes/private history where needed, add
+ ownership/proof/timeout/duplicate/token-size/lease assertions, and add disposable
+ environment guards. Named file/phase above identifies the exact change record;
+ its before/after hashes are in that phase's baseline/preservation manifest.
+ Reason: reproduce/fix the specific recorded High/Medium/Low/PA issue; no direct
+ product behavior or production provider call. Business functionality: none from
+ tests/docs themselves. Razorpay/wallet/referral impact: only regression coverage
+ and test fixture definitions, not live calculations. Necessity: targeted relevant
+ checks before deploying approved changes; new broad suites are not independently
+ mandatory launch tasks. Location: local test/docs only; no hosted test deployment.
+ CI source changed but no CI run was triggered. This classification does not turn
+ SQL fixture files or guarded migration-replay runners into permission to run them.
+
+APPENDIX B — REPRODUCIBLE READ-ONLY CHECKS USED TODAY
+
+1. git status --short; git log -18 --oneline --decorate; git diff --numstat;
+   targeted git diff and git show HEAD:<path>; all read-only Git operations.
+2. Python SHA-256 comparison of Phase7's 1,939 file map, 103 migration identities,
+   Nov26's 41 before-hashes against Git HEAD, and retained AAB; all passed.
+3. Pure Node assertPlayBuild probe with constructed public profile metadata:
+   isolated testing profile => true; production profile with provider=play =>
+   expected guard exception; actual production provider remains razorpay.
+4. File/line inspection of current payment paths, old captured verifier original
+   source candidate, individual nine migrations, retained schema/RPC parity and
+   scheduler/configuration evidence. Captured code was parsed as data, not run.
+5. Public official Google documentation only. No hosted project/Console/provider
+   API access, function invocation, database query, secret read or customer record.
+6. Final read-only path/hash and Git identity comparison excludes this one new
+   report. No generated evidence directory or new test/helper file was created.
+
+No 'passed' claim is made for device/Google/Console/hosted operations not executed.
+Theoretical future volume, guessed historical contamination and generic feature
+improvements are not counted as confirmed production defects.
+
+FINAL PRESERVATION RESULT
+
+PASS: all 6,546 preexisting baseline files have identical aggregate path/hash
+identity; no file added outside this one requested report or removed from that
+baseline. Git HEAD and full porcelain status (excluding this report) match the
+starting hashes exactly. All 1,939 Phase7 source entries remain unchanged.
+No hosted action occurred, so this task changed no hosted system; current hosted
+parity is not newly revalidated. Existing app/owner changes remain intact.
+
+Final unique finding counts: P0=2; P1=3; P2=5; P3=5; total=15.
+STOP: Day 1 complete. No Day 2 or Day 3 action has been performed. Any remediation,
+hosted access, scheduler change, build or release awaits explicit owner authority.
+
+GOOGLE PLAY BILLING: BLOCKED
+RAZORPAY: OBSERVED CHANGES
+WALLET AND REFERRAL: OBSERVED CHANGES
+PRODUCTION LAUNCH: NO-GO

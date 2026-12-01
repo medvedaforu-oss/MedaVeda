@@ -1,0 +1,10 @@
+{
+  "command": [
+    "python3",
+    "scripts/check-readiness-local.py",
+    "--output",
+    "docs/audit/play-production-readiness-final/phase-7-evidence/broad-initial"
+  ],
+  "exit": 1,
+  "seconds": 120.0
+}

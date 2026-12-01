@@ -1,0 +1,10 @@
+{
+  "plugins": [],
+  "iframes": [
+    {
+      "source": "https://127.0.0.1:46275/A.pdf",
+      "body": ""
+    }
+  ],
+  "frames": 1
+}

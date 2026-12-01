@@ -1,0 +1,11 @@
+{
+  "started_at_utc": "2026-11-27T16:41:30.193158+00:00",
+  "method": "POST",
+  "endpoint": "/v1/projects/xbvenkfmesugrbjuufyw/database/query/read-only",
+  "credential_source": "existing CLI account credential, memory only",
+  "query_sha256": "379b5bedd2afdd7c2bc9401be378ca59c5a30fe1c1e313213cc0d151317642e4",
+  "http_status": 201,
+  "content_type": "application/json",
+  "result": "SUCCESS",
+  "finished_at_utc": "2026-11-27T16:41:31.076959+00:00"
+}

@@ -1,0 +1,25 @@
+--- installed function definitions
++++ proposed function definitions
+@@ -29,6 +29,8 @@
+   if v_settings is null or not v_settings.enabled then
+     return jsonb_build_object('status', 'disabled', 'message', 'Referrals are not available right now.');
+   end if;
++
++  perform pg_advisory_xact_lock(hashtextextended('referral-eligibility:' || v_uid::text, 0));
+ 
+   select * into v_caller from public.profiles where id = v_uid;
+   if v_caller is null then
+@@ -90,8 +92,12 @@
+ 
+ create or replace function public.wallet_lock_order_parties(p_order text)
+ returns void language plpgsql security definer set search_path=public as $$
+-declare u uuid;
++declare u uuid; v_buyer uuid;
+ begin
++ select user_id into v_buyer from public.orders where id=p_order;
++ if v_buyer is not null then
++  perform pg_advisory_xact_lock(hashtextextended('referral-eligibility:' || v_buyer::text, 0));
++ end if;
+  for u in select uid from (
+   select user_id uid from public.orders where id=p_order
+   union select r.referrer_id from public.referrals r join public.orders o on o.user_id=r.referred_id where o.id=p_order

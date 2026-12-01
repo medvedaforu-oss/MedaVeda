@@ -1,0 +1,34 @@
+[
+  {
+    "name": "initdb",
+    "command": [
+      "/usr/lib/postgresql/17/bin/initdb",
+      "-D",
+      "/tmp/medveda-post-audit-8fuxx1k8/data",
+      "-U",
+      "postgres",
+      "--pwfile=/tmp/medveda-post-audit-8fuxx1k8/password",
+      "--auth-local=trust",
+      "--auth-host=scram-sha-256",
+      "--no-instructions"
+    ],
+    "exit": 0,
+    "seconds": 1.58,
+    "log": "initdb.log"
+  },
+  {
+    "name": "start",
+    "command": [
+      "/usr/lib/postgresql/17/bin/pg_ctl",
+      "-D",
+      "/tmp/medveda-post-audit-8fuxx1k8/data",
+      "-l",
+      "/tmp/medveda-post-audit-8fuxx1k8/server.log",
+      "-w",
+      "start"
+    ],
+    "exit": 1,
+    "seconds": 0.13,
+    "log": "start.log"
+  }
+]

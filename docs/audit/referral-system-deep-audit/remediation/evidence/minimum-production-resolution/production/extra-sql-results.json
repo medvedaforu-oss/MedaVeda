@@ -1,0 +1,208 @@
+[
+  {
+    "scenario_id": "REFUND-razorpay-pending",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reversal_entries": 0,
+      "reversed": 0,
+      "unrecovered": 0,
+      "access": 0
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reversal_entries": 0,
+      "reversed": 0,
+      "unrecovered": 0,
+      "access": 0
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "REFUND-razorpay-available",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reversal_entries": 1,
+      "reversed": 50,
+      "unrecovered": 0,
+      "access": 0
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reversal_entries": 1,
+      "reversed": 50.0,
+      "unrecovered": 0,
+      "access": 0
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "REFUND-razorpay-partial_spent",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reversal_entries": 1,
+      "reversed": 30,
+      "unrecovered": 1,
+      "access": 0
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reversal_entries": 1,
+      "reversed": 30.0,
+      "unrecovered": 1,
+      "access": 0
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "REFUND-razorpay-fully_spent",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reversal_entries": 0,
+      "reversed": 0,
+      "unrecovered": 1,
+      "access": 0
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reversal_entries": 0,
+      "reversed": 0,
+      "unrecovered": 1,
+      "access": 0
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "REFUND-play-pending",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reversal_entries": 0,
+      "reversed": 0,
+      "unrecovered": 0,
+      "access": 0
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reversal_entries": 0,
+      "reversed": 0,
+      "unrecovered": 0,
+      "access": 0
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "REFUND-play-available",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reversal_entries": 1,
+      "reversed": 50,
+      "unrecovered": 0,
+      "access": 0
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reversal_entries": 1,
+      "reversed": 50.0,
+      "unrecovered": 0,
+      "access": 0
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "REFUND-play-partial_spent",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reversal_entries": 1,
+      "reversed": 30,
+      "unrecovered": 1,
+      "access": 0
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reversal_entries": 1,
+      "reversed": 30.0,
+      "unrecovered": 1,
+      "access": 0
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "REFUND-play-fully_spent",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reversal_entries": 0,
+      "reversed": 0,
+      "unrecovered": 1,
+      "access": 0
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reversal_entries": 0,
+      "reversed": 0,
+      "unrecovered": 1,
+      "access": 0
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "CONC-REFUND-SETTLE-MATURE-1",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reward_count": 1,
+      "access": 0,
+      "max_reversal": true
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reward_count": 1,
+      "access": 0,
+      "max_reversal": true
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "CONC-REFUND-SETTLE-MATURE-2",
+    "expected": {
+      "available": 0,
+      "pending": 0,
+      "reward_count": 1,
+      "access": 0,
+      "max_reversal": true
+    },
+    "actual": {
+      "available": 0.0,
+      "pending": 0.0,
+      "reward_count": 1,
+      "access": 0,
+      "max_reversal": true
+    },
+    "result": "PASS",
+    "issue": null
+  }
+]

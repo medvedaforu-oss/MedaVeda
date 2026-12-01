@@ -1,3 +1,4 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import React, { useCallback, useState } from "react";
 import {
   View,
@@ -6,6 +7,7 @@ import {
   ScrollView,
   Alert,
   Share,
+  ActivityIndicator,
 } from "react-native";
 
 import { COLORS } from "../../theme/colors";
@@ -21,19 +23,22 @@ import BottomNav from "../../components/BottomNav";
 import useQuizStats from "../../hooks/useQuizStats";
 
 import { getCurrentUser, performSignOut } from "../../services/authState";
-import { fetchUserProfile, UserProfile } from "../../services/usersService";
+import useAccountProfile from "../../hooks/useAccountProfile";
+import SectionFeedback from "../../components/SectionFeedback";
 import { fetchReferralSettings } from "../../services/referralsService";
 import { SPACING } from "../../theme/spacing";
 import { logError } from "../../utils/logger";
 
 export default function ProfileScreen() {
+  const insets = useSafeAreaInsets();
   const navigation = useNavigation<any>();
 
   const user = getCurrentUser();
 
   const stats = useQuizStats();
 
-  const [profile, setProfile] = useState<UserProfile | null>(null);
+  const profileResource = useAccountProfile();
+  const profile = profileResource.value;
   const [logoutDialogVisible, setLogoutDialogVisible] = useState(false);
   // The Refer & Earn entry is hidden unless the program is switched on.
   const [referralsEnabled, setReferralsEnabled] = useState(false);
@@ -41,12 +46,8 @@ export default function ProfileScreen() {
   useFocusEffect(
     useCallback(() => {
       let active = true;
-      setProfile(null);
       setReferralsEnabled(false);
       if (!user) return;
-      fetchUserProfile(user.id)
-        .then(value => { if (active && getCurrentUser()?.id === user.id) setProfile(value); })
-        .catch((err) => logError("Failed to load profile:", err));
       fetchReferralSettings()
         .then((s) => { if (active && getCurrentUser()?.id === user.id) setReferralsEnabled(!!s?.enabled); })
         .catch(() => { if (active) setReferralsEnabled(false); });
@@ -83,9 +84,11 @@ export default function ProfileScreen() {
     <View style={styles.screen}>
       <ScrollView
         style={styles.container}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, {paddingTop: insets.top + SPACING.lg}]}
         showsVerticalScrollIndicator={false}
       >
+        {profileResource.loading && <ActivityIndicator accessibilityLabel="Loading profile" color={COLORS.accent} />}
+        <SectionFeedback title="Profile" error={profileResource.error} onRetry={profileResource.retry} busy={profileResource.loading} />
         <ProfileAvatar
           name={profile?.name || user?.email || "User"}
         />
@@ -109,7 +112,9 @@ export default function ProfileScreen() {
           </View>
         )}
 
-        <View style={styles.statsRow}>
+        <SectionFeedback title="Study progress" error={stats.error} onRetry={stats.refresh} busy={stats.loading} />
+        {stats.loading ? <ActivityIndicator accessibilityLabel="Loading study progress" color={COLORS.accent} /> : stats.error ?
+          <Text style={styles.detailText}>Study statistics unavailable.</Text> : <View style={styles.statsRow}>
           <StatCard
           title="Verified Attempts"
           value={stats.totalAttempts.toString()}
@@ -119,9 +124,9 @@ export default function ProfileScreen() {
             title="Best Score"
             value={`${stats.bestScore}%`}
           />
-        </View>
+        </View>}
 
-        {stats.legacyAttempts > 0 && (
+        {!stats.loading && !stats.error && stats.legacyAttempts > 0 && (
           <Text style={{ color: COLORS.subtitle, marginBottom: SPACING.md }}>
             {stats.legacyAttempts} earlier attempt(s) are unverified practice history.
           </Text>
@@ -179,7 +184,7 @@ export default function ProfileScreen() {
         <ProfileMenuCard
           icon="✏️"
           title="Edit Profile"
-          onPress={() => navigation.navigate("EditProfile")}
+          onPress={() => { if (!profileResource.loading && !profileResource.error && profile) navigation.navigate("EditProfile"); }}
           />
 
         <ProfileMenuCard

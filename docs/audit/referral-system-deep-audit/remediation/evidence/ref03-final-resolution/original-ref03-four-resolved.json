@@ -1,0 +1,162 @@
+[
+  {
+    "original_scenario_id": "CONC-ATTRIBUTION-AFTER-PURCHASE-1",
+    "original_defect": "settlement commits between eligibility check and referral commit",
+    "result": "PASS",
+    "verification": [
+      {
+        "scenario_id": "guard_razorpay_cap_attribution_first_1",
+        "result": "PASS",
+        "candidate": "guard",
+        "provider": "razorpay",
+        "order": "attribution_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 1,
+          "referrals": 1,
+          "first_order": true,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-e8861658b660\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+      },
+      {
+        "scenario_id": "guard_razorpay_row_settlement_first_1",
+        "result": "PASS",
+        "candidate": "guard",
+        "provider": "razorpay",
+        "order": "settlement_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 0,
+          "referrals": 0,
+          "first_order": false,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-bc47459e0c9c\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+      }
+    ],
+    "reason": "Original overtaking is blocked before Wallet acquisition; both valid serialization outcomes checked."
+  },
+  {
+    "original_scenario_id": "CONC-ATTRIBUTION-AFTER-PURCHASE-2",
+    "original_defect": "settlement commits between eligibility check and referral commit",
+    "result": "PASS",
+    "verification": [
+      {
+        "scenario_id": "guard_razorpay_cap_attribution_first_2",
+        "result": "PASS",
+        "candidate": "guard",
+        "provider": "razorpay",
+        "order": "attribution_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 1,
+          "referrals": 1,
+          "first_order": true,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-89a33438d3a1\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+      },
+      {
+        "scenario_id": "guard_razorpay_row_settlement_first_2",
+        "result": "PASS",
+        "candidate": "guard",
+        "provider": "razorpay",
+        "order": "settlement_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 0,
+          "referrals": 0,
+          "first_order": false,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-bd78568e0d7f\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+      }
+    ],
+    "reason": "Original overtaking is blocked before Wallet acquisition; both valid serialization outcomes checked."
+  },
+  {
+    "original_scenario_id": "CONC-DEFAULT-ATTRIBUTION-1",
+    "original_defect": "settlement commits between eligibility check and referral commit",
+    "result": "PASS",
+    "verification": [
+      {
+        "scenario_id": "guard_razorpay_table_attribution_first_1",
+        "result": "PASS",
+        "candidate": "guard",
+        "provider": "razorpay",
+        "order": "attribution_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 1,
+          "referrals": 1,
+          "first_order": true,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-88df58f20836\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+      },
+      {
+        "scenario_id": "guard_razorpay_row_settlement_first_1",
+        "result": "PASS",
+        "candidate": "guard",
+        "provider": "razorpay",
+        "order": "settlement_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 0,
+          "referrals": 0,
+          "first_order": false,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-bc47459e0c9c\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+      }
+    ],
+    "reason": "Original overtaking is blocked before Wallet acquisition; both valid serialization outcomes checked."
+  },
+  {
+    "original_scenario_id": "CONC-DEFAULT-ATTRIBUTION-2",
+    "original_defect": "settlement commits between eligibility check and referral commit",
+    "result": "PASS",
+    "verification": [
+      {
+        "scenario_id": "guard_razorpay_table_attribution_first_2",
+        "result": "PASS",
+        "candidate": "guard",
+        "provider": "razorpay",
+        "order": "attribution_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 1,
+          "referrals": 1,
+          "first_order": true,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-d146a66920d0\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n"
+      },
+      {
+        "scenario_id": "guard_razorpay_row_settlement_first_2",
+        "result": "PASS",
+        "candidate": "guard",
+        "provider": "razorpay",
+        "order": "settlement_first",
+        "actual": {
+          "purchases": 1,
+          "payments": 1,
+          "rewards": 0,
+          "referrals": 0,
+          "first_order": false,
+          "discount": 0.0
+        },
+        "rpc_output": "{\"sub\":\"f0000000-0000-0000-0000-bd78568e0d7f\",\"role\":\"authenticated\"}\n{\"status\": \"already_purchased\", \"message\": \"Referral codes must be applied before your first purchase.\"}\n"
+      }
+    ],
+    "reason": "Original overtaking is blocked before Wallet acquisition; both valid serialization outcomes checked."
+  }
+]

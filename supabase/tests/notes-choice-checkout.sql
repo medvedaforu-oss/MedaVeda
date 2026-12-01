@@ -15,9 +15,9 @@ insert into public.wallet_ledger(user_id,entry_type,status,amount,source,note) v
 insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type)
  values('choice_notes','Notes','chapter',500,'seed_c','bams',true,'notes');
 insert into public.orders(id,user_id,product_id,scope,chapter_id,course_id,amount,list_price,
- provider,play_sku,status,expires_at)
+ provider,play_sku,status,expires_at,play_order_lane)
  values('d9300000-0000-4000-8000-000000000010','d9300000-0000-4000-8000-000000000001',
- 'choice_notes','chapter','seed_c','bams',500,500,'play','fixture_sku','created',now()+interval '30 minutes');
+ 'choice_notes','chapter','seed_c','bams',500,500,'play','fixture_sku','created',now()+interval '30 minutes','production');
 
 do $$ declare j jsonb; k jsonb; oid text; begin
  j:=public.prepare_notes_choice_checkout('d9300000-0000-4000-8000-000000000001','d9300000-0000-4000-8000-000000000010','choice_notes',true,'KERALA');

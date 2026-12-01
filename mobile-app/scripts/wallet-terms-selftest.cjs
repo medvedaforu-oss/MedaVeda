@@ -8,7 +8,7 @@ const {harness,load,jsx,nodes,tick}=require('./ui-harness.cjs');
    react:h.react,'react/jsx-runtime':jsx,
    'react-native':{ScrollView:'ScrollView',Text:'Text',ActivityIndicator:'ActivityIndicator',View:'View',TouchableOpacity:'TouchableOpacity',Linking:{},StyleSheet:{create:s=>s}},
    '@react-navigation/native':{useNavigation:()=>({goBack(){}})},
-   '../../services/referralsService':{fetchReferralSettings:async()=>settings,formatRupees:n=>`₹${n}`,walletProductsText:()=> 'notes'},
+   '../../config/paymentProvider':{paymentProvider:'razorpay'},'../../services/referralsService':{fetchReferralSettings:async()=>settings,formatRupees:n=>`₹${n}`,walletProductsText:()=> 'notes'},
    '../../theme/colors':{COLORS:{}},'../../theme/fonts':{FONT:{}},'../../theme/spacing':{SPACING:{}}
   }).default;
   h.render(Screen);await tick();await tick();

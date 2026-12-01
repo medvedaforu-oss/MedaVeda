@@ -38,13 +38,13 @@ begin
     'Razorpay off purchase failed';
   assert not exists(select 1 from public.wallet_ledger where order_id=oid),
     'Razorpay off wrote wallet/referral ledger';
-  play:=public.create_play_order(p,'switch_note');
+  play:=public.create_play_order(p,'switch_note','production');
   assert play->>'ok'='true',
     'Play off order failed or not list price';
   oid:=play->>'order_id';
   assert (select amount=47 and wallet_amount=0 and referral_discount=0 from public.orders where id=oid),
     'Play off order has discount or wallet';
-  perform public.settle_play_purchase(p,oid,'switch_note',v_job.candidate_sku,'switch_off_play_token_123',now());
+  perform public.settle_play_purchase(p,oid,'switch_note',v_job.candidate_sku,'switch_off_play_token_123',now(),'production');
   assert exists(select 1 from public.purchases where order_id=oid and status='success'),
     'Play off purchase failed';
   assert not exists(select 1 from public.wallet_ledger where order_id=oid),

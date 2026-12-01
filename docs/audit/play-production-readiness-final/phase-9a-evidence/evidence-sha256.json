@@ -1,0 +1,310 @@
+{
+  "at_utc": "2026-11-27T17:35:25.957795+00:00",
+  "files": [
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/PROPOSED-A1-CREATION-CONTAINMENT.sql.txt",
+      "bytes": 2162,
+      "sha256": "10f1833861851de24fcb645dac92c5246496a8123da0b5a50108d0c543669e25"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/PROPOSED-A1-VERIFY.sql.txt",
+      "bytes": 1400,
+      "sha256": "1843aee168119f7dbda5c95652775a0e0e9bbb5c3652cfa5fdabdc6045f81d8b"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/baseline.json",
+      "bytes": 1559202,
+      "sha256": "9e40f660d4c692a70d0e276129f210a343bb2182a66c11ba65f9c9d8698f798e"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/candidate-comparison.json",
+      "bytes": 547532,
+      "sha256": "2e1e81e76db9b1a241b0fa5d2ea832891015684162ededbb9365aa3d2c9bac09"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/capture_platform_metadata.py",
+      "bytes": 2816,
+      "sha256": "1dd355c63ddf9a278c01d8ac328c1ec6684bdd330543c5bb80d22ce88674f004"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/connector-create-order-nonplay-test.json",
+      "bytes": 35387,
+      "sha256": "b7f34064cb35be8c2a1b29353aca4751b206dbf02403dc3a4202022316101ff6"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/connector-create-order.json",
+      "bytes": 34742,
+      "sha256": "d831106c82d800d010cb2969d8734a8a4489d43ec7564e494c5579803aa912c9"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/connector-create-play-order.json",
+      "bytes": 8470,
+      "sha256": "5fce351106034964fa8132ca7554dd363513a55b24ee7659397bdfccc194bc99"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/connector-create-standalone-play-order.json",
+      "bytes": 11454,
+      "sha256": "7d27f3c31d3354dae0881e728c0c06897b2cf6373c10b347c2f90f37f24464b1"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/connector-play-payment-worker.json",
+      "bytes": 28208,
+      "sha256": "229b9c1d0ba402048725b6ccc4e222b17617746146b5d81cb8662e4d31589769"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/connector-project-identity.json",
+      "bytes": 525,
+      "sha256": "5f923afa2331411dfb3538dc0e86dfbca7a1643416a0ad110d7a60166054102d"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/connector-question-paper-access.json",
+      "bytes": 26917,
+      "sha256": "26064ef7d64a54b58ff357fea454029758fac106cf3faf752361da531206c005"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/connector-razorpay-compensation-worker.json",
+      "bytes": 25254,
+      "sha256": "20a8a53f67adbb600b290b46fb97a635ee360ea16d070da226864e6e14f9041b"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/connector-razorpay-webhook-nonplay-test.json",
+      "bytes": 35326,
+      "sha256": "8cb5ab8b1d693b66e32e3a5054008557357932c49d0ad0a1f18e2cd0d0f99685"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/connector-razorpay-webhook.json",
+      "bytes": 94937,
+      "sha256": "8b0ace24b544d9004dd893712fdd2bcfe45953002296446ab2f7d055fdacc371"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/connector-sql-preflight-exact-query.json",
+      "bytes": 668,
+      "sha256": "913c4912b29fc3149f90e837367d1eb8cb1f8c8a4b8eacf11b2df46b11461db6"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/connector-sql-preflight.json",
+      "bytes": 1212,
+      "sha256": "767fe34bbaa8f2b77a30e91a8f4e894755ccbb73a24e9778616763f8cf25698d"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/connector-sync-play-catalog.json",
+      "bytes": 43632,
+      "sha256": "77c53a03a5c228e6d2bf20c4be193f2b96664b7032e359f90e04afb84f5c9e8b"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/connector-upload-note-pdf.json",
+      "bytes": 21133,
+      "sha256": "48d2c2cdab44633851ed3e46f589103230934a60bcc43c510683dae97920859f"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/connector-verify-payment-nonplay-test.json",
+      "bytes": 35316,
+      "sha256": "fd7e96d36e338212e0349f916afb774db491cd8ac852a64b8803558966012041"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/connector-verify-payment.json",
+      "bytes": 91080,
+      "sha256": "fea9887ac0eb264c325a9839edb03c9ff354c436ab46d70f738423ac117d9a3e"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/connector-verify-play-purchase.json",
+      "bytes": 22999,
+      "sha256": "d10f72438343755518989d7540d59f6e480a79e819fd5225836698d897245fa5"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/connector-verify-standalone-play-purchase.json",
+      "bytes": 41782,
+      "sha256": "c80dd1f119a9649ec24845978a69184f913df5951f2b901827b8c86637c130c4"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/credential-pattern-review.json",
+      "bytes": 270,
+      "sha256": "a58d043b994c6dee374c69bf5eeaff876d9d4ddb02e7352eaaf1e467d7c5298d"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/current-migration-comparison.json",
+      "bytes": 24934,
+      "sha256": "9ad217ad8d067eb99b33bd2175427d8f28668b53f36bc7a5a5f10c2b9127b73a"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/edge-bracket-comparison.json",
+      "bytes": 165,
+      "sha256": "ecd9a43f2c1ca2462431a4707bd0c600cf7bf34391d3344a17b2c6e1a8c34438"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/edge-inventory-postflight.json",
+      "bytes": 13341,
+      "sha256": "1db77f6b5081de0cb6d038dba2eca502fcb00f3099d978bb4746422537c126dd"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/financial-controls-decoded.json",
+      "bytes": 452,
+      "sha256": "d54a6748101fba7e359db6432a769b6d0ad1abaeaccdd74960ac1fb9f579f0a8"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/financial-controls.json",
+      "bytes": 1818,
+      "sha256": "9f7922e9924a2971bb1d3986d2898b13263d4b453c14fa09a369d91484ca966b"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/fresh-edge-source-hashes-normalized.json",
+      "bytes": 32850,
+      "sha256": "79ab9e8e123bc86f3a878d06e4e92649275a5e802f84eb4d8067f63acba82fa8"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/fresh-edge-source-hashes.json",
+      "bytes": 32562,
+      "sha256": "5a70ebbd15b46b4179f37ed29ead774e92dba9b169e0d73a0629f5248fae8eca"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/function-catalog-decoded.json",
+      "bytes": 336191,
+      "sha256": "45ff171cfc267f5061ef4f55bc02cc07374ec620628bb994f7cc2ba1677cd293"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/function-catalog.json",
+      "bytes": 340309,
+      "sha256": "08a1030cb845799087fc4bb31ca8dfe6fe039cccffd4272df1a195be80fa04ab"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/git-after-final.txt",
+      "bytes": 87611,
+      "sha256": "66bd80f8a1e6cb6e884461fc434120e27c11a1ad91953483ef59fe4310d3b7b8"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/git-after.txt",
+      "bytes": 87086,
+      "sha256": "b0b064ac71fad68f84cd0fe3eb611e9ba5b48070be970daf8e2965196da1b1fe"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/git-before.txt",
+      "bytes": 82170,
+      "sha256": "3e5228ab56e0aa3d33b3361afe4616ea53aeb8beceadb8f545bf6e100ae2d0e3"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/git-diff-check.json",
+      "bytes": 248,
+      "sha256": "9733a9be8fc81d0032f6fe1969eddc01481c15895c856e97dd16a906261dc744"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/grants-policies-decoded.json",
+      "bytes": 40802,
+      "sha256": "858f25379a061e161992d49152804beedaa2c79c4c0264abae23a66e1898fe7f"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/grants-policies.json",
+      "bytes": 36882,
+      "sha256": "62babd5d07e680222f71fe95073291dc9e45690b64d247eff6f194e3a2cf0903"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/local-contract-check-observation.json",
+      "bytes": 344,
+      "sha256": "5816b52111b16d6b68364e0ed545fa90b47d05f8d5be5665469205fcc8759adf"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/migration-ledger-decoded.json",
+      "bytes": 7742,
+      "sha256": "e2b9f7a6bddeba12f512a29fd890a15cff2bafe5f504dd394ea123d40a542f79"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/migration-ledger.json",
+      "bytes": 9277,
+      "sha256": "5e81aa2968a6f775c3429361551aadfdd2ab5ef60cd832e1766b1faab1caf97b"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/operational-aggregates-postflight.json",
+      "bytes": 1948,
+      "sha256": "6c80e2e6c6d11d99c8adccfd712d1d72e5490efd3c083d5738112e23a4a6219a"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/platform-backup-metadata-permitted.json",
+      "bytes": 493,
+      "sha256": "d3a78bc7a93a7f02ae1a3131f9067a69a434ee80ecd0183305a1cddd49e788fa"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/platform-backup-metadata.json",
+      "bytes": 341,
+      "sha256": "6bc203ce8f4ce7ca65c18322c5a76e79aa31f25dc89481f3158cb2e1a0b6f561"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/platform-secret-name-metadata-permitted.json",
+      "bytes": 2726,
+      "sha256": "4f5fc22fc973f21574aef228133e5393bfeb9a3ded8a603ed1a150602625ead1"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/platform-secret-name-metadata.json",
+      "bytes": 332,
+      "sha256": "71e2308ca91ed20f41233598041191f31ea3b8c8d0373a271259a0f2d8544e99"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/prepare_plan.py",
+      "bytes": 18557,
+      "sha256": "734d745aeea77ba8c402b9ea7915b804372030f3655c9625891df9a023a60ecf"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/preservation-final-rechecked.json",
+      "bytes": 284,
+      "sha256": "b4e59653a535893b181b93210810f13e28d555f5b158fabf26286fdbddaaff5d"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/preservation-final.json",
+      "bytes": 427,
+      "sha256": "e167826fee44174780cd1c7d7e63304244919202622130b8ae2d3ba0abb159fa"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/privileged-view-metadata-decoded.json",
+      "bytes": 5492,
+      "sha256": "a7c4daf4f32e8206dd64986a2dbd0a1e4701ed1003d92e6e929d9cac449a2fe9"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/privileged-view-metadata.json",
+      "bytes": 7023,
+      "sha256": "bffbb382a688157204a058277fa192efbbfe02b0fa7fadc3a56032e5db462354"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/proposed-A1-tool-arguments.json",
+      "bytes": 2666,
+      "sha256": "87313de374eaebbcde2748acba194008bf5dbea06082cb2e385bc3a9172219bd"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/proposed-containment-change-manifest.json",
+      "bytes": 11156,
+      "sha256": "934f3f56a91c081520e248e664a8d941af692af098b46f51cb2e5a285519c526"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/release-gates-g01-g24.json",
+      "bytes": 21222,
+      "sha256": "df93580cc5cbcd7e8f8436da050bc582c3e13fed52d68a86ec7e94deaca1b615"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/report-validation-final.json",
+      "bytes": 873,
+      "sha256": "e78d44551400a2bc437390e830c934adcedbf67cd871f1f2daf77c4abbc59f91"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/report-validation.json",
+      "bytes": 732,
+      "sha256": "916773cdcd0de2719981fac80bf3f0a26ddd3df81bea042f0c6d724dfc34f0a7"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/reviewed-deployment-inputs.json",
+      "bytes": 44627,
+      "sha256": "7bd5695d9b8fa2cbc94aa952eb98d6c4f537a076b011cf263ede6d331b7b7569"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/reviewed-evidence-hashes.json",
+      "bytes": 4034,
+      "sha256": "c02255e623442b56aa1385361b9016e1a5737a3702db3b103006fe9af6a0d0b2"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/schema-jobs-decoded.json",
+      "bytes": 4608,
+      "sha256": "66705b4baf416eb2f94c6cc7e04c417726e44a52a316a49a73112a4290d73be8"
+    },
+    {
+      "path": "docs/audit/play-production-readiness-final/phase-9a-evidence/schema-jobs.json",
+      "bytes": 5854,
+      "sha256": "de9b5337c0024137166b74d7bc4ca486f34ea360e501d94dddd177652509e35e"
+    }
+  ]
+}

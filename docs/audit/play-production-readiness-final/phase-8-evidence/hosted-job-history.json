@@ -1,0 +1,2002 @@
+[
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9498,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:39:00.018213+00",
+    "end_time": "2026-11-27 16:39:00.025458+00",
+    "execution_seconds": "0.007245",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9497,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:38:00.011931+00",
+    "end_time": "2026-11-27 16:38:00.015134+00",
+    "execution_seconds": "0.003203",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9496,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:37:00.033289+00",
+    "end_time": "2026-11-27 16:37:00.042742+00",
+    "execution_seconds": "0.009453",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9495,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:36:00.011537+00",
+    "end_time": "2026-11-27 16:36:00.016192+00",
+    "execution_seconds": "0.004655",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9494,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:35:00.046428+00",
+    "end_time": "2026-11-27 16:35:00.057674+00",
+    "execution_seconds": "0.011246",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9493,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:34:00.048955+00",
+    "end_time": "2026-11-27 16:34:00.051949+00",
+    "execution_seconds": "0.002994",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9492,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:33:00.034706+00",
+    "end_time": "2026-11-27 16:33:00.052121+00",
+    "execution_seconds": "0.017415",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9491,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:32:00.011011+00",
+    "end_time": "2026-11-27 16:32:00.014666+00",
+    "execution_seconds": "0.003655",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9490,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:31:00.086777+00",
+    "end_time": "2026-11-27 16:31:00.113527+00",
+    "execution_seconds": "0.026750",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9489,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:30:00.025419+00",
+    "end_time": "2026-11-27 16:30:00.028339+00",
+    "execution_seconds": "0.002920",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9487,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:29:00.036194+00",
+    "end_time": "2026-11-27 16:29:00.055955+00",
+    "execution_seconds": "0.019761",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9486,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:28:00.012045+00",
+    "end_time": "2026-11-27 16:28:00.014764+00",
+    "execution_seconds": "0.002719",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9485,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:27:00.023013+00",
+    "end_time": "2026-11-27 16:27:00.031241+00",
+    "execution_seconds": "0.008228",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9484,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:26:00.010962+00",
+    "end_time": "2026-11-27 16:26:00.01672+00",
+    "execution_seconds": "0.005758",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9483,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:25:00.020779+00",
+    "end_time": "2026-11-27 16:25:00.030673+00",
+    "execution_seconds": "0.009894",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9482,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:24:00.018013+00",
+    "end_time": "2026-11-27 16:24:00.021221+00",
+    "execution_seconds": "0.003208",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9481,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:23:00.076332+00",
+    "end_time": "2026-11-27 16:23:00.091391+00",
+    "execution_seconds": "0.015059",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9480,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:22:00.082314+00",
+    "end_time": "2026-11-27 16:22:00.099489+00",
+    "execution_seconds": "0.017175",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9479,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:21:00.09498+00",
+    "end_time": "2026-11-27 16:21:00.135173+00",
+    "execution_seconds": "0.040193",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9478,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:20:00.012213+00",
+    "end_time": "2026-11-27 16:20:00.015181+00",
+    "execution_seconds": "0.002968",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9477,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:19:00.032936+00",
+    "end_time": "2026-11-27 16:19:00.041683+00",
+    "execution_seconds": "0.008747",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9476,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:18:00.011415+00",
+    "end_time": "2026-11-27 16:18:00.014195+00",
+    "execution_seconds": "0.002780",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9475,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:17:00.029503+00",
+    "end_time": "2026-11-27 16:17:00.03843+00",
+    "execution_seconds": "0.008927",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9474,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:16:00.013128+00",
+    "end_time": "2026-11-27 16:16:00.021286+00",
+    "execution_seconds": "0.008158",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9473,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:15:00.050477+00",
+    "end_time": "2026-11-27 16:15:00.05551+00",
+    "execution_seconds": "0.005033",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9471,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:14:00.089104+00",
+    "end_time": "2026-11-27 16:14:00.112765+00",
+    "execution_seconds": "0.023661",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9470,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:13:00.016853+00",
+    "end_time": "2026-11-27 16:13:00.048211+00",
+    "execution_seconds": "0.031358",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9469,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:12:00.011566+00",
+    "end_time": "2026-11-27 16:12:00.016578+00",
+    "execution_seconds": "0.005012",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9468,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:11:00.011326+00",
+    "end_time": "2026-11-27 16:11:00.014154+00",
+    "execution_seconds": "0.002828",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9467,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:10:00.116513+00",
+    "end_time": "2026-11-27 16:10:00.13175+00",
+    "execution_seconds": "0.015237",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9466,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:09:00.012142+00",
+    "end_time": "2026-11-27 16:09:00.015154+00",
+    "execution_seconds": "0.003012",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9465,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:08:00.035907+00",
+    "end_time": "2026-11-27 16:08:00.049014+00",
+    "execution_seconds": "0.013107",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9464,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:07:00.01015+00",
+    "end_time": "2026-11-27 16:07:00.012951+00",
+    "execution_seconds": "0.002801",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9463,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:06:00.036887+00",
+    "end_time": "2026-11-27 16:06:00.055873+00",
+    "execution_seconds": "0.018986",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9462,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:05:00.011701+00",
+    "end_time": "2026-11-27 16:05:00.015455+00",
+    "execution_seconds": "0.003754",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9461,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:04:00.15725+00",
+    "end_time": "2026-11-27 16:04:00.180014+00",
+    "execution_seconds": "0.022764",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9460,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:03:00.029633+00",
+    "end_time": "2026-11-27 16:03:00.044626+00",
+    "execution_seconds": "0.014993",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9459,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:02:00.133744+00",
+    "end_time": "2026-11-27 16:02:00.162446+00",
+    "execution_seconds": "0.028702",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9458,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:01:00.011171+00",
+    "end_time": "2026-11-27 16:01:00.01439+00",
+    "execution_seconds": "0.003219",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9457,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 16:00:00.105154+00",
+    "end_time": "2026-11-27 16:00:00.114027+00",
+    "execution_seconds": "0.008873",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9454,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:59:00.016874+00",
+    "end_time": "2026-11-27 15:59:00.021144+00",
+    "execution_seconds": "0.004270",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9453,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:58:00.045862+00",
+    "end_time": "2026-11-27 15:58:00.062249+00",
+    "execution_seconds": "0.016387",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9452,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:57:00.011412+00",
+    "end_time": "2026-11-27 15:57:00.014235+00",
+    "execution_seconds": "0.002823",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9451,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:56:00.024047+00",
+    "end_time": "2026-11-27 15:56:00.029384+00",
+    "execution_seconds": "0.005337",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9450,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:55:00.010486+00",
+    "end_time": "2026-11-27 15:55:00.014908+00",
+    "execution_seconds": "0.004422",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9449,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:54:00.125425+00",
+    "end_time": "2026-11-27 15:54:00.164599+00",
+    "execution_seconds": "0.039174",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9448,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:53:00.012088+00",
+    "end_time": "2026-11-27 15:53:00.014975+00",
+    "execution_seconds": "0.002887",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9447,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:52:00.085055+00",
+    "end_time": "2026-11-27 15:52:00.096886+00",
+    "execution_seconds": "0.011831",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9446,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:51:00.012612+00",
+    "end_time": "2026-11-27 15:51:00.020842+00",
+    "execution_seconds": "0.008230",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9445,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:50:00.022339+00",
+    "end_time": "2026-11-27 15:50:00.028863+00",
+    "execution_seconds": "0.006524",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9444,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:49:00.021334+00",
+    "end_time": "2026-11-27 15:49:00.029757+00",
+    "execution_seconds": "0.008423",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9443,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:48:00.087879+00",
+    "end_time": "2026-11-27 15:48:00.098975+00",
+    "execution_seconds": "0.011096",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9442,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:47:00.011552+00",
+    "end_time": "2026-11-27 15:47:00.014459+00",
+    "execution_seconds": "0.002907",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9441,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:46:00.034775+00",
+    "end_time": "2026-11-27 15:46:00.042013+00",
+    "execution_seconds": "0.007238",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9440,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:45:00.026838+00",
+    "end_time": "2026-11-27 15:45:00.030593+00",
+    "execution_seconds": "0.003755",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9438,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:44:00.049854+00",
+    "end_time": "2026-11-27 15:44:00.063853+00",
+    "execution_seconds": "0.013999",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9437,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:43:00.083855+00",
+    "end_time": "2026-11-27 15:43:00.106595+00",
+    "execution_seconds": "0.022740",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9436,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:42:00.07665+00",
+    "end_time": "2026-11-27 15:42:00.085292+00",
+    "execution_seconds": "0.008642",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9435,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:41:00.011095+00",
+    "end_time": "2026-11-27 15:41:00.013853+00",
+    "execution_seconds": "0.002758",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9434,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:40:00.05222+00",
+    "end_time": "2026-11-27 15:40:00.057915+00",
+    "execution_seconds": "0.005695",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9433,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:39:00.018369+00",
+    "end_time": "2026-11-27 15:39:00.02149+00",
+    "execution_seconds": "0.003121",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9432,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:38:00.020984+00",
+    "end_time": "2026-11-27 15:38:00.026947+00",
+    "execution_seconds": "0.005963",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9431,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:37:00.009387+00",
+    "end_time": "2026-11-27 15:37:00.012186+00",
+    "execution_seconds": "0.002799",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9430,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:36:00.122307+00",
+    "end_time": "2026-11-27 15:36:00.135187+00",
+    "execution_seconds": "0.012880",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9429,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:35:00.01094+00",
+    "end_time": "2026-11-27 15:35:00.013725+00",
+    "execution_seconds": "0.002785",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9428,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:34:00.017418+00",
+    "end_time": "2026-11-27 15:34:00.02207+00",
+    "execution_seconds": "0.004652",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9427,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:33:00.010067+00",
+    "end_time": "2026-11-27 15:33:00.012895+00",
+    "execution_seconds": "0.002828",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9426,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:32:00.223302+00",
+    "end_time": "2026-11-27 15:32:00.254033+00",
+    "execution_seconds": "0.030731",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9425,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:31:00.011362+00",
+    "end_time": "2026-11-27 15:31:00.016412+00",
+    "execution_seconds": "0.005050",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9424,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:30:00.047554+00",
+    "end_time": "2026-11-27 15:30:00.056086+00",
+    "execution_seconds": "0.008532",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9422,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:29:00.017932+00",
+    "end_time": "2026-11-27 15:29:00.022714+00",
+    "execution_seconds": "0.004782",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9421,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:28:00.194617+00",
+    "end_time": "2026-11-27 15:28:00.214239+00",
+    "execution_seconds": "0.019622",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9420,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:27:00.011168+00",
+    "end_time": "2026-11-27 15:27:00.014011+00",
+    "execution_seconds": "0.002843",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9419,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:26:00.103722+00",
+    "end_time": "2026-11-27 15:26:00.119002+00",
+    "execution_seconds": "0.015280",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9418,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:25:00.010885+00",
+    "end_time": "2026-11-27 15:25:00.013769+00",
+    "execution_seconds": "0.002884",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9417,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:24:00.03283+00",
+    "end_time": "2026-11-27 15:24:00.042911+00",
+    "execution_seconds": "0.010081",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9416,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:23:00.012437+00",
+    "end_time": "2026-11-27 15:23:00.019148+00",
+    "execution_seconds": "0.006711",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9415,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:22:00.086069+00",
+    "end_time": "2026-11-27 15:22:00.105101+00",
+    "execution_seconds": "0.019032",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9414,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:21:00.075714+00",
+    "end_time": "2026-11-27 15:21:00.117657+00",
+    "execution_seconds": "0.041943",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9413,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:20:00.077386+00",
+    "end_time": "2026-11-27 15:20:00.089214+00",
+    "execution_seconds": "0.011828",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9412,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:19:00.016023+00",
+    "end_time": "2026-11-27 15:19:00.019378+00",
+    "execution_seconds": "0.003355",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9411,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:18:00.044755+00",
+    "end_time": "2026-11-27 15:18:00.054263+00",
+    "execution_seconds": "0.009508",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9410,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:17:00.011895+00",
+    "end_time": "2026-11-27 15:17:00.015053+00",
+    "execution_seconds": "0.003158",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9409,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:16:00.075078+00",
+    "end_time": "2026-11-27 15:16:00.083374+00",
+    "execution_seconds": "0.008296",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9408,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:15:00.019785+00",
+    "end_time": "2026-11-27 15:15:00.023277+00",
+    "execution_seconds": "0.003492",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9406,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:14:00.021624+00",
+    "end_time": "2026-11-27 15:14:00.026997+00",
+    "execution_seconds": "0.005373",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9405,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:13:00.011706+00",
+    "end_time": "2026-11-27 15:13:00.014541+00",
+    "execution_seconds": "0.002835",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9404,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:12:00.211118+00",
+    "end_time": "2026-11-27 15:12:00.236268+00",
+    "execution_seconds": "0.025150",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9403,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:11:00.060347+00",
+    "end_time": "2026-11-27 15:11:00.075665+00",
+    "execution_seconds": "0.015318",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9402,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:10:00.101861+00",
+    "end_time": "2026-11-27 15:10:00.118096+00",
+    "execution_seconds": "0.016235",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9401,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:09:00.019117+00",
+    "end_time": "2026-11-27 15:09:00.022421+00",
+    "execution_seconds": "0.003304",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9400,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:08:00.0328+00",
+    "end_time": "2026-11-27 15:08:00.047788+00",
+    "execution_seconds": "0.014988",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9399,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:07:00.011267+00",
+    "end_time": "2026-11-27 15:07:00.014248+00",
+    "execution_seconds": "0.002981",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9398,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:06:00.120757+00",
+    "end_time": "2026-11-27 15:06:00.153464+00",
+    "execution_seconds": "0.032707",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9397,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:05:00.012462+00",
+    "end_time": "2026-11-27 15:05:00.015297+00",
+    "execution_seconds": "0.002835",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9396,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:04:00.120124+00",
+    "end_time": "2026-11-27 15:04:00.13797+00",
+    "execution_seconds": "0.017846",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9395,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:03:00.022266+00",
+    "end_time": "2026-11-27 15:03:00.026226+00",
+    "execution_seconds": "0.003960",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9394,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:02:00.544289+00",
+    "end_time": "2026-11-27 15:02:00.598494+00",
+    "execution_seconds": "0.054205",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9393,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:01:00.011205+00",
+    "end_time": "2026-11-27 15:01:00.014339+00",
+    "execution_seconds": "0.003134",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9392,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 15:00:00.105384+00",
+    "end_time": "2026-11-27 15:00:00.11265+00",
+    "execution_seconds": "0.007266",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9389,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:59:00.018156+00",
+    "end_time": "2026-11-27 14:59:00.02104+00",
+    "execution_seconds": "0.002884",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9388,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:58:00.023432+00",
+    "end_time": "2026-11-27 14:58:00.029194+00",
+    "execution_seconds": "0.005762",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9387,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:57:00.011536+00",
+    "end_time": "2026-11-27 14:57:00.014534+00",
+    "execution_seconds": "0.002998",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9386,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:56:00.015573+00",
+    "end_time": "2026-11-27 14:56:00.020933+00",
+    "execution_seconds": "0.005360",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9385,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:55:00.012119+00",
+    "end_time": "2026-11-27 14:55:00.023404+00",
+    "execution_seconds": "0.011285",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9384,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:54:00.058717+00",
+    "end_time": "2026-11-27 14:54:00.077055+00",
+    "execution_seconds": "0.018338",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9383,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:53:00.086961+00",
+    "end_time": "2026-11-27 14:53:00.103932+00",
+    "execution_seconds": "0.016971",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9382,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:52:00.072938+00",
+    "end_time": "2026-11-27 14:52:00.091662+00",
+    "execution_seconds": "0.018724",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9381,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:51:00.011594+00",
+    "end_time": "2026-11-27 14:51:00.014464+00",
+    "execution_seconds": "0.002870",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9380,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:50:00.072637+00",
+    "end_time": "2026-11-27 14:50:00.078473+00",
+    "execution_seconds": "0.005836",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9379,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:49:00.017754+00",
+    "end_time": "2026-11-27 14:49:00.020619+00",
+    "execution_seconds": "0.002865",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9378,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:48:00.039914+00",
+    "end_time": "2026-11-27 14:48:00.047134+00",
+    "execution_seconds": "0.007220",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9377,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:47:00.011692+00",
+    "end_time": "2026-11-27 14:47:00.015291+00",
+    "execution_seconds": "0.003599",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9376,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:46:00.029128+00",
+    "end_time": "2026-11-27 14:46:00.046767+00",
+    "execution_seconds": "0.017639",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9375,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:45:00.027236+00",
+    "end_time": "2026-11-27 14:45:00.033508+00",
+    "execution_seconds": "0.006272",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9373,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:44:00.036656+00",
+    "end_time": "2026-11-27 14:44:00.045752+00",
+    "execution_seconds": "0.009096",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9372,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:43:00.013999+00",
+    "end_time": "2026-11-27 14:43:00.017867+00",
+    "execution_seconds": "0.003868",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9371,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:42:00.112313+00",
+    "end_time": "2026-11-27 14:42:00.128692+00",
+    "execution_seconds": "0.016379",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9370,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:41:00.103406+00",
+    "end_time": "2026-11-27 14:41:00.135546+00",
+    "execution_seconds": "0.032140",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9369,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:40:00.094691+00",
+    "end_time": "2026-11-27 14:40:00.105154+00",
+    "execution_seconds": "0.010463",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9368,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:39:00.017662+00",
+    "end_time": "2026-11-27 14:39:00.022196+00",
+    "execution_seconds": "0.004534",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9367,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:38:00.066555+00",
+    "end_time": "2026-11-27 14:38:00.075635+00",
+    "execution_seconds": "0.009080",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9366,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:37:00.01073+00",
+    "end_time": "2026-11-27 14:37:00.015927+00",
+    "execution_seconds": "0.005197",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9365,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:36:00.096492+00",
+    "end_time": "2026-11-27 14:36:00.109317+00",
+    "execution_seconds": "0.012825",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9364,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:35:00.010751+00",
+    "end_time": "2026-11-27 14:35:00.013571+00",
+    "execution_seconds": "0.002820",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9363,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:34:00.04113+00",
+    "end_time": "2026-11-27 14:34:00.053709+00",
+    "execution_seconds": "0.012579",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9362,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:33:00.01267+00",
+    "end_time": "2026-11-27 14:33:00.021308+00",
+    "execution_seconds": "0.008638",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9361,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:32:00.149077+00",
+    "end_time": "2026-11-27 14:32:00.170479+00",
+    "execution_seconds": "0.021402",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9360,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:31:00.130698+00",
+    "end_time": "2026-11-27 14:31:00.173215+00",
+    "execution_seconds": "0.042517",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9359,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:30:00.101942+00",
+    "end_time": "2026-11-27 14:30:00.116544+00",
+    "execution_seconds": "0.014602",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9357,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:29:00.017662+00",
+    "end_time": "2026-11-27 14:29:00.020518+00",
+    "execution_seconds": "0.002856",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9356,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:28:00.029268+00",
+    "end_time": "2026-11-27 14:28:00.039996+00",
+    "execution_seconds": "0.010728",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9355,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:27:00.011655+00",
+    "end_time": "2026-11-27 14:27:00.01458+00",
+    "execution_seconds": "0.002925",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9354,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:26:00.02809+00",
+    "end_time": "2026-11-27 14:26:00.036361+00",
+    "execution_seconds": "0.008271",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9353,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:25:00.011513+00",
+    "end_time": "2026-11-27 14:25:00.015031+00",
+    "execution_seconds": "0.003518",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9352,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:24:00.031544+00",
+    "end_time": "2026-11-27 14:24:00.043863+00",
+    "execution_seconds": "0.012319",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9351,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:23:00.092096+00",
+    "end_time": "2026-11-27 14:23:00.131287+00",
+    "execution_seconds": "0.039191",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9350,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:22:00.02106+00",
+    "end_time": "2026-11-27 14:22:00.026921+00",
+    "execution_seconds": "0.005861",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9349,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:21:00.011937+00",
+    "end_time": "2026-11-27 14:21:00.014778+00",
+    "execution_seconds": "0.002841",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9348,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:20:00.03355+00",
+    "end_time": "2026-11-27 14:20:00.047133+00",
+    "execution_seconds": "0.013583",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9347,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:19:00.019246+00",
+    "end_time": "2026-11-27 14:19:00.022394+00",
+    "execution_seconds": "0.003148",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9346,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:18:00.021972+00",
+    "end_time": "2026-11-27 14:18:00.024756+00",
+    "execution_seconds": "0.002784",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9345,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:17:00.011172+00",
+    "end_time": "2026-11-27 14:17:00.01408+00",
+    "execution_seconds": "0.002908",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9344,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:16:00.012424+00",
+    "end_time": "2026-11-27 14:16:00.020025+00",
+    "execution_seconds": "0.007601",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9343,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:15:00.096339+00",
+    "end_time": "2026-11-27 14:15:00.114236+00",
+    "execution_seconds": "0.017897",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9341,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:14:00.01742+00",
+    "end_time": "2026-11-27 14:14:00.025579+00",
+    "execution_seconds": "0.008159",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9340,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:13:00.011828+00",
+    "end_time": "2026-11-27 14:13:00.014696+00",
+    "execution_seconds": "0.002868",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9339,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:12:00.013184+00",
+    "end_time": "2026-11-27 14:12:00.025366+00",
+    "execution_seconds": "0.012182",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9338,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:11:00.012288+00",
+    "end_time": "2026-11-27 14:11:00.018415+00",
+    "execution_seconds": "0.006127",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9337,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:10:00.013777+00",
+    "end_time": "2026-11-27 14:10:00.027154+00",
+    "execution_seconds": "0.013377",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9336,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:09:00.018972+00",
+    "end_time": "2026-11-27 14:09:00.02362+00",
+    "execution_seconds": "0.004648",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9335,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:08:00.011256+00",
+    "end_time": "2026-11-27 14:08:00.013969+00",
+    "execution_seconds": "0.002713",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9334,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:07:00.011823+00",
+    "end_time": "2026-11-27 14:07:00.021508+00",
+    "execution_seconds": "0.009685",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9333,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:06:00.066038+00",
+    "end_time": "2026-11-27 14:06:00.07371+00",
+    "execution_seconds": "0.007672",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9332,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:05:00.088661+00",
+    "end_time": "2026-11-27 14:05:00.110826+00",
+    "execution_seconds": "0.022165",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9331,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:04:00.125423+00",
+    "end_time": "2026-11-27 14:04:00.16549+00",
+    "execution_seconds": "0.040067",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9330,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:03:00.011634+00",
+    "end_time": "2026-11-27 14:03:00.014931+00",
+    "execution_seconds": "0.003297",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9329,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:02:00.011958+00",
+    "end_time": "2026-11-27 14:02:00.020092+00",
+    "execution_seconds": "0.008134",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9328,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:01:00.01202+00",
+    "end_time": "2026-11-27 14:01:00.014828+00",
+    "execution_seconds": "0.002808",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9327,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 14:00:00.035928+00",
+    "end_time": "2026-11-27 14:00:00.047848+00",
+    "execution_seconds": "0.011920",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9324,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:59:00.01831+00",
+    "end_time": "2026-11-27 13:59:00.022002+00",
+    "execution_seconds": "0.003692",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9323,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:58:00.01217+00",
+    "end_time": "2026-11-27 13:58:00.016121+00",
+    "execution_seconds": "0.003951",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9322,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:57:00.0116+00",
+    "end_time": "2026-11-27 13:57:00.014404+00",
+    "execution_seconds": "0.002804",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9321,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:56:00.019215+00",
+    "end_time": "2026-11-27 13:56:00.030304+00",
+    "execution_seconds": "0.011089",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9320,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:55:00.01137+00",
+    "end_time": "2026-11-27 13:55:00.018575+00",
+    "execution_seconds": "0.007205",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9319,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:54:00.020626+00",
+    "end_time": "2026-11-27 13:54:00.02786+00",
+    "execution_seconds": "0.007234",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9318,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:53:00.071141+00",
+    "end_time": "2026-11-27 13:53:00.091057+00",
+    "execution_seconds": "0.019916",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9317,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:52:00.018307+00",
+    "end_time": "2026-11-27 13:52:00.031852+00",
+    "execution_seconds": "0.013545",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9316,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:51:00.011771+00",
+    "end_time": "2026-11-27 13:51:00.015173+00",
+    "execution_seconds": "0.003402",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9315,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:50:00.019665+00",
+    "end_time": "2026-11-27 13:50:00.02584+00",
+    "execution_seconds": "0.006175",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9314,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:49:00.01559+00",
+    "end_time": "2026-11-27 13:49:00.018964+00",
+    "execution_seconds": "0.003374",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9313,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:48:00.01336+00",
+    "end_time": "2026-11-27 13:48:00.020681+00",
+    "execution_seconds": "0.007321",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9312,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:47:00.011366+00",
+    "end_time": "2026-11-27 13:47:00.014135+00",
+    "execution_seconds": "0.002769",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9311,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:46:00.018619+00",
+    "end_time": "2026-11-27 13:46:00.028755+00",
+    "execution_seconds": "0.010136",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9310,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:45:00.022732+00",
+    "end_time": "2026-11-27 13:45:00.025749+00",
+    "execution_seconds": "0.003017",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9308,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:44:00.019206+00",
+    "end_time": "2026-11-27 13:44:00.026354+00",
+    "execution_seconds": "0.007148",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9307,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:43:00.012932+00",
+    "end_time": "2026-11-27 13:43:00.017921+00",
+    "execution_seconds": "0.004989",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9306,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:42:00.102115+00",
+    "end_time": "2026-11-27 13:42:00.149016+00",
+    "execution_seconds": "0.046901",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9305,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:41:00.011862+00",
+    "end_time": "2026-11-27 13:41:00.014701+00",
+    "execution_seconds": "0.002839",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9304,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:40:00.029763+00",
+    "end_time": "2026-11-27 13:40:00.034469+00",
+    "execution_seconds": "0.004706",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9303,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:39:00.016238+00",
+    "end_time": "2026-11-27 13:39:00.019264+00",
+    "execution_seconds": "0.003026",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9302,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:38:00.029102+00",
+    "end_time": "2026-11-27 13:38:00.036293+00",
+    "execution_seconds": "0.007191",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9301,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:37:00.010818+00",
+    "end_time": "2026-11-27 13:37:00.016085+00",
+    "execution_seconds": "0.005267",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9300,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:36:00.027575+00",
+    "end_time": "2026-11-27 13:36:00.035101+00",
+    "execution_seconds": "0.007526",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9299,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:35:00.012403+00",
+    "end_time": "2026-11-27 13:35:00.015264+00",
+    "execution_seconds": "0.002861",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9298,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:34:00.03202+00",
+    "end_time": "2026-11-27 13:34:00.039384+00",
+    "execution_seconds": "0.007364",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9297,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:33:00.011393+00",
+    "end_time": "2026-11-27 13:33:00.01417+00",
+    "execution_seconds": "0.002777",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9296,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:32:00.085079+00",
+    "end_time": "2026-11-27 13:32:00.102555+00",
+    "execution_seconds": "0.017476",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9295,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:31:00.249586+00",
+    "end_time": "2026-11-27 13:31:00.305897+00",
+    "execution_seconds": "0.056311",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9294,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:30:00.043602+00",
+    "end_time": "2026-11-27 13:30:00.053986+00",
+    "execution_seconds": "0.010384",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9292,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:29:00.017876+00",
+    "end_time": "2026-11-27 13:29:00.020748+00",
+    "execution_seconds": "0.002872",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9291,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:28:00.026953+00",
+    "end_time": "2026-11-27 13:28:00.035258+00",
+    "execution_seconds": "0.008305",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9290,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:27:00.011429+00",
+    "end_time": "2026-11-27 13:27:00.014973+00",
+    "execution_seconds": "0.003544",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9289,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:26:00.027289+00",
+    "end_time": "2026-11-27 13:26:00.040808+00",
+    "execution_seconds": "0.013519",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9288,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:25:00.012195+00",
+    "end_time": "2026-11-27 13:25:00.016362+00",
+    "execution_seconds": "0.004167",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9287,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:24:00.016691+00",
+    "end_time": "2026-11-27 13:24:00.027747+00",
+    "execution_seconds": "0.011056",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9286,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:23:00.011901+00",
+    "end_time": "2026-11-27 13:23:00.014792+00",
+    "execution_seconds": "0.002891",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9285,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:22:00.10597+00",
+    "end_time": "2026-11-27 13:22:00.14009+00",
+    "execution_seconds": "0.034120",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9284,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:21:00.011217+00",
+    "end_time": "2026-11-27 13:21:00.014199+00",
+    "execution_seconds": "0.002982",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  },
+  {
+    "jobname": "razorpay-compensation",
+    "runid": 9283,
+    "jobid": 13,
+    "status": "succeeded",
+    "start_time": "2026-11-27 13:20:00.017066+00",
+    "end_time": "2026-11-27 13:20:00.027895+00",
+    "execution_seconds": "0.010829",
+    "outcome_note": "SQL succeeded; HTTP/provider outcome separate"
+  }
+]

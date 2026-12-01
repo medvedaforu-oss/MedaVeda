@@ -1,0 +1,9 @@
+{
+  "command": [
+    "node",
+    "scripts/check-play-release-contracts.cjs",
+    "--write"
+  ],
+  "exit": 0,
+  "seconds": 1.39
+}

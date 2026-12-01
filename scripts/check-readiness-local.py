@@ -73,10 +73,25 @@ for directory in ["mobile-app/scripts", "admin-panel/scripts", "supabase/tests",
 deno_unit = [
     "supabase/tests/play_catalog_api_test.ts", "supabase/tests/play_catalog_unit_test.ts",
     "supabase/tests/play_diagnostic_sanitization_review_test.ts",
+    "supabase/tests/play_catalog_patch_diagnostic_test.ts",
+    "supabase/tests/nonplay-create-gate-test.ts",
+    "supabase/tests/question-paper-access-test.ts", "supabase/tests/question-paper-structure-test.ts",
+    "supabase/tests/razorpay-compensation-refund-test.ts",
     "supabase/tests/note-pdf-hash-test.ts", "supabase/tests/pdf-validation-test.ts",
     "supabase/tests/quarantine-worker-test.ts", "supabase/tests/upload-body-test.ts",
     "supabase/tests/upload-note-pdf-test.ts",
 ]
+# These suites live below discovery's top-level directories. Run each entrypoint,
+# not their shared harness modules, so billing and app audit coverage cannot drift.
+for name in ["routing.cjs", "verification.cjs", "lifecycle.test.cjs", "summary.cjs", "restore-summary.cjs", "backend.cjs", "build-inputs.cjs"]:
+    relative = "mobile-app/scripts/play-billing-tests/" + name
+    node_tests.append(relative)
+    jobs.append(("node-" + relative, ["node", relative]))
+for path in sorted((ROOT / "mobile-app/__tests__").glob("MOB-*.cjs")):
+    relative = str(path.relative_to(ROOT))
+    node_tests.append(relative)
+    jobs.append(("node-" + relative, ["node", relative]))
+jobs.append(("android-bundle-validator", ["python3", "mobile-app/scripts/android-bundle-validator-selftest.py"]))
 jobs.append(("deno-unit", ["deno", "test", "--cached-only", "--config", "supabase/deno.json",
                            "--allow-read", "--allow-env"] + deno_unit))
 for name in ["payment-backlog-load", "payment-gate", "razorpay-order-recovery", "razorpay-env", "razorpay-refund"]:
@@ -85,7 +100,7 @@ for name in ["payment-backlog-load", "payment-gate", "razorpay-order-recovery", 
 if args.full:
     jobs.extend([
         ("android-export", ["node", "node_modules/expo/bin/cli", "export", "--platform", "android",
-                            "--output-dir", str(output / "android-export")], ROOT / "mobile-app"),
+                            "--max-workers", "2", "--output-dir", str(output / "android-export")], ROOT / "mobile-app"),
         ("admin-build", ["node", "node_modules/vite/bin/vite.js", "build", "--outDir",
                          str(output / "admin-dist")], ROOT / "admin-panel"),
     ])

@@ -19,3 +19,45 @@ Deno.test("Question Paper signing and private validation boundaries",async()=>{
  bytes=valid;mime='text/html';assert.equal((await call({action:'validate',object_path})).status,422);assert.equal(receipts.length,1);
  console.log('PASS isolated server signing cap, visibility authorization and PDF byte validation');
 });
+
+// Auth/Storage are injected ports; these test handler policy, not hosted JWT
+// cryptography, Auth availability or the deployed gateway configuration.
+for (const credential of ['valid', 'missing', 'malformed', 'empty', 'expired', 'anonymous', 'foreign', 'admin-denied']) {
+  Deno.test(`Question Paper credentials: ${credential}`, async () => {
+    let reads = 0, storage = 0, authCalls = 0;
+    const denied = ['expired', 'anonymous'].includes(credential);
+    const client = {
+      auth: { getUser: async () => { authCalls++; return { data: { user: denied ? null : { id: 'student' } }, error: credential === 'expired' ? { code: 'bad_jwt' } : null }; } },
+      rpc: async () => ({ data: false, error: null }),
+      from: () => { reads++; return { select() { return this; }, eq() { return this; }, single: async () => ({ data: credential === 'foreign' ? null : { id: 'paper', object_path: 'server-selected.pdf' }, error: null }) }; },
+    };
+    const privileged = { storage: { from: () => { storage++; return { createSignedUrl: async (path: string, ttl: number, options: unknown) => {
+      assert.equal(path, 'server-selected.pdf'); assert.equal(ttl, 120);
+      assert.deepEqual(options, { download: 'question-paper-paper.pdf' });
+      return { data: { signedUrl: 'https://signed.invalid' }, error: null };
+    } }; } } };
+    const authorization = credential === 'missing' ? undefined : credential === 'malformed' ? 'Basic xyz' : credential === 'empty' ? 'Bearer ' : 'Bearer opaque-session';
+    const request = new Request('https://test.invalid', { method: 'POST', headers: authorization ? { Authorization: authorization } : {},
+      body: JSON.stringify({ action: credential === 'admin-denied' ? 'validate' : 'sign', id: 'paper', download: true, object_path: 'attacker-path.pdf', expiresIn: 86400 }) });
+    const response = await handleAccess(request, client, privileged);
+    const success = credential === 'valid';
+    assert.equal(response.status, success ? 200 : ['foreign', 'admin-denied'].includes(credential) ? 403 : 401);
+    assert.equal(storage, success ? 1 : 0);
+    if (['missing', 'malformed', 'empty'].includes(credential)) assert.equal(authCalls, 0);
+    if (!success && credential !== 'foreign') assert.equal(reads, 0);
+    assert.equal(response.headers.get('Cache-Control'), 'no-store');
+  });
+}
+
+for (const action of ['sign', 'validate']) for (const credential of ['missing', 'malformed', 'expired']) {
+  Deno.test(`Question Paper ${action} denies ${credential} before privileged effects`, async () => {
+    const auth: Record<string, string> = credential === 'missing' ? {} : { Authorization: credential === 'malformed' ? 'Bearer one two' : 'Bearer expired-session' };
+    const deniedClient = {
+      auth: { getUser: async () => ({ data: { user: null }, error: { code: 'bad_jwt' } }) },
+      rpc() { throw Error('Authorization bypass'); }, from() { throw Error('Authorization bypass'); },
+    };
+    const response = await handleAccess(new Request('https://test.invalid', { method: 'POST', headers: auth,
+      body: JSON.stringify({ action, id: 'p', download: false }) }), deniedClient, new Proxy({}, { get() { throw Error('Privileged client accessed'); } }));
+    assert.equal(response.status, 401);
+  });
+}

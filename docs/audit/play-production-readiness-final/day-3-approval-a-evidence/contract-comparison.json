@@ -1,0 +1,882 @@
+{
+  "ledger": {
+    "count": 94,
+    "matches_retained_94_versions_and_md5": true,
+    "latest_version": "20261126160000",
+    "selected_versions_absent": true,
+    "excluded_versions_absent": true
+  },
+  "migration_payloads": [
+    {
+      "file": "20261126190000_private_purchase_history.sql",
+      "sha256": "2622a4f4c2860540f77efee20319625fa08f5effc2f4c489fae53a00a20348dd",
+      "matches_day2": true,
+      "current_sha256": "2622a4f4c2860540f77efee20319625fa08f5effc2f4c489fae53a00a20348dd"
+    },
+    {
+      "file": "20261127130000_purchase_content_destinations.sql",
+      "sha256": "0c9f260afba452eb674c6a39b00ab105a6ec4ebfee5b69cd30f43fa5259476ab",
+      "matches_day2": true,
+      "current_sha256": "0c9f260afba452eb674c6a39b00ab105a6ec4ebfee5b69cd30f43fa5259476ab"
+    },
+    {
+      "file": "20261126190200_play_token_digest_indexes.sql",
+      "sha256": "0c5b045228e1cc4cb57c68aeb5667b5e16db580da459bd64fba9b9cedc3d5aa5",
+      "matches_day2": true,
+      "current_sha256": "0c5b045228e1cc4cb57c68aeb5667b5e16db580da459bd64fba9b9cedc3d5aa5"
+    },
+    {
+      "file": "20261127090000_play_order_lane_isolation.sql",
+      "sha256": "bb2ffdcfc206cee2ef2879d26b9378775b8da9df7c0af26173590ccc07862451",
+      "matches_day2": true,
+      "current_sha256": "bb2ffdcfc206cee2ef2879d26b9378775b8da9df7c0af26173590ccc07862451"
+    }
+  ],
+  "rpc_comparison": [
+    {
+      "signature": "claim_play_payment_jobs(text,integer)",
+      "present": true,
+      "expected_body_sha256": "2973d7705f108fe1c36f316c6dde65a755340ecb8617e4fc041d6333c2c70c6a",
+      "hosted_body_sha256": "2973d7705f108fe1c36f316c6dde65a755340ecb8617e4fc041d6333c2c70c6a",
+      "body_matches": true,
+      "named_inputs_match": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "signature": "claim_play_price_sync()",
+      "present": true,
+      "expected_body_sha256": "6bf296c6a954969e8c924abb88f29ee082236fb29f7d1d432b1edec84559a227",
+      "hosted_body_sha256": "6bf296c6a954969e8c924abb88f29ee082236fb29f7d1d432b1edec84559a227",
+      "body_matches": true,
+      "named_inputs_match": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "signature": "claim_play_recovery_cursor()",
+      "present": true,
+      "expected_body_sha256": "f56d9776cb988bb5d96e26803a97a64176836cdc1a07d60b2f9bb365c34e0008",
+      "hosted_body_sha256": "f56d9776cb988bb5d96e26803a97a64176836cdc1a07d60b2f9bb365c34e0008",
+      "body_matches": true,
+      "named_inputs_match": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "signature": "create_play_order(uuid,text,text)",
+      "present": false,
+      "expected_body_sha256": "600bb34296d1908290a90a8b6bde424446644bbf17da3ffb77dbf7c896efc1bc",
+      "hosted_body_sha256": null,
+      "body_matches": false,
+      "named_inputs_match": false,
+      "anon_execute": null,
+      "authenticated_execute": null,
+      "service_execute": null
+    },
+    {
+      "signature": "enqueue_play_payment_jobs()",
+      "present": true,
+      "expected_body_sha256": "8b4244b75e0f9ca092adc0698df1e19b9cfa8b365cc4b8ba8de41f5598b5f108",
+      "hosted_body_sha256": "8b4244b75e0f9ca092adc0698df1e19b9cfa8b365cc4b8ba8de41f5598b5f108",
+      "body_matches": true,
+      "named_inputs_match": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "signature": "fail_play_price_sync(numeric,uuid,text,boolean)",
+      "present": true,
+      "expected_body_sha256": "87a48e0707a05a3fc0d7c46e9aa6685cecc4f40f522aa34ae2b129ded8349a66",
+      "hosted_body_sha256": "87a48e0707a05a3fc0d7c46e9aa6685cecc4f40f522aa34ae2b129ded8349a66",
+      "body_matches": true,
+      "named_inputs_match": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "signature": "finish_play_payment_job(text,text,uuid,boolean,text)",
+      "present": true,
+      "expected_body_sha256": "8b736b713ad0dc231412ed8c5be51fe03154272415818af9430273a7a930180b",
+      "hosted_body_sha256": "8b736b713ad0dc231412ed8c5be51fe03154272415818af9430273a7a930180b",
+      "body_matches": true,
+      "named_inputs_match": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "signature": "finish_play_price_sync(numeric,uuid,text,text)",
+      "present": true,
+      "expected_body_sha256": "3b9ae1e44bf872f6170721bcbd1b3240bd4336892e33aa9bbd6858e9feccde05",
+      "hosted_body_sha256": "3b9ae1e44bf872f6170721bcbd1b3240bd4336892e33aa9bbd6858e9feccde05",
+      "body_matches": true,
+      "named_inputs_match": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "signature": "finish_play_recovery_cursor(uuid,boolean,text,text)",
+      "present": true,
+      "expected_body_sha256": "17aa876ddae941b9d335489e27f2ea120672aaf4b4699796791bae778d875573",
+      "hosted_body_sha256": "17aa876ddae941b9d335489e27f2ea120672aaf4b4699796791bae778d875573",
+      "body_matches": true,
+      "named_inputs_match": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "signature": "get_my_play_fulfillment(text)",
+      "present": true,
+      "expected_body_sha256": "d0277e5ba9ce2c2fe0a9e96ec4ada32ac0166bae87260c992b4bec5b9ffb3b76",
+      "hosted_body_sha256": "d0277e5ba9ce2c2fe0a9e96ec4ada32ac0166bae87260c992b4bec5b9ffb3b76",
+      "body_matches": true,
+      "named_inputs_match": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "service_execute": true
+    },
+    {
+      "signature": "get_my_purchase_destinations(text)",
+      "present": false,
+      "expected_body_sha256": "4ff90577214438c01c3a902a69e17ef9c8fda637c702d50e6101408c018884f6",
+      "hosted_body_sha256": null,
+      "body_matches": false,
+      "named_inputs_match": false,
+      "anon_execute": null,
+      "authenticated_execute": null,
+      "service_execute": null
+    },
+    {
+      "signature": "get_my_purchase_history(text)",
+      "present": false,
+      "expected_body_sha256": "5a82058becc37d0e9e5cd58f80621150494c93ea010983d606594bae1edb1a78",
+      "hosted_body_sha256": null,
+      "body_matches": false,
+      "named_inputs_match": false,
+      "anon_execute": null,
+      "authenticated_execute": null,
+      "service_execute": null
+    },
+    {
+      "signature": "play_duplicate_recorded(text,text)",
+      "present": true,
+      "expected_body_sha256": "aa6354feb88dd38b1a064338bf9b819a893dbf54ec995c57e24ab8a0a872c501",
+      "hosted_body_sha256": "aa6354feb88dd38b1a064338bf9b819a893dbf54ec995c57e24ab8a0a872c501",
+      "body_matches": true,
+      "named_inputs_match": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "signature": "play_entitlement_committed(text,text)",
+      "present": true,
+      "expected_body_sha256": "880ddc61e6b9f3b4c3fbb0ae7590f6e5c771dd60969f39d3505d46f2fd7bab2f",
+      "hosted_body_sha256": "880ddc61e6b9f3b4c3fbb0ae7590f6e5c771dd60969f39d3505d46f2fd7bab2f",
+      "body_matches": true,
+      "named_inputs_match": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "signature": "play_price_has_eligible_product(numeric)",
+      "present": true,
+      "expected_body_sha256": "f412b9978de1eec62955ba7d93cf99f22c876e2d5a22f9ef16141544f005ad0b",
+      "hosted_body_sha256": "f412b9978de1eec62955ba7d93cf99f22c876e2d5a22f9ef16141544f005ad0b",
+      "body_matches": true,
+      "named_inputs_match": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "signature": "play_price_validation(numeric)",
+      "present": true,
+      "expected_body_sha256": "163d5a194aae3bdf318362e735d75fba0611193f0184ec685770b0bf12d4ae2f",
+      "hosted_body_sha256": "163d5a194aae3bdf318362e735d75fba0611193f0184ec685770b0bf12d4ae2f",
+      "body_matches": true,
+      "named_inputs_match": true,
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "service_execute": true
+    },
+    {
+      "signature": "rate_limit_hit(text,integer,integer)",
+      "present": true,
+      "expected_body_sha256": "1e706844448e6593831280debaafe2e9c78dfe702c4215c06e4fe74dad27dedd",
+      "hosted_body_sha256": "1e706844448e6593831280debaafe2e9c78dfe702c4215c06e4fe74dad27dedd",
+      "body_matches": true,
+      "named_inputs_match": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "signature": "record_play_void_tokens(text[])",
+      "present": true,
+      "expected_body_sha256": "d12f9e80065bd45c2eeac6a665aa550e3baa9d2ceee088a2ade30f092142e9d9",
+      "hosted_body_sha256": "d12f9e80065bd45c2eeac6a665aa550e3baa9d2ceee088a2ade30f092142e9d9",
+      "body_matches": true,
+      "named_inputs_match": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "signature": "requeue_stale_play_price_sync()",
+      "present": true,
+      "expected_body_sha256": "08b4de7a653a2600b51b2cb405e54c4fd23d0fdc4de25a776a745b2254f6f979",
+      "hosted_body_sha256": "08b4de7a653a2600b51b2cb405e54c4fd23d0fdc4de25a776a745b2254f6f979",
+      "body_matches": true,
+      "named_inputs_match": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "signature": "reverse_play_payment(text)",
+      "present": true,
+      "expected_body_sha256": "ffd677769489848171565bd002a9229c4a676a1c2fe26cabba16743ecd11ccbf",
+      "hosted_body_sha256": "ffd677769489848171565bd002a9229c4a676a1c2fe26cabba16743ecd11ccbf",
+      "body_matches": true,
+      "named_inputs_match": true,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true
+    },
+    {
+      "signature": "settle_play_purchase(uuid,text,text,text,text,timestamptz,text)",
+      "present": false,
+      "expected_body_sha256": "cc82fa165384492604b3c6d9cc057c9a196d60beb2a6d313079adafdff342f72",
+      "hosted_body_sha256": null,
+      "body_matches": false,
+      "named_inputs_match": false,
+      "anon_execute": null,
+      "authenticated_execute": null,
+      "service_execute": null
+    }
+  ],
+  "preservation_fingerprints": [
+    {
+      "proname": "admin_reject_referral",
+      "identity_arguments": "p_referral_id uuid, p_reason text",
+      "body_sha256": "5e160209d37003541de0245d6f440902342d0ef58f83e40ff9ef3207400b2d57",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "admin_reverse_wallet_credit",
+      "identity_arguments": "p_ledger_id uuid, p_note text",
+      "body_sha256": "81ca0608192ad67fc59930f976d03af3b52289f5f879b375874a091876f5ecb6",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "apply_referral_code",
+      "identity_arguments": "p_code text",
+      "body_sha256": "23e9f599c70b3455c9d40de8a02b6356749553d2c68d27daea6efe7a611350db",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "bind_ucb_razorpay_order",
+      "identity_arguments": "p_user_id uuid, p_choice_id text, p_razorpay_id text, p_buyer_state text",
+      "body_sha256": "4f2a2af3bc682dd3b9f85df6a96615b52a7ea94e4938a3b9ccc3c2ee2da5ec03",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "claim_razorpay_compensation",
+      "identity_arguments": "p_after timestamp with time zone",
+      "body_sha256": "517be75e83871f6c237c1a59e6aedf816349f9ed49e80287d355adfe6ffff7f8",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "create_priced_order",
+      "identity_arguments": "p_user_id uuid, p_product_id text, p_use_wallet boolean",
+      "body_sha256": "4965367434152eb38b0c25c1a4bf0690910531fa17c55795b9087bd65e0f2ff0",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "expire_due_wallet_credits",
+      "identity_arguments": "p_user uuid",
+      "body_sha256": "08e308f2ca1fcb1cc470bd7260c3b1c914572f7090879cfc15c477688dd5fe50",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "finish_razorpay_compensation",
+      "identity_arguments": "p_payment_id text, p_lease_id uuid, p_refund_id text",
+      "body_sha256": "40cc3e541f2796f6e24f91820d999b88e3a9f3a055fb07ad5c1669907e3d58a3",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "generate_unique_referral_code",
+      "identity_arguments": "p_length integer",
+      "body_sha256": "00f8937626ff1a6cbe1347a3e8a4c58f44bf21d2be0b93f009276389367e17ea",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "get_my_referral_list",
+      "identity_arguments": "",
+      "body_sha256": "631278861c62b271fc47919eb228dd94ec93ffe718de9254912d20a1ac1c1bef",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "get_my_referrals",
+      "identity_arguments": "",
+      "body_sha256": "1eb1168c6e679fd41bebd70f5a9f2a1a6753ccb73b3ff96f5768fe898688036d",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "get_my_wallet",
+      "identity_arguments": "",
+      "body_sha256": "4539b1da663c6da8b9f42bf56b887469aa9e511f65d44e39b913771442a32551",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "grant_razorpay_payment",
+      "identity_arguments": "p_event_id text, p_razorpay_order_id text, p_razorpay_payment_id text, p_amount_paise bigint",
+      "body_sha256": "a765837d3a21e8e67285b0ac1884a1d12c340449ec5b268f1c8b2bdfcb87c3a2",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "guard_razorpay_order_transition",
+      "identity_arguments": "",
+      "body_sha256": "00485e2d4706f5c9bda2d5c83717c7a554368f13f8046971c41b23c51bc9c26f",
+      "search_path": [
+        "search_path=pg_catalog, public, pg_temp"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "handle_payment_refund",
+      "identity_arguments": "p_razorpay_payment_id text, p_full_refund boolean",
+      "body_sha256": "98e584804da5ac38c29c27d27342ae4eabb10d9b123b8a33b54ef01930e52cef",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "log_referral_settings_change",
+      "identity_arguments": "",
+      "body_sha256": "7039956769a5749e24c4d7c52b32bad00d20aa9349876f4d2aaa441493afc548",
+      "search_path": [
+        "search_path=public, pg_temp"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "prepare_razorpay_compensation",
+      "identity_arguments": "p_payment_id text, p_lease_id uuid, p_dispatch boolean",
+      "body_sha256": "9befdc406949813c533b4933e7d4abadf3160f4b884c252158f7aa1e4eaab2b8",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "profiles_generate_referral_code",
+      "identity_arguments": "",
+      "body_sha256": "56ca5d855501d965c50a698c137580d02525bb09b24c5a6f1b5ba8c56f442b40",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "razorpay_entitlement_committed",
+      "identity_arguments": "p_order_id text, p_payment_id text",
+      "body_sha256": "4ca03062544059e68e02ee57b5ae7101a6ab8377f4df68d16c899eb937257afd",
+      "search_path": [
+        "search_path=pg_catalog, public, pg_temp"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "razorpay_purchase_entitlement_from_order",
+      "identity_arguments": "",
+      "body_sha256": "2e5547e5fb3f0b12f798398a4bc4f6188791bf9189a0faa60ac1bd92d517e144",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "release_due_wallet_credits",
+      "identity_arguments": "p_user uuid",
+      "body_sha256": "3bfdf509f9dbece6961f8ce5b6f2074f71f21bb55f587cde1c780cb20a0ca02a",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "reverse_play_payment",
+      "identity_arguments": "p_purchase_token text",
+      "body_sha256": "ffd677769489848171565bd002a9229c4a676a1c2fe26cabba16743ecd11ccbf",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "settle_razorpay_payment",
+      "identity_arguments": "p_event_id text, p_razorpay_order_id text, p_razorpay_payment_id text, p_amount_paise bigint, p_paid_at timestamp with time zone",
+      "body_sha256": "6a6a6614c1b1c9b5edbf07dc0e503473fed3038621044f053c1acf90122caa45",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "settle_razorpay_payment_legacy",
+      "identity_arguments": "p_event_id text, p_razorpay_order_id text, p_razorpay_payment_id text, p_amount_paise bigint, p_paid_at timestamp with time zone",
+      "body_sha256": "16e89a67f4e58e3d4d3e807d42d2b75a07def483741e2e13f3cbd67fc7518065",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": false,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "wallet_balance_of",
+      "identity_arguments": "p_user uuid",
+      "body_sha256": "d7f8ce67972ce3b7f1552e826b23f23c51457f94eb54d97bb56c35ce5f5e3064",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "wallet_consumption_guard",
+      "identity_arguments": "",
+      "body_sha256": "baa2f378ce3b90d9711a119e987475dc0a4e8b8b762d37fe2d031499b8ed5792",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": false,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "wallet_credit_remainder",
+      "identity_arguments": "p_credit uuid",
+      "body_sha256": "0900b7c0f736d8d665e260af42763d006bdc02b8a41a395172244763c93e0b21",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "wallet_journal_entry",
+      "identity_arguments": "p_entry uuid, p_legacy_replay boolean",
+      "body_sha256": "5ace930ed8702c051b7c4fd55624bf06ea43fa42e1a279f9ce98283373e9fd45",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": false,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "wallet_journal_trigger",
+      "identity_arguments": "",
+      "body_sha256": "1294373277213cb6bcc573fd079e72ad1ca2553e15641957d5e41e1e91702826",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": false,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "wallet_ledger_append_only",
+      "identity_arguments": "",
+      "body_sha256": "4e8a398fbdb8a5c68292a21321f715f4422d95da4de3a30a243844a1af3520a5",
+      "search_path": [
+        "search_path=public, pg_temp"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "wallet_ledger_no_overdraw",
+      "identity_arguments": "",
+      "body_sha256": "a6d38c28d5ef515497b54b355553bc566250044390b383ee3ae42bf4e851d587",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": false,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "wallet_ledger_no_truncate",
+      "identity_arguments": "",
+      "body_sha256": "e3857d33dd6cbeb60587515571740a62ad96edb81e7838998e97f06dbc4d756a",
+      "search_path": [
+        "search_path=public, pg_temp"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": true,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "wallet_lock_order_parties",
+      "identity_arguments": "p_order text",
+      "body_sha256": "85dca8b5d930437f3ba51ad10973bebe9e6fc9e633d90c3ca81ff0c3d0eae9cb",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": false,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "wallet_owner_lock",
+      "identity_arguments": "",
+      "body_sha256": "bf5d5bc98b9cd74b0ded7ded1ed9f8739d36692fb0a7df8eaac302ab4c761a15",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": false,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "wallet_policy_guard",
+      "identity_arguments": "",
+      "body_sha256": "b760d97e386862437443b11c136dc75bf7ab27a38389406b46530e8a8c213af9",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": false,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "wallet_provider_clawback_allowed",
+      "identity_arguments": "p_user uuid, p_order text, p_original uuid, p_source text",
+      "body_sha256": "c8a46a3d361dc54695d017a2a16c5a5ae6749a67946d34b82a1530cee7afda0d",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": false,
+      "retained_fingerprint_match": true
+    },
+    {
+      "proname": "wallet_provider_recovery_limit",
+      "identity_arguments": "p_credit uuid",
+      "body_sha256": "28eb5e2173da154b4f9c9beffc514a2fd8207c1154f4794ce6c7cfb23d9a768a",
+      "search_path": [
+        "search_path=public"
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "service_execute": false,
+      "retained_fingerprint_match": true
+    }
+  ],
+  "edge_comparison": {
+    "create-play-order": {
+      "slug": "create-play-order",
+      "version": 7,
+      "status": "ACTIVE",
+      "verify_jwt": true,
+      "ezbr_sha256": "741dca94778da063a30abe7d2e196d05e9d06d4fc5d03b6702d020f3175206c2",
+      "created_at": 1792259108507,
+      "updated_at": 1792259108507,
+      "hosted_source_sha256": {
+        "supabase/functions/_shared/cors.ts": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "supabase/functions/_shared/rateLimit.ts": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "supabase/functions/_shared/supabaseAdmin.ts": "6ef7980900206f1ac91b07bf371f6794c17930d30c6c1a16a1097331f040b2da",
+        "supabase/functions/create-play-order/index.ts": "87da25d46953334b0a235e0560a92d58b2352ad9acdc81d4388446242f0f971f"
+      },
+      "hosted_source_closure_sha256": "bb5f53abae17f72f6d6a06fc499043e6fcd4d2a755fc799807882b005bfd6ba0",
+      "expected_source_closure_sha256": "199caa622e878658a51959a6fd0d3730a28c8aa23b8527312aa6f2cf5b08479d",
+      "module_comparison": {
+        "supabase/functions/_shared/cors.ts": "MATCH",
+        "supabase/functions/_shared/newOrderGate.ts": "MISSING",
+        "supabase/functions/_shared/notesChoiceGate.ts": "MISSING",
+        "supabase/functions/_shared/rateLimit.ts": "MATCH",
+        "supabase/functions/_shared/supabaseAdmin.ts": "DIFFERENT",
+        "supabase/functions/create-play-order/index.ts": "DIFFERENT"
+      },
+      "extra_hosted_modules": [],
+      "jwt_matches": true,
+      "local_source_matches_manifest": true,
+      "source_payload_matches_manifest": true
+    },
+    "verify-play-purchase": {
+      "slug": "verify-play-purchase",
+      "version": 7,
+      "status": "ACTIVE",
+      "verify_jwt": true,
+      "ezbr_sha256": "6dd4a7d25fb53d39d00ed56d3104825cb851336dedaaf5bf64b329ebe8740d4f",
+      "created_at": 1792259116603,
+      "updated_at": 1792259116603,
+      "hosted_source_sha256": {
+        "supabase/functions/_shared/cors.ts": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "supabase/functions/_shared/googlePlay.ts": "d38975020491c430fce7e9966d4c5c634e13ec0910c0611bf879e0acd5401bf7",
+        "supabase/functions/_shared/playPurchaseValidation.ts": "cfa1a8af6c409fdc5f140f0379d17ffe554af4bf361e296ed0a600de273f1924",
+        "supabase/functions/_shared/rateLimit.ts": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "supabase/functions/_shared/supabaseAdmin.ts": "6ef7980900206f1ac91b07bf371f6794c17930d30c6c1a16a1097331f040b2da",
+        "supabase/functions/verify-play-purchase/index.ts": "51956e614a3f00eb6d9be94b41f8e101e242812beab003f8e3f950a3be01448a"
+      },
+      "hosted_source_closure_sha256": "7adf4546856f4eb880937d869f2be197679b29ebfb3557bee3832a7663dbc4d5",
+      "expected_source_closure_sha256": "f73fb74830de3f43e9d5db91924faffb20a0618707bfd7317d6cf154cbbed6e8",
+      "module_comparison": {
+        "supabase/functions/_shared/cors.ts": "MATCH",
+        "supabase/functions/_shared/googlePlay.ts": "DIFFERENT",
+        "supabase/functions/_shared/playPurchaseValidation.ts": "DIFFERENT",
+        "supabase/functions/_shared/rateLimit.ts": "MATCH",
+        "supabase/functions/_shared/supabaseAdmin.ts": "DIFFERENT",
+        "supabase/functions/verify-play-purchase/index.ts": "DIFFERENT"
+      },
+      "extra_hosted_modules": [],
+      "jwt_matches": true,
+      "local_source_matches_manifest": true,
+      "source_payload_matches_manifest": true
+    },
+    "play-payment-worker": {
+      "slug": "play-payment-worker",
+      "version": 7,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "ezbr_sha256": "27c88fc007237798492b4b659652b3f7bef8135c9476ffdc3b412e40b353285a",
+      "created_at": 1792259132736,
+      "updated_at": 1792259132736,
+      "hosted_source_sha256": {
+        "supabase/functions/_shared/cors.ts": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "supabase/functions/_shared/googlePlay.ts": "d38975020491c430fce7e9966d4c5c634e13ec0910c0611bf879e0acd5401bf7",
+        "supabase/functions/_shared/paymentQueue.ts": "28c20b2eb6e8481f0cc658af9707f4c48e54c2fc7f360f4f34a032be82000714",
+        "supabase/functions/_shared/supabaseAdmin.ts": "6ef7980900206f1ac91b07bf371f6794c17930d30c6c1a16a1097331f040b2da",
+        "supabase/functions/_shared/ucbAlert.ts": "c1b7ebba7ed4a75ad3570ac4b9c2998d87d6e1974375c91d176d8b42ca298ef8",
+        "supabase/functions/play-payment-worker/index.ts": "d53528998caf0dd8ae7bdcc9a24ca53e912fbbb979460d63cbb867b0d68c0458"
+      },
+      "hosted_source_closure_sha256": "351b6524afb84bfb026439dc25a80992c8886aa99efd6c6f27e273f3bf42b04f",
+      "expected_source_closure_sha256": "416e706dc5c51be86f9f8dc4c467a9ee72b7608fa63da5360ad7a47aa18c63b8",
+      "module_comparison": {
+        "supabase/functions/_shared/cors.ts": "MATCH",
+        "supabase/functions/_shared/googlePlay.ts": "DIFFERENT",
+        "supabase/functions/_shared/paymentQueue.ts": "MATCH",
+        "supabase/functions/_shared/playPurchaseValidation.ts": "MISSING",
+        "supabase/functions/_shared/supabaseAdmin.ts": "DIFFERENT",
+        "supabase/functions/_shared/ucbAlert.ts": "MATCH",
+        "supabase/functions/play-payment-worker/index.ts": "DIFFERENT"
+      },
+      "extra_hosted_modules": [],
+      "jwt_matches": true,
+      "local_source_matches_manifest": true,
+      "source_payload_matches_manifest": true
+    },
+    "sync-play-catalog": {
+      "slug": "sync-play-catalog",
+      "version": 10,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "ezbr_sha256": "047fdb4f69edfa83af1c0314b1a716158b08b655ec95ae0db56ca28c7a4efef5",
+      "created_at": 1792259125241,
+      "updated_at": 1793128973060,
+      "hosted_source_sha256": {
+        "supabase/functions/_shared/cors.ts": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "supabase/functions/_shared/googlePlay.ts": "b0967a96c30066a770c1c4fccbdf57772e51367eea7f45e0c4c77cd176c1abfb",
+        "supabase/functions/_shared/playCatalog.ts": "d9e9ae8a593cbf09e8857ca1300b648d307ee2f6fd68d84f337b19e38609c091",
+        "supabase/functions/_shared/supabaseAdmin.ts": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "supabase/functions/sync-play-catalog/index.ts": "8a58e6b33fb5004fa40ad50cfef49b081f41f57f25d1a54825bfc272245bfc62"
+      },
+      "hosted_source_closure_sha256": "9f621fcb858cc79b715a1f636436d57f4ba88019325a255e598754947c1c6a1a",
+      "expected_source_closure_sha256": "dcdb1b783cf344e5b7d701581119a33b143aeb3953295c62fb74bda76b8f289d",
+      "module_comparison": {
+        "supabase/functions/_shared/cors.ts": "MATCH",
+        "supabase/functions/_shared/googlePlay.ts": "DIFFERENT",
+        "supabase/functions/_shared/playCatalog.ts": "MATCH",
+        "supabase/functions/_shared/supabaseAdmin.ts": "MATCH",
+        "supabase/functions/sync-play-catalog/index.ts": "DIFFERENT"
+      },
+      "extra_hosted_modules": [],
+      "jwt_matches": true,
+      "local_source_matches_manifest": true,
+      "source_payload_matches_manifest": true
+    },
+    "create-standalone-play-order": {
+      "slug": "create-standalone-play-order",
+      "version": 4,
+      "status": "ACTIVE",
+      "verify_jwt": true,
+      "ezbr_sha256": "07878be672b83e77abce5585356583601b10a42374803b8b012e713de39e1d7e",
+      "created_at": 1795443687849,
+      "updated_at": 1795443687849,
+      "hosted_source_sha256": {
+        "supabase/functions/_shared/cors.ts": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "supabase/functions/_shared/newOrderGate.ts": "d16531069cfff621e0e28bb056302468d58d36b447145010c7cff9b44f5cdfd7",
+        "supabase/functions/_shared/rateLimit.ts": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "supabase/functions/_shared/supabaseAdmin.ts": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "supabase/functions/create-standalone-play-order/index.ts": "ffd0294b03787d14d63779fc0e4f9994273d49e19cf0582b4f1e33285d929d67"
+      },
+      "gate_contract_only": true,
+      "requires_standalone_enable_and_allowlist": true,
+      "create_has_new_orders_gate": true,
+      "verifier_checks_google_test_context": false,
+      "uses_explicit_lane": false,
+      "legacy_rpc": "create_play_order(uuid,text)"
+    },
+    "verify-standalone-play-purchase": {
+      "slug": "verify-standalone-play-purchase",
+      "version": 4,
+      "status": "ACTIVE",
+      "verify_jwt": true,
+      "ezbr_sha256": "4d6c937b72ea1805388a3d1e506e6fe2da96328731e5e9b079279cd8873d2229",
+      "created_at": 1795443700465,
+      "updated_at": 1795443700465,
+      "hosted_source_sha256": {
+        "supabase/functions/_shared/cors.ts": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "supabase/functions/_shared/googlePlay.ts": "9a3791f6ecb3375d57a64f1b7ac796650a717238a188dacedef6c165d4fc7470",
+        "supabase/functions/_shared/playPurchaseValidation.ts": "cfa1a8af6c409fdc5f140f0379d17ffe554af4bf361e296ed0a600de273f1924",
+        "supabase/functions/_shared/rateLimit.ts": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "supabase/functions/_shared/supabaseAdmin.ts": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "supabase/functions/verify-standalone-play-purchase/index.ts": "75ccef50f7f66754647e76c4305094cf2c17c85c9f4607904192626451a7037f"
+      },
+      "gate_contract_only": true,
+      "requires_standalone_enable_and_allowlist": true,
+      "create_has_new_orders_gate": false,
+      "verifier_checks_google_test_context": true,
+      "uses_explicit_lane": false,
+      "legacy_rpc": "settle_play_purchase(uuid,text,text,text,text,timestamptz)"
+    }
+  }
+}

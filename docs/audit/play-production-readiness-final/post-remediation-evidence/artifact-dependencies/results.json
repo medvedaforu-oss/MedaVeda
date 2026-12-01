@@ -1,0 +1,110 @@
+[
+  {
+    "name": "aab-inspection",
+    "command": [
+      "python3",
+      "mobile-app/scripts/inspect-android-bundle.py",
+      "build/medveda-remediation-20261126/MedVeda-1.2.3-17-remediation.aab",
+      "--output",
+      "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/post-remediation-evidence/artifact-dependencies/aab-inspection.json",
+      "--manifest",
+      "docs/audit/billing-remediation-20261126/native-manifest.xml",
+      "--release-config",
+      "docs/audit/billing-remediation-20261126/resolved-play-config.json",
+      "--play-testing",
+      "--expect-optimized"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit": 0,
+    "seconds": 7.01
+  },
+  {
+    "name": "aab-elf-config",
+    "command": [
+      "python3",
+      "build/medveda-remediation-20261126/verify-artifact.py",
+      "build/medveda-remediation-20261126/MedVeda-1.2.3-17-remediation.aab",
+      "docs/audit/billing-remediation-20261126/native-manifest.xml",
+      "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/post-remediation-evidence/artifact-dependencies/aab-extra.json"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit": 0,
+    "seconds": 1.06
+  },
+  {
+    "name": "jar-signature",
+    "command": [
+      "jarsigner",
+      "-verify",
+      "build/medveda-remediation-20261126/MedVeda-1.2.3-17-remediation.aab"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit": 0,
+    "seconds": 12.24
+  },
+  {
+    "name": "signer",
+    "command": [
+      "keytool",
+      "-printcert",
+      "-jarfile",
+      "build/medveda-remediation-20261126/MedVeda-1.2.3-17-remediation.aab"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit": 0,
+    "seconds": 5.74
+  },
+  {
+    "name": "mobile-app-npm-audit-offline",
+    "command": [
+      "npm",
+      "audit",
+      "--offline",
+      "--ignore-scripts",
+      "--package-lock-only",
+      "--json"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse/mobile-app",
+    "exit": 0,
+    "seconds": 2.03
+  },
+  {
+    "name": "admin-panel-npm-audit-offline",
+    "command": [
+      "npm",
+      "audit",
+      "--offline",
+      "--ignore-scripts",
+      "--package-lock-only",
+      "--json"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse/admin-panel",
+    "exit": 0,
+    "seconds": 0.97
+  },
+  {
+    "name": "tooling-npm-audit-offline",
+    "command": [
+      "npm",
+      "audit",
+      "--offline",
+      "--ignore-scripts",
+      "--package-lock-only",
+      "--json"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse/tooling",
+    "exit": 0,
+    "seconds": 0.83
+  },
+  {
+    "name": "diff-check",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit": 0,
+    "seconds": 0.16
+  }
+]

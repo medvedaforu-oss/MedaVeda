@@ -1,0 +1,72 @@
+{
+  "head": "dbae295073f6e62a8e4fc3d50e3e8983d34a4bc6",
+  "working_tree_contains_uncommitted_changes": true,
+  "hosted_deployment_performed": false,
+  "functions": {
+    "sync-play-catalog": {
+      "verify_jwt": false,
+      "sources": {
+        "supabase/functions/_shared/cors.ts": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "supabase/functions/_shared/googlePlay.ts": "9a3791f6ecb3375d57a64f1b7ac796650a717238a188dacedef6c165d4fc7470",
+        "supabase/functions/_shared/playCatalog.ts": "d9e9ae8a593cbf09e8857ca1300b648d307ee2f6fd68d84f337b19e38609c091",
+        "supabase/functions/_shared/supabaseAdmin.ts": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "supabase/functions/sync-play-catalog/index.ts": "8fb573c9a92e974b2e41435dac1c11a435d298d65e1bcb38011a3e7dd2b023bd"
+      }
+    },
+    "play-payment-worker": {
+      "verify_jwt": false,
+      "sources": {
+        "supabase/functions/_shared/cors.ts": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "supabase/functions/_shared/googlePlay.ts": "9a3791f6ecb3375d57a64f1b7ac796650a717238a188dacedef6c165d4fc7470",
+        "supabase/functions/_shared/paymentQueue.ts": "28c20b2eb6e8481f0cc658af9707f4c48e54c2fc7f360f4f34a032be82000714",
+        "supabase/functions/_shared/playPurchaseValidation.ts": "4c280a035e6a406a0f35dd388f9d2d765e73f3bad3a670c974e8a5f7de6facd3",
+        "supabase/functions/_shared/supabaseAdmin.ts": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "supabase/functions/_shared/ucbAlert.ts": "c1b7ebba7ed4a75ad3570ac4b9c2998d87d6e1974375c91d176d8b42ca298ef8",
+        "supabase/functions/play-payment-worker/index.ts": "fd56833f1e0d83b3d9b91ebb78410f7beb8b1df508176c05bd0cb69d508f4db6"
+      }
+    },
+    "create-play-order": {
+      "verify_jwt": true,
+      "sources": {
+        "supabase/functions/_shared/cors.ts": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "supabase/functions/_shared/newOrderGate.ts": "d16531069cfff621e0e28bb056302468d58d36b447145010c7cff9b44f5cdfd7",
+        "supabase/functions/_shared/notesChoiceGate.ts": "c2e5893b648583c99522ac4734f25a363c419919490f60e15b99fa6786753f33",
+        "supabase/functions/_shared/rateLimit.ts": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "supabase/functions/_shared/supabaseAdmin.ts": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "supabase/functions/create-play-order/index.ts": "f08d2f8d6a0e0b43d72bb7abb2d1df85cdad1ca225d1c6c33b6f4dd9d15fd256"
+      }
+    },
+    "verify-play-purchase": {
+      "verify_jwt": true,
+      "sources": {
+        "supabase/functions/_shared/cors.ts": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "supabase/functions/_shared/googlePlay.ts": "9a3791f6ecb3375d57a64f1b7ac796650a717238a188dacedef6c165d4fc7470",
+        "supabase/functions/_shared/playPurchaseValidation.ts": "4c280a035e6a406a0f35dd388f9d2d765e73f3bad3a670c974e8a5f7de6facd3",
+        "supabase/functions/_shared/rateLimit.ts": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "supabase/functions/_shared/supabaseAdmin.ts": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "supabase/functions/verify-play-purchase/index.ts": "f7f200fe145639bcb8b846bdfe9dcb007eb0371603bdbb0cfc46b004044d7b4d"
+      }
+    },
+    "create-standalone-play-order": {
+      "verify_jwt": true,
+      "sources": {
+        "supabase/functions/_shared/cors.ts": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "supabase/functions/_shared/newOrderGate.ts": "d16531069cfff621e0e28bb056302468d58d36b447145010c7cff9b44f5cdfd7",
+        "supabase/functions/_shared/rateLimit.ts": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "supabase/functions/_shared/supabaseAdmin.ts": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "supabase/functions/create-standalone-play-order/index.ts": "c20d3ca55022b45a590030b8b91e7de19307fdd33d86257a28ea340bc2e5aaa8"
+      }
+    },
+    "verify-standalone-play-purchase": {
+      "verify_jwt": true,
+      "sources": {
+        "supabase/functions/_shared/cors.ts": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "supabase/functions/_shared/googlePlay.ts": "9a3791f6ecb3375d57a64f1b7ac796650a717238a188dacedef6c165d4fc7470",
+        "supabase/functions/_shared/playPurchaseValidation.ts": "4c280a035e6a406a0f35dd388f9d2d765e73f3bad3a670c974e8a5f7de6facd3",
+        "supabase/functions/_shared/rateLimit.ts": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "supabase/functions/_shared/supabaseAdmin.ts": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "supabase/functions/verify-standalone-play-purchase/index.ts": "fc94d8932804c9a01fd9f41749d02918d10f8b5fe93715fc131382e47ac1fae2"
+      }
+    }
+  }
+}

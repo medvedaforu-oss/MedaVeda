@@ -92,11 +92,11 @@ function RazorpayCheckoutScreen() {
   }, [navigation]);
 
   const goToFailed = useCallback(
-    (reason?: string) => {
+    (reason?: string, state: "provider_failure" | "support_required" = "support_required") => {
       if (internalOrderId) {
         markOrderStatus(internalOrderId, "failed").catch(() => {});
       }
-      resetTo("PaymentFailed", { title: productTitle, reason });
+      resetTo("PaymentFailed", { title: productTitle, reason, state, provider: "razorpay", internalOrderId });
     },
     [internalOrderId, productTitle, resetTo]
   );
@@ -124,10 +124,12 @@ function RazorpayCheckoutScreen() {
   // will never update itself. The order is also NOT marked "failed" here,
   // since it may well still succeed.
   const goToPending = useCallback(
-    (paymentId?: string, authMessage?: string) => {
+    (paymentId?: string, authMessage?: string, state: "verification_timeout" | "network_interruption" = "verification_timeout") => {
       resetTo("PaymentFailed", {
         title: productTitle,
         pending: true,
+        provider: "razorpay",
+        state,
         verifyUrl,
         internalOrderId,
         paymentId,
@@ -201,7 +203,7 @@ function RazorpayCheckoutScreen() {
         const recovered = await runRecoveryCheck();
         if (!recovered) {
           settledRef.current = true;
-          goToPending(message.razorpay_payment_id);
+          goToPending(message.razorpay_payment_id, undefined, "network_interruption");
         }
       } finally {
         if (!settledRef.current) setVerifying(false);
@@ -212,7 +214,7 @@ function RazorpayCheckoutScreen() {
     if (message.type === "failed") {
       messageHandledRef.current = true;
       settledRef.current = true;
-      goToFailed(message.reason || "Payment failed.");
+      goToFailed(message.reason || "The payment provider reported a problem.", "provider_failure");
       return;
     }
 

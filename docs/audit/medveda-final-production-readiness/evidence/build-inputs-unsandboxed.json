@@ -1,0 +1,1 @@
+{"command": ["node", "mobile-app/scripts/play-billing-tests/build-inputs.cjs"], "exit_code": 0, "sandbox": "require_escalated", "cloud_build": false, "log": "build-inputs-unsandboxed.log"}

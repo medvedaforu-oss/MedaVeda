@@ -1,0 +1,14 @@
+{
+  "at_utc": "2026-11-27T17:33:20.463207+00:00",
+  "baseline_entries": 6482,
+  "unchanged": 6482,
+  "changed": [],
+  "missing": [],
+  "head_before": "dbae295073f6e62a8e4fc3d50e3e8983d34a4bc6",
+  "head_after": "dbae295073f6e62a8e4fc3d50e3e8983d34a4bc6",
+  "head_unchanged": true,
+  "lost_original_status_entries": [],
+  "unexpected_added_status_entries": [],
+  "new_scope_entries": 51,
+  "only_new_report_and_evidence": true
+}

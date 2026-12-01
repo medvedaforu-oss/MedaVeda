@@ -1,0 +1,12 @@
+{
+  "query_sha256": "f7c6bfb63890b340372b3982316f7bdae25a08b8a5f9160943283aeedc712421",
+  "reviewed_before_execution": true,
+  "basis": "Existing saved eligibility definitions and 20261124142010 migration; factored conjuncts preserve scope/type/bundle cardinality, exact content joins and bundle coverage; final existing helper comparison is count-only.",
+  "output": "Two aggregate cohorts; no product IDs, titles, URLs, customer rows or payloads.",
+  "transaction": "BEGIN READ ONLY / ROLLBACK",
+  "timeouts": "statement 15s, lock 1s, idle 15s",
+  "requests": 1,
+  "automatic_retry": false,
+  "financial_rpcs": 0,
+  "provider_calls": 0
+}

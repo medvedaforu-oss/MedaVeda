@@ -1,0 +1,51 @@
+{
+  "baseline_files": 987,
+  "changed_existing_files": [
+    "mobile-app/src/repositories/referralsRepository.ts",
+    "mobile-app/src/services/referralsService.ts",
+    "mobile-app/src/types/referral.ts",
+    "mobile-app/src/utils/pendingReferral.ts",
+    "mobile-app/src/screens/auth/RegisterScreen.tsx",
+    "mobile-app/src/screens/home/HomeScreen.tsx",
+    "mobile-app/src/screens/referral/ReferralTermsScreen.tsx",
+    "mobile-app/src/screens/referral/ReferralScreen.tsx",
+    "mobile-app/src/screens/terms/TermsScreen.tsx",
+    "mobile-app/scripts/remaining-audit-selftest.cjs",
+    "mobile-app/scripts/wallet-terms-selftest.cjs",
+    "mobile-app/scripts/wallet-expired-ui-selftest.cjs",
+    "mobile-app/scripts/final-referral-persistence-selftest.cjs",
+    "mobile-app/scripts/home-context-selftest.cjs",
+    "mobile-app/scripts/medium-home-states-selftest.cjs",
+    "mobile-app/scripts/low-recommendations-selftest.cjs",
+    "mobile-app/scripts/master-payment-disclosures-selftest.cjs"
+  ],
+  "new_test_files": [
+    "mobile-app/scripts/referral-remediation-selftest.cjs",
+    "mobile-app/scripts/referral-registration-lifecycle-selftest.cjs"
+  ],
+  "unchanged_existing_files": 970,
+  "missing_existing_files": [],
+  "protected_categories": {
+    "migrations": {
+      "files": 103,
+      "changed": []
+    },
+    "edge_functions": {
+      "files": 65,
+      "changed": []
+    },
+    "supabase_tests_and_support": {
+      "files": 196,
+      "changed": []
+    },
+    "admin_implementation": {
+      "files": 127,
+      "changed": []
+    },
+    "website": {
+      "files": 89,
+      "changed": []
+    }
+  },
+  "configuration_changed": []
+}

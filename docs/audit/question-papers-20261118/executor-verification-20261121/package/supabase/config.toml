@@ -1,0 +1,7 @@
+project_id = "qp-executor-local"
+
+[db]
+major_version = 17
+
+[db.seed]
+enabled = false

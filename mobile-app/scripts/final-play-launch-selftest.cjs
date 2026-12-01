@@ -30,5 +30,11 @@ test('receipt arriving during failed-launch hint removal is retained durably',as
  await s.api.startPlayPurchase(attempt,'offer');await tick();assert.equal(s.stored.size,1);assert.equal(s.events.at(-1).type,'pending');
 });
 for(const state of ['pending','purchased'])test('native returned '+state+' receipt also prevents later error cleanup',async()=>{
- const s=setup();s.nativeRequest=async()=>[receipt(state)];await s.api.startPlayPurchase(attempt,'offer');s.errored({code:'billing-unavailable'});await tick();assert.equal(s.stored.size,1);assert.equal(s.events.at(-1).type,'pending');
+ const s=setup();s.reply=async()=>Response.json({success:false,pending:true});
+ s.nativeRequest=async()=>[receipt(state)];await s.api.startPlayPurchase(attempt,'offer');s.errored({code:'billing-unavailable'});await tick();assert.equal(s.stored.size,1);assert.equal(s.events.at(-1).type,'pending');
+});
+test('server-verified returned receipt stays successful after a later native error',async()=>{
+ const s=setup();s.nativeRequest=async()=>[receipt()];await s.api.startPlayPurchase(attempt,'offer');
+ s.errored({code:'billing-unavailable'});await tick();
+ assert.equal(s.calls.length,1);assert.equal(s.stored.size,0);assert.equal(s.events.at(-1).type,'success');
 });

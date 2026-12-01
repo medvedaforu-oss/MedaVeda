@@ -9,7 +9,7 @@ export async function handleAccess(request: Request, user: any, server: any): Pr
   if (request.method === 'OPTIONS') return reply(200,{});
   if (request.method !== 'POST') return reply(405,{error:'POST required'});
   try {
-    if (!request.headers.get('Authorization')?.startsWith('Bearer ')) return reply(401,{error:'Sign in required'});
+    if (!/^Bearer [^\s]+$/i.test(request.headers.get('Authorization') ?? '')) return reply(401,{error:'Sign in required'});
     const {data:auth,error:authError} = await user.auth.getUser();
     if (authError || !auth?.user || auth.user.is_anonymous) return reply(401,{error:'Sign in required'});
     const input = await request.json();

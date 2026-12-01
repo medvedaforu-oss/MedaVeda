@@ -1,0 +1,93 @@
+[
+  {
+    "name": "start",
+    "exit": 0,
+    "expected_exit": 0,
+    "log": "docs/audit/medveda-master-production-release/ledger-evidence-final/start.log",
+    "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+  },
+  {
+    "name": "identity",
+    "exit": 0,
+    "expected_exit": 0,
+    "log": "docs/audit/medveda-master-production-release/ledger-evidence-final/identity.log",
+    "sha256": "c39d3830799861e7642a3dee6eb697fc6ff1856d61f1388ff3fb92c7040e2817"
+  },
+  {
+    "name": "drop-owned-previous-clone",
+    "exit": 0,
+    "expected_exit": 0,
+    "log": "docs/audit/medveda-master-production-release/ledger-evidence-final/drop-owned-previous-clone.log",
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff"
+  },
+  {
+    "name": "clone",
+    "exit": 0,
+    "expected_exit": 0,
+    "log": "docs/audit/medveda-master-production-release/ledger-evidence-final/clone.log",
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff"
+  },
+  {
+    "name": "local-ledger-fixture",
+    "exit": 0,
+    "expected_exit": 0,
+    "log": "docs/audit/medveda-master-production-release/ledger-evidence-final/local-ledger-fixture.log",
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff"
+  },
+  {
+    "name": "history-envelope",
+    "exit": 0,
+    "expected_exit": 0,
+    "log": "docs/audit/medveda-master-production-release/ledger-evidence-final/history-envelope.log",
+    "sha256": "f1eaa1dffce00a06b580c175a2d135cab88a208e4497a5c6bcdf7013f32d9476"
+  },
+  {
+    "name": "expected-repeat-rejected",
+    "exit": 3,
+    "expected_exit": 3,
+    "log": "docs/audit/medveda-master-production-release/ledger-evidence-final/expected-repeat-rejected.log",
+    "sha256": "929aa94c4325c35de03bb8b738531fe161b081fed04b106ee9aaa20bda57ebf9"
+  },
+  {
+    "name": "inject-ledger-failure",
+    "exit": 0,
+    "expected_exit": 0,
+    "log": "docs/audit/medveda-master-production-release/ledger-evidence-final/inject-ledger-failure.log",
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff"
+  },
+  {
+    "name": "expected-ledger-failure",
+    "exit": 3,
+    "expected_exit": 3,
+    "log": "docs/audit/medveda-master-production-release/ledger-evidence-final/expected-ledger-failure.log",
+    "sha256": "00957e5ca05483f3f76e89d82be0802284452cf73045fe884758a2dab74a85d8"
+  },
+  {
+    "name": "atomic-rollback-proof",
+    "exit": 0,
+    "expected_exit": 0,
+    "log": "docs/audit/medveda-master-production-release/ledger-evidence-final/atomic-rollback-proof.log",
+    "sha256": "88cb46494b3249cb7cc354338357ec6718eae891e2a2bbf86715ce129869ecff"
+  },
+  {
+    "name": "destinations-envelope",
+    "exit": 0,
+    "expected_exit": 0,
+    "log": "docs/audit/medveda-master-production-release/ledger-evidence-final/destinations-envelope.log",
+    "sha256": "f1eaa1dffce00a06b580c175a2d135cab88a208e4497a5c6bcdf7013f32d9476"
+  },
+  {
+    "name": "postflight",
+    "exit": 0,
+    "expected_exit": 0,
+    "log": "docs/audit/medveda-master-production-release/ledger-evidence-final/postflight.log",
+    "sha256": "9a8a60b73a1cdd83be69cea7402dcb203da36fb9fc41d8c9ce2d7ae9e5f88843"
+  },
+  {
+    "name": "stop",
+    "exit": 0,
+    "expected_exit": 0,
+    "log": "docs/audit/medveda-master-production-release/ledger-evidence-final/stop.log",
+    "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d"
+  }
+]

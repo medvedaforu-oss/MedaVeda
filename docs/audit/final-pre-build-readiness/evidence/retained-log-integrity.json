@@ -1,0 +1,210 @@
+{
+  "records": [
+    {
+      "id": "mobile-app/scripts/purchase-history-selftest.cjs",
+      "path": "docs/audit/medveda-master-production-release/focused-tests/mobile-app-scripts-purchase-history-selftest.cjs.log",
+      "expected_sha256": "2eba1fd515da21d44cfddae0abe8fcc84c35569bb8889c68c5ba72c1fc406465",
+      "actual_sha256": "2eba1fd515da21d44cfddae0abe8fcc84c35569bb8889c68c5ba72c1fc406465",
+      "match": true
+    },
+    {
+      "id": "mobile-app/scripts/medium-purchase-navigation-selftest.cjs",
+      "path": "docs/audit/medveda-master-production-release/focused-tests/mobile-app-scripts-medium-purchase-navigation-selftest.cjs.log",
+      "expected_sha256": "e7179ca398f7f67f7b227d3962c5684926fb01c2aea7307a079850304bec139a",
+      "actual_sha256": "e7179ca398f7f67f7b227d3962c5684926fb01c2aea7307a079850304bec139a",
+      "match": true
+    },
+    {
+      "id": "mobile-app/scripts/medium-purchases-screen-selftest.cjs",
+      "path": "docs/audit/medveda-master-production-release/focused-tests/mobile-app-scripts-medium-purchases-screen-selftest.cjs.log",
+      "expected_sha256": "162574402b40a93eb02a492b253d569029d73affdf046e423ca8a9c17f23e897",
+      "actual_sha256": "162574402b40a93eb02a492b253d569029d73affdf046e423ca8a9c17f23e897",
+      "match": true
+    },
+    {
+      "id": "mobile-app/scripts/play-billing-tests/routing.cjs",
+      "path": "docs/audit/medveda-master-production-release/focused-tests/mobile-app-scripts-play-billing-tests-routing.cjs.log",
+      "expected_sha256": "3a126262ccc0bcb43220ba82fc07e79f955467c48fb7b7028125946ad87bccec",
+      "actual_sha256": "3a126262ccc0bcb43220ba82fc07e79f955467c48fb7b7028125946ad87bccec",
+      "match": true
+    },
+    {
+      "id": "mobile-app/scripts/play-billing-tests/verification.cjs",
+      "path": "docs/audit/medveda-master-production-release/focused-tests/mobile-app-scripts-play-billing-tests-verification.cjs.log",
+      "expected_sha256": "040c7ae7ff47fe900bff1e67cd08140aae75bbe529d63f078659c20a2f3a9963",
+      "actual_sha256": "040c7ae7ff47fe900bff1e67cd08140aae75bbe529d63f078659c20a2f3a9963",
+      "match": true
+    },
+    {
+      "id": "supabase/tests/play-production-creation-selftest.cjs",
+      "path": "docs/audit/medveda-master-production-release/focused-tests/supabase-tests-play-production-creation-selftest.cjs.log",
+      "expected_sha256": "44bd8f1c3a21f6dcb094bd08e30e81e13642cc17ff54db5861eaf4a3a7335358",
+      "actual_sha256": "44bd8f1c3a21f6dcb094bd08e30e81e13642cc17ff54db5861eaf4a3a7335358",
+      "match": true
+    },
+    {
+      "id": "supabase/tests/play-verification-selftest.cjs",
+      "path": "docs/audit/medveda-master-production-release/focused-tests/supabase-tests-play-verification-selftest.cjs.log",
+      "expected_sha256": "9e1eebfe789db83661959cec0c5f818270e8044e086d7a22e22b2e66ae5d9597",
+      "actual_sha256": "9e1eebfe789db83661959cec0c5f818270e8044e086d7a22e22b2e66ae5d9597",
+      "match": true
+    },
+    {
+      "id": "supabase/tests/play-payment-worker-selftest.cjs",
+      "path": "docs/audit/medveda-master-production-release/focused-tests/supabase-tests-play-payment-worker-selftest.cjs.log",
+      "expected_sha256": "dff0b95669e90863710cea8e8ebe4a9cae31856e3550ed35c60a0b75576ef010",
+      "actual_sha256": "dff0b95669e90863710cea8e8ebe4a9cae31856e3550ed35c60a0b75576ef010",
+      "match": true
+    },
+    {
+      "id": "supabase/tests/razorpay-security-selftest.cjs",
+      "path": "docs/audit/medveda-master-production-release/focused-tests/supabase-tests-razorpay-security-selftest.cjs.log",
+      "expected_sha256": "16c4afb4ff659e42c541f8377e9c8af96bea81b4c2cb84f65e707dc3fb397942",
+      "actual_sha256": "16c4afb4ff659e42c541f8377e9c8af96bea81b4c2cb84f65e707dc3fb397942",
+      "match": true
+    },
+    {
+      "id": "supabase/tests/razorpay-routing-selftest.cjs",
+      "path": "docs/audit/medveda-master-production-release/focused-tests/supabase-tests-razorpay-routing-selftest.cjs.log",
+      "expected_sha256": "2aaef5be1ebfa545ba8cdbc40c91e68453f07db87929d1d500f64be93fd54ef9",
+      "actual_sha256": "2aaef5be1ebfa545ba8cdbc40c91e68453f07db87929d1d500f64be93fd54ef9",
+      "match": true
+    },
+    {
+      "id": "mobile-app/scripts/wallet-terms-selftest.cjs",
+      "path": "docs/audit/medveda-master-production-release/focused-tests/mobile-app-scripts-wallet-terms-selftest.cjs.log",
+      "expected_sha256": "04cacf964445e34d8573cbf7c5ea766ca9542669964469bc3af914c51630d181",
+      "actual_sha256": "04cacf964445e34d8573cbf7c5ea766ca9542669964469bc3af914c51630d181",
+      "match": true
+    },
+    {
+      "id": "mobile-app/scripts/final-referral-persistence-selftest.cjs",
+      "path": "docs/audit/medveda-master-production-release/focused-tests/mobile-app-scripts-final-referral-persistence-selftest.cjs.log",
+      "expected_sha256": "549d03e9cfd4f023d170d9d1cd5bdf88be6fcc3293f52c9c873fbdc2cfee6c56",
+      "actual_sha256": "549d03e9cfd4f023d170d9d1cd5bdf88be6fcc3293f52c9c873fbdc2cfee6c56",
+      "match": true
+    },
+    {
+      "id": "disclosure-regression",
+      "path": "docs/audit/medveda-master-production-release/change-validation/disclosure-regression.log",
+      "expected_sha256": "59d86d226d50b6fe28342a76841db9790624f71f767d98ec007fdb395777dc9d",
+      "actual_sha256": "59d86d226d50b6fe28342a76841db9790624f71f767d98ec007fdb395777dc9d",
+      "match": true
+    },
+    {
+      "id": "website-build",
+      "path": "docs/audit/medveda-master-production-release/change-validation/website-build.log",
+      "expected_sha256": "4ea1c058ee9c41082d5ea7219226f9bf7351d6938b474e292719b9f77b0ac861",
+      "actual_sha256": "4ea1c058ee9c41082d5ea7219226f9bf7351d6938b474e292719b9f77b0ac861",
+      "match": true
+    },
+    {
+      "id": "website-links",
+      "path": "docs/audit/medveda-master-production-release/change-validation/website-links.log",
+      "expected_sha256": "7a27dfe900f123d27bf28a1adab5bf3d3a002440240d2b8e70798965eea6e79b",
+      "actual_sha256": "7a27dfe900f123d27bf28a1adab5bf3d3a002440240d2b8e70798965eea6e79b",
+      "match": true
+    },
+    {
+      "id": "mobile-types",
+      "path": "docs/audit/medveda-master-production-release/change-validation/mobile-types.log",
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true
+    },
+    {
+      "id": "ap_ci_master_destinations-destinations",
+      "path": "docs/audit/medveda-master-production-release/shared-subset-evidence-final2/ap_ci_master_destinations-destinations.log",
+      "expected_sha256": "f1eaa1dffce00a06b580c175a2d135cab88a208e4497a5c6bcdf7013f32d9476",
+      "actual_sha256": "f1eaa1dffce00a06b580c175a2d135cab88a208e4497a5c6bcdf7013f32d9476",
+      "match": true
+    },
+    {
+      "id": "ap_ci_master_shared-destinations",
+      "path": "docs/audit/medveda-master-production-release/shared-subset-evidence-final2/ap_ci_master_shared-destinations.log",
+      "expected_sha256": "f1eaa1dffce00a06b580c175a2d135cab88a208e4497a5c6bcdf7013f32d9476",
+      "actual_sha256": "f1eaa1dffce00a06b580c175a2d135cab88a208e4497a5c6bcdf7013f32d9476",
+      "match": true
+    },
+    {
+      "id": "ap_ci_master_history-history",
+      "path": "docs/audit/medveda-master-production-release/shared-subset-evidence-final2/ap_ci_master_history-history.log",
+      "expected_sha256": "932898950a4c0a84d751a3eaa3a7bf900dc8f3a2e4bc81a16ffedcaf2338f9b7",
+      "actual_sha256": "932898950a4c0a84d751a3eaa3a7bf900dc8f3a2e4bc81a16ffedcaf2338f9b7",
+      "match": true
+    },
+    {
+      "id": "ap_ci_master_shared-history",
+      "path": "docs/audit/medveda-master-production-release/shared-subset-evidence-final2/ap_ci_master_shared-history.log",
+      "expected_sha256": "932898950a4c0a84d751a3eaa3a7bf900dc8f3a2e4bc81a16ffedcaf2338f9b7",
+      "actual_sha256": "932898950a4c0a84d751a3eaa3a7bf900dc8f3a2e4bc81a16ffedcaf2338f9b7",
+      "match": true
+    },
+    {
+      "id": "destination-negative-matrix",
+      "path": "docs/audit/medveda-master-production-release/shared-subset-evidence-final2/destination-negative-matrix.log",
+      "expected_sha256": "97e0a83d0ae6f0ecfe3ab593c9b217b4b43c0d1e4bd02bea4682315fcb2a5901",
+      "actual_sha256": "97e0a83d0ae6f0ecfe3ab593c9b217b4b43c0d1e4bd02bea4682315fcb2a5901",
+      "match": true
+    },
+    {
+      "id": "razorpay_snapshot_retry_checks",
+      "path": "docs/audit/medveda-master-production-release/shared-subset-evidence-final2/razorpay_snapshot_retry_checks.log",
+      "expected_sha256": "ee080a0cb6b1ccc5e102d9ec979645e73a9a2c160c68cffe7ec376e91d5a4569",
+      "actual_sha256": "ee080a0cb6b1ccc5e102d9ec979645e73a9a2c160c68cffe7ec376e91d5a4569",
+      "match": true
+    },
+    {
+      "id": "phase2_referral_wallet_checks",
+      "path": "docs/audit/medveda-master-production-release/shared-subset-evidence-final2/phase2_referral_wallet_checks.log",
+      "expected_sha256": "a0f0a7d6b05d0d742173ed7fc1eb3566d4d25952a3c38877f8b6f9e0165ec649",
+      "actual_sha256": "a0f0a7d6b05d0d742173ed7fc1eb3566d4d25952a3c38877f8b6f9e0165ec649",
+      "match": true
+    },
+    {
+      "id": "atomic-ledger-envelopes",
+      "path": "docs/audit/medveda-master-production-release/ledger-evidence-final/result.json",
+      "expected_sha256": "79a17704c2911e523877e2c4b7b28c3be9911032b2ed7da4b70dc1c63b05bae4",
+      "actual_sha256": "79a17704c2911e523877e2c4b7b28c3be9911032b2ed7da4b70dc1c63b05bae4",
+      "match": true
+    },
+    {
+      "id": "separate-writer-lock-compatibility",
+      "path": "docs/audit/medveda-master-production-release/writer-lock-evidence/results.json",
+      "expected_sha256": "9ade00ae7869c0b685fb74edfaa83a45b9b306e99c48ae3559cc5766b8a6a39f",
+      "actual_sha256": "9ade00ae7869c0b685fb74edfaa83a45b9b306e99c48ae3559cc5766b8a6a39f",
+      "match": true
+    },
+    {
+      "id": "frozen-deployment-payload-integrity",
+      "path": "docs/audit/medveda-master-production-release/FROZEN-PAYLOAD-VERIFICATION.json",
+      "expected_sha256": "88eae2b0c2bb4876fcb334a3c511665617bd839cea5d36b6af047fcfbb7a2328",
+      "actual_sha256": "88eae2b0c2bb4876fcb334a3c511665617bd839cea5d36b6af047fcfbb7a2328",
+      "match": true
+    },
+    {
+      "id": "prior-input-and-test-log-integrity",
+      "path": "docs/audit/medveda-master-production-release/EVIDENCE-REUSE.json",
+      "expected_sha256": "27d5db80d3a4c733e338dcc49a044fe6d730be9d894e7003529a242633bfac4f",
+      "actual_sha256": "27d5db80d3a4c733e338dcc49a044fe6d730be9d894e7003529a242633bfac4f",
+      "match": true
+    },
+    {
+      "id": "protected-preservation",
+      "path": "docs/audit/medveda-master-production-release/PRESERVATION.json",
+      "expected_sha256": "14cf1e963c6a8bd1d6413dcf2fb0e76a58bb499d3a0601be38e90e95f42d95e3",
+      "actual_sha256": "14cf1e963c6a8bd1d6413dcf2fb0e76a58bb499d3a0601be38e90e95f42d95e3",
+      "match": true
+    },
+    {
+      "id": "retained-AAB-identity",
+      "path": "docs/audit/medveda-master-production-release/RETAINED-AAB-IDENTITY.json",
+      "expected_sha256": "ef93fac0121394450790631c416cb362a31628e6000175b55cc8ba34add6c330",
+      "actual_sha256": "ef93fac0121394450790631c416cb362a31628e6000175b55cc8ba34add6c330",
+      "match": true
+    }
+  ],
+  "matched": 29,
+  "not_in_original_manifest": 0,
+  "mismatch": []
+}

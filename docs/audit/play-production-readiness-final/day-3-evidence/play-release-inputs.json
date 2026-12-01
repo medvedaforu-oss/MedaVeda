@@ -1,0 +1,1020 @@
+{
+  "status": "PROPOSED_ONLY_NOT_DEPLOYED",
+  "project_ref": "xbvenkfmesugrbjuufyw",
+  "day2_function_and_client_contracts_unchanged": true,
+  "excluded_migrations": [
+    "20261126190100_private_payment_tokens.sql",
+    "20261127120000_worker_crash_retry_fences.sql",
+    "20261127121000_explicit_test_analytics_isolation.sql",
+    "20261127131000_financial_retention_review_only.sql",
+    "20261127132000_admin_policy_fail_closed.sql"
+  ],
+  "edge_functions": {
+    "create-play-order": {
+      "verify_jwt": true,
+      "source_sha256": {
+        "supabase/functions/_shared/cors.ts": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "supabase/functions/_shared/newOrderGate.ts": "d16531069cfff621e0e28bb056302468d58d36b447145010c7cff9b44f5cdfd7",
+        "supabase/functions/_shared/notesChoiceGate.ts": "c2e5893b648583c99522ac4734f25a363c419919490f60e15b99fa6786753f33",
+        "supabase/functions/_shared/rateLimit.ts": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "supabase/functions/_shared/supabaseAdmin.ts": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "supabase/functions/create-play-order/index.ts": "6e301162480c5b60d58aeceeb275f1bc6f88e63c0ba8295f6c5647ba7ac082eb"
+      },
+      "bundle_sha256": "199caa622e878658a51959a6fd0d3730a28c8aa23b8527312aa6f2cf5b08479d",
+      "rpc_calls": [
+        {
+          "source": "supabase/functions/_shared/rateLimit.ts",
+          "rpc": "rate_limit_hit",
+          "arguments": [
+            "p_key",
+            "p_limit",
+            "p_window_seconds"
+          ],
+          "definition": {
+            "name": "rate_limit_hit",
+            "signature": "rate_limit_hit(text,integer,integer)",
+            "types": [
+              "text",
+              "integer",
+              "integer"
+            ],
+            "parameters": [
+              {
+                "name": "p_key",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_limit",
+                "type": "integer",
+                "optional": false
+              },
+              {
+                "name": "p_window_seconds",
+                "type": "integer",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20260924140000_auth_rate_limits.sql",
+            "body_sha256": "1e706844448e6593831280debaafe2e9c78dfe702c4215c06e4fe74dad27dedd",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/create-play-order/index.ts",
+          "rpc": "create_play_order",
+          "arguments": [
+            "p_order_lane",
+            "p_product_id",
+            "p_user_id"
+          ],
+          "definition": {
+            "name": "create_play_order",
+            "signature": "create_play_order(uuid,text,text)",
+            "types": [
+              "uuid",
+              "text",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_user_id",
+                "type": "uuid",
+                "optional": false
+              },
+              {
+                "name": "p_product_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_order_lane",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261127090000_play_order_lane_isolation.sql",
+            "body_sha256": "600bb34296d1908290a90a8b6bde424446644bbf17da3ffb77dbf7c896efc1bc",
+            "security_definer": true
+          }
+        }
+      ],
+      "table_columns": {
+        "orders": [
+          "amount",
+          "play_order_lane",
+          "play_purchase_option_id",
+          "play_sku"
+        ],
+        "play_price_sync": [
+          "status"
+        ],
+        "products": [
+          "active",
+          "price",
+          "product_type",
+          "scope"
+        ],
+        "purchase_settings": [
+          "new_orders_enabled"
+        ]
+      }
+    },
+    "verify-play-purchase": {
+      "verify_jwt": true,
+      "source_sha256": {
+        "supabase/functions/_shared/cors.ts": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "supabase/functions/_shared/googlePlay.ts": "5c4052bd959e3a85c26a1326422f5dbaf0afea795efbde09ebfbb1881b82094d",
+        "supabase/functions/_shared/playPurchaseValidation.ts": "4c280a035e6a406a0f35dd388f9d2d765e73f3bad3a670c974e8a5f7de6facd3",
+        "supabase/functions/_shared/rateLimit.ts": "931d0ed483595b6aa4c7ea72ea2768390f9e5e75cde10f4bcd5d225db54e2ea3",
+        "supabase/functions/_shared/supabaseAdmin.ts": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "supabase/functions/verify-play-purchase/index.ts": "31d5223ac79a024012d016615f6c60ada6723d32342ed2ccfac97a518eb76ddf"
+      },
+      "bundle_sha256": "f73fb74830de3f43e9d5db91924faffb20a0618707bfd7317d6cf154cbbed6e8",
+      "rpc_calls": [
+        {
+          "source": "supabase/functions/_shared/rateLimit.ts",
+          "rpc": "rate_limit_hit",
+          "arguments": [
+            "p_key",
+            "p_limit",
+            "p_window_seconds"
+          ],
+          "definition": {
+            "name": "rate_limit_hit",
+            "signature": "rate_limit_hit(text,integer,integer)",
+            "types": [
+              "text",
+              "integer",
+              "integer"
+            ],
+            "parameters": [
+              {
+                "name": "p_key",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_limit",
+                "type": "integer",
+                "optional": false
+              },
+              {
+                "name": "p_window_seconds",
+                "type": "integer",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20260924140000_auth_rate_limits.sql",
+            "body_sha256": "1e706844448e6593831280debaafe2e9c78dfe702c4215c06e4fe74dad27dedd",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/verify-play-purchase/index.ts",
+          "rpc": "play_duplicate_recorded",
+          "arguments": [
+            "p_order_id",
+            "p_token"
+          ],
+          "definition": {
+            "name": "play_duplicate_recorded",
+            "signature": "play_duplicate_recorded(text,text)",
+            "types": [
+              "text",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_order_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_token",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261124063324_play_terminal_recovery.sql",
+            "body_sha256": "aa6354feb88dd38b1a064338bf9b819a893dbf54ec995c57e24ab8a0a872c501",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/verify-play-purchase/index.ts",
+          "rpc": "play_entitlement_committed",
+          "arguments": [
+            "p_order_id",
+            "p_token"
+          ],
+          "definition": {
+            "name": "play_entitlement_committed",
+            "signature": "play_entitlement_committed(text,text)",
+            "types": [
+              "text",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_order_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_token",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261111110000_phase_c_play_entitlement_snapshot.sql",
+            "body_sha256": "880ddc61e6b9f3b4c3fbb0ae7590f6e5c771dd60969f39d3505d46f2fd7bab2f",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/verify-play-purchase/index.ts",
+          "rpc": "settle_play_purchase",
+          "arguments": [
+            "p_order_id",
+            "p_order_lane",
+            "p_paid_at",
+            "p_play_sku",
+            "p_product_id",
+            "p_purchase_token",
+            "p_user_id"
+          ],
+          "definition": {
+            "name": "settle_play_purchase",
+            "signature": "settle_play_purchase(uuid,text,text,text,text,timestamptz,text)",
+            "types": [
+              "uuid",
+              "text",
+              "text",
+              "text",
+              "text",
+              "timestamptz",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_user_id",
+                "type": "uuid",
+                "optional": false
+              },
+              {
+                "name": "p_order_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_product_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_play_sku",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_purchase_token",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_paid_at",
+                "type": "timestamptz",
+                "optional": false
+              },
+              {
+                "name": "p_order_lane",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261127090000_play_order_lane_isolation.sql",
+            "body_sha256": "cc82fa165384492604b3c6d9cc057c9a196d60beb2a6d313079adafdff342f72",
+            "security_definer": true
+          }
+        }
+      ],
+      "table_columns": {
+        "orders": [
+          "amount",
+          "external_choice_bound_order_id",
+          "external_transaction_token",
+          "id",
+          "play_consumption_status",
+          "play_order_lane",
+          "play_purchase_option_id",
+          "play_sku",
+          "product_id",
+          "provider",
+          "purchase_token",
+          "status",
+          "user_id"
+        ],
+        "products": [
+          "title"
+        ]
+      }
+    },
+    "play-payment-worker": {
+      "verify_jwt": false,
+      "source_sha256": {
+        "supabase/functions/_shared/cors.ts": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "supabase/functions/_shared/googlePlay.ts": "5c4052bd959e3a85c26a1326422f5dbaf0afea795efbde09ebfbb1881b82094d",
+        "supabase/functions/_shared/paymentQueue.ts": "28c20b2eb6e8481f0cc658af9707f4c48e54c2fc7f360f4f34a032be82000714",
+        "supabase/functions/_shared/playPurchaseValidation.ts": "4c280a035e6a406a0f35dd388f9d2d765e73f3bad3a670c974e8a5f7de6facd3",
+        "supabase/functions/_shared/supabaseAdmin.ts": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "supabase/functions/_shared/ucbAlert.ts": "c1b7ebba7ed4a75ad3570ac4b9c2998d87d6e1974375c91d176d8b42ca298ef8",
+        "supabase/functions/play-payment-worker/index.ts": "c1eb4199afc96cfe2b88761040a1d48df4c7f50d20b256d6fd1db5922ba5b627"
+      },
+      "bundle_sha256": "416e706dc5c51be86f9f8dc4c467a9ee72b7608fa63da5360ad7a47aa18c63b8",
+      "rpc_calls": [
+        {
+          "source": "supabase/functions/play-payment-worker/index.ts",
+          "rpc": "claim_play_payment_jobs",
+          "arguments": [
+            "p_kind",
+            "p_limit"
+          ],
+          "definition": {
+            "name": "claim_play_payment_jobs",
+            "signature": "claim_play_payment_jobs(text,integer)",
+            "types": [
+              "text",
+              "integer"
+            ],
+            "parameters": [
+              {
+                "name": "p_kind",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_limit",
+                "type": "integer",
+                "optional": true
+              }
+            ],
+            "migration": "supabase/migrations/20261015100000_play_payment_jobs.sql",
+            "body_sha256": "2973d7705f108fe1c36f316c6dde65a755340ecb8617e4fc041d6333c2c70c6a",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/play-payment-worker/index.ts",
+          "rpc": "claim_play_recovery_cursor",
+          "arguments": [],
+          "definition": {
+            "name": "claim_play_recovery_cursor",
+            "signature": "claim_play_recovery_cursor()",
+            "types": [],
+            "parameters": [],
+            "migration": "supabase/migrations/20261015100000_play_payment_jobs.sql",
+            "body_sha256": "f56d9776cb988bb5d96e26803a97a64176836cdc1a07d60b2f9bb365c34e0008",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/play-payment-worker/index.ts",
+          "rpc": "enqueue_play_payment_jobs",
+          "arguments": [],
+          "definition": {
+            "name": "enqueue_play_payment_jobs",
+            "signature": "enqueue_play_payment_jobs()",
+            "types": [],
+            "parameters": [],
+            "migration": "supabase/migrations/20261015100000_play_payment_jobs.sql",
+            "body_sha256": "8b4244b75e0f9ca092adc0698df1e19b9cfa8b365cc4b8ba8de41f5598b5f108",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/play-payment-worker/index.ts",
+          "rpc": "finish_play_payment_job",
+          "arguments": [
+            "p_error",
+            "p_kind",
+            "p_lease_id",
+            "p_order_id",
+            "p_success"
+          ],
+          "definition": {
+            "name": "finish_play_payment_job",
+            "signature": "finish_play_payment_job(text,text,uuid,boolean,text)",
+            "types": [
+              "text",
+              "text",
+              "uuid",
+              "boolean",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_kind",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_order_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_lease_id",
+                "type": "uuid",
+                "optional": false
+              },
+              {
+                "name": "p_success",
+                "type": "boolean",
+                "optional": false
+              },
+              {
+                "name": "p_error",
+                "type": "text",
+                "optional": true
+              }
+            ],
+            "migration": "supabase/migrations/20261015100000_play_payment_jobs.sql",
+            "body_sha256": "8b736b713ad0dc231412ed8c5be51fe03154272415818af9430273a7a930180b",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/play-payment-worker/index.ts",
+          "rpc": "finish_play_recovery_cursor",
+          "arguments": [
+            "p_error",
+            "p_lease_id",
+            "p_next_page_token",
+            "p_success"
+          ],
+          "definition": {
+            "name": "finish_play_recovery_cursor",
+            "signature": "finish_play_recovery_cursor(uuid,boolean,text,text)",
+            "types": [
+              "uuid",
+              "boolean",
+              "text",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_lease_id",
+                "type": "uuid",
+                "optional": false
+              },
+              {
+                "name": "p_success",
+                "type": "boolean",
+                "optional": false
+              },
+              {
+                "name": "p_next_page_token",
+                "type": "text",
+                "optional": true
+              },
+              {
+                "name": "p_error",
+                "type": "text",
+                "optional": true
+              }
+            ],
+            "migration": "supabase/migrations/20261015100000_play_payment_jobs.sql",
+            "body_sha256": "17aa876ddae941b9d335489e27f2ea120672aaf4b4699796791bae778d875573",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/play-payment-worker/index.ts",
+          "rpc": "play_entitlement_committed",
+          "arguments": [
+            "p_order_id",
+            "p_token"
+          ],
+          "definition": {
+            "name": "play_entitlement_committed",
+            "signature": "play_entitlement_committed(text,text)",
+            "types": [
+              "text",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_order_id",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_token",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261111110000_phase_c_play_entitlement_snapshot.sql",
+            "body_sha256": "880ddc61e6b9f3b4c3fbb0ae7590f6e5c771dd60969f39d3505d46f2fd7bab2f",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/play-payment-worker/index.ts",
+          "rpc": "record_play_void_tokens",
+          "arguments": [
+            "p_tokens"
+          ],
+          "definition": {
+            "name": "record_play_void_tokens",
+            "signature": "record_play_void_tokens(text[])",
+            "types": [
+              "text[]"
+            ],
+            "parameters": [
+              {
+                "name": "p_tokens",
+                "type": "text[]",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261015100000_play_payment_jobs.sql",
+            "body_sha256": "d12f9e80065bd45c2eeac6a665aa550e3baa9d2ceee088a2ade30f092142e9d9",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/play-payment-worker/index.ts",
+          "rpc": "reverse_play_payment",
+          "arguments": [
+            "p_purchase_token"
+          ],
+          "definition": {
+            "name": "reverse_play_payment",
+            "signature": "reverse_play_payment(text)",
+            "types": [
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_purchase_token",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+            "body_sha256": "ffd677769489848171565bd002a9229c4a676a1c2fe26cabba16743ecd11ccbf",
+            "security_definer": true
+          }
+        }
+      ],
+      "table_columns": {
+        "orders": [
+          "external_choice_bound_order_id",
+          "external_transaction_token",
+          "id",
+          "play_consumption_status",
+          "play_last_attempt_at",
+          "play_last_checked_at",
+          "play_purchase_option_id",
+          "play_sku",
+          "product_id",
+          "provider",
+          "purchase_token",
+          "status",
+          "user_id"
+        ],
+        "play_recovery_metrics": [
+          "backlog_count",
+          "cursor_failures",
+          "cursor_lag_seconds",
+          "oldest_job_at",
+          "parked_count"
+        ],
+        "play_void_tokens": [
+          "purchase_token"
+        ]
+      }
+    },
+    "sync-play-catalog": {
+      "verify_jwt": false,
+      "source_sha256": {
+        "supabase/functions/_shared/cors.ts": "b39957920ab50ff2f51fe20f64adb8ad90ed0db99c2076a938af9f0418f22c5f",
+        "supabase/functions/_shared/googlePlay.ts": "5c4052bd959e3a85c26a1326422f5dbaf0afea795efbde09ebfbb1881b82094d",
+        "supabase/functions/_shared/playCatalog.ts": "d9e9ae8a593cbf09e8857ca1300b648d307ee2f6fd68d84f337b19e38609c091",
+        "supabase/functions/_shared/supabaseAdmin.ts": "8e3eb8faf1f9e568820a4b701524433d5c4758ee01f2488c97b6eb6d69c6d791",
+        "supabase/functions/sync-play-catalog/index.ts": "eacf3384191f2d9d357a0062ef4a6ae93a0f9a762a7f40a5029f771092961ba1"
+      },
+      "bundle_sha256": "dcdb1b783cf344e5b7d701581119a33b143aeb3953295c62fb74bda76b8f289d",
+      "rpc_calls": [
+        {
+          "source": "supabase/functions/sync-play-catalog/index.ts",
+          "rpc": "claim_play_price_sync",
+          "arguments": [],
+          "definition": {
+            "name": "claim_play_price_sync",
+            "signature": "claim_play_price_sync()",
+            "types": [],
+            "parameters": [],
+            "migration": "supabase/migrations/20261016100000_play_catalog_sync.sql",
+            "body_sha256": "6bf296c6a954969e8c924abb88f29ee082236fb29f7d1d432b1edec84559a227",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/sync-play-catalog/index.ts",
+          "rpc": "fail_play_price_sync",
+          "arguments": [
+            "p_lease",
+            "p_price",
+            "p_reason",
+            "p_retry"
+          ],
+          "definition": {
+            "name": "fail_play_price_sync",
+            "signature": "fail_play_price_sync(numeric,uuid,text,boolean)",
+            "types": [
+              "numeric",
+              "uuid",
+              "text",
+              "boolean"
+            ],
+            "parameters": [
+              {
+                "name": "p_price",
+                "type": "numeric",
+                "optional": false
+              },
+              {
+                "name": "p_lease",
+                "type": "uuid",
+                "optional": false
+              },
+              {
+                "name": "p_reason",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_retry",
+                "type": "boolean",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261019150000_play_catalog_queue_fences.sql",
+            "body_sha256": "87a48e0707a05a3fc0d7c46e9aa6685cecc4f40f522aa34ae2b129ded8349a66",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/sync-play-catalog/index.ts",
+          "rpc": "finish_play_price_sync",
+          "arguments": [
+            "p_lease",
+            "p_option",
+            "p_price",
+            "p_sku"
+          ],
+          "definition": {
+            "name": "finish_play_price_sync",
+            "signature": "finish_play_price_sync(numeric,uuid,text,text)",
+            "types": [
+              "numeric",
+              "uuid",
+              "text",
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_price",
+                "type": "numeric",
+                "optional": false
+              },
+              {
+                "name": "p_lease",
+                "type": "uuid",
+                "optional": false
+              },
+              {
+                "name": "p_sku",
+                "type": "text",
+                "optional": false
+              },
+              {
+                "name": "p_option",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261016100000_play_catalog_sync.sql",
+            "body_sha256": "3b9ae1e44bf872f6170721bcbd1b3240bd4336892e33aa9bbd6858e9feccde05",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/sync-play-catalog/index.ts",
+          "rpc": "play_price_has_eligible_product",
+          "arguments": [
+            "p_price"
+          ],
+          "definition": {
+            "name": "play_price_has_eligible_product",
+            "signature": "play_price_has_eligible_product(numeric)",
+            "types": [
+              "numeric"
+            ],
+            "parameters": [
+              {
+                "name": "p_price",
+                "type": "numeric",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261124142010_play_india_price_validation.sql",
+            "body_sha256": "f412b9978de1eec62955ba7d93cf99f22c876e2d5a22f9ef16141544f005ad0b",
+            "security_definer": true
+          }
+        },
+        {
+          "source": "supabase/functions/sync-play-catalog/index.ts",
+          "rpc": "play_price_validation",
+          "arguments": [
+            "p_price"
+          ],
+          "definition": {
+            "name": "play_price_validation",
+            "signature": "play_price_validation(numeric)",
+            "types": [
+              "numeric"
+            ],
+            "parameters": [
+              {
+                "name": "p_price",
+                "type": "numeric",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261124142010_play_india_price_validation.sql",
+            "body_sha256": "163d5a194aae3bdf318362e735d75fba0611193f0184ec685770b0bf12d4ae2f",
+            "security_definer": false
+          }
+        },
+        {
+          "source": "supabase/functions/sync-play-catalog/index.ts",
+          "rpc": "requeue_stale_play_price_sync",
+          "arguments": [],
+          "definition": {
+            "name": "requeue_stale_play_price_sync",
+            "signature": "requeue_stale_play_price_sync()",
+            "types": [],
+            "parameters": [],
+            "migration": "supabase/migrations/20261016100000_play_catalog_sync.sql",
+            "body_sha256": "08b4de7a653a2600b51b2cb405e54c4fd23d0fdc4de25a776a745b2254f6f979",
+            "security_definer": true
+          }
+        }
+      ],
+      "table_columns": {}
+    }
+  },
+  "clients": [
+    {
+      "source": "mobile-app/src/repositories/purchasesRepository.ts",
+      "sha256": "e257d02c35a67842588a103ebc2d02af22ce8b82cc507994f8962626bb54f84c",
+      "rpc_calls": [
+        {
+          "rpc": "get_my_purchase_history",
+          "arguments": [
+            "p_after_id"
+          ],
+          "definition": {
+            "name": "get_my_purchase_history",
+            "signature": "get_my_purchase_history(text)",
+            "types": [
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_after_id",
+                "type": "text",
+                "optional": true
+              }
+            ],
+            "migration": "supabase/migrations/20261126190000_private_purchase_history.sql",
+            "body_sha256": "5a82058becc37d0e9e5cd58f80621150494c93ea010983d606594bae1edb1a78",
+            "security_definer": true
+          }
+        }
+      ],
+      "edge_endpoints": []
+    },
+    {
+      "source": "mobile-app/src/services/playBillingCore.ts",
+      "sha256": "5232a196449165d68698771386459c3b677b3c42f6d743545ce531f3a528cb88",
+      "rpc_calls": [
+        {
+          "rpc": "get_my_play_fulfillment",
+          "arguments": [
+            "p_order_id"
+          ],
+          "definition": {
+            "name": "get_my_play_fulfillment",
+            "signature": "get_my_play_fulfillment(text)",
+            "types": [
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_order_id",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261124063324_play_terminal_recovery.sql",
+            "body_sha256": "d0277e5ba9ce2c2fe0a9e96ec4ada32ac0166bae87260c992b4bec5b9ffb3b76",
+            "security_definer": true
+          }
+        }
+      ],
+      "edge_endpoints": [
+        "create-play-order",
+        "create-standalone-play-order",
+        "verify-play-purchase",
+        "verify-standalone-play-purchase"
+      ]
+    },
+    {
+      "source": "mobile-app/src/services/purchaseNavigation.ts",
+      "sha256": "2b042f2b12bb942a7f167d69061c4b4b2f0b1cce90ff96907151ce145e4ffd22",
+      "rpc_calls": [
+        {
+          "rpc": "get_my_purchase_destinations",
+          "arguments": [
+            "p_history_id"
+          ],
+          "definition": {
+            "name": "get_my_purchase_destinations",
+            "signature": "get_my_purchase_destinations(text)",
+            "types": [
+              "text"
+            ],
+            "parameters": [
+              {
+                "name": "p_history_id",
+                "type": "text",
+                "optional": false
+              }
+            ],
+            "migration": "supabase/migrations/20261127130000_purchase_content_destinations.sql",
+            "body_sha256": "4ff90577214438c01c3a902a69e17ef9c8fda637c702d50e6101408c018884f6",
+            "security_definer": true
+          }
+        }
+      ],
+      "edge_endpoints": []
+    }
+  ],
+  "input_sha256": {
+    ".github/workflows/ci.yml": "81a3fae216d0d766ab5a3b531c0c8d33fabe97ba6ebd2b0b624eafce98ad5dfa",
+    "mobile-app/app.config.js": "a900a4cabe242d024756ef2eb64375d42f95154d83863030e10ebf12597063e4",
+    "mobile-app/eas.json": "354933e0fc8431daa04e38eda40aea277891575f9d59ed1abe7750243d7f29cb",
+    "mobile-app/scripts/android-bundle-validator-selftest.py": "6f00bfcb56a0e352e195cc528eb783e2701f99f513005b4bf57eb6dd05583bb6",
+    "mobile-app/scripts/inspect-android-bundle.py": "45981a11b18021f83d7b7f6b8d6e9894bba0babf8d8e9a37ffc209af815681fd",
+    "mobile-app/scripts/payment-provider-selftest.cjs": "c77d339a1647bc3a95993b2d9449066d7d377943091c4deb97da9c45d8c24a33",
+    "mobile-app/scripts/play-build-config.cjs": "36c64662e2b72e08b2497232e80c9b06f4d8838fac23a7dd2ff5229900f85597",
+    "mobile-app/scripts/play-recovery-pagination-selftest.cjs": "a74127b59f0cf313e04f626dc0d8b9dbe3cdbf142b4b89b48e41d9dba5cc7e88",
+    "mobile-app/scripts/web-notes-document-selftest.cjs": "e111e8157e438e11a49699ee1f7ce11b4f42687c2fdb9007be18b374be60556b",
+    "mobile-app/src/config/paymentProvider.ts": "5a06c2f91118a14ebbf2141061a9d2cd1ad18f941149b1d20e750ebebe05b647",
+    "mobile-app/src/repositories/ordersRepository.ts": "a3d359721fc122597c6c1c741a9defc21cfff6fb1b2ff2f0bbc0f055d132dc1a",
+    "mobile-app/src/repositories/purchasesRepository.ts": "e257d02c35a67842588a103ebc2d02af22ce8b82cc507994f8962626bb54f84c",
+    "mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx": "74b903d706f4eee901e76506eb4200dd73fe190cc7cf799c101302025ddb8a8c",
+    "mobile-app/src/services/playBillingCore.ts": "5232a196449165d68698771386459c3b677b3c42f6d743545ce531f3a528cb88",
+    "mobile-app/src/services/playBillingService.ts": "52e1ebe162b31b5f3802483278f95a61d328c90f15c88eaa7580ccd651f51a80",
+    "mobile-app/src/services/ports.ts": "b6b3da800a5992ac999ed2103de21c410b00b26ed6278340705163848092a131",
+    "mobile-app/src/services/purchaseNavigation.ts": "2b042f2b12bb942a7f167d69061c4b4b2f0b1cce90ff96907151ce145e4ffd22",
+    "scripts/check-play-release-contracts.cjs": "8a663b977e8e8e6f687e000a9a5ff8b2214506c297ec3d227e4cd2a07cdad4a6",
+    "supabase/config.toml": "ab64dff54ae58f7a14d7dcf702ac43068be2ccd3b11b9735fb3476ec3b71a410",
+    "supabase/deno.json": "c8db67544fd9a052ae87a644e256402e0a380f2bec03943f79eedfad40d60378",
+    "supabase/deno.lock": "c9a8200f3c8a3750642f5cbb2eabe6169bde90611e5659871b34e77c3ef92a8c",
+    "supabase/migrations/20260701000000_baseline_live_schema.sql": "c54f69ec9068abf37abb6cc5d6696bfa98636f19ecdd7bf529f1890f00a5170a",
+    "supabase/migrations/20260718_payment_backend.sql": "d31758cab06e4ad51d7267bef6f79d824e490ba039f7ca286b06d8bd3c239f8d",
+    "supabase/migrations/20260721_admin_orders_purchases_access.sql": "8bc2d53a156481d61965ddcc83627f958c2d813d917ae1e684098d3a36753c21",
+    "supabase/migrations/20260801150000_razorpay_webhook_atomic_grant.sql": "1713787078ebe465c30919af21860986e50d3f82296bd3e09788c3bb26d1e935",
+    "supabase/migrations/20260801_auth_verified_identities.sql": "7606baf859d9d44cae53ed8d67678f42f386b95c9ac259c1d19126723f7e42c2",
+    "supabase/migrations/20260919120000_multi_course_and_referrals.sql": "3efee2364e7cef4fe20135edecd27498bc22aa4daab875e13753132c0080febf",
+    "supabase/migrations/20260919130000_referral_history_rpc.sql": "26da93a0544c023bddd37d6d8a235fd2913972134ec1184c1c80da29541cc8c8",
+    "supabase/migrations/20260920120000_null_year_course_fallback.sql": "c8ecac2e3f309d1df83e6519fa9eca788d183d4a4627d341400e5d03f9334792",
+    "supabase/migrations/20260920130000_app_config.sql": "b2c06c94ae710a0d0edd12cf09e7a1f883717dc0de16e61f36c347cf6c4b85ab",
+    "supabase/migrations/20260920140000_default_new_profile_course.sql": "8b94b4e8184e8b424942503ff5b256404128725060145e04f57a176db4d24c7c",
+    "supabase/migrations/20260921120000_analytics_retention.sql": "3ed98e21f30bee4f50c7b742a165dd7cf936cf11b55bf463b8dd4fb80bf3cc84",
+    "supabase/migrations/20260921130000_account_deletion_support.sql": "f2d20c78354f75211e68bac320e786ce113bacd3518883f9f830d085587eb920",
+    "supabase/migrations/20260922100000_phase1a_sync_and_order_security.sql": "ff415faed591330e1f8ecf7fa83f1e847be63e0969a0a04f4fe93e3c8acde1e6",
+    "supabase/migrations/20260923100000_signup_profile_fields.sql": "bfb83bff5299d463fbc36b2ab357411a5cd755a0c50c51e9acfba51758aedde8",
+    "supabase/migrations/20260924100000_critical1_lock_settlement_functions.sql": "cae39194acde0e196fd9835063170835c85bef5dce43a18dfd3e6cd060afa11c",
+    "supabase/migrations/20260924110000_critical2_orders_server_only.sql": "6ef49e39c6783ccfbb9a67588ec4d897fce7897441a039e17d4d796248178de1",
+    "supabase/migrations/20260924120000_critical3_storage_profiles_rls.sql": "25784b01969bd71edf4e74d2a163fbc5ac0a004f9b70b4bb13724d6666922eb8",
+    "supabase/migrations/20260924130000_signup_name_phone_and_backfill.sql": "832f96a542580fba4e14b6b1b257efb17f7bf5de1f9124c4d41b71a6b869dd97",
+    "supabase/migrations/20260924140000_auth_rate_limits.sql": "6c9c13d2ca0ab9f088eeebeb811fe3a6b22bd3a31084ead7c86a0e85594b87cc",
+    "supabase/migrations/20260924150000_free_preview.sql": "9699ba9e0be6c72390e7a5f631d7dbe0b193273f4da29b85b25b0c9d9b315fcd",
+    "supabase/migrations/20260925100000_phase2_referral_config_and_product_type.sql": "8ebd7905ce31f87c93b7e7d732100d42e866c3828b465f852cc7fcf656ba6ac4",
+    "supabase/migrations/20260925110000_phase2_wallet_ledger.sql": "fd9b6d6ab3add7ecc0578fe27ce28f49355a797f768078692f659442dd9bfb3b",
+    "supabase/migrations/20260925120000_phase2_orders_pricing_and_settlement.sql": "03ce7f89d949a4e9c36a201f74cd10549afc0e37f256833aa099ca9cf259c612",
+    "supabase/migrations/20260925130000_drop_debug_whoami.sql": "2c349416e767fc1051196e06282230e00943afe2f92d857e80602eb050889e0a",
+    "supabase/migrations/20260925140000_phase2_single_use_friend_discount.sql": "03a2d6bb93cc0fc18ae30714f44f04971f06dbbba8201671fa08162d36e02804",
+    "supabase/migrations/20260926100000_batch1_refund_dispute_revoke_access.sql": "b707c26cd1ecfdfda3e86109e8623f039a483e423043a4d612eaf1673a56da42",
+    "supabase/migrations/20260926110000_batch1_settle_wallet_and_flags.sql": "84b9040932565ca827191b0fe3306ba1997c0e7c39cd32b104cd515a7024835f",
+    "supabase/migrations/20260926120000_batch1_block_owned_product.sql": "e7f1e33745ed27cda1c9d97ec9eabbcd88d7f7692f35f4dee0268a809eaa5c32",
+    "supabase/migrations/20260926130000_batch1_hygiene.sql": "04f20207e6dc75a74dbf35d64617e0e5f08ef70b9e4e4a145c735f89f10c0d7c",
+    "supabase/migrations/20260927100000_f7_drop_legacy_admin_policies.sql": "34d682389853b29a99472daf8f6f809d571eb56a6ab02f4826d0844d6efb33d8",
+    "supabase/migrations/20260927110000_f8_revoke_excess_grants.sql": "9efb84dd71873a9ba551b242806802e84d973307745515ea792f13cf774e5b5a",
+    "supabase/migrations/20260927120000_batch3_referral_hardening.sql": "1114fa158aa83658281d143dabaa1a177cbdbcc0f2c7ff9734958a3c57047233",
+    "supabase/migrations/20260927130000_batch3b_antifarming.sql": "e84c7f72d63df7c733af2712d600ba978c18b7eead7e9f16dab06c5d6cab7373",
+    "supabase/migrations/20260928100000_referral_settings_limits_and_audit.sql": "1b732059b2fc3226090caf0cd85bcc4c911d0ae312af3ed582ae1f5c01e4f654",
+    "supabase/migrations/20260928110000_referral_off_blocks_wallet.sql": "187fdc5ad0e2c6ef430fb601a180e7dcbcd703f83fb4dfe9c72c132c8e264c73",
+    "supabase/migrations/20260929100000_high_phone_change_rpc_and_notes_storage.sql": "ec76860cd463ba1b97e665ddc3298bfe1d3dd4f9f9b3b36deb3124667a300a34",
+    "supabase/migrations/20260930100000_medium_db_hardening.sql": "d1850bab661cb23831ce444ea16b19929b84998eeb0c81eab31f714d094630bb",
+    "supabase/migrations/20260930110000_low_grants_tightening.sql": "ff372c8af1c0491005e1df2c68df88a2b65b0ef9f152995d87ded6121ae7a9df",
+    "supabase/migrations/20261001100000_admin_mfa_aal2.sql": "c604a625526d6275c4e97fee0cfb1f08bd59ccfd69b796335feaa8c9b03edf6c",
+    "supabase/migrations/20261012100000_google_play_ucb.sql": "b15a2c385e67f4a6a438adb7c9f32ab58e03e10907e3cc4d9b769c1cc47e298a",
+    "supabase/migrations/20261012110000_google_play_refunds.sql": "3f130e6bcd3582d242b5b2595001b8629272d72ae7c4b0f3e9ddeb60b7d7d3ec",
+    "supabase/migrations/20261012120000_ucb_partial_refunds.sql": "713d48eea492477c50955d4fe7d97af9062b6596464bda1221f491641beedea2",
+    "supabase/migrations/20261013090000_ucb_atomic_completion.sql": "d9b0e51d056bd4a4cac6d4f7d468975d8d42cafa46859a394b62e0e707e8a55e",
+    "supabase/migrations/20261013100000_wallet_reservations.sql": "99f80314020f7fc546764fc14b2f03524867056cc74cab77ebbef78f3f37aa10",
+    "supabase/migrations/20261013110000_play_void_cursor.sql": "05b3e34b854a0079d114a28b0c6bdaf99aae8c6b0a3f38037b509c7db007638d",
+    "supabase/migrations/20261014100000_payment_audit_capture_inbox.sql": "1ddeaeadbf485f5be5885fbc15e9fdcbc146d925ef1c9e135411288cc2d87555",
+    "supabase/migrations/20261014110000_payment_job_leases.sql": "cb27a47965e92dcb10febbb18606515e368dab0cee90b0a6d9589a2dbc7ce4ff",
+    "supabase/migrations/20261015100000_play_payment_jobs.sql": "d3d99eb64323e2b3fdda8b4ab8115c86e1c4e460cc856ab1be61ce84fced3df7",
+    "supabase/migrations/20261015120000_play_entitlement_order_snapshot.sql": "dd4d9f41d5a8c0ecd2a41396268a3f796b33205336a2a5fbc57baee23cd63547",
+    "supabase/migrations/20261016090000_free_video_access.sql": "c6362f093c178932491c6b08493b74d3215d4e759e47fe74ec15e2bdde236f63",
+    "supabase/migrations/20261016100000_play_catalog_sync.sql": "08c7b195d00dd5ab009d5f87eac804542cd4f13bdc4ad613ff7ed73e833eb270",
+    "supabase/migrations/20261018100000_verified_quiz_attempts.sql": "7c81e686bbd423138187f03078a29acf8c5503643a30a8d6276c88f5e7041841",
+    "supabase/migrations/20261018110000_trusted_note_uploads.sql": "1e4af9e6252b51c8c24b93f4bc1d4a7c5b10ee0ad043afe2632bd496f4924b33",
+    "supabase/migrations/20261018120000_note_upload_deleted_retry.sql": "631d39719676cb2bbcb68f748431f370ad1c765a729fe7ef8beea19483f607a9",
+    "supabase/migrations/20261018130000_note_pdf_quarantine.sql": "7a082d96f332e9063452209899f9e03c57442fe0a1f81ce5c89fb8e24356cead",
+    "supabase/migrations/20261019150000_play_catalog_queue_fences.sql": "f2b02b6aacb72b5da9e9e1fc60b7b9b05c7afccf7dd6913ed44d970eccd18cb9",
+    "supabase/migrations/20261019151000_play_duplicate_settlement_result.sql": "baf612e3528c6255c1c84ca767eae377304922249169ef0ed01811c73a99f146",
+    "supabase/migrations/20261020100000_notes_service_reads.sql": "dcdbcb228e80f2367894769dfef364ed8908fb8a5e411a8b40c9c0b9db5d715c",
+    "supabase/migrations/20261020101000_maintenance_mode_read.sql": "274e973df03c9240a1bee8065c96ee462bdf104901ff477d740bf16094bd505a",
+    "supabase/migrations/20261020102000_correct_stale_store_url.sql": "5090b5cd3138aa51f8ca14593c04feec9951fd6755d7e6621a85d6bebf93cb1c",
+    "supabase/migrations/20261020103000_first_purchase_identity_retention.sql": "a3078abe64d7d48a4dbc9a75a72453b3ed4a9d314fbbf1b532b05a53f2f8eb88",
+    "supabase/migrations/20261020104000_course_wide_content_browsing.sql": "5d7428d45beeffdbff1ee6bcb3ebdc21d56ed7cbea8111221578530f42aa2b49",
+    "supabase/migrations/20261020105000_quiz_answer_read_boundary.sql": "813b202e45f31d030a5f003b115e413762b22fd7780a82a70487123b617852fe",
+    "supabase/migrations/20261020110000_admin_url_mfa.sql": "1e2a8139fbf192b8ea76cf5a4299305e61c4e9919703997bf9f4ee9f5ad49c4c",
+    "supabase/migrations/20261104100000_razorpay_snapshot_discount_retry.sql": "6291a65ef76a90c6e8057e73fa6ccb60bef7145d67cddd4de5329da1623ada3b",
+    "supabase/migrations/20261104110000_course_year_profile_confirmation.sql": "c7f73031abb665822613e9e524d8354f6d874826871ab71dc4d532f3984c1c3c",
+    "supabase/migrations/20261108100000_notes_choice_checkout.sql": "bf0452bc97960bc15c7954d44303cb1009f7f8dfb66721ea627a6f952aff4427",
+    "supabase/migrations/20261109100000_billing_settlement_recovery.sql": "d62c8f4b17c75bf75df01d73460646381d8154916d835ec1acebe136dac90dee",
+    "supabase/migrations/20261109120000_isolated_nonplay_test.sql": "4dad6d8b92ee247bc2d399448e757dde1d3e898abf7ece2e8a4d19fbb2db1584",
+    "supabase/migrations/20261110100000_mv003_razorpay_entitlement_commitment.sql": "82ae7f73d32c44b0fa627b3d1f33777ce7a2d41f0aef6c25826704ac8898dc0b",
+    "supabase/migrations/20261110120000_mv005_razorpay_order_transitions.sql": "f266859f080e200cffad9ae17b833faa4ac9302d78ed4d641c6c750564984730",
+    "supabase/migrations/20261110130000_mv006_purchase_ownership_guard.sql": "6c6e8704a424e1c0689dcbd3bd8c6ac5bf92ea48e76b2ff0c7cbdd6721609e4c",
+    "supabase/migrations/20261111100000_phase_c_final_mv003_commitment.sql": "d47d7ee0e8d74e56752c16c034e38c996e7b6b81e029cbb2d309a43151b720f2",
+    "supabase/migrations/20261111110000_phase_c_play_entitlement_snapshot.sql": "da4f56405f25e8e1a67f077d4ecce1e40ddbf2932efa16882e4ba8a2a2ed08c4",
+    "supabase/migrations/20261111120000_p0_classified_reversal_commitment.sql": "ee522a5c7a9b9361de69942d5e1607314747a3c8813dcbc046ed68ca1320240f",
+    "supabase/migrations/20261111175746_all_row_foreign_key_indexes.sql": "aad108622bb5af6579ced72b76e1a4d590977384c56a54e5ceb077467cedd17d",
+    "supabase/migrations/20261112104610_audit_batch1_refund_revocation.sql": "310fbe7896829ba348ae928f31c81ddebfbbefad21aeb0824c257cbd2d6a700b",
+    "supabase/migrations/20261112150427_audit_checkout_publication_guard.sql": "214479eff8f239d892d41ff3be438f9df9a3d4662f4950d27496828e57bc2a2d",
+    "supabase/migrations/20261114040000_fix3_content_push_and_delete_guards.sql": "581953053c0ec0319b3ec7e801cad221168f5b85ad7379d35f34f5f013d94b23",
+    "supabase/migrations/20261114040100_fix3_flag_resolution_row_count.sql": "515fc8247128eb68375d1cad79b6ab8c96f0179629b71993ad39add2370e0e61",
+    "supabase/migrations/20261114050000_fix4_new_sales_disabled.sql": "21580d36656954639381fe550a2a842988bb047cfdbb9b9336e5c21e084767ee",
+    "supabase/migrations/20261114050200_fix4_notification_requests.sql": "1ee9b86fc9f8f30fdc75269438ec266de33306edcdbec5e6bb877fa6671956dc",
+    "supabase/migrations/20261114050300_fix4_snapshot_rpcs.sql": "882f66f2aecad58f99e914472aef5474433765568982cd0d314e3f1e550cf924",
+    "supabase/migrations/20261114050400_fix4_identity_retention_schedule.sql": "21e062ada1ec873376eadace0633daab17247e8ac900809ce2f313c53a7ff508",
+    "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql": "b97743b85c0b4e9d421a71634a85cf8e375f90fa2e99687470ad819dbc8ed032",
+    "supabase/migrations/20261118172019_question_papers.sql": "b1f68f73136b296abc74d61129836808143c1a218ee0cef2603e08e6ca07771f",
+    "supabase/migrations/20261124063324_play_terminal_recovery.sql": "6100235662e4b306e1fcadfaa9da282b9ecde3f43c450407af6ff401e8e45ff9",
+    "supabase/migrations/20261124064112_admin_catalog_readiness_and_revisions.sql": "bf409625768f922bb83a1365a37f302b61faddbb2d9cd66a39b3392fbcd06b4d",
+    "supabase/migrations/20261124142010_play_india_price_validation.sql": "594f4fe46ef9a4ff25a257b5d73233d000cc1a71b2063be92b21e1ff8fb7902f",
+    "supabase/migrations/20261125134113_question_papers_exam_sessions.sql": "1c6fbe2c0aaa3e03507b22e169c3c60444d675d64b13d7f280f72c78231cebd1",
+    "supabase/migrations/20261125210000_restore_admin_product_entrypoint_privileges.sql": "292828fdb4ce2277d485293fd5769995fb37f92616796dd5b4e6d926bf2efbf4",
+    "supabase/migrations/20261125210100_drop_redundant_play_sku_unique_constraint.sql": "906a507fbeedc79aef85c432a303ed4a503c7c9ab1917dfeb407005bdba03a72",
+    "supabase/migrations/20261126084815_razorpay_compensation_consumer_fence.sql": "2d98f5e992d229f0f96801e31037b324c66141df76638c75c5f584d75f0c8a40",
+    "supabase/migrations/20261126160000_question_paper_public_catalog.sql": "c18b1328a9affe7bfc70829a5d8908777c5e638662fa6dbb539ff7abf93914bc",
+    "supabase/migrations/20261126190000_private_purchase_history.sql": "2622a4f4c2860540f77efee20319625fa08f5effc2f4c489fae53a00a20348dd",
+    "supabase/migrations/20261126190100_private_payment_tokens.sql": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "supabase/migrations/20261126190200_play_token_digest_indexes.sql": "0c5b045228e1cc4cb57c68aeb5667b5e16db580da459bd64fba9b9cedc3d5aa5",
+    "supabase/migrations/20261127090000_play_order_lane_isolation.sql": "bb2ffdcfc206cee2ef2879d26b9378775b8da9df7c0af26173590ccc07862451",
+    "supabase/migrations/20261127120000_worker_crash_retry_fences.sql": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "supabase/migrations/20261127121000_explicit_test_analytics_isolation.sql": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "supabase/migrations/20261127130000_purchase_content_destinations.sql": "0c9f260afba452eb674c6a39b00ab105a6ec4ebfee5b69cd30f43fa5259476ab",
+    "supabase/migrations/20261127131000_financial_retention_review_only.sql": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "supabase/migrations/20261127132000_admin_policy_fail_closed.sql": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "supabase/operations/razorpay-compensation-scheduler.sql": "aafcdbb64c8eaf8eadb8b8bcda9a4e91ad0274f5de2ec6d1c64be8dca7b409a0",
+    "supabase/play_catalog_cron_setup.sql": "b230f8cd1b06fa82ab1040bc84a6e05b11216bfebcca697c070b9b71a980f695",
+    "supabase/play_payment_cron_setup.sql": "3da82f13d254171bc0b9074dcabf9e90cfd0a9ebf770d9746cfaf2588538576c",
+    "supabase/tests/disposable-db-env.sh": "5cacc172ee7c465578d96c19dd7c1c17cb4c222caf98e3e042add740b23342c7",
+    "supabase/tests/payment-concurrency.sh": "546e29b555399958f7ac5dbf24edc4fbc7be0869b404b413d301e5003c497173",
+    "supabase/tests/play-settlement-concurrency-local.py": "4a80d5a9abb062b4ab106e4e352b3985c3345a29f29f040dc972f4e4db8dc8b8",
+    "supabase/tests/play-worker-concurrency-local.py": "40871ccafe35a548749f43192fc21b6e34413e69c441bc9ff37bac04069751c2",
+    "supabase/tests/play_duplicate_settlement_checks.sql": "71ae2ef424e6bba4d1ee35c64872e258d2047a6ba6c9613a9e5c640b1fbc278d",
+    "supabase/tests/play_entitlement_snapshot_checks.sql": "c4179fd984f131baab0466b77c230458c2a4558873e2c1c4c2d05b8d2ff4c607",
+    "supabase/tests/play_order_lane_checks.sql": "5a7c141b67057495e718a503962292b7437fe917705905ea1f58ba3a8a419f2f",
+    "supabase/tests/play_payment_pg_checks.sql": "7c684c5b25b2c1725875ffb3475455a171e78e40a8f21a81fc01821fd3439ad3",
+    "supabase/tests/play_terminal_recovery_checks.sql": "3d39f43364a23bb3b8691fa8025b6048a793e411b6732d7b407bb7bcf5462440",
+    "supabase/tests/play_test_financial_isolation_checks.sql": "363e9f8a1df8366897128301fe806fd32d929601818a0652105b798893edf5c5",
+    "supabase/tests/private_purchase_history_checks.sql": "6410641e69436604d3e86e0b3a915d995e490e02dc8552a57f14cfd964478b64",
+    "supabase/tests/run-all.sh": "4d276477bbbd671b98d9c6d326cefd235de8c0727fb27c80c66d8a6d743eebc6",
+    "supabase/tests/run-play-lane-checks.py": "d6620fe1a3130f574ab30c2a1e87224dae6e12293dab4bba606b067c2bc9efad"
+  }
+}

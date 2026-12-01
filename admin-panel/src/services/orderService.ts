@@ -15,7 +15,7 @@ export async function getOrders(filters: ContentFilters = {}): Promise<Order[]> 
   const rows = await fetchAllPages<any>(() => applyContentFilters(
     supabase
       .from(TABLE)
-      .select(`*, products ( title ), courses ( name )`)
+      .select(`id,user_id,product_id,amount,status,razorpay_order_id,razorpay_payment_id,created_at,updated_at,scope,chapter_id,subject_id,year_id,year_ids,course_id,provider,play_sku, products ( title ), courses ( name )`)
       .order("created_at", { ascending: false }).order("id"),
     { courseId: filters.courseId }
   ));

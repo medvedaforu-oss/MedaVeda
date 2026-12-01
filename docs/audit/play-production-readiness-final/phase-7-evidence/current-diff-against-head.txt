@@ -1,0 +1,709 @@
+diff --git a/mobile-app/src/repositories/ordersRepository.ts b/mobile-app/src/repositories/ordersRepository.ts
+index 715dcf4..6b3ae3a 100644
+--- a/mobile-app/src/repositories/ordersRepository.ts
++++ b/mobile-app/src/repositories/ordersRepository.ts
+@@ -1,16 +1,102 @@
+ import { supabase } from "../config/supabase";
+ import { toCamelCase } from "../utils/caseConvert";
+ import { Order } from "../types/order";
++import { withDeadline } from "../utils/deadline";
++
++export interface RecoveryLookupContext {
++  signal: AbortSignal;
++  isCurrent(): boolean;
++}
++
++// Receipt and external payment tokens stay on the server.
++const ORDER_FIELDS = "id,user_id,product_id,amount,status,provider,play_sku,razorpay_order_id,razorpay_payment_id,created_at,updated_at,scope,chapter_id,subject_id,year_id,year_ids,course_id";
+ 
+ export async function getOrderById(orderId: string): Promise<Order | null> {
+-  const { data, error } = await supabase.from("orders").select("*").eq("id", orderId).maybeSingle();
++  const { data, error } = await supabase.from("orders").select(ORDER_FIELDS).eq("id", orderId).maybeSingle();
+   if (error) throw error;
+   if (!data) return null;
+   return toCamelCase<Order>(data);
+ }
+ 
+ export async function getOrdersByUser(uid: string): Promise<Order[]> {
+-  const { data, error } = await supabase.from("orders").select("*").eq("user_id", uid);
++  const { data, error } = await supabase.from("orders").select(ORDER_FIELDS).eq("user_id", uid);
+   if (error) throw error;
+   return (data ?? []).map((row) => toCamelCase<Order>(row));
+ }
++
++function checkRecovery(context: RecoveryLookupContext): void {
++  if (context.signal.aborted || !context.isCurrent()) throw new Error("Order recovery interrupted. Retry with the purchasing account.");
++}
++
++function recoveryOrder(row: any, uid: string): Order {
++  if (!row || row.user_id !== uid || row.provider !== "play" || typeof row.id !== "string" || !row.id ||
++      typeof row.product_id !== "string" || !row.product_id || typeof row.status !== "string")
++    throw new Error("Order recovery returned an invalid identity. Retry.");
++  return toCamelCase<Order>(row);
++}
++
++/** Exact owner/provider lookup; unrelated history and API list caps are irrelevant. */
++export async function getPlayOrderById(uid: string, id: string, context: RecoveryLookupContext): Promise<Order | null> {
++  checkRecovery(context);
++  if (!uid || !id || id.length > 256) throw new Error("Invalid order recovery request.");
++  const { data, error } = await supabase.from("orders").select(ORDER_FIELDS)
++    .eq("user_id", uid).eq("provider", "play").eq("id", id).abortSignal(context.signal).maybeSingle();
++  checkRecovery(context);
++  if (error) throw error;
++  if (!data) return null;
++  const order = recoveryOrder(data, uid);
++  if (order.id !== id) throw new Error("Order recovery identity mismatch.");
++  return order;
++}
++
++/** Immutable unique text IDs provide the seek order (timestamps are not cursors).
++ * Freeze an upper ID to exclude an endlessly growing tail. Continue after EVERY
++ * nonempty page, including server-capped short pages. Inserts behind the cursor
++ * or membership changes can be seen on retry: no match is never proof of absence.
++ * Status updates do not move rows because status is not a membership filter.
++ */
++export async function findPlayOrderForReceipt(uid: string, sku: string, matches: (order: Order) => boolean,
++  context: RecoveryLookupContext): Promise<Order | null> {
++  return withDeadline(async signal => {
++    const scoped = { ...context, signal };
++    const query = () => supabase.from("orders").select(ORDER_FIELDS)
++      .eq("user_id", uid).eq("provider", "play").eq("play_sku", sku);
++    checkRecovery(scoped);
++    if (!uid || !sku) throw new Error("Invalid receipt recovery request.");
++    const top = await query().order("id", { ascending: false }).limit(1).abortSignal(signal);
++    checkRecovery(scoped);
++    if (top.error) throw top.error;
++    if (!Array.isArray(top.data) || top.data.length > 1) throw new Error("Invalid recovery boundary.");
++    if (!top.data.length) return null;
++    const boundary = recoveryOrder(top.data[0], uid);
++    if (boundary.playSku !== sku) throw new Error("Invalid receipt recovery boundary.");
++    const upper = boundary.id;
++    let cursor: string | undefined, scanned = 0;
++    const seen = new Set<string>();
++    for (let page = 0; page < 2048; page++) {
++      checkRecovery(scoped);
++      let request = query().lte("id", upper).order("id", { ascending: true }).limit(200);
++      if (cursor !== undefined) request = request.gt("id", cursor);
++      const { data, error } = await request.abortSignal(signal);
++      checkRecovery(scoped);
++      if (error) throw error;
++      if (!Array.isArray(data) || data.length > 200) throw new Error("Invalid recovery page.");
++      if (!data.length) return null;
++      const orders = data.map(row => recoveryOrder(row, uid));
++      // PostgreSQL's collation defines text ordering. Do not compare legacy
++      // text IDs with JavaScript locale/code-point ordering; SQL gt/lte seek.
++      for (const order of orders) {
++        if (order.playSku !== sku || seen.has(order.id))
++          throw new Error("Order recovery did not advance safely. Retry.");
++        seen.add(order.id);
++      }
++      scanned += orders.length;
++      if (scanned > 20000) throw new Error("Order recovery limit reached. Retry or contact support.");
++      const match = orders.find(matches);
++      checkRecovery(scoped);
++      if (match) return match;
++      cursor = orders[orders.length - 1].id;
++    }
++    throw new Error("Order recovery is incomplete. Retry or contact support.");
++  }, 15000, "Order recovery timed out. Retry; do not pay again.", context.signal);
++}
+diff --git a/mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx b/mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx
+index 194944e..4acdae7 100644
+--- a/mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx
++++ b/mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx
+@@ -4,57 +4,66 @@ import { useNavigation, useRoute } from "@react-navigation/native";
+ import ContentShareButton from "../../features/sharing/ContentShareButton";
+ import ErrorState from "../../components/ErrorState";
+ import { supabase } from "../../config/supabase";
+-import { getCurrentUser } from "../../services/authState";
++import { getAuthEpoch, getCurrentUser } from "../../services/authState";
+ import { getSecureNoteUrl } from "../../services/secureNotesService";
+ 
+ export default function PdfViewerScreen() {
+   const route = useRoute<any>();
+-  const navigation = useNavigation<any>();
+   const { pdfUrl, noteId, title } = route.params ?? {};
++  return <PdfViewerSession key={JSON.stringify([noteId, pdfUrl])} pdfUrl={pdfUrl} noteId={noteId} title={title} />;
++}
++
++export function PdfViewerSession({ pdfUrl, noteId, title }: { pdfUrl?: string; noteId?: string; title?: string }) {
++  const navigation = useNavigation<any>();
+   const owner = useRef(getCurrentUser()?.id);
++  const epoch = useRef(getAuthEpoch());
++  const alive = useRef(true);
+   const generation = useRef(0);
+   const [source, setSource] = useState(pdfUrl);
+   const [failed, setFailed] = useState(false);
+   const [busy, setBusy] = useState(false);
+   const pending = useRef(false);
+   useEffect(() => {
++    alive.current = true;
+     const invalidate = () => { generation.current++; };
+     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+-      if (session?.user?.id === owner.current) return;
++      if (session?.user?.id === owner.current && getAuthEpoch() === epoch.current) return;
+       invalidate();
+       pending.current = false;
+       setBusy(false);
+       setSource(undefined);
+       setFailed(true);
+     });
+-    return () => { invalidate(); data.subscription.unsubscribe(); };
++    return () => { alive.current = false; invalidate(); data.subscription.unsubscribe(); };
+   }, []);
++  const current = () => !!owner.current && alive.current && getAuthEpoch() === epoch.current && getCurrentUser()?.id === owner.current;
+   const retry = async () => {
+-    if (pending.current) return;
+-    if (!noteId || !owner.current || owner.current !== getCurrentUser()?.id) {
++    if (pending.current || !current()) return;
++    if (!noteId || !owner.current) {
+       navigation.goBack();
+       return;
+     }
+     pending.current = true;
+     setBusy(true);
++    setSource(undefined);
+     const run = ++generation.current;
+     try {
+       const url = await getSecureNoteUrl(noteId);
+-      if (run !== generation.current || getCurrentUser()?.id !== owner.current) return;
++      if (run !== generation.current || !current()) return;
+       setSource(url);
+       setFailed(false);
+     } catch {
+-      if (run === generation.current) setFailed(true);
++      if (run === generation.current && current()) setFailed(true);
+     } finally {
+-      pending.current = false;
+-      if (run === generation.current) setBusy(false);
++      if (run === generation.current && current()) { pending.current = false; setBusy(false); }
+     }
+   };
+-  if (failed || typeof source !== "string" || !/^https:\/\//i.test(source)) {
++  if (!current() || failed || typeof source !== "string" || !/^https:\/\//i.test(source)) {
+     return <View style={styles.container}><ErrorState
+       message="Could not open this note. Connect to the internet and tap Retry. Paid Notes are online-only."
+       onRetry={() => void retry()} busy={busy} /></View>;
+   }
++  const renderGeneration = generation.current;
+   return <View style={styles.container}>
+     {!!noteId && <ContentShareButton type="note" id={noteId} title={title} />}
+     <TouchableOpacity accessibilityRole="button" accessibilityLabel="Reload PDF with a fresh link"
+@@ -62,7 +71,7 @@ export default function PdfViewerScreen() {
+       <Text>{busy ? "Refreshing PDF…" : "Reload PDF with a fresh link"}</Text>
+     </TouchableOpacity>
+     {React.createElement("iframe", {
+-    src: source, title: "PDF Viewer", onError: () => setFailed(true),
++    src: source, title: title || "PDF Viewer", onError: () => { if (current() && generation.current === renderGeneration) setFailed(true); },
+     style: { flex: 1, width: "100%", height: "100%", border: "none" },
+   })}</View>;
+ }
+diff --git a/mobile-app/src/services/playBillingCore.ts b/mobile-app/src/services/playBillingCore.ts
+index 6f176e6..fd2e690 100644
+--- a/mobile-app/src/services/playBillingCore.ts
++++ b/mobile-app/src/services/playBillingCore.ts
+@@ -6,7 +6,7 @@ export function createStandalonePlayBilling(ports: PlayBillingPorts) {
+   const url = new URL(ports.projectUrl);
+   if (url.protocol !== "https:" || url.username || url.password || url.pathname !== "/" || url.search || url.hash)
+     throw new Error("Invalid billing endpoint.");
+-  const { AsyncStorage, Platform, Application, sha256, supabase, getOrdersByUser, purchasesEnabled, getAuthEpoch, fetch } = ports;
++  const { AsyncStorage, Platform, Application, sha256, supabase, getPlayOrderById, findPlayOrderForReceipt, purchasesEnabled, getAuthEpoch, fetch } = ports;
+   const setTimeout = ports.setTimeout ?? globalThis.setTimeout;
+   const clearTimeout = ports.clearTimeout ?? globalThis.clearTimeout;
+ const projectUrl = ports.projectUrl;
+@@ -35,8 +35,24 @@ async function withBillingDeadline<T>(operation: PromiseLike<T>, message = "Purc
+   }
+ }
+ 
++async function recoveryLookup<T>(userId: string, epoch: number,
++  lookup: (context: import('../repositories/ordersRepository').RecoveryLookupContext) => Promise<T>): Promise<T> {
++  const controller = new AbortController();
++  const context = { signal: controller.signal, isCurrent: () => getAuthEpoch() === epoch };
++  try {
++    if (!context.isCurrent()) throw new Error("Account changed");
++    const value = await withBillingDeadline(lookup(context));
++    const { data } = await withBillingDeadline(supabase.auth.getSession());
++    if (!context.isCurrent() || data.session?.user.id !== userId) throw new Error("Account changed");
++    return value;
++  } catch {
++    // A transport failure, incomplete scan or owner change never proves absence.
++    throw new BillingTimeoutError("Order recovery is incomplete. Retry with the purchasing account; do not pay again.");
++  } finally { controller.abort(); }
++}
++
+ class BillingApiError extends Error {
+-  constructor(message: string, readonly status: number) {
++  constructor(message: string, readonly status: number, readonly pending = false) {
+     super(message);
+   }
+ }
+@@ -67,7 +83,7 @@ interface PlayVerifyResult {
+ 
+ type PlayBillingEvent =
+   | { type: "success"; attempt: PlayAttempt; result: PlayVerifyResult }
+-  | { type: "pending"; attempt: PlayAttempt }
++  | { type: "pending"; attempt: PlayAttempt; message?: string }
+   | { type: "cancel"; attempt: PlayAttempt }
+   | { type: "error"; attempt: PlayAttempt; message: string };
+ 
+@@ -78,11 +94,22 @@ function terminalForAttempt(result: PlayVerifyResult, attempt: PlayAttempt): boo
+     (result.outcome === "duplicate" || result.outcome === "refunded");
+ }
+ const listeners = new Set<Listener>();
+-const inFlightTokens = new Set<string>();
++const inFlightTokens = new Map<string, { epoch: number; state: string; promise: Promise<RestoreOutcome> }>();
++// Coalesce returned receipts and listener replays in this authenticated epoch.
++// A process restart still recovers through server verification/idempotency.
++const completedTokens = new Map<string, number>();
++function rememberCompleted(token: string, epoch: number): void {
++  if (completedTokens.size >= 64) completedTokens.delete(completedTokens.keys().next().value!);
++  completedTokens.set(token, epoch);
++}
+ // A receipt observed during this launch outranks a later native error. The
+ // durable hint remains across restart; existing hints are never relaunched.
+ const receiptAttempts = new Set<string>();
+ const receiptKey = (attempt: PlayAttempt) => `${attempt.userId}:${attempt.internalOrderId}`;
++// A cancellation event can precede the receipt returned by requestPurchase.
++// Keep its provenance until that native result has been inspected, even when
++// the UI deadline has already expired. A missing result stays recoverable.
++const nativeDispatches = new Map<string, Promise<void>>();
+ // Pinned expo-iap 3.4.4 / OpenIAP Google 1.3.26 contracts. These preflight
+ // errors occur before launchBillingFlow; BILLING_UNAVAILABLE is a definitive
+ // provider failure. Generic purchase-error/network/service errors are ambiguous.
+@@ -95,8 +122,10 @@ let activeAttemptEpoch = -1;
+ const currentAttempt = (): PlayAttempt | null => activeAttempt;
+ let connection: Promise<NativeBilling> | null = null;
+ let launching = false;
++let lastEvent: PlayBillingEvent | null = null;
+ 
+ function emit(event: PlayBillingEvent): void {
++  lastEvent = event;
+   listeners.forEach((listener) => listener(event));
+ }
+ 
+@@ -149,7 +178,8 @@ async function authenticatedPost<T>(name: string, payload: Record<string, string
+         const message = typeof body === "object" && body !== null && "error" in body
+           ? String(body.error)
+           : "Could not confirm the purchase.";
+-        throw new BillingApiError(message, response.status);
++        throw new BillingApiError(message, response.status,
++          typeof body === "object" && body !== null && "pending" in body && body.pending === true);
+       }
+       return body as T;
+     })(), deadline]);
+@@ -198,6 +228,8 @@ async function verifyPlayPurchase(
+     }, attempt.userId);
+   } catch (error) {
+     if (error instanceof BillingTimeoutError) return { success: false, pending: true };
++    if (error instanceof BillingApiError && error.pending)
++      return { success: false, pending: true, message: error.message };
+     throw error;
+   }
+ }
+@@ -205,7 +237,7 @@ async function verifyPlayPurchase(
+ async function saveAttempt(attempt: PlayAttempt): Promise<void> {
+   activeAttempt = attempt;
+   activeAttemptEpoch = getAuthEpoch();
+-  await AsyncStorage.setItem(attemptKey(attempt.userId), JSON.stringify(attempt));
++  await withBillingDeadline(AsyncStorage.setItem(attemptKey(attempt.userId), JSON.stringify(attempt)));
+ }
+ 
+ async function clearAttempt(attempt: PlayAttempt, unpaidEpoch?: number): Promise<boolean> {
+@@ -220,13 +252,15 @@ async function clearAttempt(attempt: PlayAttempt, unpaidEpoch?: number): Promise
+       const current = JSON.parse(stored) as PlayAttempt;
+       if (current.internalOrderId === attempt.internalOrderId) await withBillingDeadline(AsyncStorage.removeItem(key));
+     } catch {
+-      await withBillingDeadline(AsyncStorage.removeItem(key));
++      // An unreadable hint may describe a different unresolved checkout.
++      // Only a matching owner/order binding can be cleared automatically.
++      return false;
+     }
+   }
+   // Native receipt/account callbacks may run while storage removal awaits.
+   // Restore the binding if either made this unpaid resolution unsafe.
+   if (!mayClear()) {
+-    await AsyncStorage.setItem(key, JSON.stringify(attempt));
++    await withBillingDeadline(AsyncStorage.setItem(key, JSON.stringify(attempt)));
+     return false;
+   }
+   if (activeAttempt?.internalOrderId === attempt.internalOrderId) activeAttempt = null;
+@@ -254,19 +288,20 @@ async function lookupAttemptForPurchase(purchase: Purchase): Promise<PlayAttempt
+         return attempt;
+       }
+     } catch {
+-      await withBillingDeadline(AsyncStorage.removeItem(attemptKey(userId)));
++      // Preserve ambiguous local provenance for support. A real receipt can
++      // still be matched against this owner's server orders below.
+     }
+   }
+ 
+   // A process death may remove local state. The order ID hash in the Play
+   // receipt still identifies the server-created order without trusting the client.
+-  const orders = await withBillingDeadline(getOrdersByUser(userId));
++  const order = await recoveryLookup(userId, epoch, context => findPlayOrderForReceipt(userId, purchase.productId,
++    candidate => candidate.userId === userId && candidate.provider === "play" && candidate.playSku === purchase.productId &&
++      obfuscatedPlayId(candidate.id) === purchase.obfuscatedProfileIdAndroid, context));
+   if (getAuthEpoch() !== epoch) return null;
+-  const order = orders.find((candidate: Order) =>
+-    candidate.provider === "play" && candidate.playSku === purchase.productId &&
+-    obfuscatedPlayId(candidate.id) === purchase.obfuscatedProfileIdAndroid
+-  );
+-  if (!order) return null;
++  if (!order || order.userId !== userId || order.provider !== "play" || order.playSku !== purchase.productId ||
++      obfuscatedPlayId(order.id) !== purchase.obfuscatedProfileIdAndroid)
++    throw new BillingTimeoutError("Receipt order is not yet available. Retry recovery; do not pay again.");
+   return {
+     userId,
+     internalOrderId: order.id,
+@@ -294,54 +329,69 @@ async function handlePurchase(purchase: Purchase): Promise<RestoreOutcome> {
+   if (Platform.OS !== "android" || !purchase.purchaseToken) return "skipped";
+   observeActiveReceipt(purchase);
+   const token = purchase.purchaseToken;
+-  if (inFlightTokens.has(token)) return "skipped";
+-  inFlightTokens.add(token);
++  if (completedTokens.get(token) === epoch) return "skipped";
++  const existing = inFlightTokens.get(token);
++  if (existing) {
++    // Do not lose a pending -> purchased transition while the pending receipt
++    // is awaiting owner/storage lookup. Other replays coalesce without a grant.
++    await existing.promise.catch(() => "failed" as const);
++    if (getAuthEpoch() !== epoch) return "skipped";
++    if (existing.epoch !== epoch || (existing.state === "pending" && purchase.purchaseState === "purchased"))
++      return handlePurchase(purchase);
++    return "skipped";
++  }
++  const promise = processPurchase(purchase, epoch);
++  inFlightTokens.set(token, { epoch, state: purchase.purchaseState, promise });
++  try { return await promise; }
++  finally { if (inFlightTokens.get(token)?.promise === promise) inFlightTokens.delete(token); }
++}
++
++async function processPurchase(purchase: Purchase, epoch: number): Promise<RestoreOutcome> {
++  const token = purchase.purchaseToken!;
++  const attempt = await lookupAttemptForPurchase(purchase);
++  if (!attempt || getAuthEpoch() !== epoch) return "skipped";
++  if (purchase.purchaseState === "pending" || purchase.purchaseState === "purchased")
++    receiptAttempts.add(receiptKey(attempt));
++  if (purchase.purchaseState === "pending") {
++    emit({ type: "pending", attempt });
++    return "pending";
++  }
++  if (purchase.purchaseState !== "purchased") return "skipped";
+   try {
+-    const attempt = await lookupAttemptForPurchase(purchase);
+-    if (!attempt || getAuthEpoch() !== epoch) return "skipped";
+-    if (purchase.purchaseState === "pending" || purchase.purchaseState === "purchased")
+-      receiptAttempts.add(receiptKey(attempt));
+-    if (purchase.purchaseState === "pending") {
+-      emit({ type: "pending", attempt });
++    const result = await verifyPlayPurchase(attempt, token);
++    if ((await withBillingDeadline(supabase.auth.getSession())).data.session?.user.id !== attempt.userId || getAuthEpoch() !== epoch) return "skipped";
++    if (result.success === true) {
++      // Server consumes the reusable price-tier SKU only after its atomic
++      // grant. Do not also call finishTransaction on the client.
++      await clearAttempt(attempt);
++      if (getAuthEpoch() !== epoch) return "skipped";
++      rememberCompleted(token, epoch);
++      emit({ type: "success", attempt, result });
++      return "confirmed";
++    } else if (result.pending === true) {
++      emit({ type: "pending", attempt, message: result.message });
+       return "pending";
+-    }
+-    if (purchase.purchaseState !== "purchased") return "skipped";
+-    try {
+-      const result = await verifyPlayPurchase(attempt, token);
+-      if ((await withBillingDeadline(supabase.auth.getSession())).data.session?.user.id !== attempt.userId || getAuthEpoch() !== epoch) return "skipped";
+-      if (result.success === true) {
+-        // Server consumes the reusable price-tier SKU only after its atomic
+-        // grant. Do not also call finishTransaction on the client.
++    } else {
++      if (terminalForAttempt(result, attempt)) {
+         await clearAttempt(attempt);
+         if (getAuthEpoch() !== epoch) return "skipped";
+-        emit({ type: "success", attempt, result });
+-        return "confirmed";
+-      } else if (result.pending === true) {
+-        emit({ type: "pending", attempt });
+-        return "pending";
+-      } else {
+-        if (terminalForAttempt(result, attempt)) {
+-          await clearAttempt(attempt);
+-          if (getAuthEpoch() !== epoch) return "skipped";
+-        }
+-        emit({ type: "error", attempt, message: result.message ?? "Payment verification failed." });
+-        return "failed";
+-      }
+-    } catch (error) {
+-      if ((await withBillingDeadline(supabase.auth.getSession())).data.session?.user.id !== attempt.userId || getAuthEpoch() !== epoch) return "skipped";
+-      if (error instanceof BillingApiError && error.status >= 400 &&
+-          error.status < 500 && error.status !== 401 && error.status !== 429) {
+-        emit({ type: "error", attempt, message: error.message });
+-        return "failed";
+-      } else {
+-        // The purchase may already be paid. Keep it available for another
+-        // server verification on resume instead of showing a hard failure.
+-        emit({ type: "pending", attempt });
+-        return "pending";
++        rememberCompleted(token, epoch);
+       }
++      emit({ type: "error", attempt, message: result.message ?? "Payment verification failed." });
++      return "failed";
++    }
++  } catch (error) {
++    if ((await withBillingDeadline(supabase.auth.getSession())).data.session?.user.id !== attempt.userId || getAuthEpoch() !== epoch) return "skipped";
++    if (error instanceof BillingApiError && error.status >= 400 &&
++        error.status < 500 && error.status !== 401 && error.status !== 429) {
++      emit({ type: "error", attempt, message: error.message });
++      return "failed";
++    } else {
++      // The purchase may already be paid. Keep it available for another
++      // server verification on resume instead of showing a hard failure.
++      emit({ type: "pending", attempt });
++      return "pending";
+     }
+-  } finally {
+-    inFlightTokens.delete(token);
+   }
+ }
+ 
+@@ -350,29 +400,35 @@ async function ensurePlayBilling(): Promise<NativeBilling> {
+   if (!connection) {
+     connection = (async () => {
+       const iap = await withBillingDeadline(ports.getNativeBilling());
+-      const subscriptions = [
+-        iap.purchaseUpdatedListener((purchase) => {
++      const subscriptions: { remove(): void }[] = [];
++      try {
++        subscriptions.push(iap.purchaseUpdatedListener((purchase) => {
+           void handlePurchase(purchase).catch(() => {
+-            // A transient lookup failure leaves the unconsumed purchase for restore.
++            const attempt = activeAttempt;
++            if (attempt && activeAttemptEpoch === getAuthEpoch() && receiptAttempts.has(receiptKey(attempt)))
++              emit({ type: "pending", attempt });
+           });
+-        }),
+-        iap.purchaseErrorListener((error) => {
++        }));
++        subscriptions.push(iap.purchaseErrorListener((error) => {
+           const attempt = activeAttempt;
+           if (!attempt || activeAttemptEpoch !== getAuthEpoch()) return;
+           const epoch = getAuthEpoch();
+           if (error.code === "user-cancelled" || failedLaunchCodes.has(error.code ?? "")) {
+-            void clearAttempt(attempt, epoch).then(cleared => {
++            void (async () => {
++              await nativeDispatches.get(receiptKey(attempt));
++              if (getAuthEpoch() !== epoch || activeAttempt !== attempt) return;
++              const cleared = await clearAttempt(attempt, epoch);
+               if (getAuthEpoch() !== epoch) return;
+               if (!cleared) { emit({ type: "pending", attempt }); return; }
+               emit(error.code === "user-cancelled" ? { type: "cancel", attempt } :
+                 { type: "error", attempt, message: error.message || "Could not start Play payment. Please retry." });
+-            }).catch(() => { /* Retain an unresolved hint on storage failure. */ });
++            })().catch(() => {
++              if (getAuthEpoch() === epoch) emit({ type: "pending", attempt });
++            });
+           } else {
+             emit({ type: "pending", attempt });
+           }
+-        }),
+-      ];
+-      try {
++        }));
+         const ready = await withBillingDeadline(iap.initConnection({}));
+         if (!ready) throw new Error("Could not connect to Google Play Billing.");
+       } catch (error) {
+@@ -421,7 +477,12 @@ async function startPlayPurchase(attempt: PlayAttempt, offerToken: string, isCur
+     if (current.data.session?.user.id !== attempt.userId || currentAttempt() !== attempt)
+       throw new Error("The signed-in account changed.");
+     dispatched = true;
+-    const result = await withBillingDeadline(iap.requestPurchase({
++    const eventBeforeDispatch = lastEvent;
++    const key = receiptKey(attempt);
++    let releaseDispatch!: () => void;
++    const dispatchDone = new Promise<void>(resolve => { releaseDispatch = resolve; });
++    nativeDispatches.set(key, dispatchDone);
++    const dispatch = (async () => iap.requestPurchase({
+       request: {
+         google: {
+           skus: [attempt.playSku],
+@@ -431,12 +492,32 @@ async function startPlayPurchase(attempt: PlayAttempt, offerToken: string, isCur
+         },
+       },
+       type: "in-app",
+-    }), "Google Play confirmation timed out. Check My Purchases before paying again.");
+-    // The pinned API also returns receipts. Even if its update event was lost,
+-    // a returned paid/pending receipt cannot be discarded by a later error.
+-    for (const returned of Array.isArray(result) ? result : [result]) {
+-      if (returned && typeof returned === "object") observeActiveReceipt(returned as Purchase);
+-    }
++    }))().then(async result => {
++      // Inspect late results as well as on-time results. The UI deadline does
++      // not cancel a native payment; verification still requires this epoch's
++      // account/order/SKU binding and the authoritative server verdict.
++      const seen = new Set<string>();
++      for (const returned of Array.isArray(result) ? result : [result]) {
++        if (getAuthEpoch() !== epoch) return;
++        if (returned && typeof returned === "object") {
++          const purchase = returned as Purchase;
++          const identity = JSON.stringify([purchase.purchaseToken, purchase.purchaseState]);
++          if (seen.has(identity)) continue;
++          seen.add(identity);
++          await handlePurchase(purchase);
++        }
++      }
++    }).finally(() => {
++      releaseDispatch();
++      if (nativeDispatches.get(key) === dispatchDone) nativeDispatches.delete(key);
++    });
++    await withBillingDeadline(dispatch,
++      "Google Play confirmation timed out. Check My Purchases before paying again.");
++    // An empty native return or a lost callback never leaves the checkout busy.
++    // Keep the owner/order hint: absence of a receipt is not proof of no charge.
++    if (getAuthEpoch() === epoch && currentAttempt()?.internalOrderId === attempt.internalOrderId &&
++        lastEvent === eventBeforeDispatch)
++      emit({ type: "pending", attempt });
+   } catch (error) {
+     // Before requestPurchase is called, no native payment can exist for this
+     // attempt. Even a session-read timeout after save must release that hint.
+@@ -478,18 +559,18 @@ async function fetchMatchingPlayProduct(sku: string, priceInr: number): Promise<
+   return { offerToken: offer.offerToken, formattedPrice: offer.formattedPrice };
+ }
+ 
+-type PlayRestoreSummary = Record<RestoreOutcome, number>;
++type PlayRestoreSummary = Record<RestoreOutcome, number> & { recoverableErrors: number };
+ const restores = new Map<string, { epoch: number; promise: Promise<PlayRestoreSummary> }>();
+ async function restorePlayPurchases(): Promise<PlayRestoreSummary> {
+   const epoch = getAuthEpoch();
+-  const summary: PlayRestoreSummary = { confirmed: 0, pending: 0, failed: 0, skipped: 0 };
++  const summary: PlayRestoreSummary = { confirmed: 0, pending: 0, failed: 0, skipped: 0, recoverableErrors: 0 };
+   if (Platform.OS !== "android") return summary;
+   let userId: string | undefined;
+   try {
+     const { data } = await withBillingDeadline(supabase.auth.getSession());
+     userId = data.session?.user.id;
+   } catch {
+-    return { ...summary, pending: 1 };
++    return { ...summary, pending: 1, recoverableErrors: 1 };
+   }
+   if (!userId || getAuthEpoch() !== epoch) return summary;
+   const existing = restores.get(userId);
+@@ -512,10 +593,10 @@ async function restorePlayPurchases(): Promise<PlayRestoreSummary> {
+         let attempt: PlayAttempt | null = null;
+         try { attempt = JSON.parse(stored) as PlayAttempt; } catch { /* preserve for support */ }
+         if (attempt?.userId === userId) {
+-          const orders = await withBillingDeadline(getOrdersByUser(userId!));
++          const order = await recoveryLookup(userId!, epoch, context => getPlayOrderById(userId!, attempt!.internalOrderId, context));
+           if (getAuthEpoch() !== epoch) return summary;
+-          if (orders.some(order => order.id === attempt.internalOrderId && order.provider === "play" &&
+-              (order.status === "paid" || order.status === "refunded"))) {
++          if (order?.userId === userId && order.id === attempt.internalOrderId && order.provider === "play" &&
++              (order.status === "paid" || order.status === "refunded")) {
+             const result = await recheckPlayOrder(attempt.internalOrderId);
+             if (getAuthEpoch() !== epoch) return summary;
+             if (result?.success === true) {
+@@ -539,13 +620,24 @@ async function restorePlayPurchases(): Promise<PlayRestoreSummary> {
+         try { summary[await handlePurchase(purchase)]++; }
+         catch (error) {
+           // Leave timed-out receipts and persisted attempts available for retry.
+-          if (error instanceof BillingTimeoutError) summary.pending++;
++          if (error instanceof BillingTimeoutError) { summary.pending++; summary.recoverableErrors++; }
+           else summary.failed++;
+         }
+       }
++      if (stored && getAuthEpoch() === epoch && summary.pending === 0 && summary.failed === 0 &&
++          await withBillingDeadline(AsyncStorage.getItem(attemptKey(userId!)))) {
++        if (getAuthEpoch() !== epoch) return summary;
++        summary.pending++;
++        let unresolved: PlayAttempt | null = null;
++        try { unresolved = JSON.parse(stored) as PlayAttempt; } catch { /* preserve for support */ }
++        if (unresolved?.userId === userId && typeof unresolved.internalOrderId === "string" &&
++            typeof unresolved.productId === "string" && typeof unresolved.playSku === "string")
++          emit({ type: "pending", attempt: unresolved });
++        else summary.recoverableErrors++;
++      }
+     } catch {
+       // Native/session failures do not establish that a payment failed.
+-      summary.pending++;
++      if (getAuthEpoch() === epoch) { summary.pending++; summary.recoverableErrors++; }
+     }
+     return summary;
+   })();
+@@ -558,11 +650,13 @@ async function recheckPlayOrder(internalOrderId: string): Promise<PlayVerifyResu
+   const { data } = await withBillingDeadline(supabase.auth.getSession());
+   const userId = data.session?.user.id;
+   if (!userId || getAuthEpoch() !== epoch) return { success: false, pending: true };
+-  const orders = await withBillingDeadline(getOrdersByUser(userId));
++  let order: Order | null;
++  try { order = await recoveryLookup(userId, epoch, context => getPlayOrderById(userId, internalOrderId, context)); }
++  catch { return { success: false, pending: true, message: "Order recovery is incomplete. Retry; do not pay again." }; }
+   if ((await withBillingDeadline(supabase.auth.getSession())).data.session?.user.id !== userId || getAuthEpoch() !== epoch)
+     return { success: false, pending: true };
+-  const order = orders.find((candidate) => candidate.id === internalOrderId && candidate.provider === "play");
+-  if (!order) return { success: false, pending: true };
++  if (!order || order.id !== internalOrderId || order.userId !== userId || order.provider !== "play")
++    return { success: false, pending: true };
+   if (order.status === "paid") {
+     const { data: fulfillment, error } = await withBillingDeadline(supabase.rpc("get_my_play_fulfillment", {
+       p_order_id: internalOrderId,
+@@ -582,6 +676,7 @@ async function recheckPlayOrder(internalOrderId: string): Promise<PlayVerifyResu
+   const purchases = await withBillingDeadline(iap.getAvailablePurchases());
+   if (getAuthEpoch() !== epoch) return { success: false, pending: true };
+   const purchase = purchases.find((candidate): candidate is PurchaseAndroid => isAndroidPurchase(candidate) &&
++    candidate.productId === order.playSku &&
+     candidate.obfuscatedAccountIdAndroid === obfuscatedPlayId(userId) &&
+     candidate.obfuscatedProfileIdAndroid === obfuscatedPlayId(internalOrderId));
+   // Opening another checkout cancels old local orders. A delayed Google
+@@ -590,7 +685,8 @@ async function recheckPlayOrder(internalOrderId: string): Promise<PlayVerifyResu
+     ? { success: false, pending: false, message: "Payment was not completed." }
+     : { success: false, pending: true };
+   const attempt = await lookupAttemptForPurchase(purchase);
+-  if (!attempt || getAuthEpoch() !== epoch) return { success: false, pending: true };
++  if (!attempt || getAuthEpoch() !== epoch || attempt.internalOrderId !== internalOrderId ||
++      attempt.productId !== order.productId || attempt.playSku !== order.playSku) return { success: false, pending: true };
+   const result = await verifyPlayPurchase(attempt, purchase.purchaseToken);
+   return getAuthEpoch() === epoch ? result : { success: false, pending: true };
+ }
+diff --git a/mobile-app/src/services/playBillingService.ts b/mobile-app/src/services/playBillingService.ts
+index e66b938..9796988 100644
+--- a/mobile-app/src/services/playBillingService.ts
++++ b/mobile-app/src/services/playBillingService.ts
+@@ -5,13 +5,13 @@ import { sha256 } from 'js-sha256';
+ import { supabase } from '../config/supabase';
+ import { paymentProvider, playRestorationEnabled } from '../config/paymentProvider';
+ import { getAuthEpoch } from './authState';
+-import { getOrdersByUser } from '../repositories/ordersRepository';
++import { getPlayOrderById, findPlayOrderForReceipt } from '../repositories/ordersRepository';
+ import { createStandalonePlayBilling } from './playBillingCore';
+ 
+ // Lazy native import: Razorpay distributions never initialize the IAP module.
+ const billing = createStandalonePlayBilling({
+   projectUrl: process.env.EXPO_PUBLIC_SUPABASE_URL || 'https://billing.invalid',
+-  AsyncStorage, Platform, Application, sha256, supabase, getOrdersByUser, getAuthEpoch,
++  AsyncStorage, Platform, Application, sha256, supabase, getPlayOrderById, findPlayOrderForReceipt, getAuthEpoch,
+   purchasesEnabled: paymentProvider === 'play',
+   getNativeBilling: async () => {
+     if (!playRestorationEnabled) throw new Error('Play Billing is unavailable in this distribution.');
+diff --git a/mobile-app/src/services/ports.ts b/mobile-app/src/services/ports.ts
+index 1f40a37..9fa67d2 100644
+--- a/mobile-app/src/services/ports.ts
++++ b/mobile-app/src/services/ports.ts
+@@ -1,7 +1,7 @@
+ /** Structural ports compatible with the recovered expo-iap 3.4.4 API. Native compilation is cloud-only. */
+ export interface Purchase { platform: string; productId: string; purchaseToken?: string | null; purchaseState: string; obfuscatedAccountIdAndroid?: string | null; obfuscatedProfileIdAndroid?: string | null }
+ export interface PurchaseAndroid extends Purchase { platform: "android" }
+-export interface Order { id: string; provider?: string; playSku?: string; productId: string; productTitle?: string; status?: string }
++export interface Order { id: string; userId: string; provider?: string; playSku?: string; productId: string; productTitle?: string; status?: string }
+ export interface NativeBilling {
+  initConnection(options: Record<string, never>): Promise<boolean>;
+  purchaseUpdatedListener(listener:(purchase:Purchase)=>void): {remove():void};
+@@ -19,7 +19,8 @@ export interface PlayBillingPorts {
+  sha256(value:string):string;
+  purchasesEnabled:boolean;
+  getAuthEpoch():number;
+- getOrdersByUser(userId:string):Promise<Order[]>;
++ getPlayOrderById(userId:string,orderId:string,context:import('../repositories/ordersRepository').RecoveryLookupContext):Promise<Order|null>;
++ findPlayOrderForReceipt(userId:string,sku:string,matches:(order:Order)=>boolean,context:import('../repositories/ordersRepository').RecoveryLookupContext):Promise<Order|null>;
+  supabase: {auth:{getSession():Promise<{data:{session:{user:{id:string};access_token:string}|null}}>};rpc(name:string,args:Record<string,string>):PromiseLike<{data:unknown;error:unknown}>};
+  getNativeBilling():Promise<NativeBilling>;
+  fetch:typeof fetch;

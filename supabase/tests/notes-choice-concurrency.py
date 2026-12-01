@@ -10,8 +10,8 @@ sql(f"""
 insert into auth.users(id,email) values('{uid}','choice-race@example.invalid');
 update public.profiles set course_id='bams' where id='{uid}';
 insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('choice_race_notes','Race Notes','chapter',49,'seed_c','bams',true,'notes');
-insert into public.orders(id,user_id,product_id,scope,chapter_id,course_id,amount,list_price,provider,play_sku,status,expires_at,external_transaction_token)
-values('{choice}','{uid}','choice_race_notes','chapter','seed_c','bams',49,49,'play','fixture_sku','created',now()+interval '30 minutes','fixture_race_choice_token');
+insert into public.orders(id,user_id,product_id,scope,chapter_id,course_id,amount,list_price,provider,play_sku,status,expires_at,external_transaction_token,play_order_lane)
+values('{choice}','{uid}','choice_race_notes','chapter','seed_c','bams',49,49,'play','fixture_sku','created',now()+interval '30 minutes','fixture_race_choice_token','production');
 """)
 call=f"select public.prepare_notes_choice_checkout('{uid}','{choice}','choice_race_notes',false,'KERALA');"
 processes=[subprocess.Popen(['psql','-XqAt','-v','ON_ERROR_STOP=1','-d',db,'-c',"begin;set local statement_timeout='10s';"+call+"select pg_sleep(0.2);commit;"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True) for _ in range(2)]

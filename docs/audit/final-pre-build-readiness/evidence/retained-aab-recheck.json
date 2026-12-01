@@ -1,0 +1,10 @@
+{
+  "path": "build/medveda-remediation-20261126/MedVeda-1.2.3-17-remediation.aab",
+  "sha256": "a96195c247bb9c727c9f1d8f461e0fae3721737880ae114e6412b20cdd2b4e94",
+  "size": 85401676,
+  "matches_retained": true,
+  "bad_zip_member": null,
+  "native_libraries": 108,
+  "billing_versions": {},
+  "role": "STALE_TESTING_ARTIFACT_NOT_FINAL_PRODUCTION"
+}

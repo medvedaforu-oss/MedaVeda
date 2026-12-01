@@ -57,7 +57,7 @@ async function selectionScenario({ missingProfile = false, firstSaveNoop = false
   const repository = name => load(`mobile-app/src/repositories/${name}Repository.ts`, {
     '../config/supabase': { supabase }, '../utils/caseConvert': convert,
   });
-  const auth = { getCurrentUser: () => ({ id: 'student' }) };
+  const auth = { getAuthEpoch:()=>0, setCurrentProfileName(){}, getCurrentUser: () => ({ id: 'student' }) };
   const users = load('mobile-app/src/services/usersService.ts', {
     '../repositories/usersRepository': repository('users'), '../config/supabase': { supabase }, './authState': auth,
   });

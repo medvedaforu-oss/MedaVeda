@@ -1,0 +1,121 @@
+[
+  {
+    "name": "mobile-types",
+    "command": [
+      "node",
+      "mobile-app/node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "-p",
+      "mobile-app/tsconfig.json"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit_code": 0,
+    "seconds": 14.06,
+    "log": "mobile-types.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "mobile-lint",
+    "command": [
+      "node",
+      "tooling/node_modules/eslint/bin/eslint.js",
+      "mobile-app/src/services/playBillingCore.ts",
+      "mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx",
+      "mobile-app/src/screens/purchases/MyPurchasesScreen.tsx"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit_code": 0,
+    "seconds": 1.83,
+    "log": "mobile-lint.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "manifest",
+    "command": [
+      "node",
+      "scripts/check-play-release-contracts.cjs"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit_code": 0,
+    "seconds": 0.69,
+    "log": "manifest.log",
+    "sha256": "fbd7fee90a9e59446963d999a8e8b357584babe804b970b1d67298c1348cfec0"
+  },
+  {
+    "name": "manifest-mutations",
+    "command": [
+      "node",
+      "supabase/tests/play-release-contracts-selftest.cjs"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit_code": 0,
+    "seconds": 2.23,
+    "log": "manifest-mutations.log",
+    "sha256": "8d77f60eeebab54e36b9ccb7a3f87df66d912f64e71e81475c9bf504a0fd777d"
+  },
+  {
+    "name": "sql-fixture-contracts",
+    "command": [
+      "node",
+      "supabase/tests/play-lane-fixtures-selftest.cjs"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit_code": 0,
+    "seconds": 0.06,
+    "log": "sql-fixture-contracts.log",
+    "sha256": "020da8eb5a96b6854dafae3d48f8ddf5f54d63b36f9f1b5406c79e3ff4475f37"
+  },
+  {
+    "name": "h03-final-launch",
+    "command": [
+      "node",
+      "mobile-app/scripts/final-play-launch-selftest.cjs"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit_code": 0,
+    "seconds": 5.57,
+    "log": "h03-final-launch.log",
+    "sha256": "49cbf4e7c6804056ac8f12ed750d65b9b2ff86310c9a40449241ce91aa60d07b"
+  },
+  {
+    "name": "shell-syntax",
+    "command": [
+      "bash",
+      "-n",
+      "supabase/tests/run-all.sh",
+      "supabase/tests/payment-concurrency.sh",
+      "supabase/tests/disposable-db-env.sh"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit_code": 0,
+    "seconds": 0.0,
+    "log": "shell-syntax.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "python-syntax",
+    "command": [
+      "python3",
+      "-c",
+      "import ast,pathlib; [ast.parse(pathlib.Path(f).read_text()) for f in ['supabase/tests/run-play-lane-checks.py','supabase/tests/play_prepared_runner_test.py','supabase/tests/play-settlement-concurrency-local.py']]; print('PASS Python syntax; SQL not executed')"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit_code": 0,
+    "seconds": 0.1,
+    "log": "python-syntax.log",
+    "sha256": "4b6b03de067e2d0c6d25d19d8e0d2b9c0862e1c283a90a526f06e952c7748392"
+  },
+  {
+    "name": "diff-whitespace",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit_code": 0,
+    "seconds": 0.04,
+    "log": "diff-whitespace.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

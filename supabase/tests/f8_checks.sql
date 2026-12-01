@@ -38,8 +38,10 @@ select pg_temp.chk('P2 anon can write NOTHING except analytics_events (INSERT)',
     where t.relnamespace = 'public'::regnamespace and t.relkind in ('r', 'p') and has_table_privilege('anon', t.oid, p)
       and not (t.relname = 'analytics_events' and p = 'INSERT')) = 0
   and has_table_privilege('anon', 'public.analytics_events', 'INSERT'));
-select pg_temp.chk('P3 service_role keeps everything (TRUNCATE included: the server may need it)',
-  (select count(*) from pg_class t where t.relnamespace = 'public'::regnamespace and t.relkind in ('r', 'p') and not has_table_privilege('service_role', t.oid, 'INSERT')) = 0
+select pg_temp.chk('P3 service inserts operational tables; retention review journal is function-only',
+  (select count(*) from pg_class t where t.relnamespace = 'public'::regnamespace and t.relkind in ('r', 'p') and t.relname<>'financial_retention_reviews' and not has_table_privilege('service_role', t.oid, 'INSERT')) = 0
+  and not has_table_privilege('service_role','public.financial_retention_reviews','INSERT')
+  and has_function_privilege('service_role','public.record_financial_retention_review(timestamptz,text)','EXECUTE')
   and has_table_privilege('service_role', 'public.courses', 'TRUNCATE'));
 select pg_temp.chk('P4 authenticated keeps what the app and the admin panel need',
   has_table_privilege('authenticated', 'public.profiles', 'UPDATE') and has_table_privilege('authenticated', 'public.push_tokens', 'INSERT')
@@ -47,7 +49,9 @@ select pg_temp.chk('P4 authenticated keeps what the app and the admin panel need
   and has_table_privilege('authenticated', 'public.chapters', 'INSERT') and has_table_privilege('authenticated', 'public.chapters', 'DELETE')
   and not has_table_privilege('authenticated', 'public.products', 'UPDATE')
   and has_function_privilege('authenticated','public.products_update(text,integer,jsonb)','EXECUTE') and has_table_privilege('authenticated', 'public.referral_settings', 'UPDATE')
-  and has_table_privilege('authenticated', 'public.orders', 'SELECT'));
+  and has_column_privilege('authenticated', 'public.orders', 'id', 'SELECT')
+  and has_column_privilege('authenticated', 'public.orders', 'status', 'SELECT')
+  and not has_column_privilege('authenticated', 'public.orders', 'purchase_token', 'SELECT'));
 select pg_temp.chk('P5 the money tables are still read-only for clients (as before)',
   not has_table_privilege('authenticated', 'public.orders', 'INSERT') and not has_table_privilege('authenticated', 'public.purchases', 'UPDATE')
   and not has_table_privilege('authenticated', 'public.wallet_ledger', 'INSERT'));

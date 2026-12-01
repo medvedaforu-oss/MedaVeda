@@ -1,0 +1,1097 @@
+MEDVEDA — FINAL INDEPENDENT FULL APPLICATION AND GOOGLE PLAY STORE READINESS AUDIT
+Audit date: 2026-11-27 UTC
+Project: /home/ganeshp8545/AyurPulse
+Android package: in.medveda.app
+Production backend designated by owner: xbvenkfmesugrbjuufyw
+Mode: READ ONLY; reports and supporting local evidence only.
+HEAD: dbae295073f6e62a8e4fc3d50e3e8983d34a4bc6, with existing owner changes.
+The HEAD alone does not identify this extensively modified candidate.
+
+1. EXECUTIVE SUMMARY
+
+NON-GOOGLE-PLAY-BILLING RELEASE BLOCKERS EXIST.
+
+One confirmed P1 issue outside Google Play Billing prevents release of the current
+client against the retained production backend contract: shared purchase history
+and purchased-content destinations require two RPCs absent in Approval A's hosted
+metadata. These calls apply to Razorpay customers too. The current source and an
+independent synthetic reproduction establish the failure path; no customer data
+or new production request was needed. This is a client/backend deployment mismatch,
+not evidence that Razorpay checkout, settlement, balances or entitlements are lost.
+
+No P0 outside Google Play Billing was established. No additional exploitable
+cross-account access, payment manipulation or confirmed native crash was established
+within the available evidence. This is not a certification of every runtime path.
+
+VERDICT A — APPLICATION EXCLUDING GOOGLE PLAY BILLING: NO-GO (FA-01).
+VERDICT B — PLAY STORE READINESS EXCLUDING BILLING: CONDITIONAL GO.
+VERDICT C — OVERALL PUBLIC PRODUCTION RELEASE: NO-GO.
+GOOGLE PLAY BILLING: NO-GO, separately assessed in section 6.
+
+The existing AAB is structurally useful evidence, but is a testing-route build and
+predates current client changes. Its API level and static native alignment pass;
+a final current-source artifact, Console/signing declarations and device acceptance
+remain mandatory. Missing acceptance evidence is classified P2, not invented as
+a functional failure or a claimed Play rejection.
+
+Fresh verification: 81 passing command suites/checks, zero failing checks. A passing
+reproduction test deliberately verifies FA-01's rejection behavior. Counts do not
+mean 81 end-to-end production journeys passed. Existing SQL/concurrency results
+are reused only within the unchanged-source and synthetic-fixture boundaries.
+
+Scope inventories: 16 primary modules A–P; 44 mobile screen destinations (42
+registered routes plus two root gates), 47 mobile implementation files; 18 admin
+screen routes; 20 supporting website pages. Thus 62 mobile/admin screen destinations
+are covered, with website pages separately counted. All 257 mobile src files,
+39 services, 19 hooks, 14 repositories, native vault source, 26 Edge endpoint
+directories and 103 migration files are represented in supporting coverage.
+
+2. COMPLETE FEATURE, SCREEN AND DEPENDENCY COVERAGE
+
+Coverage method
+---------------
+final-independent-evidence/coverage-inventory.json records 626 source/configuration
+files, SHA256, line counts, exports, imports, API/navigation calls and security/
+lifecycle anchors: 293 mobile/native/config, 126 admin, 171 backend, 36 website.
+source-review-index.txt is its readable symbol/call index. coverage-counts.json
+provides the counting rules and exact route/screen paths.
+
+Every mobile src file is included. Current structural/dependency inspection,
+focused manual source review, fresh targeted execution and hash-validated retained
+verification are distinguished. Inclusion in this inventory is not a claim that
+every branch was freshly executed, every SQL statement freshly replayed, or every
+screen visually rendered. No device, Console or new hosted inspection was performed.
+
+A — Authentication/account lifecycle
+ Login/Register/ForgotPassword/ResetPassword/Splash; email/password and mobile
+ identifier login; email OTP send/verify inline in Login; email-confirmation
+ registration; recovery deep links and recovery TOTP; restored/expired sessions,
+ sign-out, account switch, blocked-account handling, profile/password/phone change,
+ and Settings deletion. Auth service uses server-authenticated mobile endpoints;
+ OTP uses shouldCreateUser:false. Session AES ciphertext is published to local
+ storage with its key generation in SecureStore on native. Ownership epochs,
+ serialized cleanup and owner-specific caches reduce account-switch races.
+ Fresh authentication/recovery/race tests PASS. Real OTP/SMTP links, keystore
+ restart, expiry and deletion completion remain G04/G05/G03. No bypass proved.
+
+B — Navigation/application lifecycle
+ App.tsx root startup/database/legacy quiz cleanup, explicit startup retry,
+ maintenance and force-update gates; AppNavigator auth and owner-keyed screen
+ groups, lazy route loaders, parameter validation, content-link deferral until
+ auth/course readiness, recovery route, notification routing, resume restoration,
+ ErrorBoundary and native Android back-dependent checkout handling. Fresh route,
+ deep-link, startup and course-state tests PASS. OS verified App Links, predictive
+ back, process death and installed startup remain G03/G04/G08.
+
+C — Home/Store/discovery
+ Home, Store, Years, Subjects, Chapters, ChapterDetails, Search and their cards,
+ filters, recommendations, course/year gates, stale-cache/error/empty indicators,
+ ownership feedback and retry controls. Home uses independent resources; purchase
+ history there shares FA-01. Search uses paginated catalog input and owner-scoped
+ ownership/cache state. Fresh Home/recommendation/list/search tests PASS. No new
+ catalog/navigation defect established; actual production catalog completeness,
+ HTTP failure recovery and large-catalog device behavior remain G03/G05.
+
+D — Notes
+ Notes and both platform PdfViewer implementations; free-preview metadata,
+ server entitlement signing, URL refresh/retry, document identity and late-result
+ guards; free-note download and owner admission; paid Notes are intentionally
+ ONLINE ONLY (PAID_NOTES_OFFLINE_ALLOWED=false). This is existing release behavior,
+ not an audit-imposed restriction or broken paid download promise. The signer
+ calls user_can_access_note_with_aal and produces a 120-second URL; route unlocked
+ flags do not authorize access. Native cache=false/TLS checks and owner validation
+ are present. Local access-denial/offline/owner/PDF tests PASS. Reused database
+ authorization tests support denials. Current private Storage flags, actual direct
+ denial, expiry and native rendering require G05/G03. No live content was fetched.
+
+E — Question Papers
+ Four routes: years, subjects, sessions, PDF (native/web variants); routing/link
+ queues, course/owner visibility, signing, PDF validation, toolbar, cancellation,
+ network/render deadlines and native SAF/web export. Access signing rereads the
+ requested row with the user's RLS context, then signs its server-stored path;
+ caller-supplied paths are used only in an admin validation branch. Native export
+ checks MIME/size/header and cleans incomplete output; picker denial is cancellation.
+ Fresh handler, lifecycle, deadline, sessions, download and UI tests PASS.
+ Actual folder picker, file provider, large PDF rendering and device cancellation
+ remain G03/G05; browser fixtures do not certify Android rendering.
+
+F — Videos
+ Videos listing, repository/service, VideoCard and URL/link/diagnostic helpers;
+ subject-scoped free lectures, supported YouTube forms and external HTTPS links,
+ malformed URL rejection, error feedback and navigation recovery. Fresh video
+ data/link/tap tests PASS. Playback is external handoff, not an internal streaming
+ entitlement feature. Actual target availability/player/network behavior needs G03.
+
+G — Quiz/learning
+ QuizTests/TestList, QuizInfo, Quiz, inline results and retry; server question
+ projection without answer keys, timer/drafts, answer editing, owner-bound local
+ attempts, sync queue, interrupted-attempt recovery, server grading and verified
+ stats; Downloads quiz reopening and study streak/recent activity. Offline JSON
+ omits answers; offline submission awaits authoritative grading. Local timer,
+ input/editing/hook/sync tests PASS; retained database tests protect answer columns
+ and grading. Actual device clock/background/offline-resume and production API
+ acceptance remain G03/G05. No answer disclosure or grading bypass established.
+
+H — Razorpay Billing (protected)
+ OrderSummary, PaymentCheckout, PaymentSuccess, PaymentFailed; checkout HTML,
+ callback navigation/nonce, create-order, verify-payment, raw-body HMAC webhook,
+ provider capture/amount/currency binding, durable capture/event inbox, independent
+ entitlement proof, recovery, refunds/disputes, compensation/retry and dispatch
+ fencing. Fresh safe signature/security/routing/recovery/worker/client tests PASS.
+ Retained SQL covers duplicates, races and financial state transitions. Section 7
+ gives limits; FA-01 affects the shared customer history/navigation surface.
+ Policy eligibility of a Play-distributed Razorpay UI is a separate billing issue.
+
+I — Wallet (protected)
+ Wallet is embedded in Referral and Razorpay OrderSummary, not a missing standalone
+ route. get_my_wallet/quote_my_order, available/pending/earned display, referral
+ transaction list, ledger facts, maturity/expiry, checkout reservations, redemption
+ caps, serialized settlement, duplicate-credit constraints and refund/dispute
+ reversals inspected through source and unchanged retained SQL tests. No financial
+ formula was changed. Local wallet UI/terms tests PASS. No customer balance read;
+ actual production outcomes remain G06. No balance defect established.
+
+J — Referral (protected)
+ Optional registration code, normalization, persisted pending code tied to email,
+ post-login application, Referral/ReferralTerms, code copy/share, eligibility and
+ first-purchase identity rules, friend discounts, referrer rewards/hold/maturity,
+ idempotency and refund-to-wallet interactions. Rules remain server-defined.
+ Fresh referral persistence and wallet/terms tests PASS; unchanged SQL covers
+ qualification, limits, program-off paths and repeat/refund cases. Provider and
+ historical provenance acceptance remains G06/G09; no historical harm inferred.
+
+K — My Purchases/entitlements
+ History of successful/refunded/pending/failed/cancelled/duplicate orders, owner-
+ bound bearer pinning and keyset paging, content destinations, pending-payment
+ recovery, Play restore and success proof. Fresh positive/negative history and
+ destination tests PASS when their required APIs exist. FA-01 proves the required
+ production contracts are missing in retained hosted metadata. fetchOwnedScopes
+ still uses successful purchases separately; signed Notes access independently
+ authorizes content. Missing history is not evidence of removed ownership.
+
+L — Profile/settings/support
+ Profile/EditProfile/ChangePassword, authoritative profile/stat loading, partial
+ save/reload feedback and validation; SelectCourseYear, Settings, StudyReminder,
+ Notifications/NotificationPreferences, About/Contact/Privacy/Terms, support/email/
+ social/legal/deletion links and logout dialogs. Fresh profile, notification,
+ reminder-related retained tests, owner/push/state tests support these flows.
+ Contact opens the user's email app; no hidden server contact submission is assumed.
+ Delivery, real mail/social links and deletion operations need G03/G04/G07.
+
+M — Backend/database
+ All 103 local migrations, configured Edge contracts/JWT policies, shared helpers,
+ PDF-validation worker, table/function ownership, role grants, RLS/Storage, locks,
+ transactional settlement and durable jobs. Reused real disposable PostgreSQL
+ evidence validates the unchanged migration chain (section 4). Latest retained
+ Approval A establishes a 94-migration hosted predeployment state, not parity.
+ Missing shared RPCs are FA-01; Play schema/handler mismatch is FB-01. Five other
+ locally prepared migrations are absent but not automatically mandatory: payment
+ token privacy, crash-budget retry changes, explicit-test analytics, review-only
+ retention, admin policy fail-closed. Their absence is not itself a new exploit.
+ No backend migration/RPC/worker was invoked against hosted services or a PostgreSQL
+ instance in this audit. Handler fixtures and local synthetic test state are separate.
+
+N — Security/privacy
+ Verified-session authorization rather than editable user metadata; native session
+ encryption, owner epochs, no client order writes, token-free order projection,
+ signed Notes, quiz answer restriction, RLS/definer grants, scoped content access,
+ privileged upload and admin gate, rate limiting, Sentry scrubbing and disclosure/
+ deletion inventory. Fresh 626-file runtime/config/migration secret scan reports
+ zero recognized exposed secrets; this is pattern-based, not exhaustive proof.
+ Existing local private credential files were not displayed or copied. Public
+ publishable keys and upload certificate fingerprints are not service secrets.
+ Retained hosted owner token SELECT grants are broader than current client needs;
+ owner/admin RLS remains. No demonstrated cross-account token exploit is asserted.
+ Missing-policy MFA fail-open behavior is retained metadata; an existing explicit
+ MFA-off setting is not an admin membership bypass. G05/G07 cover production
+ acceptance and retention/SDK disclosures. No actual customer data was accessed.
+
+O — Reliability/performance
+ Owner/focus/generation guards, bounded payment/profile/purchase/Paper requests,
+ stale result suppression, loading/retry/empty states, sync concurrency, recoverable
+ pending outcomes, virtualization and lazy routes; PDF/export cleanup and timer/
+ listener teardown. Reused PA-01/PA-02 fixes remain source-identical, not reopened
+ from superseded reports. Fresh lifecycle/state tests PASS. No reproduced new
+ crash, leak or infinite loading. No measured native startup/frame/memory/ANR or
+ real-scale latency certification; G03 covers acceptance, not speculative defects.
+
+P — UI/UX/Android
+ Safe areas, scrolling, flex-wrap, keyboard resize, modal focus/back controls,
+ status feedback, accessible labels/live regions, screenshots restriction, PDF
+ zoom/page display, permission prompts and cancel paths inspected. Fresh layout/
+ accessibility/state tests PASS at the component fixture level. Such fixtures do
+ not run Yoga, native WebView/PDF, TalkBack or a real small screen. 200% text,
+ keyboard, back, split/resizable layouts and runtime permissions remain G03.
+ No redesign, unsupported light theme promise or speculative clipping finding.
+
+Complete mobile destination matrix (all registered names are exact)
+-----------------------------------------------------------------
+ Route(s)                            Source / result boundary
+ Splash, Login, Register,            src/screens/auth/{Splash,Login,Register,
+ ForgotPassword, ResetPassword       ForgotPassword,ResetPassword}Screen.tsx;
+                                    OTP/recovery inline; local PASS, G04.
+ Home                               screens/home/HomeScreen.tsx; PASS except
+                                    shared history FA-01, G03/G05.
+ SelectCourseYear                   screens/onboarding/SelectCourseYearScreen;
+                                    local account/course race PASS.
+ Years, Subjects, Chapters,          screens/{years,subjects,chapters,details}/;
+ ChapterDetails                     lists/routes local PASS, G03/G05.
+ Store, Search                      screens/{store,search}/; cache/ownership/
+                                    errors local PASS, G03/G05.
+ Notes, PdfViewer                   screens/notes/NotesScreen; pdf/PdfViewerScreen
+                                    .native/.web; local PASS, G03/G05.
+ QuestionPaperYears,                features/question-papers/screens/
+ QuestionPaperSubjects,             QuestionPaper{Years,Subjects,Sessions,Pdf}Screen;
+ QuestionPaperSessions,             Pdf has native/web; local PASS, G03/G05.
+ QuestionPaperPdf
+ Videos                             screens/videos/VideosScreen; local PASS, G03.
+ QuizTests, QuizInfo, Quiz           screens/quiz/{TestList,QuizInfo,Quiz}Screen;
+                                    inline results; local PASS, G03/G05.
+ Profile, EditProfile,              screens/profile/{Profile,EditProfile,
+ ChangePassword                     ChangePassword}Screen; local/retained PASS, G04.
+ Referral, ReferralTerms            screens/referral/; wallet embedded;
+                                    local/retained PASS, G06.
+ MyPurchases                        screens/purchases/MyPurchasesScreen; FA-01.
+ Downloads                          screens/downloads/DownloadsScreen; Notes/
+                                    quiz state/action tests; G03.
+ Settings, StudyReminder            screens/{settings,reminder}/; retained/local
+                                    state support; OS acceptance G03/G04.
+ Notifications,                    screens/notifications/; owner/read/preference
+ NotificationPreferences            tests PASS; delivery G03/G04.
+ OrderSummary                       screens/payment/OrderSummaryScreen OR
+                                    PlayOrderSummaryScreen by provider; Razorpay
+                                    local PASS, Play FB-01/FB-02/G09–G12.
+ PaymentCheckout                    screens/payment/PaymentCheckoutScreen;
+                                    registered only for Razorpay; local PASS/G06.
+ PaymentSuccess, PaymentFailed      screens/payment/; owner/proof/recovery local
+                                    PASS; never trust route success as a grant.
+ About, Contact, Privacy, Terms     screens/{about,contact,privacy,terms}/;
+                                    local links/source reviewed, G07.
+ Maintenance, UpdateRequired        screens/{maintenance,update}/ root gates;
+                                    App.tsx controls them; G03/G05.
+
+All relative paths in this matrix are under mobile-app/src; complete exact file
+paths and line anchors are in coverage-inventory.json. A shared route with native/
+web implementations is counted once; alternate OrderSummary implementations are
+included among the 47 files. OTP, quiz results, wallet and deletion confirmation
+are embedded flows, not silently omitted routes.
+
+State/hooks/providers/dependencies inventory
+-------------------------------------------
+Mobile has no additional React Context provider file silently omitted. Its shared
+state is authState, courseState, notification routing/push state, quiz drafts/
+progress/recovery, downloads/local SQLite/cache and provider billing state. App
+wraps GestureHandlerRootView/SafeAreaProvider; Navigator uses ErrorBoundary.
+
+All 19 hooks: useAccountProfile, useBuyOptions, useCourseYear,
+useDashboardResource, useDebounce, useDownloads, useForceUpdate, useGlobalSearch,
+useLoadResource, useMaintenanceMode, useNetworkStatus, useNotificationRouting,
+usePreventScreenshot, usePurchase, usePurchaseResource, usePurchases, useQuizStats,
+useStoreCatalog, useStreak. Paper-specific hooks are separately inventoried under
+features/question-papers (usePaperPdf/usePaperResource/usePaperWebPreview/
+useQuestionPaperRouting), not lost from the hooks-directory count.
+
+All 39 service files: analyticsService, appConfigService, authState,
+chaptersService, courseState, coursesService, maintenanceService, nonplayTestService,
+notesService, notificationRouting, notificationsService, offlineNoteAccess,
+offlineNoteVerification, ordersService, paymentService, playBillingCore,
+playBillingService, playOfferSelection, ports, productsService, purchaseNavigation,
+purchasesService, pushNotifications, quizAttemptRecovery, quizAttempts,
+quizProgressEvents, quizService, quizSession, quizSessionStore, referralsService,
+searchService, secureNotesService, storeCatalogService, studyReminderService,
+subjectsService, syncEngine, usersService, videosService, yearsService.
+
+All 14 repositories: chapters, courses, notes, orders, products, purchases, quiz,
+referrals, searchCatalog, searchPagination, subjects, users, videos, years (the
+source names carry Repository suffix except searchPagination). Config/database,
+SecureStore adapter, auth helpers, sharing, all components, types, validations,
+theme/utils and the native medveda-offline-vault module are included by exact path.
+The vault's presence is not certification of a paid offline feature; that feature
+is disabled by the existing release policy.
+
+Supporting admin coverage: all 18 named routes in admin-panel/src/App.tsx: login,
+dashboard, courses, years, subjects, chapters, users, referrals, review-flags,
+question-papers, notes, videos, quiz, orders, products, notifications, analytics,
+settings; plus wildcard not-found handling. AuthContext calls am_i_admin rather
+than authorizing from editable client metadata; ProtectedRoute wraps admin pages.
+All 126 admin src files match retained candidate source. Existing auth/mutation/
+financial/upload/pagination/UI results remain local evidence, not production
+administrator-session acceptance. No admin mutation was performed.
+
+Website: all 20 source pages, public auth/recovery/content-link scripts, privacy,
+terms, refund/shipping/disclaimer, deletion/contact/support and app download links
+included. Fresh local link checker: 20 pages checked, no problems; it does not
+perform HTTP availability checks. The legacy root HTML files are not assumed to
+be the currently deployed website. Production website/access-link status is G07.
+
+3. TESTS EXECUTED AND RESULTS
+
+Fresh result ledger: final-independent-evidence/test-results.json and tests/*.log.
+Runner: run-local.py. Test list: test-selection.json. Network guard: no-network.cjs.
+Node processes used an explicit small environment and blocked default fetch/http/
+https/net/tls networking; actual modules ran with isolated injected transports.
+No database URL, hosted credential, provider account or real financial fixture
+was used. The runner did not run a migration runner, builder or package install.
+
+75 Node command suites PASS (74 existing safe regressions + one independent
+FA-01 reproduction); one mobile tsc --noEmit --incremental false PASS. Groups:
+ authentication/recovery/registration/session/course races;
+ navigation/deep links/startup/Home/recommendations/list/search;
+ Notes entitlement/offline/owner/session and native/web PDF lifecycle;
+ Question Paper handler/list/session/download/deadline/UI states;
+ video normalization/handling; quiz input/timer/editing/hooks and sync;
+ Razorpay HMAC/owner/provider validation/routing/recovery/compensation;
+ payment requests/poll/success/summary/verdict, history and content destinations;
+ profiles, referral persistence, wallet UI/terms, push/notifications and storage;
+ layout/accessibility, Android release config and Sentry.
+
+Five additional checks PASS: retained AAB ZIP/R8 inspection; all 54 ELF64 library
+alignment checks; JAR signature verification (with retained warnings); 20-page
+local website link validation; recognized-secret scan of 626 inventoried files.
+TOTAL: 81 passing checks, 0 failed checks. This is the defined command/check unit,
+not a sum of nested assertions. Certificate extraction is evidence, not another
+passing compliance test. test-summary.json records the exact counting rule.
+
+Independent FA-01 reproduction command:
+ node docs/audit/play-production-readiness-final/final-independent-evidence/shared-rpc-probe.cjs
+It executes actual purchasesRepository/purchasesService/purchaseNavigation with a
+synthetic owner and absent-RPC responses. History rejects PGRST202; destination
+lookup rejects with the current access-recovery error. No table fallback occurs.
+The reproduction test passes precisely because the broken-contract behavior occurs.
+
+Existing positive tests prove those same modules work with their required valid
+RPC responses, ownership denial, invalid cursor and account-switch guards. Thus
+we distinguish a deployment mismatch from an intrinsically broken history UI.
+
+No fresh PostgreSQL mutation/replay, Deno download, emulator/device test, native build,
+live purchase, refund or worker invocation. Prior financial/security SQL evidence
+is reused as requested instead of repeating unchanged verification.
+
+4. REUSED EVIDENCE AND ITS VALIDITY
+
+reused-source-comparison.json compares 704 relevant source/runtime/config paths
+to BOTH Phase 7 and scoped-remediation candidate manifests: 698 unchanged, six
+changed. They are app.config.js, eas.json, paymentProvider.ts, playBillingCore.ts,
+playBillingService.ts and create-play-order/index.ts. They are the documented
+Day 2 production Play changes. They were inspected in current form; Day 2's
+focused results replace earlier routing/build expectations. An old 243-command
+aggregate is not presented as a new current whole-tree run.
+
+All 103 migration files, protected Razorpay/Wallet/Referral financial source,
+non-Play feature source and the current PA-01/PA-02 fixes match the retained
+verification lineage. coverage-inventory.json has 620 prior-source matches and
+six current deltas. Local first-party hashes establish identity, not third-party
+service behavior or an owner-approved source freeze.
+
+Evidence reused (all under docs/audit/play-production-readiness-final unless noted):
+ - PHASE-7-INDEPENDENT-TARGETED-VERIFICATION.txt and phase-7-evidence/
+   database-summary.json, integrated-permitted/all-suites.log, regression-summary,
+   commands, candidate-source-manifest and assertion/race logs. Real isolated
+   PostgreSQL: 103 migrations, 55 registered suites, 1,022 focused successful
+   ASSERT executions, 571 older framework passes; worker/concurrency coverage
+   includes 39 checks and eight-session races. These are historical local results,
+   not reruns or proof of a deployed complete schema. Actual integrated log ends
+   ALL SUITES PASSED; sampled payment/webhook logs support the recorded outcomes.
+ - POST-AUDIT-SCOPED-REMEDIATION-REPORT.txt and Phase 7 targeted probes: prior capped
+   receipt recovery and web document-switch defects are fixed in current identical
+   files. They are not carried forward as open source defects from earlier reports.
+ - DAY-2-ESSENTIAL-GOOGLE-PLAY-FIXES-REPORT.txt and day-2-evidence/test-results.json:
+   current explicit production route/profile/native inclusion verification,
+   compatibility and protected-profile preservation. No deployment implied.
+ - DAY-3-APPROVAL-A-PREFLIGHT-RESULT.txt, day-3-approval-a-evidence/sql-results.json
+   and contract-comparison.json: hosted metadata captured 2026-11-27 approximately
+   20:20–20:22 UTC, exact project identity; 94 ledger versions, old Play handlers,
+   four missing required contracts, selected operational aggregates. This audit
+   reuses those captures; it does not claim a new live observation or continuous
+   absence after that timestamp. FA-01 uses raw result set 4, not just report prose.
+ - PHASE-8-HOSTED-READ-ONLY-PARITY-AUDIT.txt and its metadata/source matrices:
+   prior same-day RLS/grants/source drift/job/security inventory. Approval A
+   supersedes overlapping later observations; Phase 8-only facts remain dated.
+ - DAY-3-DEPLOYMENT-APPROVAL-MANIFEST.txt and frozen manifest/payload hashes:
+   existing four-migration/four-Edge preparation and validation. Preparation is
+   not approval or deployment; this report does not regenerate those payloads.
+ - FINAL-BACKEND-BLOCKER-RESOLUTION.txt and retained catalog evidence under
+   docs/audit/google-play-catalog-20261124/: test-only INR 1/2 history and 403s.
+   These are historical Google errors, not a fresh permission diagnosis.
+ - docs/audit/billing-remediation-20261126/mobile-source-manifest.json and retained
+   native manifest/config/packaging metadata for v17, bound to the fresh matching
+   AAB SHA256. They describe that artifact only, not the current candidate.
+
+retained-evidence-hashes.json records the exact 18 principal reused report/data
+hashes. Original evidence, reports, previous failed attempts and owner work were
+not overwritten. No backup evidence demand is renewed; backup is owner-confirmed.
+
+5. CONFIRMED NON-GOOGLE-PLAY-BILLING DEFECTS
+
+FA-01 | P1 | Shared purchase history and purchased-content navigation contract absent
+Module: K My Purchases; C Home purchase section; M backend compatibility; H customer
+purchase-support surface. Google Play Billing-related: SHARED, not exclusively
+Google Play Billing. Counts as one finding outside Google Play Billing.
+Release blocking: YES for the current candidate with the retained hosted contract.
+
+Exact current source references:
+ mobile-app/src/repositories/purchasesRepository.ts:17 (history RPC), :19 (throw).
+ mobile-app/src/services/purchasesService.ts:36 (all providers request history).
+ mobile-app/src/services/purchaseNavigation.ts:10 (destination RPC), :13 (throw).
+ mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:74 (history), :90 (Open).
+ mobile-app/src/screens/home/HomeScreen.tsx:103 (shared Home history).
+ supabase/migrations/20261126190000_private_purchase_history.sql:4 (prepared API).
+ supabase/migrations/20261127130000_purchase_content_destinations.sql:5 (prepared API).
+
+Hosted supporting evidence:
+ day-3-approval-a-evidence/sql-results.json, hosted-01-schema-contracts.sql result
+ set 4 explicitly has present=false for public.get_my_purchase_history(text) and
+ public.get_my_purchase_destinations(text). Selected migration ledger absence and
+ contract-comparison.json corroborate this. Compact exact rows are in
+ final-independent-evidence/retained-hosted-shared-contracts.json:10 and :28.
+ The capture is previously verified hosted evidence; no live outage claim beyond
+ its observation time or claim that a particular real customer exercised it.
+
+Reproduction: sign in a synthetic ordinary owner, keep isNonplayTestBuild=false,
+call fetchMyPurchases with missing-function response; the actual service rejects.
+Independently invoke fetchPurchaseDestinations for a synthetic Razorpay history
+ID; it rejects. Reproduction and valid-RPC positive controls pass locally. Neither
+function is gated to paymentProvider='play'. Even a new account's history query
+requires the missing RPC; zero historical rows does not eliminate the mismatch.
+
+Expected: current client can display authenticated purchase history for all
+providers, and successful ownership can resolve a server-authorized content route.
+Actual: history load fails and shows recovery/error feedback; Open cannot obtain
+its destination. Repeated restore cannot install the missing APIs.
+User impact: broken purchase library/history, Home purchase section and the
+advertised Open path for Razorpay as well as Play customers; avoidable confusion
+for users who paid. No additional charge, financial loss or entitlement revocation
+was demonstrated. Catalog-based content access may still work independently.
+
+Minimum necessary correction (NOT EXECUTED): ensure these two exact owner-bound
+API contracts are installed and granted before releasing this client, using the
+already prepared reviewed definitions under separately approved deployment scope;
+or make a separately approved compatible release decision. Validate body/signature/
+named arguments, authenticated grant, foreign-owner denial, non-success exclusion,
+Razorpay history/Open and supported-client compatibility. No change to financial
+rules, balances, Razorpay checkout or entitlement settlement is necessary to
+establish these contracts. The current combined manifest is still held by its
+transition prerequisites; this report does not authorize applying a subset.
+
+Other confirmed non-billing P0/P1 findings: NONE established in this audit.
+Security/retention/operational evidence gaps below are not additional confirmed
+functional defects. A missing optional migration is not automatically a P1.
+
+6. GOOGLE PLAY BILLING — SEPARATE, REUSED ASSESSMENT
+
+FB-01 | P1 | Prepared production Play route/backend is not deployed compatibly
+Module: Google Play order/verification/backend. Billing-related: YES. Blocks: YES.
+Current anchors: mobile-app/src/config/paymentProvider.ts:34 and :42;
+mobile-app/src/services/playBillingService.ts:1;
+supabase/functions/create-play-order/index.ts:17 and :41;
+supabase/migrations/20261127090000_play_order_lane_isolation.sql:1.
+Evidence: Approval A raw contracts/source comparisons show old two-/six-argument
+APIs and four changed prepared Edge closures; new explicit-lane APIs/column absent.
+Expected: production client uses matching standard route/schema/proof contracts.
+Actual: production source is prepared and locally verified, while hosted handlers
+and schema remain predecessors. Code-first/schema-first alone have known contract
+incompatibility. Impact: safe production Play checkout/verification not established.
+Minimum correction: separately approved coordinated existing payload transition,
+with old-test-client/in-flight obligations resolved (G09) and shared dependencies
+preserved. Do not repeat completed routing audits or infer zero external receipts
+from zero stored Play orders. Four migrations/four payloads remain the frozen plan.
+
+FB-02 | P1 | No validated ready Play catalog tier in retained production evidence
+Module: Play catalog. Billing-related: YES. Blocks: YES.
+Anchors: supabase/functions/sync-play-catalog/index.ts:1;
+supabase/functions/create-play-order/index.ts:41;
+DAY-3-APPROVAL-A-PREFLIGHT-RESULT.txt (catalog aggregates);
+FINAL-BACKEND-BLOCKER-RESOLUTION.txt (test-only history and readiness).
+Evidence: Approval A has zero play_price_tiers rows and two failed sync entries;
+no current authoritative production SKU/BUY/INR readiness acceptance is supplied.
+Expected: each offered production product resolves an authorized, active matching
+Google product/BUY option and validated India INR price.
+Actual: no validated ready tier is evidenced. Historical INR 1/2 entries are
+TESTING ONLY; their historical 403 does not demonstrate a present missing grant,
+or imply that production products should be repriced. Impact: production Play
+products cannot yet be certified purchasable at matching prices.
+Minimum correction: owner-provided or separately approved production catalog/
+authorization evidence and only necessary scoped readiness work. Do not retry,
+delete, modify, rotate or reprice the INR 1/2 testing entries. Existing routing
+and production price values were not changed or re-audited as new defects.
+
+Remaining billing acceptance: G09 old testing-client transition/external pending
+receipts; G10 Google authorization and true production catalog reads; G11 intended
+workers/operational health; G12 licensed device receipts/consume/restore/refund.
+These are P2 mandatory gates, not additional proved production defects.
+No worker, Google API, test purchase or refund was invoked here.
+
+7. RAZORPAY READINESS AND PRESERVATION
+
+Core source/local regression: PASS within safe fixtures. Production end-to-end
+readiness: UNVERIFIED; shared library/navigation compatibility FAILS under FA-01.
+Do not interpret this as a reproduced defect in Razorpay's provider or settlement.
+
+createOrderHandler reads product/course/blocked status and authoritative SQL quote;
+client never chooses amount, reward or balance. Existing quote/settlement locking,
+immutable pricing snapshot and permissions protect financial inputs. verify-payment
+checks callback HMAC before order probing, binds stored provider order, and uses
+server capture/amount/currency checks. Unsigned recovery verifies the authenticated
+owner. The webhook signs the unmodified raw body and records a durable inbox before
+settlement; replay/deduplication and independent commitment proof protect grants.
+Pending/failed/cancelled outcomes do not masquerade as success. Refund/dispute facts
+are fetched from the provider and terminal/retry outcomes are explicitly handled.
+
+Fresh security tests exercise malformed/forged callback, swapped order, authorized
+but uncaptured payment, wrong amount/currency/provider binding, valid capture,
+wrong/missing owner and refunded recovery. Compensation tests cover auth, disabled
+configuration, cutoff, eligibility and recovery/finalization failures with synthetic
+provider calls. Retained PostgreSQL covers settlement/reversal/duplicate/race cases;
+webhook harness passes in the integrated retained log. No real refund was issued.
+
+Retained compensation schedule activity alone does not prove successful refunds.
+Phase 8 records old finish_razorpay_compensation semantics versus the later optional
+crash/retry migration; do not silently deploy that mixed migration during Play work
+or assert a duplicate refund actually occurred. Its operational disposition is G06.
+
+Play distribution policy: current play-billing-production selects the Play summary
+and omits the Razorpay checkout route; userChoiceBillingEnabled=false. Existing
+production/internal-testing profiles still select Razorpay and must not be mistaken
+for the intended Play public release profile. Source presence of Razorpay is not
+by itself proof of prohibited exposure. Final compiled flow and links need G01/G12.
+Digital educational content requires Play Billing unless an applicable exception/
+enrolled program is actually established; no such enrollment is inferred [S03].
+Razorpay components, prices, sales/configuration and protected business logic were
+not changed. No live provider acceptance was attempted.
+
+8. WALLET READINESS AND PRESERVATION
+
+Local/retained financial verification: PASS within fixtures; production acceptance:
+UNVERIFIED (G06). No confirmed independent Wallet defect established.
+
+Inspected get_my_wallet/quote_my_order call contracts, wallet ledger and maturity/
+expiry facts, wallet_order_reservations, order-party/advisory/row locking, redemption
+caps and product eligibility, one-debit/credit protections, concurrent checkout,
+first-purchase qualification and reversal integration. Retained phase2_referral_
+wallet_checks, referral_limits_checks, referral_off_wallet_checks, refund/reversal
+and concurrency suites run against the unchanged migration files. Fresh UI handles
+pending/available/expiry/terms. Display precision does not authorize spending.
+
+No individual balance/ledger was read; no recalculation, redemption, reward change,
+credit/debit, migration or reconciliation was performed. Preservation PASS.
+Production balance correctness for actual accounts is not certified by fixtures.
+
+9. REFERRAL READINESS AND PRESERVATION
+
+Local/retained rule verification: PASS within fixtures; production acceptance:
+UNVERIFIED (G06). No confirmed independent Referral defect established.
+
+Code normalization/application and pending registration attribution inspected;
+server owns eligibility, first-purchase identity/discount, reward limit/hold,
+duplicate prevention, program-off behavior and refund effects. Retained database
+checks cover those rules. Fresh persistence checks exercise correct registration
+account/retry behavior. No adjustment to qualification, amounts, timing or balances.
+
+INR 1/2 Play testing history does not prove production referral or wallet corruption.
+No customer provenance review was authorized or performed. An external legacy
+receipt obligation remains G09, not an invented production financial incident.
+Preservation PASS; no requirement to disable Referral/Wallet/sales is introduced.
+
+10. BACKEND COMPATIBILITY
+
+Local 103-chain correctness and hosted 94-version state are different evidence.
+All current SQL files match their verified replay hashes. Approval A's four
+required absent contracts include the two shared history/destination APIs and
+new Play creator/settler signatures. The prepared lane guard/digest changes and
+four Edge closures remain uninstalled in retained metadata. FA-01 cannot be
+excluded merely because its migration is packaged in a Play deployment manifest.
+
+Role/ownership controls were checked in current definitions and retained real SQL:
+service-only settlement, auth.uid-derived history/destinations, account/course
+checks, private note signing, published Question Paper visibility, quiz answer
+projection and admin checks. Current metadata grants/signatures are reused within
+the exact prior observation scope, not inferred from a ledger name alone.
+
+Shared risk boundaries: orders/payments/purchases/financial helper dependencies,
+DDL lock effects and old-client compatibility. Prepared history/destinations return
+metadata and do not issue financial DML. Lane migration leaves committed content
+access, but old signatures become denial wrappers. It is unsafe to claim a fully
+isolated Play rollout without resolving the same manifest's shared contract and
+traffic prerequisites. No sales outage or financial bridge is prescribed here.
+
+No broad redeployment of all 103 migrations is recommended. Missing private-token,
+retry-budget, analytics, review-only retention and admin-policy candidates require
+separate justified scope if needed; their absence is not automatic proof of a
+release-blocking exploit. New hosted verification is not authorized by this report.
+
+11. SECURITY AND PRIVACY FINDINGS
+
+Confirmed positives within scope:
+ - Native session ciphertext/immutable key-generation storage, restricted backup
+   declarations and owner-specific local admission/cleanup inspected/tested.
+ - Payment signatures and provider amount/capture binding reject tested forgeries;
+   no client financial write/route success establishes entitlement.
+ - Paid Notes cannot obtain signing from a client unlocked flag; owner/server
+   entitlement checks and private bucket policies exist in source/retained tests.
+ - Quiz client question projection excludes answers; server grading is separate.
+ - Question Paper signing uses visible row/path, privileged upload validation has
+   explicit authentication/admin boundaries. Synthetic denial tests pass.
+ - Admin authorization comes from server membership RPC, not editable metadata.
+ - Pattern scanner found no recognized exposed secret in 626 runtime/config/SQL
+   files; retained compiled-artifact secret review is tied to the unchanged AAB.
+ - Sentry strips user/request/extra fields, query strings and common identifiers;
+   enabled only with release DSN. This is risk reduction, not perfect anonymization.
+
+No actual authentication bypass, BOLA, privilege escalation, cross-account content
+access or manipulable charge was established. Current production gateway/Auth/
+Storage outcomes were not freshly exercised; G05 is mandatory.
+
+Privacy inventory covers identifiers/study/usage/search/payment/referral/push/crash/
+provider/local storage, including non-anonymous identity hashes. Current deletion
+uses verified caller identity, erase_user_data then admin Auth deletion; retry and
+failure paths exist. Web deletion request instructions and in-app Settings path
+are present. Legitimate disclosed financial retention can be compatible with the
+Google deletion requirement; no legal exemption or fulfilled cleanup is inferred.
+Owner approval/operational enforcement of retention, processors and disclosure
+accuracy remains G07. Automatic identity/crash/usage cleanup is not certified.
+The review-only retention migration is not an implemented deletion scheduler.
+
+Existing hosted own-token read grants and missing-policy fail-open behavior are
+source/metadata risks, not demonstrated cross-account exploits. Day 2's explicit
+projection compatibility evidence supports deferring raw-token revocation rather
+than casually breaking supported clients. No security configuration was changed.
+No secret values are disclosed in this report/evidence.
+
+12. UI, PERFORMANCE AND RELIABILITY FINDINGS
+
+No additional confirmed release-blocking UI/performance/native reliability defect
+was reproduced. Regressions verify stale-result suppression, bounded resources,
+profile partial-save feedback, section-level failures/retries, purchase recovery
+messages, PDF document replacement and exports. API row-cap recovery and web
+Notes document identity fixes remain valid within their verified source lineage.
+
+Unverified, mandatory G03: small screens, 200% fonts/TalkBack, keyboard visibility,
+Android back during checkout/PDF, cold start/resume/process death/account switch,
+permissions/notification delivery, slow/offline recovery, large PDF/memory/frame/
+startup behavior and 16 KB runtime. Native/render claims are not made from JSX
+fixtures. R8-preserved PDFium JNI names and static alignment are positive artifact
+evidence, not a render test. Deprecated Window method references in DEX establish
+API references only; they are not a reproduced crash or automatic Play rejection.
+
+P2 nonmandatory functional defects: none established. P3 optional improvements:
+none promoted to a finding. No unrelated refactoring/redesign recommendation.
+
+13. PLAY STORE READINESS CHECKLIST (BILLING SEPARATELY IDENTIFIED)
+
+Status words: VERIFIED LOCAL / RETAINED ARTIFACT / UNVERIFIED MANDATORY /
+CONFIRMED MISMATCH. A valid repository check does not certify Play Console state.
+
+Requirement                     Evidence / disposition
+Package identity                VERIFIED LOCAL and retained artifact: in.medveda.app;
+                                app.json:13, dynamic config exact package guards.
+App name/version                MedVeda, version 1.2.3; app.json:3/:5 and package.json.
+Version code                    Retained AAB 17; remote EAS version source. Future
+                                unused greater code/track precedence UNVERIFIED G02.
+Target/min SDK                  Retained decoded artifact target/compile 36, min 24.
+                                Meets current mobile target API 36 policy [S01].
+                                Generated native project is not checked into this
+                                tree; final effective manifest remains G01/G03.
+AAB configuration               Intended play-billing-production: store distribution,
+                                app-bundle, production env, remote credentials,
+                                exact Play provider/profile, OTA off; eas.json:156,
+                                app.config.js:28/:58/:67. Local only; G01.
+Signing/upload key              JAR verified locally with warnings; cert fingerprint
+                                in section 14. Console registered UPLOAD signer and
+                                app-signing identity/version acceptance G02 [S10].
+Native/16 KB                    54/54 retained ELF64 libraries pass; packaging config
+                                retains PAGE_ALIGNMENT_16K. Delivered APK alignment
+                                and actual 16 KB device behavior G01/G03 [S02].
+Production environment          Exact production project/public key/profile guards;
+                                staging/test package/runtime separation. AAB v17
+                                still testing-route, not final production candidate.
+Debug/dev exclusion             Retained manifest debuggable absent (false), R8
+                                debug=false, cleartext=false, backup=false. No
+                                expo-dev-client dependency in package. Recheck final
+                                artifact and no Metro/dev menu at install, G01/G03.
+Permissions/declarations        Source explicitly INTERNET/POST_NOTIFICATIONS;
+                                blocked broad media/storage/overlay permissions.
+                                Retained merged list includes network/WiFi/wake/
+                                boot/vibration/push/screen-capture/Biometric/install-
+                                referrer and vendor badge permissions plus BILLING.
+                                No location/contacts/SMS/broad storage/QUERY_ALL_
+                                PACKAGES seen. Libraries can add permissions; final
+                                merged inventory and applicable forms G01/G07.
+Name/icon/splash/assets          Config references existing icon/adaptive icon/assets,
+                                splash plugin and dark background; local references
+                                present. Installed crop/contrast/large layout G03;
+                                listing graphics/screenshots G08.
+Privacy policy                  In-app summary and www.medveda.in/privacy-policy
+                                reference present; 20 local pages/link check PASS.
+                                Public HTTPS availability/accessibility and accurate
+                                current disclosures G07; no HTTP probe done [S07].
+Data Safety                     Source inventory available; actual Console answers
+                                including SDK/push/analytics/payment data G07 [S05].
+Account deletion                In-app Settings and external deletion resource exist;
+                                real completion, retained exceptions and operational
+                                support/cleanup evidence G04/G07 [S06].
+Reviewer app access             Login/course gates exist. Valid non-expiring reviewer
+                                credentials/instructions, content access and OTP/MFA
+                                handling in Console not supplied; G08 [S07].
+Ratings/audience/ads             Degree-level study app source; no ad SDK apparent.
+                                Content rating, audience/age, ads, content rights,
+                                health-app declaration applicability, financial-
+                                features declarations where applicable G07/G08.
+                                AYUSH educational content does not itself prove
+                                medical-device claims or exemption from a form.
+Store listing                   Package/store links consistent; actual title,
+                                descriptions, icon/screenshots/feature graphic,
+                                contact, countries/languages and paid-content
+                                disclosures G08 [S08]. No Console approval claimed.
+Testing/production access       Owner: first public launch; prior Play distribution
+                                was testing. Account type/date and production access
+                                approval not established. If applicable, 12 testers
+                                continuously 14 days plus approval required G08
+                                [S09]. A local closed-testing script cannot prove it.
+Digital-content payment         Dedicated production Play flow implemented; actual
+                                backend/catalog/acceptance FB-01/FB-02/G09–G12.
+                                Payment-policy assessment is billing-related [S03].
+Razorpay Play exposure           Current production Play selector omits checkout route;
+                                Razorpay profiles still exist. No enabled UCB inferred.
+                                Final artifact/navigation/outbound links G01/G12.
+Subscriptions                   Current source buys one-time Notes packs; no recurring
+                                subscription purchase implementation identified.
+                                No subscription-specific defect. Verify listing/
+                                Console accurately reflects offered products G08.
+SDK/third-party compliance       Locks present, no dependency upgrade. Retained AAB
+                                Billing 8.3.0 meets current version deadline [S04].
+                                Final dependency/SDK Index warnings, data collection,
+                                policy notices and native behavior G01/G07/G08.
+Artifact freshness              CONFIRMED STALE relative to current source; 48
+                                recorded inputs differ, four runtime files added;
+                                testing metadata/OTA off. Mandatory G01, P2 gate.
+Device/release acceptance        No final installed artifact/device/Play pre-launch
+                                acceptance evidence; G03/G08/G12 mandatory.
+
+Current primary Google documentation, retrieved 2026-11-27 (public documents only):
+[S01] Target API requirements:
+ https://support.google.com/googleplay/android-developer/answer/11926878
+ New mobile apps/updates must target API 36 from August 31, 2026; the stated
+ extension deadline November 1, 2026 has passed. The retained artifact targets 36.
+[S02] 16 KB page support:
+ https://developer.android.com/guide/practices/page-sizes
+ Current documentation requires API 35+ apps to support 16 KB on 64-bit devices
+ and states a February 1, 2027 update release cutoff. Earlier Google notices used
+ November 1, 2025. This audit uses the current page and does not assume a personal
+ extension or that a static ELF result proves delivered-APK/device acceptance.
+[S03] Payments:
+ https://support.google.com/googleplay/android-developer/answer/9858738
+[S04] Billing library deprecation:
+ https://developer.android.com/google/play/billing/deprecation-faq
+ Version 7's extension ended November 1, 2026; version 8's normal deadline is
+ August 31, 2027. Retained artifact declares 8.3.0, not expo-iap's package version.
+[S05] Data Safety:
+ https://support.google.com/googleplay/android-developer/answer/10787469
+[S06] Account deletion:
+ https://support.google.com/googleplay/android-developer/answer/13327111
+[S07] App review declarations/access/privacy:
+ https://support.google.com/googleplay/android-developer/answer/9859455
+[S08] App setup/listing:
+ https://support.google.com/googleplay/android-developer/answer/9859152
+[S09] Personal-account testing/production access:
+ https://support.google.com/googleplay/android-developer/answer/14151465
+ Applies to personal accounts created after November 13, 2023; applicability and
+ actual approval must be established, not presumed from the project's age.
+[S10] Upload/app signing:
+ https://developer.android.com/studio/publish/app-signing
+
+Sources and bounded notes are retained in google-policy-sources.json. No Google
+account APIs, Play Console, provider calls or additional hosted inspection used.
+
+14. CURRENT AAB READINESS
+
+Artifact: build/medveda-remediation-20261126/MedVeda-1.2.3-17-remediation.aab
+SHA256: a96195c247bb9c727c9f1d8f461e0fae3721737880ae114e6412b20cdd2b4e94
+Bytes: 85,401,676. Fresh ZIP integrity/inspection PASS. No rebuild/modify/upload.
+Identity/version: in.medveda.app / 1.2.3 / versionCode 17.
+Retained decoded manifest: target/compile 36, minimum 24; cleartext false,
+backup false, no debuggable=true; Billing Library 8.3.0. Fresh matching artifact
+hash binds these retained decode facts to the same bytes.
+
+Fresh R8 inspection: optimization/shrinking/obfuscation enabled, debug mode false;
+embedded mapping exists; 8,877 mapped classes, 7,521 renamed; PDFiumCore JNI name
+preserved. AGP metadata 8.12.0. 108 .so files inspected, including 54 ELF64, all
+ELF64 PT_LOAD alignments >=16,384 and offset/address congruence satisfied. This
+checks static ELF structure, not a generated APK or physical 16 KB execution.
+
+Fresh jarsigner reports "jar verified" with self-signed/untrusted-chain, missing
+timestamp, ZIP attribute and JarFile/JarInputStream layout warnings. They are
+retained in aab-jar-signature.log, not suppressed or upgraded to an unproved Play
+rejection. Registered-upload compatibility/actual artifact acceptance remain G02.
+Upload certificate SHA256:
+ 8C:95:98:E4:EA:07:22:BC:D6:F2:69:0B:10:60:B0:01:D9:FF:F6:19:F7:C1:8B:4B:3B:B5:B0:92:A4:CB:F3:00
+This is a public certificate fingerprint, not a key. Console app-signing certificate
+is separate and unverified. No keystore/private key was opened or changed.
+
+Fresh recorded-build-source comparison: 316 inputs, 268 unchanged, 48 changed,
+zero missing; four current runtime files absent from the old source manifest.
+Full paths/hashes are in final-independent-evidence/aab-source-comparison.json.
+This is recorded source provenance, not decompilation of every compiled branch.
+The AAB embeds the testing profile/runtime and OTA disabled, and cannot acquire
+current changes simply because app/package version strings still read 1.2.3.
+
+Readiness: NOT THE CURRENT PUBLIC RELEASE CANDIDATE. G01 is mandatory, but no
+new AAB was requested/built here. An old testing artifact's incompleteness is not
+proof that the current source fails native compilation or will be rejected.
+
+15. MANDATORY OWNER ACTIONS / P2 ACCEPTANCE REGISTER
+
+The following 12 unique P2 records are mandatory release gates. They are missing
+or incomplete acceptance evidence, not 12 confirmed functional defects. Each has
+an ID, source/evidence anchor, expectation, actual limit, impact, billing scope
+and minimum closure. No dependent operation is authorized by listing it here.
+
+G01 | P2 mandatory | Final current-source artifact and distribution freeze
+ Module: release/native configuration. Anchors: mobile-app/app.config.js:28/:58;
+ mobile-app/eas.json:156; final-independent-evidence/aab-source-comparison.json:1.
+ Expected: reviewed source/lock/effective profile bound to final signed artifact.
+ Actual: only stale testing-route AAB available. Impact: current source cannot be
+ certified as installed/releasable. Billing-related: SHARED, includes non-billing
+ fixes. Blocks until closed: YES. Minimum: separately authorized final build after
+ corrections/deployment plan, exact manifest/dependencies/permissions/checksum,
+ optimized/native checks and final profile verification. No build in this audit.
+
+G02 | P2 mandatory | Upload signer and available versionCode
+ Module: Android/Console. Anchors: mobile-app/eas.json:2 and :156;
+ final-independent-evidence/aab-upload-certificate.log:1.
+ Expected: registered upload certificate and unused eligible versionCode match.
+ Actual: only local signer/v17 known, Console/EAS state not inspected. Impact:
+ upload/upgrade eligibility unknown. Billing-related: NO. Blocks: YES. Minimum:
+ owner evidence for registered UPLOAD certificate, separate app-signing certificate,
+ track/code precedence and final artifact signature/warning disposition.
+
+G03 | P2 mandatory | Final Android functional/UI/performance/device acceptance
+ Module: A–P client/native. Anchors: mobile-app/App.tsx:27;
+ mobile-app/src/navigation/AppNavigator.tsx:142; mobile-app/src/screens/pdf/
+ PdfViewerScreen.native.tsx:1; native-alignment.json:1 in this audit evidence.
+ Expected: actual final artifact completes native/device journeys. Actual: local
+ JS/synthetic/static checks, no installed final artifact. Impact: runtime/layout/
+ ANR/native compatibility not certified. Billing-related: SHARED; non-billing
+ device acceptance remains mandatory independently. Blocks: YES. Minimum:
+ supported API24-to-current devices, 16 KB environment, install/upgrade/cold start/
+ back/resume/process death/account switch, 200% text/TalkBack/keyboard, permission
+ denial, offline/slow network, PDF/SAF/YouTube/quiz/download and measured stability.
+
+G04 | P2 mandatory | Account delivery, lifecycle and deletion operation
+ Module: A/L. Anchors: mobile-app/src/features/auth/authService.ts:1;
+ supabase/functions/delete-account/index.ts:1; website/delete-account.html:1.
+ Expected: registration/OTP/reset/deletion complete with actual configured services.
+ Actual: local handlers and retained SQL verified; SMTP/redirects/inbox completion
+ not freshly accepted. Impact: account access/support/reviewer flows could be
+ unavailable; no outage proved. Billing-related: NO. Blocks: YES. Minimum:
+ approved test-account/owner evidence for email/mobile/OTP/reset/expired session,
+ correct owner deletion, retry/partial failure and external request fulfillment.
+
+G05 | P2 mandatory | Non-billing hosted authorization/content/API compatibility
+ Module: M/N/D/E/G. Anchors: supabase/functions/get-note-url/index.ts:1;
+ question-paper-access/handler.ts:8; mobile-app/src/repositories/quizRepository.ts:1;
+ phase-8-evidence/migration-parity-matrix.json:1 (retained metadata).
+ Expected: actual Auth gateway/RLS/RPC/Storage/access denial and signed access
+ match the final client's contracts. Actual: retained metadata/local tests, no
+ fresh full production behavioral acceptance. Impact: cannot certify privacy or
+ content access operationally. Billing-related: SHARED, not exclusively billing.
+ Blocks: YES. Minimum: separately authorized/owner evidence for current gateway,
+ signature/grants/foreign-owner/blocked/anonymous denials, private bucket reads,
+ signed expiry, quiz projection/grading and final applicable Edge source parity.
+ FA-01 is a confirmed mismatch; G05 is broader acceptance, not a duplicate defect.
+
+G06 | P2 mandatory | Razorpay/Wallet/Referral operational acceptance
+ Module: H/I/J. Anchors: supabase/functions/_shared/settle.ts:1;
+ razorpay-compensation-worker/index.ts:1; mobile-app/src/repositories/
+ referralsRepository.ts:1; phase-7-evidence/database-summary.json:1.
+ Expected: exact supported payment channel/mode, webhook delivery/settlement,
+ recovery/compensation and financial effects operate once. Actual: synthetic and
+ retained SQL PASS; no live provider journey or customer reconciliation. Impact:
+ real delivery/compensation health not certified. Billing-related: Razorpay/shared,
+ NOT Google Play Billing-only. Blocks: YES for channels being supported. Minimum:
+ owner-approved existing acceptance evidence/current contract and worker-health
+ disposition, supported-client recovery and refund/dispute coverage without an
+ audit purchase/refund or changing Wallet/Referral rules. No live test authorized.
+
+G07 | P2 mandatory | Privacy/Data Safety/deletion-retention/SDK declarations
+ Module: N/L/store compliance. Anchors: mobile-app/src/constants/privacyInventory.ts:1;
+ screens/privacy/PrivacyScreen.tsx:98; website/privacy-policy.html:1.
+ Expected: accurate final disclosures and Console forms match actual processors,
+ SDKs, retention, deletion exceptions and behavior. Actual: source inventory and
+ local pages exist; legal/operational/Console evidence incomplete. Impact:
+ submission/privacy compliance cannot be certified. Billing-related: SHARED, also
+ independent non-billing data. Blocks: YES. Minimum: approved actual data mapping,
+ public policy/deletion reachability, retention/processors/cleanup fulfillment,
+ final SDK Index/declaration warnings and applicable health/financial/ads/audience
+ forms. Do not infer that the review-only migration implements cleanup or change
+ retained financial records under this audit. No new backup work required.
+
+G08 | P2 mandatory | Console eligibility, app access, listing and review acceptance
+ Module: Store/release. Anchors: mobile-app/app.json:3/:13;
+ admin-panel/src/App.tsx:1; website/download.html:1; [S07–S09].
+ Expected: actual developer/production access, complete listing/ratings/forms,
+ reviewer account/instructions and final accepted artifact. Actual: no Console
+ evidence supplied/queried. Impact: submission and production eligibility unknown.
+ Billing-related: NO except paid-content disclosures, separately G10/G12.
+ Blocks: YES. Minimum: owner Console evidence including account verification,
+ applicable testing/production approval, audience/ratings/content rights/support,
+ complete listing assets, valid reviewer access despite authentication/OTP and
+ final pre-launch/compatibility reports. Previous testing is not public approval.
+
+G09 | P2 mandatory | Older testing clients and external pending receipts
+ Module: Play transition. Anchors: FINAL-BACKEND-BLOCKER-RESOLUTION.txt:1;
+ supabase/migrations/20261127090000_play_order_lane_isolation.sql:1.
+ Expected: safe supported-client/request transition and explicit unpaid-obligation
+ disposition. Actual: zero stored Play orders does not prove no external pending
+ receipt/callback/in-flight request or supported old testing binary. Impact:
+ safe migration/Edge cutover not established. Billing-related: YES. Blocks: YES.
+ Minimum: authoritative testing version/track/support and receipt/admission/drain
+ evidence, then only the existing reviewed transition or a separately scoped
+ necessary compatibility decision. Do not guess old production use or stop sales.
+
+G10 | P2 mandatory | Production Google authorization/product readback
+ Module: Play catalog/provider. Anchors: supabase/functions/sync-play-catalog/index.ts:1;
+ FINAL-BACKEND-BLOCKER-RESOLUTION.txt:1; Approval A catalog aggregates.
+ Expected: exact package/service account/effective runtime authorization and each
+ actual production SKU/BUY/India INR price/active mapping accepted. Actual: historic
+ permission/read evidence and failed test entries do not certify it. Impact:
+ cannot close FB-02/provider readiness. Billing-related: YES. Blocks: YES.
+ Minimum: owner-supplied or separately approved bounded evidence for production
+ catalog/config/grants. Read success does not prove write authority. INR 1/2 test
+ entries must remain untouched; no inferred permission/credential edit.
+
+G11 | P2 mandatory | Play worker activation and operational health
+ Module: Play catalog/consume/reconcile/void jobs. Anchors:
+ supabase/functions/play-payment-worker/index.ts:1;
+ DAY-3-APPROVAL-A-PREFLIGHT-RESULT.txt (job metadata).
+ Expected: intended authenticated jobs deliver and make progress under reviewed
+ final contracts. Actual: retained four Play jobs inactive; no acceptance here.
+ Impact: pending receipts/consume/refund recovery not operationally certified.
+ Billing-related: YES. Blocks: YES. Minimum: separately authorized activation and
+ bounded observations of delivery, secret agreement, queues/leases/backoff/cursors/
+ success/failure and actual work. No worker activation/invocation in this audit.
+
+G12 | P2 mandatory | Final Play licensed-device purchase/recovery acceptance
+ Module: Play/native/final policy exposure. Anchors:
+ mobile-app/src/services/playBillingCore.ts:5;
+ src/screens/payment/PlayOrderSummaryScreen.tsx:7 (under mobile-app);
+ DAY-2-ESSENTIAL-GOOGLE-PLAY-FIXES-REPORT.txt (local source proof).
+ Expected: final package/account/track/device completes supported receipt journeys
+ and exposes the intended payment flow. Actual: local lifecycle verification only.
+ Impact: real Play purchase/restore/consume/void behavior and Razorpay exclusion
+ not certified. Billing-related: YES. Blocks: YES. Minimum: separately approved
+ license/device evidence for success/decline/pending/cancel/late/duplicate/process
+ death/account switch/restore/revocation and proof-before-consume, including final
+ outbound-link/checkout exposure. No test purchase, refund or hold bypass here.
+
+16. EXACT REMAINING RELEASE BLOCKERS
+
+Confirmed, requiring resolution before releasing this candidate:
+ FA-01 shared history/destination client/backend mismatch (outside Play Billing).
+ FB-01 incompatible/uninstalled prepared production Play backend/handler contracts.
+ FB-02 no validated ready production Play catalog tier in retained evidence.
+
+Mandatory unverified release gates:
+ G01–G08: artifact/signing/device/account/backend/other-payment/privacy/Console.
+ G09–G12: legacy Play transition, authorization/catalog, workers, device receipts.
+A gate may be satisfied by valid owner-supplied evidence; absence of evidence is
+not a mandate to mutate production, repeat unchanged tests or create new features.
+Backup is owner-confirmed and is not a remaining audit gate.
+
+A combined Play backend deployment cannot currently be treated as isolated from
+Razorpay customers: it includes the shared APIs missing under FA-01 and DDL on
+shared payment tables. Existing committed content access is separately protected;
+there is no evidence that all Razorpay settlement has stopped. Resolve the precise
+contracts and acceptance scope, not unrelated financial rules or architecture.
+
+17. EVIDENCE LIMITATIONS
+
+No new production/hosted request, Supabase account query, Google account API/Console
+request, customer record, individual balance, worker invocation or actual payment.
+Public authoritative Google documentation was browsed because the owner requested
+current policy checks. That is documentation access, not hosted project inspection.
+
+Retained hosted facts are timestamped observations, not a reserved deployment
+window or a continuous guarantee. No newer authorized deployment receipt was
+present to supersede Approval A. The confirmed compatibility verdict applies to
+the current source paired with that observed backend; do not turn it into a claim
+that every installed old binary or customer already experienced the failure.
+
+No final new AAB/native compilation or install. No measured native performance,
+TalkBack/Yoga/visual rendering, device storage survivability, actual SMTP/provider
+behavior, legal approval, Console eligibility or production rollout approval.
+Local VM/transport fixtures cannot prove real PostgREST limits, Google APIs or
+physical PDF rendering. A current tree hash cannot certify an older AAB.
+
+Retained PostgreSQL suites used disposable synthetic databases, not customer data.
+All 103 migrations match, but that does not mean all are deployed/mandatory.
+Old broad tests touching six changed Play files are not unconditionally reused;
+current Day 2 evidence and focused source inspection govern those files.
+No new P0/P1 exploit is inferred merely from a missing optional hardening migration,
+a disabled optional telemetry DSN, a test-only price or missing acceptance evidence.
+
+18. FINAL INDEPENDENT VERDICTS AND REQUESTED SUMMARY
+
+VERDICT A — APPLICATION READINESS EXCLUDING GOOGLE PLAY BILLING: NO-GO.
+Reason: FA-01 is a confirmed shared non-Play-exclusive production compatibility
+defect. Without FA-01, the remaining unavailable mandatory runtime/hosted evidence
+would still justify only CONDITIONAL GO, not an unconditional functional GO.
+
+VERDICT B — GOOGLE PLAY STORE READINESS EXCLUDING BILLING: CONDITIONAL GO.
+Repository and retained artifact checks appear suitable for proceeding toward
+non-billing acceptance; target API/native static checks pass. G01–G08 include
+mandatory final artifact/signing/Console/privacy/device evidence not supplied.
+No confirmed non-billing Play rule violation, rejected submission, unavailable
+registered signer or failed 16 KB runtime is invented from that absence. This
+verdict does not override application NO-GO or authorize submission of the old AAB.
+
+GOOGLE PLAY BILLING: NO-GO (FB-01/FB-02 plus G09–G12).
+
+VERDICT C — OVERALL PUBLIC PRODUCTION RELEASE: NO-GO.
+All mandatory application/backend/billing/artifact/policy/acceptance gates are not
+yet satisfied. No unconditional release GO, upload, submission or release approval.
+
+Total modules audited: 16 primary modules A–P, with billing/store and supporting
+ admin/website inventories explicitly assessed.
+Total screens audited: 62 mobile/admin destinations (44 mobile, 18 admin);
+ 47 mobile implementation files; 20 supporting website pages separately.
+Tests passed: 81 fresh command suites/checks; unchanged retained SQL evidence
+ separately reused, not recounted as new tests.
+Tests failed: 0. The passing FA-01 reproduction confirms a product-contract defect.
+P0 outside Google Play Billing: 0.
+P1 outside Google Play Billing: 1 (FA-01).
+P2 mandatory acceptance gates: 12 (G01–G12; eight shared/non-billing, four Play).
+P3 optional improvements: 0 promoted findings.
+Razorpay Billing: UNVERIFIED for production acceptance; core synthetic regressions
+ PASS, preservation PASS; shared history/navigation FA-01 remains blocking.
+Wallet: UNVERIFIED for production acceptance; local/retained regressions PASS,
+ preservation PASS; no independent confirmed Wallet defect.
+Referral: UNVERIFIED for production acceptance; local/retained regressions PASS,
+ preservation PASS; no independent confirmed Referral defect.
+Application excluding Google Play Billing: NO-GO.
+Play Store readiness excluding billing: CONDITIONAL GO.
+Google Play Billing: NO-GO.
+Overall public production release: NO-GO.
+Application source changes: ZERO.
+Hosted writes: ZERO.
+
+NON-GOOGLE-PLAY-BILLING RELEASE BLOCKERS EXIST.
+
+19. CONFIRMATION OF ZERO UNAUTHORIZED CHANGES
+
+Only this report and final-independent-evidence/ audit outputs were created.
+Starting hashes/status and final preservation comparison are retained there.
+No pre-existing source/configuration/test/migration/report/evidence content was
+intentionally changed. Exact final content comparison is in preservation-final.json.
+Application source changes ZERO; protected Razorpay/Wallet/Referral changes ZERO.
+No application/hosted database records or schema changes, migrations, Edge deployments, production
+workers, purchases/refunds, price/discount/reward/balance changes, sales/purchase
+switch changes, auth/security changes, dependency installation/upgrades, new
+features/architecture, backup work, AAB/APK build, upload/submission/release or Git
+commit/push/reset/revert. No additional hosted inspection or Google API request.
+
+File fingerprints are audit provenance, not backup copies. Cache/generated build
+and dependency directories are excluded from the general source baseline; no build
+or package install was run. Existing AAB identity was independently rechecked.
+No remediation was performed or is authorized by this report.
+
+STOP — audit delivered. Any correction requires separate explicit owner approval.

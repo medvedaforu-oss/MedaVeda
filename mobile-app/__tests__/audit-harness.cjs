@@ -26,7 +26,7 @@ function load(file,mocks={},globals={}) {
  const overlay=path.join(root,file);
  const source=fs.readFileSync(fs.existsSync(overlay)?overlay:path.resolve(__dirname,'..',file),'utf8');
  const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
- const base={'react/jsx-runtime':jsx,'react-native':rn};
+ const base={'react/jsx-runtime':jsx,'react-native':rn,'react-native-safe-area-context':{useSafeAreaInsets:()=>({top:0,bottom:0,left:0,right:0})}};
  vm.runInNewContext(code,{module:mod,exports:mod.exports,console,Error,URL,Date,Promise,AbortController,AbortSignal,process:{env:{}},setTimeout,clearTimeout,setInterval,clearInterval,...globals,require:id=>{if(id in mocks)return mocks[id];if(id in base)return base[id];throw Error('Unmocked import '+id+' in '+file)}},{filename:file});
  return mod.exports;
 }

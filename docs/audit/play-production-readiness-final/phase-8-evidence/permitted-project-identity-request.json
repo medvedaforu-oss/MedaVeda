@@ -1,0 +1,10 @@
+{
+  "started_at_utc": "2026-11-27T16:37:06.371901+00:00",
+  "method": "GET",
+  "endpoint": "/v1/projects/xbvenkfmesugrbjuufyw",
+  "credential_source": "existing CLI account credential, memory only",
+  "query_sha256": null,
+  "http_status": 200,
+  "result": "SUCCESS",
+  "finished_at_utc": "2026-11-27T16:37:06.628554+00:00"
+}

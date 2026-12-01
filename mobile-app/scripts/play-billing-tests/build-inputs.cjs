@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../..');
 const {preparePlayNative}=require('../prepare-play-native.cjs');
-const profile=require('../../eas.json').build['play-billing-testing'];
+const profiles=require('../../eas.json').build;
 (async()=>{
  const {Ignore}=require('/usr/local/lib/node_modules/eas-cli/build/vcs/local');
  const ignore=await Ignore.createForCopyingAsync(root);
@@ -13,7 +13,8 @@ const profile=require('../../eas.json').build['play-billing-testing'];
  fs.symlinkSync(path.join(root,'node_modules'),path.join(dir,'node_modules'),'dir');
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'package.json')));
  fs.writeFileSync(manifestPath,JSON.stringify(manifest));
- const env={...profile.env,EAS_BUILD_PROFILE:'play-billing-testing',EAS_BUILD_PLATFORM:'android',EAS_BUILD:'true'};
+ for(const profileName of ['play-billing-testing','play-billing-production']) {
+ const env={...profiles[profileName].env,EAS_BUILD_PROFILE:profileName,EAS_BUILD_PLATFORM:'android',EAS_BUILD:'true'};
  preparePlayNative(env,manifestPath);assert.deepEqual(JSON.parse(fs.readFileSync(manifestPath)).expo.autolinking.exclude,[]);
  const {execFileSync}=require('node:child_process');
  const resolve=project=>JSON.parse(execFileSync(process.execPath,[path.join(root,'node_modules/expo-modules-autolinking/bin/expo-modules-autolinking.js'),'resolve','--platform','android','--project-root',project,'--json'],{encoding:'utf8'}));
@@ -21,8 +22,9 @@ const profile=require('../../eas.json').build['play-billing-testing'];
  assert.equal(resolve(dir).modules.some(item=>item.packageName==='expo-iap'),true);
  assert.ok(manifest.expo.autolinking.exclude.includes('expo-iap'));
  assert.throws(()=>preparePlayNative({...env,EAS_BUILD:'false'},manifestPath),/cloud builder/);
+ }
  preparePlayNative({MEDVEDA_PAYMENT_PROVIDER:'razorpay'},manifestPath);
  const lock=JSON.parse(fs.readFileSync(path.join(root,'package-lock.json')));
  assert.equal(lock.packages['node_modules/expo-iap'].version,'3.4.4');assert.equal(manifest.dependencies['expo-iap'],'3.4.4');
- console.log('PASS EAS upload exclusions, required source/assets/Firebase, pinned IAP and cloud-only native inclusion');
+ console.log('PASS both Play profiles: EAS upload exclusions, required source/assets/Firebase, pinned IAP and cloud-only native inclusion');
 })().catch(e=>{console.error(e);process.exitCode=1});

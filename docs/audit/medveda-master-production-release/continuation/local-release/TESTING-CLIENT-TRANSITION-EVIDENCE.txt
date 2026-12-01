@@ -1,0 +1,24 @@
+TESTING-CLIENT TRANSITION | PREPARED; OWNER/CONSOLE EVIDENCE STILL REQUIRED
+Target: in.medveda.app / xbvenkfmesugrbjuufyw
+
+Retained versionCode 17 AAB uses standalone testing routes and old 2-/6-argument
+RPC contracts. Proposed lane migration/Edge payloads use new 3-/7-argument contracts.
+Do not infer a public legacy population or treat unknown obligations as zero.
+
+Complete one row per supported testing artifact/track:
+versionCode | track/distribution | artifact SHA256 | endpoint origins | RPC arities |
+still supported? | pending receipt/callback obligations | observed UTC | evidence
+CURRENT VALUES: UNKNOWN; owner/Console/approved aggregate evidence required.
+
+Existing admission and request drain:
+ - Existing gate configuration and its effective routes: UNKNOWN.
+ - In-flight old-contract requests at the intended cutover: UNKNOWN.
+ - External pending receipts/callbacks and recovery obligations: UNKNOWN.
+ - Evidence-supported disposition for each supported old client: UNKNOWN.
+ - Responsible operator, observation time and bounded cutover window: REQUIRED.
+An empty SQL queue alone does not establish that external obligations are absent.
+
+Acceptance: every supported caller and outstanding obligation has a demonstrated
+compatible transition before contract-changing DDL/Edge deployment. Otherwise STOP.
+No new telemetry, sales shutdown, compatibility bridge, provenance backfill or
+test-receipt isolation change is authorized by this preparation.

@@ -19,10 +19,11 @@ function setup() {
 }
 (async()=>{
  let s=setup();await tick();const pay=s.pay();assert.equal(pay.props.title,'Pay ₹5.00');await Promise.all([pay.props.onPress(),pay.props.onPress()]);assert.equal(s.calls,1);assert.equal(s.orderCalls,1);
- assert.ok(JSON.stringify(s.render()).includes('Awaiting Google Play'));assert.ok(!JSON.stringify(s.render()).includes('Purchase verified'));
- s.event({type:'pending',attempt:{productId:'notes',userId:'owner'}});assert.ok(JSON.stringify(s.render()).includes('pending confirmation'));assert.equal(s.pay().props.disabled,true);s.close();
- s=setup();await tick();await s.pay().props.onPress();s.event({type:'success',attempt:{productId:'notes',userId:'foreign'}});assert.ok(!JSON.stringify(s.render()).includes('Purchase verified'));
- s.event({type:'success',attempt:{productId:'notes',userId:'owner'}});assert.ok(JSON.stringify(s.render()).includes('Purchase verified'));assert.equal(s.destination,undefined);s.close();
+ assert.ok(JSON.stringify(s.render()).includes('pending confirmation'));assert.ok(!JSON.stringify(s.render()).includes('Awaiting Google Play'));assert.ok(!JSON.stringify(s.render()).includes('Purchase verified'));
+ s.event({type:'pending',attempt:{internalOrderId:'order',productId:'notes',userId:'owner'}});assert.ok(JSON.stringify(s.render()).includes('pending confirmation'));assert.equal(s.pay().props.disabled,true);s.close();
+ s=setup();await tick();await s.pay().props.onPress();s.event({type:'success',attempt:{internalOrderId:'order',productId:'notes',userId:'foreign'}});assert.ok(!JSON.stringify(s.render()).includes('Purchase verified'));
+ s.event({type:'success',attempt:{internalOrderId:'older-order',productId:'notes',userId:'owner'}});assert.ok(!JSON.stringify(s.render()).includes('Purchase verified'));
+ s.event({type:'success',attempt:{internalOrderId:'order',productId:'notes',userId:'owner'}});assert.ok(JSON.stringify(s.render()).includes('Purchase verified'));assert.equal(s.destination,undefined);s.close();
  s=setup();await tick();s.epoch++;s.user='other';s.auth();assert.ok(JSON.stringify(s.render()).includes('account changed'));assert.ok(!JSON.stringify(s.render()).includes('Pay ₹5.00'));assert.equal(s.calls,0);s.close();
  console.log('PASS Play summary uses Google price, prevents duplicate dispatch, waits for verification, blocks pending re-pay and ignores foreign-account success');
 })().catch(e=>{console.error(e);process.exitCode=1});

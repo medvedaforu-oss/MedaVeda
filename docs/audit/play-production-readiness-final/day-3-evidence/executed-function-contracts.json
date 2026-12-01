@@ -1,0 +1,107 @@
+[
+  {
+    "signature": "claim_play_payment_jobs(text,integer)",
+    "body_sha256": "2973d7705f108fe1c36f316c6dde65a755340ecb8617e4fc041d6333c2c70c6a",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "claim_play_price_sync()",
+    "body_sha256": "6bf296c6a954969e8c924abb88f29ee082236fb29f7d1d432b1edec84559a227",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "claim_play_recovery_cursor()",
+    "body_sha256": "f56d9776cb988bb5d96e26803a97a64176836cdc1a07d60b2f9bb365c34e0008",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "create_play_order(uuid,text,text)",
+    "body_sha256": "600bb34296d1908290a90a8b6bde424446644bbf17da3ffb77dbf7c896efc1bc",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "enqueue_play_payment_jobs()",
+    "body_sha256": "8b4244b75e0f9ca092adc0698df1e19b9cfa8b365cc4b8ba8de41f5598b5f108",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "fail_play_price_sync(numeric,uuid,text,boolean)",
+    "body_sha256": "87a48e0707a05a3fc0d7c46e9aa6685cecc4f40f522aa34ae2b129ded8349a66",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "finish_play_payment_job(text,text,uuid,boolean,text)",
+    "body_sha256": "8b736b713ad0dc231412ed8c5be51fe03154272415818af9430273a7a930180b",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "finish_play_price_sync(numeric,uuid,text,text)",
+    "body_sha256": "3b9ae1e44bf872f6170721bcbd1b3240bd4336892e33aa9bbd6858e9feccde05",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "finish_play_recovery_cursor(uuid,boolean,text,text)",
+    "body_sha256": "17aa876ddae941b9d335489e27f2ea120672aaf4b4699796791bae778d875573",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "get_my_play_fulfillment(text)",
+    "body_sha256": "d0277e5ba9ce2c2fe0a9e96ec4ada32ac0166bae87260c992b4bec5b9ffb3b76",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "get_my_purchase_destinations(text)",
+    "body_sha256": "4ff90577214438c01c3a902a69e17ef9c8fda637c702d50e6101408c018884f6",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "get_my_purchase_history(text)",
+    "body_sha256": "5a82058becc37d0e9e5cd58f80621150494c93ea010983d606594bae1edb1a78",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "play_duplicate_recorded(text,text)",
+    "body_sha256": "aa6354feb88dd38b1a064338bf9b819a893dbf54ec995c57e24ab8a0a872c501",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "play_entitlement_committed(text,text)",
+    "body_sha256": "880ddc61e6b9f3b4c3fbb0ae7590f6e5c771dd60969f39d3505d46f2fd7bab2f",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "play_price_has_eligible_product(numeric)",
+    "body_sha256": "f412b9978de1eec62955ba7d93cf99f22c876e2d5a22f9ef16141544f005ad0b",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "play_price_validation(numeric)",
+    "body_sha256": "163d5a194aae3bdf318362e735d75fba0611193f0184ec685770b0bf12d4ae2f",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "rate_limit_hit(text,integer,integer)",
+    "body_sha256": "1e706844448e6593831280debaafe2e9c78dfe702c4215c06e4fe74dad27dedd",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "record_play_void_tokens(text[])",
+    "body_sha256": "d12f9e80065bd45c2eeac6a665aa550e3baa9d2ceee088a2ade30f092142e9d9",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "requeue_stale_play_price_sync()",
+    "body_sha256": "08b4de7a653a2600b51b2cb405e54c4fd23d0fdc4de25a776a745b2254f6f979",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "reverse_play_payment(text)",
+    "body_sha256": "ffd677769489848171565bd002a9229c4a676a1c2fe26cabba16743ecd11ccbf",
+    "named_inputs_match": true
+  },
+  {
+    "signature": "settle_play_purchase(uuid,text,text,text,text,timestamptz,text)",
+    "body_sha256": "cc82fa165384492604b3c6d9cc057c9a196d60beb2a6d313079adafdff342f72",
+    "named_inputs_match": true
+  }
+]

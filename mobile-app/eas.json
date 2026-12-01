@@ -152,6 +152,23 @@
         "MEDVEDA_DISTRIBUTION": "google-play-testing",
         "MEDVEDA_PAYMENT_PROVIDER": "play"
       }
+    },
+    "play-billing-production": {
+      "distribution": "store",
+      "environment": "production",
+      "channel": "play-billing-production",
+      "autoIncrement": false,
+      "android": {
+        "buildType": "app-bundle",
+        "credentialsSource": "remote"
+      },
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://xbvenkfmesugrbjuufyw.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_fXCKukdHR8Yy05Er-t47wQ_fxHuYMZD",
+        "MEDVEDA_BUILD_TARGET": "production",
+        "MEDVEDA_DISTRIBUTION": "google-play-production",
+        "MEDVEDA_PAYMENT_PROVIDER": "play"
+      }
     }
   },
   "submit": {

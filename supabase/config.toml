@@ -50,6 +50,9 @@ verify_jwt = true
 [functions.verify-standalone-play-purchase]
 verify_jwt = true
 
+[functions.create-standalone-play-order]
+verify_jwt = true
+
 # Authenticated by PLAY_CATALOG_CRON_SECRET, never by a browser JWT.
 [functions.sync-play-catalog]
 verify_jwt = false
@@ -67,6 +70,12 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.get-note-url]
+verify_jwt = true
+
+# Public discovery uses question_paper_public_catalog(), not this function.
+# PDF signing/export requires a real session and user-RLS visibility; validation
+# additionally requires am_i_admin() (including the server MFA policy).
+[functions.question-paper-access]
 verify_jwt = true
 
 # Authenticated in the function so browser errors keep CORS headers.

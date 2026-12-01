@@ -1,0 +1,47 @@
+[
+  {
+    "jobid": 8,
+    "jobname": "play-catalog-sync",
+    "referenced_vault_names": [
+      "PLAY_CATALOG_CRON_SECRET"
+    ],
+    "phase": null,
+    "calls_http_post": true
+  },
+  {
+    "jobid": 9,
+    "jobname": "play-consume",
+    "referenced_vault_names": [
+      "PLAY_PAYMENT_CRON_SECRET"
+    ],
+    "phase": "consume",
+    "calls_http_post": true
+  },
+  {
+    "jobid": 10,
+    "jobname": "play-reconcile",
+    "referenced_vault_names": [
+      "PLAY_PAYMENT_CRON_SECRET"
+    ],
+    "phase": "reconcile",
+    "calls_http_post": true
+  },
+  {
+    "jobid": 11,
+    "jobname": "play-voids",
+    "referenced_vault_names": [
+      "PLAY_PAYMENT_CRON_SECRET"
+    ],
+    "phase": "voids",
+    "calls_http_post": true
+  },
+  {
+    "jobid": 13,
+    "jobname": "razorpay-compensation",
+    "referenced_vault_names": [
+      "razorpay_compensation_worker_secret"
+    ],
+    "phase": null,
+    "calls_http_post": true
+  }
+]

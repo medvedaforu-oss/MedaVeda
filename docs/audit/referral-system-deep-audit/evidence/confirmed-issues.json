@@ -1,0 +1,73 @@
+[
+  {
+    "id": "REF-01",
+    "severity": "P1",
+    "component": "Registration/pending attribution recovery",
+    "source": "mobile-app/src/services/referralsService.ts:83",
+    "related": [
+      "mobile-app/src/types/referral.ts:67",
+      "mobile-app/src/screens/home/HomeScreen.tsx:145",
+      "supabase/migrations/20260927130000_batch3b_antifarming.sql:342"
+    ],
+    "root_cause": "Every nonthrowing apply_referral_code response clears the saved code. JSON rate_limited, phone_not_verified and retryable error responses are treated as terminal. Result type omits rate_limited and phone_not_verified.",
+    "reproduction": "Save a matching-email code; mock actual repository response rate_limited (also phone_not_verified or error); invoke applyPendingReferralCode twice after changing response to success. Pending storage is null and repository was called only once. Each response reproduced twice using actual transpiled service.",
+    "expected": "Preserve retryable pending attribution; retry after prerequisite recovery and apply once.",
+    "actual": "Pending code deleted without attribution; later invocation cannot retry. Home alerts only success.",
+    "financial_impact": "Eligible users can lose discount/referrer reward. Under synthetic default configuration this can forfeit a 10% capped100 discount and fixed50 reward; actual production values unknown.",
+    "provider": "Both; Razorpay discount and both-provider reward attribution.",
+    "wallet_impact": "Expected referrer credit may never be created; no demonstrated unauthorized debit/credit.",
+    "security_impact": "No privilege escalation established; account-email binding remains.",
+    "minimum_correction": "Owner-approved client change: explicitly classify terminal vs retryable statuses, preserve rate_limited/phone_not_verified/recoverable error, represent all backend statuses in the type, retry on appropriate recovery and communicate unresolved attribution. Add regression proving eventual single success. Do not change reward rules.",
+    "release_blocking": true,
+    "owner_approval_required": true,
+    "evidence": "evidence/independent-node.json: PENDING-*"
+  },
+  {
+    "id": "REF-02",
+    "severity": "P1",
+    "component": "Mobile Referral, terms and shared offer",
+    "source": "mobile-app/src/screens/referral/ReferralScreen.tsx:115",
+    "related": [
+      "mobile-app/src/screens/referral/ReferralScreen.tsx:166",
+      "mobile-app/src/screens/referral/ReferralScreen.tsx:216",
+      "mobile-app/src/screens/referral/ReferralTermsScreen.tsx:66",
+      "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql:886"
+    ],
+    "root_cause": "Discount and Wallet claims are rendered without consulting the supported payment provider. Sharing links to Google Play while promising the configured discount.",
+    "reproduction": "Render real ReferralScreen with enabled10%/cap100/credit50 settings, invoke Share and capture message; independently render ReferralTerms. Both promise first-purchase discount; Terms promise Wallet redemption. Play financial matrix returns discount0, Wallet0 for every tested amount.",
+    "expected": "Offer, share copy and terms accurately distinguish Razorpay discount/redemption from full-price Play checkout and qualifying referrer reward.",
+    "actual": "Unqualified discount/Wallet promises are visible on the same protected routes in Play builds, which receive no checkout discount or Wallet redemption.",
+    "financial_impact": "Misadvertised payable amount (e.g.99 price implies89.10 but Play charges99). Backend accounting remains correct in tested cases.",
+    "provider": "Google Play; shared messages also reach users who install from Play.",
+    "wallet_impact": "Terms advertise Wallet use unavailable through Play; pending reward itself is intended.",
+    "security_impact": "No demonstrated unauthorized financial write.",
+    "minimum_correction": "Owner-approved provider-aware screen, share and terms wording. Explicitly scope friend discounts and Wallet redemption to supported Razorpay checkout; explain Play price/reward behavior. Preserve current billing calculations and never add discounts to Play.",
+    "release_blocking": true,
+    "owner_approval_required": true,
+    "evidence": "evidence/independent-node.json: UI-PLAY-OFFER and UI-PLAY-TERMS; evidence/calculation-results.json"
+  },
+  {
+    "id": "REF-03",
+    "severity": "P1",
+    "component": "Attribution versus first-purchase concurrency",
+    "source": "supabase/migrations/20260927130000_batch3b_antifarming.sql:320",
+    "related": [
+      "supabase/migrations/20260927130000_batch3b_antifarming.sql:380",
+      "supabase/migrations/20260927130000_batch3b_antifarming.sql:401",
+      "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql:895",
+      "supabase/migrations/20261104100000_razorpay_snapshot_discount_retry.sql:361"
+    ],
+    "root_cause": "apply_referral_code checks paid purchases/orders and then inserts attribution without acquiring the buyer financial transaction lock used by both settlement providers. A referrer-count lock does not serialize the buyer purchase boundary.",
+    "reproduction": "Fresh buyer/referrer and full-price99 order in disposable DB. Configure supported max_referrals1000. Hold referrer advisory lock. Start authenticated apply_referral_code; observe its lock wait after purchase checks. Settle first purchase; release held lock. RPC returns success, referral exists with first_order_id NULL, purchase success, reward_count0. Repeated twice. Additional default-limit barrier results, if completed, are recorded separately. The default unlimited setting was independently reproduced twice more using a SHARE table-lock barrier after checks; both also returned success after settlement.",
+    "expected": "If settlement wins, reject late attribution as already_purchased; if attribution wins, bind it before qualifying settlement. Never report successful attribution based on a stale purchase check.",
+    "actual": "Post-purchase attribution returns success and remains pending without a qualifying order or reward.",
+    "financial_impact": "Incorrect accepted attribution and omitted qualifying reward; synthetic expected potential reward50, actual0. No unauthorized credit or duplicate reward demonstrated.",
+    "provider": "Shared attribution; reproduced with Razorpay settlement; both provider settlements use the same buyer serialization boundary.",
+    "wallet_impact": "No reward credit is created for the falsely accepted first-purchase attribution.",
+    "security_impact": "Eligibility boundary is raceable through authorized requests; no cross-account write bypass.",
+    "minimum_correction": "Owner-approved RPC correction: serialize attribution eligibility checks and insertion with the same buyer transaction lock before purchase-dependent checks, preserving a consistent global lock order. Recheck under that lock. Add deterministic races for both providers. Do not reprice/reward old production transactions automatically.",
+    "release_blocking": true,
+    "owner_approval_required": true,
+    "evidence": "evidence/independent-sql-results.json: CONC-ATTRIBUTION-AFTER-PURCHASE-1 and2; evidence/independent-sql-transcript.json; evidence/extra-sql-results.json: CONC-DEFAULT-ATTRIBUTION-1 and 2"
+  }
+]

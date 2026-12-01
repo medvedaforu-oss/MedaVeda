@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const {load}=require('../../mobile-app/scripts/ui-harness.cjs');
-let handler,calls=[],mode='empty',refunds=0;
+let handler,calls=[],mode='empty',refunds=0,claimReply;
 const lease='11111111-1111-4111-8111-111111111111';
 const env={RAZORPAY_COMPENSATION_WORKER_SECRET:'s'.repeat(64),RAZORPAY_COMPENSATION_ENABLED:'true',RAZORPAY_COMPENSATION_AFTER:'2026-11-26T00:00:00.000Z'};
 load('supabase/functions/razorpay-compensation-worker/index.ts',{
@@ -8,7 +8,7 @@ load('supabase/functions/razorpay-compensation-worker/index.ts',{
  '../_shared/supabaseAdmin.ts':{supabaseAdmin:{rpc:async(name,args)=>{
   calls.push({name,args});
   if(mode==='db-fail')return {data:null,error:{code:'fixture'}};
-  if(name==='claim_razorpay_compensation')return {data:mode==='empty'?null:{payment_id:'pay_fixture',worker_lease_id:lease},error:null};
+  if(name==='claim_razorpay_compensation')return {data:mode==='claim-reply'?claimReply:mode==='empty'?null:{payment_id:'pay_fixture',worker_lease_id:lease},error:null};
   if(name==='prepare_razorpay_compensation')return {data:mode==='ineligible'?null:{payment_id:'pay_fixture'},error:null};
   return {data:mode!=='finish-fail',error:null};
  }}},
@@ -27,6 +27,13 @@ const send=(secret=env.RAZORPAY_COMPENSATION_WORKER_SECRET,body='{}',method='POS
  env.RAZORPAY_COMPENSATION_ENABLED='true';env.RAZORPAY_COMPENSATION_AFTER='bad';assert.equal((await send()).status,503);assert.equal(calls.length,0);
  env.RAZORPAY_COMPENSATION_AFTER='2026-11-26T00:00:00.000Z';
  assert.equal((await send()).status,200);assert.equal(refunds,0);
+ mode='claim-reply';
+ for(claimReply of [false,0,'',[],{},'job',{payment_id:'pay_fixture'},
+   {payment_id:'pay_fixture',worker_lease_id:'invalid'},{payment_id:'other',worker_lease_id:lease}]) {
+  const before=calls.length;
+  assert.equal((await send()).status,503);assert.equal(refunds,0);
+  assert.equal(calls.length,before+1,'malformed claim must stop before preparation/provider/finalization');
+ }
  mode='ineligible';assert.equal((await send()).status,503);assert.equal(refunds,0);
  mode='success';assert.equal((await send()).status,200);assert.equal(refunds,1);
  mode='ambiguous';assert.equal((await send()).status,503);

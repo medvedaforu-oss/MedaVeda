@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "supabase/tests/run-play-lane-checks.py", line 58, in checked_manifest
+    raise ValueError('Stale local review manifest; no SQL executed')
+ValueError: Stale local review manifest; no SQL executed

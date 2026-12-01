@@ -21,6 +21,7 @@ for(const [name,service] of specs) for(const state of ['loading','error','empty'
  };
  for(const component of ['PurchaseOwnershipStatus','LoadError','YearCard','SubjectCard','ChapterCard','NoteCard','TestCard','VideoCard','EmptyState','ErrorState','SearchBar','UnlockOptionsPanel'])mocks['../../components/'+component]={__esModule:true,default:component};
  for(const [file,key]of [['colors','COLORS'],['fonts','FONT'],['spacing','SPACING']])mocks['../../theme/'+file]={[key]:{}};
+ mocks['../../features/sharing/ContentShareButton']={__esModule:true,default:'ContentShareButton'};
  const Screen=load('mobile-app/src/screens/'+name+'.tsx',mocks).default;
  const tree=nodes(Screen());
  if(state==='loading') assert.ok(tree.some(n=>n.type==='Spinner'));

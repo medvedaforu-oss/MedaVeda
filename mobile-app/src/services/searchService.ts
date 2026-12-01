@@ -156,7 +156,7 @@ async function buildIndex(courseId?: string): Promise<SearchIndex> {
     createdAt: toEpoch((p as any).createdAt),
   }));
 
-  const purchases_: SearchResult[] = purchases.map((p) => ({
+  const purchases_: SearchResult[] = purchases.filter(p => p.status === "success").map((p) => ({
     id: `purchase:${p.id}`,
     type: "purchase",
     title: p.title,

@@ -59,7 +59,7 @@ export default function PrivacyScreen() {
         Payments
       </Text>
       <Text style={styles.body}>
-        Purchase availability depends on the installed distribution and product readiness. Standard Android builds use Razorpay. Google Play Billing is limited to dedicated testing builds; public availability has not been announced.
+        Purchase availability depends on the installed distribution and product readiness. Google Play production releases use Google Play Billing for digital Notes. Applicable non-Play releases use Razorpay.
         We retain records of earlier Google Play purchases for access verification,
         refunds and support.
         We verify purchases and, where required by an enrolled payment

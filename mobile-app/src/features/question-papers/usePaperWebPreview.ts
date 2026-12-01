@@ -1,8 +1,9 @@
 import {useEffect,useRef,useState} from 'react';
 import {fetchPaperPdf} from './download.web';
 /** Fetch errors are observable; cross-origin iframe error events are not. */
-export default function usePaperWebPreview(url: string | undefined, onError: () => void) {
+export default function usePaperWebPreview(url: string | undefined, onError: () => void, onLoaded: () => void) {
   const errorCallback=useRef(onError);errorCallback.current=onError;
+  const loadedCallback=useRef(onLoaded);loadedCallback.current=onLoaded;
   const [state,setState]=useState<{key?:string;value?:string;loading:boolean}>({loading:false});
   useEffect(()=>{
     let active=true,objectUrl: string | undefined;
@@ -10,7 +11,7 @@ export default function usePaperWebPreview(url: string | undefined, onError: () 
     setState({key:url,loading:!!url});
     if (url) fetchPaperPdf(url,()=>active,controller.signal).then(blob=>{
       if (!active) return;
-      objectUrl=URL.createObjectURL(blob);setState({key:url,value:objectUrl,loading:false});
+      loadedCallback.current?.();objectUrl=URL.createObjectURL(blob);setState({key:url,value:objectUrl,loading:false});
     }).catch(()=>{
       if (active) {setState({key:url,loading:false});errorCallback.current();}
     });

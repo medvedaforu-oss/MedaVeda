@@ -1,0 +1,170 @@
+[
+  {
+    "label": "identity",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "postgres",
+      "-c",
+      "select jsonb_build_object('db',current_database(),'user',current_user,'version',current_setting('server_version'),'data_directory',current_setting('data_directory'),'socket',current_setting('unix_socket_directories'),'listen',current_setting('listen_addresses'),'port',current_setting('port'),'server_addr',inet_server_addr(),'system_identifier',(select system_identifier::text from pg_control_system()));"
+    ],
+    "exit": 0,
+    "seconds": 0.041,
+    "log": "identity.log"
+  },
+  {
+    "label": "play_duplicate_settlement_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_acceptance",
+      "-f",
+      "/tmp/medveda-phase2-hde46q2s/evidence/counted-inputs-final/play_duplicate_settlement_checks.sql"
+    ],
+    "exit": 0,
+    "seconds": 0.103,
+    "log": "play_duplicate_settlement_checks.log"
+  },
+  {
+    "label": "play_entitlement_snapshot_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_acceptance",
+      "-f",
+      "/tmp/medveda-phase2-hde46q2s/evidence/counted-inputs-final/play_entitlement_snapshot_checks.sql"
+    ],
+    "exit": 0,
+    "seconds": 0.081,
+    "log": "play_entitlement_snapshot_checks.log"
+  },
+  {
+    "label": "play_order_lane_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_acceptance",
+      "-f",
+      "/tmp/medveda-phase2-hde46q2s/evidence/counted-inputs-final/play_order_lane_checks.sql"
+    ],
+    "exit": 0,
+    "seconds": 0.124,
+    "log": "play_order_lane_checks.log"
+  },
+  {
+    "label": "play_payment_pg_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_acceptance",
+      "-f",
+      "/tmp/medveda-phase2-hde46q2s/evidence/counted-inputs-final/play_payment_pg_checks.sql"
+    ],
+    "exit": 0,
+    "seconds": 0.102,
+    "log": "play_payment_pg_checks.log"
+  },
+  {
+    "label": "play_terminal_recovery_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_acceptance",
+      "-f",
+      "/tmp/medveda-phase2-hde46q2s/evidence/counted-inputs-final/play_terminal_recovery_checks.sql"
+    ],
+    "exit": 0,
+    "seconds": 0.111,
+    "log": "play_terminal_recovery_checks.log"
+  },
+  {
+    "label": "play_test_financial_isolation_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_acceptance",
+      "-f",
+      "/tmp/medveda-phase2-hde46q2s/evidence/counted-inputs-final/play_test_financial_isolation_checks.sql"
+    ],
+    "exit": 0,
+    "seconds": 0.177,
+    "log": "play_test_financial_isolation_checks.log"
+  },
+  {
+    "label": "private_purchase_history_checks",
+    "command": [
+      "psql",
+      "-XqAt",
+      "-w",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-v",
+      "VERBOSITY=sqlstate",
+      "-v",
+      "SHOW_CONTEXT=never",
+      "-d",
+      "ap_ci_phase2_acceptance",
+      "-f",
+      "/tmp/medveda-phase2-hde46q2s/evidence/counted-inputs-final/private_purchase_history_checks.sql"
+    ],
+    "exit": 0,
+    "seconds": 0.14,
+    "log": "private_purchase_history_checks.log"
+  }
+]

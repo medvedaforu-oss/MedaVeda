@@ -1,0 +1,760 @@
+[
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "name": "reverse_payment",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "reverse_payment(text,text,boolean)",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false,
+    "body_sha256": "296a459f8ffe5fecdbb69dcc5123322502150238ccb81e3379951c3575ac5a0f",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 427,
+        "original_name": "reverse_payment"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "name": "profiles_generate_referral_code",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "profiles_generate_referral_code()",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false,
+    "body_sha256": "56ca5d855501d965c50a698c137580d02525bb09b24c5a6f1b5ba8c56f442b40",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20260919120000_multi_course_and_referrals.sql",
+        "line": 1263,
+        "original_name": "profiles_generate_referral_code"
+      },
+      {
+        "file": "supabase/migrations/20260922100000_phase1a_sync_and_order_security.sql",
+        "line": 1333,
+        "original_name": "profiles_generate_referral_code"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+    "name": "get_my_referrals",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "get_my_referrals()",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": true,
+    "body_sha256": "1eb1168c6e679fd41bebd70f5a9f2a1a6753ccb73b3ff96f5768fe898688036d",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20260927120000_batch3_referral_hardening.sql",
+        "line": 178,
+        "original_name": "get_my_referrals"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "name": "has_prior_purchase_identity",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "has_prior_purchase_identity(uuid)",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false,
+    "body_sha256": "37e70ae6fdb473b7ddc3b5df6eca982b38d7075a10047651f0d05bbfe25a63c7",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20260927130000_batch3b_antifarming.sql",
+        "line": 113,
+        "original_name": "has_prior_purchase_identity"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "name": "wallet_ledger_no_truncate",
+    "config": [
+      "search_path=public, pg_temp"
+    ],
+    "definer": false,
+    "signature": "wallet_ledger_no_truncate()",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false,
+    "body_sha256": "e3857d33dd6cbeb60587515571740a62ad96edb81e7838998e97f06dbc4d756a",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20260925110000_phase2_wallet_ledger.sql",
+        "line": 108,
+        "original_name": "wallet_ledger_no_truncate"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "name": "wallet_balance_of",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "wallet_balance_of(uuid)",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false,
+    "body_sha256": "d7f8ce67972ce3b7f1552e826b23f23c51457f94eb54d97bb56c35ce5f5e3064",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 246,
+        "original_name": "wallet_balance_of"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "name": "reverse_play_payment",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "reverse_play_payment(text)",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false,
+    "body_sha256": "ffd677769489848171565bd002a9229c4a676a1c2fe26cabba16743ecd11ccbf",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 567,
+        "original_name": "reverse_play_payment"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+    "name": "get_my_referral_list",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "get_my_referral_list()",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": true,
+    "body_sha256": "631278861c62b271fc47919eb228dd94ec93ffe718de9254912d20a1ac1c1bef",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 965,
+        "original_name": "get_my_referral_list"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres}",
+    "name": "create_priced_order_legacy",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "create_priced_order_legacy(uuid,text,boolean)",
+    "anon_execute": false,
+    "service_execute": false,
+    "authenticated_execute": false,
+    "body_sha256": "9fa68eff6e5baa393efedab954c745c15bbbbb27b1b0fe02c730bcd23b7992ba",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261013100000_wallet_reservations.sql",
+        "line": 15,
+        "original_name": "create_priced_order"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+    "name": "admin_reverse_wallet_credit",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "admin_reverse_wallet_credit(uuid,text)",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": true,
+    "body_sha256": "81ca0608192ad67fc59930f976d03af3b52289f5f879b375874a091876f5ecb6",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 378,
+        "original_name": "admin_reverse_wallet_credit"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres}",
+    "name": "settle_razorpay_payment_legacy",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "settle_razorpay_payment_legacy(text,text,text,bigint,timestamp with time zone)",
+    "anon_execute": false,
+    "service_execute": false,
+    "authenticated_execute": false,
+    "body_sha256": "16e89a67f4e58e3d4d3e807d42d2b75a07def483741e2e13f3cbd67fc7518065",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261104100000_razorpay_snapshot_discount_retry.sql",
+        "line": 107,
+        "original_name": "settle_razorpay_payment_legacy"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+    "name": "admin_reject_referral",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "admin_reject_referral(uuid,text)",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": true,
+    "body_sha256": "5e160209d37003541de0245d6f440902342d0ef58f83e40ff9ef3207400b2d57",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 681,
+        "original_name": "admin_reject_referral"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "name": "release_due_wallet_credits",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "release_due_wallet_credits(uuid)",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false,
+    "body_sha256": "3bfdf509f9dbece6961f8ce5b6f2074f71f21bb55f587cde1c780cb20a0ca02a",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 308,
+        "original_name": "release_due_wallet_credits"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "name": "generate_unique_referral_code",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "generate_unique_referral_code(integer)",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false,
+    "body_sha256": "00f8937626ff1a6cbe1347a3e8a4c58f44bf21d2be0b93f009276389367e17ea",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20260927120000_batch3_referral_hardening.sql",
+        "line": 133,
+        "original_name": "generate_unique_referral_code"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "name": "record_purchase_identity",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "record_purchase_identity(uuid)",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false,
+    "body_sha256": "f292eb4d6b5c06b2f0b767d6f9ccaa28525a4ed2d2b4f953758fbcf5dec0e798",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20260927130000_batch3b_antifarming.sql",
+        "line": 96,
+        "original_name": "record_purchase_identity"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+    "name": "apply_referral_code",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "apply_referral_code(text)",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": true,
+    "body_sha256": "ce49cbe5a58bfee65144cf120ca3a2931d8befba3b6f5ee60d0aa4d7ca23faa5",
+    "source_matches": []
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "name": "log_referral_settings_change",
+    "config": [
+      "search_path=public, pg_temp"
+    ],
+    "definer": true,
+    "signature": "log_referral_settings_change()",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false,
+    "body_sha256": "7039956769a5749e24c4d7c52b32bad00d20aa9349876f4d2aaa441493afc548",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20260928100000_referral_settings_limits_and_audit.sql",
+        "line": 99,
+        "original_name": "log_referral_settings_change"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "name": "wallet_ledger_append_only",
+    "config": [
+      "search_path=public, pg_temp"
+    ],
+    "definer": false,
+    "signature": "wallet_ledger_append_only()",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false,
+    "body_sha256": "4e8a398fbdb8a5c68292a21321f715f4422d95da4de3a30a243844a1af3520a5",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20260925110000_phase2_wallet_ledger.sql",
+        "line": 68,
+        "original_name": "wallet_ledger_append_only"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres}",
+    "name": "settle_play_purchase_lane_internal",
+    "config": [
+      "search_path=pg_catalog, public, pg_temp"
+    ],
+    "definer": true,
+    "signature": "settle_play_purchase_lane_internal(uuid,text,text,text,text,timestamp with time zone)",
+    "anon_execute": false,
+    "service_execute": false,
+    "authenticated_execute": false,
+    "body_sha256": "73b38c14ea0cea6e8f9d6d6b251ae07a1089a713fd5ed8b6088d2a2aec15ebbe",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 840,
+        "original_name": "settle_play_purchase"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres}",
+    "name": "quote_my_order_legacy",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "quote_my_order_legacy(text,boolean)",
+    "anon_execute": false,
+    "service_execute": false,
+    "authenticated_execute": false,
+    "body_sha256": "765ca2681c6535d3d2b7d1e38e668445417e7bcc38480aad68cb31ff4cea0f99",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20260928110000_referral_off_blocks_wallet.sql",
+        "line": 131,
+        "original_name": "quote_my_order"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "name": "create_priced_order",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "create_priced_order(uuid,text,boolean)",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false,
+    "body_sha256": "4965367434152eb38b0c25c1a4bf0690910531fa17c55795b9087bd65e0f2ff0",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261112150427_audit_checkout_publication_guard.sql",
+        "line": 40,
+        "original_name": "create_priced_order"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+    "name": "quote_my_order",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "quote_my_order(text,boolean)",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": true,
+    "body_sha256": "a7071b9b37c0c8cda0bc12fafd6f1581c038a3b32e634018b7e1dbd35dea5f7f",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261104100000_razorpay_snapshot_discount_retry.sql",
+        "line": 98,
+        "original_name": "quote_my_order"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "name": "settle_razorpay_payment",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "settle_razorpay_payment(text,text,text,bigint,timestamp with time zone)",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false,
+    "body_sha256": "6a6a6614c1b1c9b5edbf07dc0e503473fed3038621044f053c1acf90122caa45",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 716,
+        "original_name": "settle_razorpay_payment"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres}",
+    "name": "wallet_provider_recovery_limit",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "wallet_provider_recovery_limit(uuid)",
+    "anon_execute": false,
+    "service_execute": false,
+    "authenticated_execute": false,
+    "body_sha256": "28eb5e2173da154b4f9c9beffc514a2fd8207c1154f4794ce6c7cfb23d9a768a",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 74,
+        "original_name": "wallet_provider_recovery_limit"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres}",
+    "name": "wallet_provider_clawback_allowed",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "wallet_provider_clawback_allowed(uuid,text,uuid,text)",
+    "anon_execute": false,
+    "service_execute": false,
+    "authenticated_execute": false,
+    "body_sha256": "c8a46a3d361dc54695d017a2a16c5a5ae6749a67946d34b82a1530cee7afda0d",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 61,
+        "original_name": "wallet_provider_clawback_allowed"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres}",
+    "name": "wallet_owner_lock",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "wallet_owner_lock()",
+    "anon_execute": false,
+    "service_execute": false,
+    "authenticated_execute": false,
+    "body_sha256": "bf5d5bc98b9cd74b0ded7ded1ed9f8739d36692fb0a7df8eaac302ab4c761a15",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 183,
+        "original_name": "wallet_owner_lock"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres}",
+    "name": "wallet_policy_guard",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": false,
+    "signature": "wallet_policy_guard()",
+    "anon_execute": false,
+    "service_execute": false,
+    "authenticated_execute": false,
+    "body_sha256": "b760d97e386862437443b11c136dc75bf7ab27a38389406b46530e8a8c213af9",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 162,
+        "original_name": "wallet_policy_guard"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres}",
+    "name": "wallet_journal_trigger",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "wallet_journal_trigger()",
+    "anon_execute": false,
+    "service_execute": false,
+    "authenticated_execute": false,
+    "body_sha256": "1294373277213cb6bcc573fd079e72ad1ca2553e15641957d5e41e1e91702826",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 198,
+        "original_name": "wallet_journal_trigger"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "name": "orders_reserve_first_discount",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "orders_reserve_first_discount()",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false,
+    "body_sha256": "4175b91f465d96aa4033b6bf59d266de2f571a2280d447974a637a72134b5f66",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261104100000_razorpay_snapshot_discount_retry.sql",
+        "line": 68,
+        "original_name": "orders_reserve_first_discount"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres}",
+    "name": "wallet_consumption_guard",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "wallet_consumption_guard()",
+    "anon_execute": false,
+    "service_execute": false,
+    "authenticated_execute": false,
+    "body_sha256": "baa2f378ce3b90d9711a119e987475dc0a4e8b8b762d37fe2d031499b8ed5792",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 89,
+        "original_name": "wallet_consumption_guard"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres}",
+    "name": "wallet_journal_entry",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "wallet_journal_entry(uuid,boolean)",
+    "anon_execute": false,
+    "service_execute": false,
+    "authenticated_execute": false,
+    "body_sha256": "5ace930ed8702c051b7c4fd55624bf06ea43fa42e1a279f9ce98283373e9fd45",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 123,
+        "original_name": "wallet_journal_entry"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "name": "wallet_credit_remainder",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "wallet_credit_remainder(uuid)",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false,
+    "body_sha256": "0900b7c0f736d8d665e260af42763d006bdc02b8a41a395172244763c93e0b21",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 45,
+        "original_name": "wallet_credit_remainder"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "name": "expire_due_wallet_credits",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "expire_due_wallet_credits(uuid)",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false,
+    "body_sha256": "08e308f2ca1fcb1cc470bd7260c3b1c914572f7090879cfc15c477688dd5fe50",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 219,
+        "original_name": "expire_due_wallet_credits"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres}",
+    "name": "wallet_lock_order_parties",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "wallet_lock_order_parties(text)",
+    "anon_execute": false,
+    "service_execute": false,
+    "authenticated_execute": false,
+    "body_sha256": "d4f2c37e6b26f1fe00261b9c53e16a144a9bb9920c5643b56d800696b5bebb17",
+    "source_matches": []
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+    "name": "get_my_wallet",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "get_my_wallet()",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": true,
+    "body_sha256": "4539b1da663c6da8b9f42bf56b887469aa9e511f65d44e39b913771442a32551",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 1068,
+        "original_name": "get_my_wallet"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres}",
+    "name": "wallet_ledger_no_overdraw",
+    "config": [
+      "search_path=public"
+    ],
+    "definer": true,
+    "signature": "wallet_ledger_no_overdraw()",
+    "anon_execute": false,
+    "service_execute": false,
+    "authenticated_execute": false,
+    "body_sha256": "a6d38c28d5ef515497b54b355553bc566250044390b383ee3ae42bf4e851d587",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql",
+        "line": 261,
+        "original_name": "wallet_ledger_no_overdraw"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "name": "settle_play_purchase",
+    "config": [
+      "search_path=pg_catalog, public, pg_temp"
+    ],
+    "definer": true,
+    "signature": "settle_play_purchase(uuid,text,text,text,text,timestamp with time zone,text)",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false,
+    "body_sha256": "cc82fa165384492604b3c6d9cc057c9a196d60beb2a6d313079adafdff342f72",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261127090000_play_order_lane_isolation.sql",
+        "line": 94,
+        "original_name": "settle_play_purchase"
+      }
+    ]
+  },
+  {
+    "acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "name": "settle_play_purchase",
+    "config": [
+      "search_path=pg_catalog, public, pg_temp"
+    ],
+    "definer": true,
+    "signature": "settle_play_purchase(uuid,text,text,text,text,timestamp with time zone)",
+    "anon_execute": false,
+    "service_execute": true,
+    "authenticated_execute": false,
+    "body_sha256": "d67e04a5d3b2409c2b4406c30fbdb6e821ea1ee218e8bc42b2adb833eb34cc45",
+    "source_matches": [
+      {
+        "file": "supabase/migrations/20261127090000_play_order_lane_isolation.sql",
+        "line": 77,
+        "original_name": "create_play_order"
+      },
+      {
+        "file": "supabase/migrations/20261127090000_play_order_lane_isolation.sql",
+        "line": 131,
+        "original_name": "settle_play_purchase"
+      }
+    ]
+  }
+]

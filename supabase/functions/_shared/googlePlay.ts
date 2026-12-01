@@ -8,6 +8,7 @@ let cached: { token: string; until: number } | null = null;
 
 export type ProductPurchase = {
   purchaseState?: number;
+  purchaseType?: number;
   consumptionState?: number;
   acknowledgementState?: number;
   purchaseTimeMillis?: string;
@@ -317,6 +318,7 @@ export function getProductPurchase(sku: string, token: string): Promise<ProductP
 }
 
 export type ProductPurchaseV2 = {
+  testPurchaseContext?: { fopType?: string };
   purchaseStateContext?: { purchaseState?: string };
   productLineItem?: { productId?: string; productOfferDetails?: {
     purchaseOptionId?: string; offerId?: string; quantity?: number;

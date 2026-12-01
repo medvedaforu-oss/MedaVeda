@@ -28,11 +28,11 @@ async function scenario(verdict,recovery,expected,overlap=false){
 }
 (async()=>{
  for(const verdict of [{success:false,pending:true},{success:false},new Error('network')]){
-  const r=await scenario(verdict,{success:false},'PaymentFailed');assert.equal(r.recoveries,1);
+  const r=await scenario(verdict,{success:false},'PaymentFailed');assert.equal(r.recoveries,1);assert.equal(r.route.params.state,verdict instanceof Error?'network_interruption':'verification_timeout');assert.equal(r.route.params.provider,'razorpay');
  }
  console.log('PASS structured pending, legacy unconfirmed and network failures recover then show pending without failed writes');
  const recovered=await scenario({success:false,pending:true},{success:true,amount:49},'PaymentSuccess');assert.equal(recovered.recoveries,1);
- const rejected=await scenario({success:false,pending:false},{success:false},'PaymentFailed');assert.equal(rejected.recoveries,0);assert.equal(rejected.route.params.pending,undefined);
+ const rejected=await scenario({success:false,pending:false},{success:false},'PaymentFailed');assert.equal(rejected.route.params.state,'support_required');assert.equal(rejected.route.params.internalOrderId,'order');assert.equal(rejected.route.params.provider,'razorpay');assert.equal(rejected.recoveries,0);assert.equal(rejected.route.params.pending,undefined);
  const success=await scenario({success:true,amount:49},{success:false},'PaymentSuccess');assert.equal(success.recoveries,0);
  const auth=await scenario({success:false,pending:true},{success:false,pending:true,authRequired:true,message:'Sign in again to check payment. Do not pay again.'},'PaymentFailed');
  assert.equal(auth.route.params.authRequired,true);assert.equal(auth.route.params.internalOrderId,'order');assert.match(auth.route.params.reason,/Sign in again/);

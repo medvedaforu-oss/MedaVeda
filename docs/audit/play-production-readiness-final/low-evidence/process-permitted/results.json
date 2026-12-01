@@ -1,0 +1,20 @@
+[
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/closed-testing-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 30.04,
+    "log": "00.log"
+  },
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/play-billing-tests/build-inputs.cjs"
+    ],
+    "exit": 0,
+    "seconds": 1.26,
+    "log": "01.log"
+  }
+]

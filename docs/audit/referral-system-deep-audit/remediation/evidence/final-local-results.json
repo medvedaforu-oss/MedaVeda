@@ -1,0 +1,76 @@
+[
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/referral-remediation-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/referral-remediation-selftest.cjs.final.log"
+  },
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/referral-registration-lifecycle-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/referral-registration-lifecycle-selftest.cjs.final.log"
+  },
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/final-registration-warning-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/final-registration-warning-selftest.cjs.final.log"
+  },
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/home-context-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/home-context-selftest.cjs.final.log"
+  },
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/medium-home-states-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/medium-home-states-selftest.cjs.final.log"
+  },
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/low-recommendations-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/low-recommendations-selftest.cjs.final.log"
+  },
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/remaining-audit-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/remaining-audit-selftest.cjs.final.log"
+  },
+  {
+    "command": [
+      "node",
+      "mobile-app/scripts/master-payment-disclosures-selftest.cjs"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/master-payment-disclosures-selftest.cjs.final.log"
+  },
+  {
+    "command": [
+      "mobile-app/node_modules/.bin/tsc",
+      "--noEmit",
+      "-p",
+      "mobile-app/tsconfig.json"
+    ],
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/typecheck.final.log"
+  }
+]

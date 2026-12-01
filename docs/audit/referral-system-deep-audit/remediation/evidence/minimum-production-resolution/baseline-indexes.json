@@ -1,0 +1,1784 @@
+[
+  {
+    "name": "admin_settings_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "admin_settings",
+    "definition": "CREATE UNIQUE INDEX admin_settings_pkey ON public.admin_settings USING btree (id)"
+  },
+  {
+    "name": "admins_id_key",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "admins",
+    "definition": "CREATE UNIQUE INDEX admins_id_key ON public.admins USING btree (id)"
+  },
+  {
+    "name": "admins_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "admins",
+    "definition": "CREATE UNIQUE INDEX admins_pkey ON public.admins USING btree (email)"
+  },
+  {
+    "name": "analytics_events_created_at_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "analytics_events",
+    "definition": "CREATE INDEX analytics_events_created_at_idx ON public.analytics_events USING btree (created_at)"
+  },
+  {
+    "name": "analytics_events_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "analytics_events",
+    "definition": "CREATE UNIQUE INDEX analytics_events_pkey ON public.analytics_events USING btree (id)"
+  },
+  {
+    "name": "idx_analytics_events_user_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "analytics_events",
+    "definition": "CREATE INDEX idx_analytics_events_user_id ON public.analytics_events USING btree (user_id)"
+  },
+  {
+    "name": "app_config_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "app_config",
+    "definition": "CREATE UNIQUE INDEX app_config_pkey ON public.app_config USING btree (key)"
+  },
+  {
+    "name": "app_settings_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "app_settings",
+    "definition": "CREATE UNIQUE INDEX app_settings_pkey ON public.app_settings USING btree (id)"
+  },
+  {
+    "name": "chapters_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "chapters",
+    "definition": "CREATE UNIQUE INDEX chapters_pkey ON public.chapters USING btree (id)"
+  },
+  {
+    "name": "chapters_subject_id_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "chapters",
+    "definition": "CREATE INDEX chapters_subject_id_idx ON public.chapters USING btree (subject_id)"
+  },
+  {
+    "name": "idx_chapters_course_active",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "chapters",
+    "definition": "CREATE INDEX idx_chapters_course_active ON public.chapters USING btree (course_id, active)"
+  },
+  {
+    "name": "idx_chapters_course_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "chapters",
+    "definition": "CREATE INDEX idx_chapters_course_id ON public.chapters USING btree (course_id)"
+  },
+  {
+    "name": "idx_chapters_year_active",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "chapters",
+    "definition": "CREATE INDEX idx_chapters_year_active ON public.chapters USING btree (year_id, active)"
+  },
+  {
+    "name": "courses_code_unique_ci",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "courses",
+    "definition": "CREATE UNIQUE INDEX courses_code_unique_ci ON public.courses USING btree (lower(code))"
+  },
+  {
+    "name": "courses_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "courses",
+    "definition": "CREATE UNIQUE INDEX courses_pkey ON public.courses USING btree (id)"
+  },
+  {
+    "name": "first_discount_reservations_order_id_key",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "first_discount_reservations",
+    "definition": "CREATE UNIQUE INDEX first_discount_reservations_order_id_key ON public.first_discount_reservations USING btree (order_id)"
+  },
+  {
+    "name": "first_discount_reservations_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "first_discount_reservations",
+    "definition": "CREATE UNIQUE INDEX first_discount_reservations_pkey ON public.first_discount_reservations USING btree (user_id)"
+  },
+  {
+    "name": "first_purchase_identities_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "first_purchase_identities",
+    "definition": "CREATE UNIQUE INDEX first_purchase_identities_pkey ON public.first_purchase_identities USING btree (identity_hash)"
+  },
+  {
+    "name": "first_purchase_identities_retention_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "first_purchase_identities",
+    "definition": "CREATE INDEX first_purchase_identities_retention_idx ON public.first_purchase_identities USING btree (first_purchase_at)"
+  },
+  {
+    "name": "nonplay_test_attempts_order",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "nonplay_test_attempts",
+    "definition": "CREATE INDEX nonplay_test_attempts_order ON public.nonplay_test_attempts USING btree (order_id)"
+  },
+  {
+    "name": "nonplay_test_attempts_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "nonplay_test_attempts",
+    "definition": "CREATE UNIQUE INDEX nonplay_test_attempts_pkey ON public.nonplay_test_attempts USING btree (payment_id)"
+  },
+  {
+    "name": "nonplay_test_audit_order",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "nonplay_test_audit",
+    "definition": "CREATE INDEX nonplay_test_audit_order ON public.nonplay_test_audit USING btree (order_id)"
+  },
+  {
+    "name": "nonplay_test_audit_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "nonplay_test_audit",
+    "definition": "CREATE UNIQUE INDEX nonplay_test_audit_pkey ON public.nonplay_test_audit USING btree (id)"
+  },
+  {
+    "name": "nonplay_test_checkouts_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "nonplay_test_checkouts",
+    "definition": "CREATE UNIQUE INDEX nonplay_test_checkouts_pkey ON public.nonplay_test_checkouts USING btree (order_id)"
+  },
+  {
+    "name": "nonplay_test_config_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "nonplay_test_config",
+    "definition": "CREATE UNIQUE INDEX nonplay_test_config_pkey ON public.nonplay_test_config USING btree (environment)"
+  },
+  {
+    "name": "nonplay_test_entitlements_order_id_key",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "nonplay_test_entitlements",
+    "definition": "CREATE UNIQUE INDEX nonplay_test_entitlements_order_id_key ON public.nonplay_test_entitlements USING btree (order_id)"
+  },
+  {
+    "name": "nonplay_test_entitlements_payment_id_key",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "nonplay_test_entitlements",
+    "definition": "CREATE UNIQUE INDEX nonplay_test_entitlements_payment_id_key ON public.nonplay_test_entitlements USING btree (payment_id)"
+  },
+  {
+    "name": "nonplay_test_entitlements_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "nonplay_test_entitlements",
+    "definition": "CREATE UNIQUE INDEX nonplay_test_entitlements_pkey ON public.nonplay_test_entitlements USING btree (user_id, product_id)"
+  },
+  {
+    "name": "nonplay_test_entitlements_product",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "nonplay_test_entitlements",
+    "definition": "CREATE INDEX nonplay_test_entitlements_product ON public.nonplay_test_entitlements USING btree (product_id)"
+  },
+  {
+    "name": "nonplay_test_notes_object_path_key",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "nonplay_test_notes",
+    "definition": "CREATE UNIQUE INDEX nonplay_test_notes_object_path_key ON public.nonplay_test_notes USING btree (object_path)"
+  },
+  {
+    "name": "nonplay_test_notes_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "nonplay_test_notes",
+    "definition": "CREATE UNIQUE INDEX nonplay_test_notes_pkey ON public.nonplay_test_notes USING btree (id)"
+  },
+  {
+    "name": "nonplay_test_notes_product",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "nonplay_test_notes",
+    "definition": "CREATE INDEX nonplay_test_notes_product ON public.nonplay_test_notes USING btree (product_id)"
+  },
+  {
+    "name": "nonplay_test_one_open_order",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "nonplay_test_orders",
+    "definition": "CREATE UNIQUE INDEX nonplay_test_one_open_order ON public.nonplay_test_orders USING btree (user_id, product_id) WHERE (status = ANY (ARRAY['pending'::text, 'created'::text]))"
+  },
+  {
+    "name": "nonplay_test_orders_environment",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "nonplay_test_orders",
+    "definition": "CREATE INDEX nonplay_test_orders_environment ON public.nonplay_test_orders USING btree (environment)"
+  },
+  {
+    "name": "nonplay_test_orders_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "nonplay_test_orders",
+    "definition": "CREATE UNIQUE INDEX nonplay_test_orders_pkey ON public.nonplay_test_orders USING btree (id)"
+  },
+  {
+    "name": "nonplay_test_orders_product",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "nonplay_test_orders",
+    "definition": "CREATE INDEX nonplay_test_orders_product ON public.nonplay_test_orders USING btree (product_id)"
+  },
+  {
+    "name": "nonplay_test_orders_razorpay_order_id_key",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "nonplay_test_orders",
+    "definition": "CREATE UNIQUE INDEX nonplay_test_orders_razorpay_order_id_key ON public.nonplay_test_orders USING btree (razorpay_order_id)"
+  },
+  {
+    "name": "nonplay_test_orders_user_id_idempotency_key_key",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "nonplay_test_orders",
+    "definition": "CREATE UNIQUE INDEX nonplay_test_orders_user_id_idempotency_key_key ON public.nonplay_test_orders USING btree (user_id, idempotency_key)"
+  },
+  {
+    "name": "nonplay_test_products_chapter_id_key",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "nonplay_test_products",
+    "definition": "CREATE UNIQUE INDEX nonplay_test_products_chapter_id_key ON public.nonplay_test_products USING btree (chapter_id)"
+  },
+  {
+    "name": "nonplay_test_products_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "nonplay_test_products",
+    "definition": "CREATE UNIQUE INDEX nonplay_test_products_pkey ON public.nonplay_test_products USING btree (id)"
+  },
+  {
+    "name": "nonplay_test_users_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "nonplay_test_users",
+    "definition": "CREATE UNIQUE INDEX nonplay_test_users_pkey ON public.nonplay_test_users USING btree (user_id)"
+  },
+  {
+    "name": "nonplay_test_webhooks_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "nonplay_test_webhooks",
+    "definition": "CREATE UNIQUE INDEX nonplay_test_webhooks_pkey ON public.nonplay_test_webhooks USING btree (event_id)"
+  },
+  {
+    "name": "note_pdf_validation_jobs_pending_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "note_pdf_validation_jobs",
+    "definition": "CREATE INDEX note_pdf_validation_jobs_pending_idx ON public.note_pdf_validation_jobs USING btree (updated_at) WHERE (status = ANY (ARRAY['pending'::text, 'working'::text]))"
+  },
+  {
+    "name": "note_pdf_validation_jobs_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "note_pdf_validation_jobs",
+    "definition": "CREATE UNIQUE INDEX note_pdf_validation_jobs_pkey ON public.note_pdf_validation_jobs USING btree (request_id)"
+  },
+  {
+    "name": "note_upload_requests_note_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "note_upload_requests",
+    "definition": "CREATE INDEX note_upload_requests_note_idx ON public.note_upload_requests USING btree (note_id)"
+  },
+  {
+    "name": "note_upload_requests_object_path_key",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "note_upload_requests",
+    "definition": "CREATE UNIQUE INDEX note_upload_requests_object_path_key ON public.note_upload_requests USING btree (object_path)"
+  },
+  {
+    "name": "note_upload_requests_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "note_upload_requests",
+    "definition": "CREATE UNIQUE INDEX note_upload_requests_pkey ON public.note_upload_requests USING btree (request_id)"
+  },
+  {
+    "name": "note_upload_requests_unattached_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "note_upload_requests",
+    "definition": "CREATE INDEX note_upload_requests_unattached_idx ON public.note_upload_requests USING btree (created_at) WHERE (status <> 'attached'::text)"
+  },
+  {
+    "name": "idx_notes_course_active",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "notes",
+    "definition": "CREATE INDEX idx_notes_course_active ON public.notes USING btree (course_id, active)"
+  },
+  {
+    "name": "idx_notes_course_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "notes",
+    "definition": "CREATE INDEX idx_notes_course_id ON public.notes USING btree (course_id)"
+  },
+  {
+    "name": "idx_notes_free_preview",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "notes",
+    "definition": "CREATE INDEX idx_notes_free_preview ON public.notes USING btree (chapter_id) WHERE is_free_preview"
+  },
+  {
+    "name": "idx_notes_year_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "notes",
+    "definition": "CREATE INDEX idx_notes_year_id ON public.notes USING btree (year_id)"
+  },
+  {
+    "name": "notes_chapter_id_all_rows_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "notes",
+    "definition": "CREATE INDEX notes_chapter_id_all_rows_idx ON public.notes USING btree (chapter_id)"
+  },
+  {
+    "name": "notes_chapter_id_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "notes",
+    "definition": "CREATE INDEX notes_chapter_id_idx ON public.notes USING btree (chapter_id) WHERE (active = true)"
+  },
+  {
+    "name": "notes_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "notes",
+    "definition": "CREATE UNIQUE INDEX notes_pkey ON public.notes USING btree (id)"
+  },
+  {
+    "name": "notes_choice_checkouts_order_id_key",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "notes_choice_checkouts",
+    "definition": "CREATE UNIQUE INDEX notes_choice_checkouts_order_id_key ON public.notes_choice_checkouts USING btree (order_id)"
+  },
+  {
+    "name": "notes_choice_checkouts_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "notes_choice_checkouts",
+    "definition": "CREATE UNIQUE INDEX notes_choice_checkouts_pkey ON public.notes_choice_checkouts USING btree (choice_id)"
+  },
+  {
+    "name": "notification_requests_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "notification_requests",
+    "definition": "CREATE UNIQUE INDEX notification_requests_pkey ON public.notification_requests USING btree (admin_id, request_id)"
+  },
+  {
+    "name": "notifications_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "notifications",
+    "definition": "CREATE UNIQUE INDEX notifications_pkey ON public.notifications USING btree (id)"
+  },
+  {
+    "name": "idx_order_review_flags_user_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "order_review_flags",
+    "definition": "CREATE INDEX idx_order_review_flags_user_id ON public.order_review_flags USING btree (user_id)"
+  },
+  {
+    "name": "order_review_flags_one_per_order_reason",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "order_review_flags",
+    "definition": "CREATE UNIQUE INDEX order_review_flags_one_per_order_reason ON public.order_review_flags USING btree (order_id, reason) WHERE (order_id IS NOT NULL)"
+  },
+  {
+    "name": "order_review_flags_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "order_review_flags",
+    "definition": "CREATE UNIQUE INDEX order_review_flags_pkey ON public.order_review_flags USING btree (id)"
+  },
+  {
+    "name": "idx_orders_course_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "orders",
+    "definition": "CREATE INDEX idx_orders_course_id ON public.orders USING btree (course_id)"
+  },
+  {
+    "name": "idx_orders_product_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "orders",
+    "definition": "CREATE INDEX idx_orders_product_id ON public.orders USING btree (product_id)"
+  },
+  {
+    "name": "idx_orders_referral_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "orders",
+    "definition": "CREATE INDEX idx_orders_referral_id ON public.orders USING btree (referral_id)"
+  },
+  {
+    "name": "orders_external_id_unique",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "orders",
+    "definition": "CREATE UNIQUE INDEX orders_external_id_unique ON public.orders USING btree (external_transaction_id) WHERE (external_transaction_id IS NOT NULL)"
+  },
+  {
+    "name": "orders_external_token_digest_unique",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "orders",
+    "definition": "CREATE UNIQUE INDEX orders_external_token_digest_unique ON public.orders USING btree (digest(external_transaction_token, 'sha256'::text)) WHERE (external_transaction_token IS NOT NULL)"
+  },
+  {
+    "name": "orders_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "orders",
+    "definition": "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (id)"
+  },
+  {
+    "name": "orders_play_purchase_token_unique",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "orders",
+    "definition": "CREATE UNIQUE INDEX orders_play_purchase_token_unique ON public.orders USING btree (purchase_token) WHERE (purchase_token IS NOT NULL)"
+  },
+  {
+    "name": "orders_razorpay_order_id_unique",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "orders",
+    "definition": "CREATE UNIQUE INDEX orders_razorpay_order_id_unique ON public.orders USING btree (razorpay_order_id)"
+  },
+  {
+    "name": "orders_user_id_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "orders",
+    "definition": "CREATE INDEX orders_user_id_idx ON public.orders USING btree (user_id)"
+  },
+  {
+    "name": "payment_captures_order_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "payment_captures",
+    "definition": "CREATE INDEX payment_captures_order_idx ON public.payment_captures USING btree (order_id)"
+  },
+  {
+    "name": "payment_captures_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "payment_captures",
+    "definition": "CREATE UNIQUE INDEX payment_captures_pkey ON public.payment_captures USING btree (payment_id)"
+  },
+  {
+    "name": "payment_compensations_due_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "payment_compensations",
+    "definition": "CREATE INDEX payment_compensations_due_idx ON public.payment_compensations USING btree (next_attempt_at, created_at) WHERE (status = ANY (ARRAY['pending'::text, 'processing'::text]))"
+  },
+  {
+    "name": "payment_compensations_order_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "payment_compensations",
+    "definition": "CREATE INDEX payment_compensations_order_idx ON public.payment_compensations USING btree (order_id)"
+  },
+  {
+    "name": "payment_compensations_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "payment_compensations",
+    "definition": "CREATE UNIQUE INDEX payment_compensations_pkey ON public.payment_compensations USING btree (payment_id)"
+  },
+  {
+    "name": "payment_compensations_refund_request_id_key",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "payment_compensations",
+    "definition": "CREATE UNIQUE INDEX payment_compensations_refund_request_id_key ON public.payment_compensations USING btree (refund_request_id)"
+  },
+  {
+    "name": "payment_jobs_due_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "payment_jobs",
+    "definition": "CREATE INDEX payment_jobs_due_idx ON public.payment_jobs USING btree (kind, next_attempt_at, deadline_at) WHERE (status = ANY (ARRAY['pending'::text, 'leased'::text]))"
+  },
+  {
+    "name": "payment_jobs_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "payment_jobs",
+    "definition": "CREATE UNIQUE INDEX payment_jobs_pkey ON public.payment_jobs USING btree (kind, target_id)"
+  },
+  {
+    "name": "idx_payment_sessions_order_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "payment_sessions",
+    "definition": "CREATE INDEX idx_payment_sessions_order_id ON public.payment_sessions USING btree (order_id)"
+  },
+  {
+    "name": "idx_payment_sessions_product_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "payment_sessions",
+    "definition": "CREATE INDEX idx_payment_sessions_product_id ON public.payment_sessions USING btree (product_id)"
+  },
+  {
+    "name": "idx_payment_sessions_user_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "payment_sessions",
+    "definition": "CREATE INDEX idx_payment_sessions_user_id ON public.payment_sessions USING btree (user_id)"
+  },
+  {
+    "name": "payment_sessions_created_at_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "payment_sessions",
+    "definition": "CREATE INDEX payment_sessions_created_at_idx ON public.payment_sessions USING btree (created_at)"
+  },
+  {
+    "name": "payment_sessions_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "payment_sessions",
+    "definition": "CREATE UNIQUE INDEX payment_sessions_pkey ON public.payment_sessions USING btree (id)"
+  },
+  {
+    "name": "idx_payments_order_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "payments",
+    "definition": "CREATE INDEX idx_payments_order_id ON public.payments USING btree (order_id)"
+  },
+  {
+    "name": "idx_payments_product_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "payments",
+    "definition": "CREATE INDEX idx_payments_product_id ON public.payments USING btree (product_id)"
+  },
+  {
+    "name": "idx_payments_user_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "payments",
+    "definition": "CREATE INDEX idx_payments_user_id ON public.payments USING btree (user_id)"
+  },
+  {
+    "name": "payments_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "payments",
+    "definition": "CREATE UNIQUE INDEX payments_pkey ON public.payments USING btree (id)"
+  },
+  {
+    "name": "payments_play_purchase_token_unique",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "payments",
+    "definition": "CREATE UNIQUE INDEX payments_play_purchase_token_unique ON public.payments USING btree (purchase_token) WHERE (purchase_token IS NOT NULL)"
+  },
+  {
+    "name": "payments_razorpay_payment_id_key",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "payments",
+    "definition": "CREATE UNIQUE INDEX payments_razorpay_payment_id_key ON public.payments USING btree (razorpay_payment_id)"
+  },
+  {
+    "name": "play_payment_jobs_due_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "play_payment_jobs",
+    "definition": "CREATE INDEX play_payment_jobs_due_idx ON public.play_payment_jobs USING btree (kind, next_attempt_at, created_at) WHERE (status = ANY (ARRAY['pending'::text, 'leased'::text]))"
+  },
+  {
+    "name": "play_payment_jobs_order_id_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "play_payment_jobs",
+    "definition": "CREATE INDEX play_payment_jobs_order_id_idx ON public.play_payment_jobs USING btree (order_id)"
+  },
+  {
+    "name": "play_payment_jobs_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "play_payment_jobs",
+    "definition": "CREATE UNIQUE INDEX play_payment_jobs_pkey ON public.play_payment_jobs USING btree (kind, order_id)"
+  },
+  {
+    "name": "play_price_sync_candidate_sku_key",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "play_price_sync",
+    "definition": "CREATE UNIQUE INDEX play_price_sync_candidate_sku_key ON public.play_price_sync USING btree (candidate_sku)"
+  },
+  {
+    "name": "play_price_sync_due",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "play_price_sync",
+    "definition": "CREATE INDEX play_price_sync_due ON public.play_price_sync USING btree (next_attempt_at) WHERE (status = ANY (ARRAY['pending'::text, 'running'::text]))"
+  },
+  {
+    "name": "play_price_sync_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "play_price_sync",
+    "definition": "CREATE UNIQUE INDEX play_price_sync_pkey ON public.play_price_sync USING btree (price_inr)"
+  },
+  {
+    "name": "play_price_sync_logs_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "play_price_sync_logs",
+    "definition": "CREATE UNIQUE INDEX play_price_sync_logs_pkey ON public.play_price_sync_logs USING btree (id)"
+  },
+  {
+    "name": "play_price_sync_logs_price",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "play_price_sync_logs",
+    "definition": "CREATE INDEX play_price_sync_logs_price ON public.play_price_sync_logs USING btree (price_inr, created_at DESC)"
+  },
+  {
+    "name": "play_one_active_verified_tier_per_price",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "play_price_tiers",
+    "definition": "CREATE UNIQUE INDEX play_one_active_verified_tier_per_price ON public.play_price_tiers USING btree (price_inr) WHERE (active AND (verified_at IS NOT NULL))"
+  },
+  {
+    "name": "play_price_tiers_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "play_price_tiers",
+    "definition": "CREATE UNIQUE INDEX play_price_tiers_pkey ON public.play_price_tiers USING btree (play_sku)"
+  },
+  {
+    "name": "play_recovery_cursor_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "play_recovery_cursor",
+    "definition": "CREATE UNIQUE INDEX play_recovery_cursor_pkey ON public.play_recovery_cursor USING btree (id)"
+  },
+  {
+    "name": "play_void_sweep_state_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "play_void_sweep_state",
+    "definition": "CREATE UNIQUE INDEX play_void_sweep_state_pkey ON public.play_void_sweep_state USING btree (id)"
+  },
+  {
+    "name": "play_void_tokens_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "play_void_tokens",
+    "definition": "CREATE UNIQUE INDEX play_void_tokens_pkey ON public.play_void_tokens USING btree (purchase_token)"
+  },
+  {
+    "name": "idx_products_chapter_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "products",
+    "definition": "CREATE INDEX idx_products_chapter_id ON public.products USING btree (chapter_id)"
+  },
+  {
+    "name": "idx_products_course_active",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "products",
+    "definition": "CREATE INDEX idx_products_course_active ON public.products USING btree (course_id, active)"
+  },
+  {
+    "name": "idx_products_course_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "products",
+    "definition": "CREATE INDEX idx_products_course_id ON public.products USING btree (course_id)"
+  },
+  {
+    "name": "idx_products_subject_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "products",
+    "definition": "CREATE INDEX idx_products_subject_id ON public.products USING btree (subject_id)"
+  },
+  {
+    "name": "idx_products_year_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "products",
+    "definition": "CREATE INDEX idx_products_year_id ON public.products USING btree (year_id)"
+  },
+  {
+    "name": "products_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "products",
+    "definition": "CREATE UNIQUE INDEX products_pkey ON public.products USING btree (id)"
+  },
+  {
+    "name": "idx_profiles_course_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "profiles",
+    "definition": "CREATE INDEX idx_profiles_course_id ON public.profiles USING btree (course_id)"
+  },
+  {
+    "name": "idx_profiles_year_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "profiles",
+    "definition": "CREATE INDEX idx_profiles_year_id ON public.profiles USING btree (year_id)"
+  },
+  {
+    "name": "profiles_phone_normalized_unique",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "profiles",
+    "definition": "CREATE UNIQUE INDEX profiles_phone_normalized_unique ON public.profiles USING btree (phone_normalized) WHERE (phone_normalized IS NOT NULL)"
+  },
+  {
+    "name": "profiles_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "profiles",
+    "definition": "CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)"
+  },
+  {
+    "name": "profiles_referral_code_unique",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "profiles",
+    "definition": "CREATE UNIQUE INDEX profiles_referral_code_unique ON public.profiles USING btree (referral_code)"
+  },
+  {
+    "name": "provider_events_pending_payment_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "provider_events",
+    "definition": "CREATE INDEX provider_events_pending_payment_idx ON public.provider_events USING btree (payment_id, received_at) WHERE (status = 'pending'::text)"
+  },
+  {
+    "name": "provider_events_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "provider_events",
+    "definition": "CREATE UNIQUE INDEX provider_events_pkey ON public.provider_events USING btree (event_id)"
+  },
+  {
+    "name": "purchase_settings_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "purchase_settings",
+    "definition": "CREATE UNIQUE INDEX purchase_settings_pkey ON public.purchase_settings USING btree (id)"
+  },
+  {
+    "name": "idx_purchases_chapter_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "purchases",
+    "definition": "CREATE INDEX idx_purchases_chapter_id ON public.purchases USING btree (chapter_id)"
+  },
+  {
+    "name": "idx_purchases_course_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "purchases",
+    "definition": "CREATE INDEX idx_purchases_course_id ON public.purchases USING btree (course_id)"
+  },
+  {
+    "name": "idx_purchases_product_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "purchases",
+    "definition": "CREATE INDEX idx_purchases_product_id ON public.purchases USING btree (product_id)"
+  },
+  {
+    "name": "idx_purchases_subject_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "purchases",
+    "definition": "CREATE INDEX idx_purchases_subject_id ON public.purchases USING btree (subject_id)"
+  },
+  {
+    "name": "idx_purchases_year_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "purchases",
+    "definition": "CREATE INDEX idx_purchases_year_id ON public.purchases USING btree (year_id)"
+  },
+  {
+    "name": "purchases_one_success_per_product",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "purchases",
+    "definition": "CREATE UNIQUE INDEX purchases_one_success_per_product ON public.purchases USING btree (user_id, product_id) WHERE ((status = 'success'::text) AND (id <> '66c151c8-bd1e-42ca-b22e-73091554fbae'::text))"
+  },
+  {
+    "name": "purchases_order_id_unique",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "purchases",
+    "definition": "CREATE UNIQUE INDEX purchases_order_id_unique ON public.purchases USING btree (order_id)"
+  },
+  {
+    "name": "purchases_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "purchases",
+    "definition": "CREATE UNIQUE INDEX purchases_pkey ON public.purchases USING btree (id)"
+  },
+  {
+    "name": "purchases_user_id_all_rows_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "purchases",
+    "definition": "CREATE INDEX purchases_user_id_all_rows_idx ON public.purchases USING btree (user_id)"
+  },
+  {
+    "name": "idx_push_tokens_user_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "push_tokens",
+    "definition": "CREATE INDEX idx_push_tokens_user_id ON public.push_tokens USING btree (user_id)"
+  },
+  {
+    "name": "push_tokens_expo_push_token_key",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "push_tokens",
+    "definition": "CREATE UNIQUE INDEX push_tokens_expo_push_token_key ON public.push_tokens USING btree (expo_push_token)"
+  },
+  {
+    "name": "push_tokens_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "push_tokens",
+    "definition": "CREATE UNIQUE INDEX push_tokens_pkey ON public.push_tokens USING btree (id)"
+  },
+  {
+    "name": "question_paper_validated_objects_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "question_paper_validated_objects",
+    "definition": "CREATE UNIQUE INDEX question_paper_validated_objects_pkey ON public.question_paper_validated_objects USING btree (object_path)"
+  },
+  {
+    "name": "question_papers_identity",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "question_papers",
+    "definition": "CREATE UNIQUE INDEX question_papers_identity ON public.question_papers USING btree (subject_id, exam_year, exam_month, paper_type, paper_number)"
+  },
+  {
+    "name": "question_papers_named_sessions_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "question_papers",
+    "definition": "CREATE INDEX question_papers_named_sessions_idx ON public.question_papers USING btree (subject_id, exam_year DESC, exam_session, id) WHERE (published AND (exam_session IS NOT NULL))"
+  },
+  {
+    "name": "question_papers_object_path_key",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "question_papers",
+    "definition": "CREATE UNIQUE INDEX question_papers_object_path_key ON public.question_papers USING btree (object_path)"
+  },
+  {
+    "name": "question_papers_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "question_papers",
+    "definition": "CREATE UNIQUE INDEX question_papers_pkey ON public.question_papers USING btree (id)"
+  },
+  {
+    "name": "question_papers_session_identity",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "question_papers",
+    "definition": "CREATE UNIQUE INDEX question_papers_session_identity ON public.question_papers USING btree (subject_id, exam_year, lower(exam_session), paper_type, paper_number) WHERE (exam_session IS NOT NULL)"
+  },
+  {
+    "name": "question_papers_sessions_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "question_papers",
+    "definition": "CREATE INDEX question_papers_sessions_idx ON public.question_papers USING btree (subject_id, exam_year DESC, exam_month DESC, id) WHERE published"
+  },
+  {
+    "name": "idx_quiz_scores_course_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "quiz_scores",
+    "definition": "CREATE INDEX idx_quiz_scores_course_id ON public.quiz_scores USING btree (course_id)"
+  },
+  {
+    "name": "idx_quiz_scores_subject_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "quiz_scores",
+    "definition": "CREATE INDEX idx_quiz_scores_subject_id ON public.quiz_scores USING btree (subject_id)"
+  },
+  {
+    "name": "idx_quiz_scores_test_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "quiz_scores",
+    "definition": "CREATE INDEX idx_quiz_scores_test_id ON public.quiz_scores USING btree (test_id)"
+  },
+  {
+    "name": "quiz_scores_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "quiz_scores",
+    "definition": "CREATE UNIQUE INDEX quiz_scores_pkey ON public.quiz_scores USING btree (id)"
+  },
+  {
+    "name": "quiz_scores_user_id_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "quiz_scores",
+    "definition": "CREATE INDEX quiz_scores_user_id_idx ON public.quiz_scores USING btree (user_id)"
+  },
+  {
+    "name": "idx_quiz_tests_course_active",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "quiz_tests",
+    "definition": "CREATE INDEX idx_quiz_tests_course_active ON public.quiz_tests USING btree (course_id, active)"
+  },
+  {
+    "name": "idx_quiz_tests_course_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "quiz_tests",
+    "definition": "CREATE INDEX idx_quiz_tests_course_id ON public.quiz_tests USING btree (course_id)"
+  },
+  {
+    "name": "idx_quiz_tests_year_active",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "quiz_tests",
+    "definition": "CREATE INDEX idx_quiz_tests_year_active ON public.quiz_tests USING btree (year_id, active)"
+  },
+  {
+    "name": "quiz_tests_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "quiz_tests",
+    "definition": "CREATE UNIQUE INDEX quiz_tests_pkey ON public.quiz_tests USING btree (id)"
+  },
+  {
+    "name": "quiz_tests_subject_id_all_rows_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "quiz_tests",
+    "definition": "CREATE INDEX quiz_tests_subject_id_all_rows_idx ON public.quiz_tests USING btree (subject_id)"
+  },
+  {
+    "name": "quiz_tests_subject_id_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "quiz_tests",
+    "definition": "CREATE INDEX quiz_tests_subject_id_idx ON public.quiz_tests USING btree (subject_id) WHERE (active = true)"
+  },
+  {
+    "name": "rate_limits_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "rate_limits",
+    "definition": "CREATE UNIQUE INDEX rate_limits_pkey ON public.rate_limits USING btree (key, window_start)"
+  },
+  {
+    "name": "razorpay_webhook_events_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "razorpay_webhook_events",
+    "definition": "CREATE UNIQUE INDEX razorpay_webhook_events_pkey ON public.razorpay_webhook_events USING btree (event_id)"
+  },
+  {
+    "name": "referral_settings_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "referral_settings",
+    "definition": "CREATE UNIQUE INDEX referral_settings_pkey ON public.referral_settings USING btree (id)"
+  },
+  {
+    "name": "referral_settings_audit_changed_at_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "referral_settings_audit",
+    "definition": "CREATE INDEX referral_settings_audit_changed_at_idx ON public.referral_settings_audit USING btree (changed_at DESC)"
+  },
+  {
+    "name": "referral_settings_audit_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "referral_settings_audit",
+    "definition": "CREATE UNIQUE INDEX referral_settings_audit_pkey ON public.referral_settings_audit USING btree (id)"
+  },
+  {
+    "name": "idx_referrals_discount_order_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "referrals",
+    "definition": "CREATE INDEX idx_referrals_discount_order_id ON public.referrals USING btree (discount_order_id)"
+  },
+  {
+    "name": "idx_referrals_referrer",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "referrals",
+    "definition": "CREATE INDEX idx_referrals_referrer ON public.referrals USING btree (referrer_id)"
+  },
+  {
+    "name": "idx_referrals_status",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "referrals",
+    "definition": "CREATE INDEX idx_referrals_status ON public.referrals USING btree (status)"
+  },
+  {
+    "name": "referrals_first_order_unique",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "referrals",
+    "definition": "CREATE UNIQUE INDEX referrals_first_order_unique ON public.referrals USING btree (first_order_id) WHERE (first_order_id IS NOT NULL)"
+  },
+  {
+    "name": "referrals_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "referrals",
+    "definition": "CREATE UNIQUE INDEX referrals_pkey ON public.referrals USING btree (id)"
+  },
+  {
+    "name": "referrals_referred_id_key",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "referrals",
+    "definition": "CREATE UNIQUE INDEX referrals_referred_id_key ON public.referrals USING btree (referred_id)"
+  },
+  {
+    "name": "idx_subjects_course_active",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "subjects",
+    "definition": "CREATE INDEX idx_subjects_course_active ON public.subjects USING btree (course_id, active)"
+  },
+  {
+    "name": "idx_subjects_course_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "subjects",
+    "definition": "CREATE INDEX idx_subjects_course_id ON public.subjects USING btree (course_id)"
+  },
+  {
+    "name": "idx_subjects_year_active",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "subjects",
+    "definition": "CREATE INDEX idx_subjects_year_active ON public.subjects USING btree (year_id, active)"
+  },
+  {
+    "name": "subjects_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "subjects",
+    "definition": "CREATE UNIQUE INDEX subjects_pkey ON public.subjects USING btree (id)"
+  },
+  {
+    "name": "subjects_year_id_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "subjects",
+    "definition": "CREATE INDEX subjects_year_id_idx ON public.subjects USING btree (year_id)"
+  },
+  {
+    "name": "ucb_external_refunds_order_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "ucb_external_refunds",
+    "definition": "CREATE INDEX ucb_external_refunds_order_id ON public.ucb_external_refunds USING btree (order_id)"
+  },
+  {
+    "name": "ucb_external_refunds_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "ucb_external_refunds",
+    "definition": "CREATE UNIQUE INDEX ucb_external_refunds_pkey ON public.ucb_external_refunds USING btree (refund_id)"
+  },
+  {
+    "name": "ucb_external_refunds_queue",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "ucb_external_refunds",
+    "definition": "CREATE INDEX ucb_external_refunds_queue ON public.ucb_external_refunds USING btree (status, created_at)"
+  },
+  {
+    "name": "verified_quiz_attempts_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "verified_quiz_attempts",
+    "definition": "CREATE UNIQUE INDEX verified_quiz_attempts_pkey ON public.verified_quiz_attempts USING btree (id)"
+  },
+  {
+    "name": "verified_quiz_attempts_test_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "verified_quiz_attempts",
+    "definition": "CREATE INDEX verified_quiz_attempts_test_idx ON public.verified_quiz_attempts USING btree (test_id)"
+  },
+  {
+    "name": "verified_quiz_attempts_user_recent_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "verified_quiz_attempts",
+    "definition": "CREATE INDEX verified_quiz_attempts_user_recent_idx ON public.verified_quiz_attempts USING btree (user_id, created_at DESC)"
+  },
+  {
+    "name": "idx_videos_course_active",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "videos",
+    "definition": "CREATE INDEX idx_videos_course_active ON public.videos USING btree (course_id, active)"
+  },
+  {
+    "name": "idx_videos_course_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "videos",
+    "definition": "CREATE INDEX idx_videos_course_id ON public.videos USING btree (course_id)"
+  },
+  {
+    "name": "idx_videos_free_preview",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "videos",
+    "definition": "CREATE INDEX idx_videos_free_preview ON public.videos USING btree (subject_id) WHERE is_free_preview"
+  },
+  {
+    "name": "idx_videos_year_active",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "videos",
+    "definition": "CREATE INDEX idx_videos_year_active ON public.videos USING btree (year_id, active)"
+  },
+  {
+    "name": "videos_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "videos",
+    "definition": "CREATE UNIQUE INDEX videos_pkey ON public.videos USING btree (id)"
+  },
+  {
+    "name": "videos_subject_id_all_rows_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "videos",
+    "definition": "CREATE INDEX videos_subject_id_all_rows_idx ON public.videos USING btree (subject_id)"
+  },
+  {
+    "name": "videos_subject_id_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "videos",
+    "definition": "CREATE INDEX videos_subject_id_idx ON public.videos USING btree (subject_id) WHERE (active = true)"
+  },
+  {
+    "name": "wallet_credit_consumption_credit_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "wallet_credit_consumption",
+    "definition": "CREATE INDEX wallet_credit_consumption_credit_idx ON public.wallet_credit_consumption USING btree (credit_id)"
+  },
+  {
+    "name": "wallet_credit_consumption_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "wallet_credit_consumption",
+    "definition": "CREATE UNIQUE INDEX wallet_credit_consumption_pkey ON public.wallet_credit_consumption USING btree (entry_id, credit_id)"
+  },
+  {
+    "name": "wallet_credit_policy_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "wallet_credit_policy",
+    "definition": "CREATE UNIQUE INDEX wallet_credit_policy_pkey ON public.wallet_credit_policy USING btree (credit_id)"
+  },
+  {
+    "name": "wallet_ledger_due_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "wallet_ledger",
+    "definition": "CREATE INDEX wallet_ledger_due_idx ON public.wallet_ledger USING btree (available_at) WHERE (status = 'pending'::text)"
+  },
+  {
+    "name": "wallet_ledger_expiry_credit_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "wallet_ledger",
+    "definition": "CREATE INDEX wallet_ledger_expiry_credit_idx ON public.wallet_ledger USING btree (expiry_credit_id)"
+  },
+  {
+    "name": "wallet_ledger_one_credit_per_referral",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "wallet_ledger",
+    "definition": "CREATE UNIQUE INDEX wallet_ledger_one_credit_per_referral ON public.wallet_ledger USING btree (referral_id) WHERE ((entry_type = 'credit'::text) AND (source = 'referral_reward'::text))"
+  },
+  {
+    "name": "wallet_ledger_one_debit_per_order",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "wallet_ledger",
+    "definition": "CREATE UNIQUE INDEX wallet_ledger_one_debit_per_order ON public.wallet_ledger USING btree (order_id) WHERE ((entry_type = 'debit'::text) AND (source = 'order_payment'::text))"
+  },
+  {
+    "name": "wallet_ledger_one_expiry_per_credit",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "wallet_ledger",
+    "definition": "CREATE UNIQUE INDEX wallet_ledger_one_expiry_per_credit ON public.wallet_ledger USING btree (expiry_credit_id) WHERE (entry_type = 'expiry'::text)"
+  },
+  {
+    "name": "wallet_ledger_one_restore_per_order",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "wallet_ledger",
+    "definition": "CREATE UNIQUE INDEX wallet_ledger_one_restore_per_order ON public.wallet_ledger USING btree (order_id) WHERE ((entry_type = 'credit'::text) AND (source = 'order_refund'::text))"
+  },
+  {
+    "name": "wallet_ledger_one_reversal_per_entry",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "wallet_ledger",
+    "definition": "CREATE UNIQUE INDEX wallet_ledger_one_reversal_per_entry ON public.wallet_ledger USING btree (reverses_id) WHERE (entry_type = 'reversal'::text)"
+  },
+  {
+    "name": "wallet_ledger_order_id_all_rows_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "wallet_ledger",
+    "definition": "CREATE INDEX wallet_ledger_order_id_all_rows_idx ON public.wallet_ledger USING btree (order_id)"
+  },
+  {
+    "name": "wallet_ledger_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "wallet_ledger",
+    "definition": "CREATE UNIQUE INDEX wallet_ledger_pkey ON public.wallet_ledger USING btree (id)"
+  },
+  {
+    "name": "wallet_ledger_referral_id_all_rows_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "wallet_ledger",
+    "definition": "CREATE INDEX wallet_ledger_referral_id_all_rows_idx ON public.wallet_ledger USING btree (referral_id)"
+  },
+  {
+    "name": "wallet_ledger_reverses_id_all_rows_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "wallet_ledger",
+    "definition": "CREATE INDEX wallet_ledger_reverses_id_all_rows_idx ON public.wallet_ledger USING btree (reverses_id)"
+  },
+  {
+    "name": "wallet_ledger_user_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "wallet_ledger",
+    "definition": "CREATE INDEX wallet_ledger_user_idx ON public.wallet_ledger USING btree (user_id, created_at DESC)"
+  },
+  {
+    "name": "wallet_order_reservations_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "wallet_order_reservations",
+    "definition": "CREATE UNIQUE INDEX wallet_order_reservations_pkey ON public.wallet_order_reservations USING btree (order_id)"
+  },
+  {
+    "name": "wallet_order_reservations_user_idx",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "wallet_order_reservations",
+    "definition": "CREATE INDEX wallet_order_reservations_user_idx ON public.wallet_order_reservations USING btree (user_id)"
+  },
+  {
+    "name": "idx_years_course_active",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "years",
+    "definition": "CREATE INDEX idx_years_course_active ON public.years USING btree (course_id, active)"
+  },
+  {
+    "name": "idx_years_course_id",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": false,
+    "relation": "years",
+    "definition": "CREATE INDEX idx_years_course_id ON public.years USING btree (course_id)"
+  },
+  {
+    "name": "years_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "public",
+    "unique": true,
+    "relation": "years",
+    "definition": "CREATE UNIQUE INDEX years_pkey ON public.years USING btree (id)"
+  },
+  {
+    "name": "buckets_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "storage",
+    "unique": true,
+    "relation": "buckets",
+    "definition": "CREATE UNIQUE INDEX buckets_pkey ON storage.buckets USING btree (id)"
+  },
+  {
+    "name": "objects_pkey",
+    "ready": true,
+    "valid": true,
+    "schema": "storage",
+    "unique": true,
+    "relation": "objects",
+    "definition": "CREATE UNIQUE INDEX objects_pkey ON storage.objects USING btree (id)"
+  }
+]

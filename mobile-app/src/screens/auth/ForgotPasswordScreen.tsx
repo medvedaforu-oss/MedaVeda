@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   error: { color: COLORS.error, marginTop: SPACING.xs },
   button: { minHeight: 48, justifyContent: "center", backgroundColor: COLORS.accent, padding: SPACING.md, borderRadius: RADIUS.md, marginTop: SPACING.lg },
   disabled: { opacity: 0.6 },
-  buttonText: { color: COLORS.textOnPrimary, fontWeight: "bold", textAlign: "center", fontSize: 16 },
+  buttonText: { color: COLORS.background, fontWeight: "bold", textAlign: "center", fontSize: 16 },
   linkButton: { minHeight: 48, justifyContent: "center", marginTop: SPACING.sm },
   link: { color: COLORS.accentLight, textAlign: "center", fontSize: 16 },
 });

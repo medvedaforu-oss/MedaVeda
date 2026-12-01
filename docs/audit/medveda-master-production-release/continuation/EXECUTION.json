@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-27 UTC",
+  "supabase_project": "xbvenkfmesugrbjuufyw",
+  "package": "in.medveda.app",
+  "authorized_sql_requests": 11,
+  "read_only_sql_transactions": 9,
+  "mutation_envelopes": 2,
+  "control_plane_identity_reads": 1,
+  "hosted_catalog_transactions": 1,
+  "google_oauth_exchanges": 0,
+  "google_product_list_gets": 0,
+  "google_production_sku_gets": 0,
+  "edge_deployments": 0,
+  "worker_invocations_or_activations": 0,
+  "financial_dml": 0,
+  "production_customer_rows_read": 0,
+  "remote_aab_builds": 0,
+  "signing_changes": 0,
+  "play_console_mutations": 0,
+  "backup_operations": 0,
+  "unauthorized_changes": 0,
+  "specialists_spawned": 3,
+  "specialist_execution_tools_available": false,
+  "specialist_mode": "Real independent evidence reviews from parent-supplied excerpts; no child tool execution.",
+  "parent_executable_parallel_work": "Promise.allSettled local preservation/hash/config reads alongside independent work; local new-envelope PG verification overlapped release evidence preparation. Hosted SQL was serialized to avoid read/DDL contention.",
+  "new_local_checks": "New remaining-Play envelope success, repeat rejection, forced lane-ledger failure with full public function/index/column rollback proof; six indexes ready and new contracts installed on local fixture.",
+  "retained_tests": "29 passing final suites and prior local owner/foreign/refund/Razorpay/125 Wallet-Referral assertions reused; no unchanged audit replay.",
+  "initial_harness_failures": [
+    "Attempted reuse of old task-owned local PG cluster: directory already removed by prior cleanup; no process/database started. New isolated fixture used for new packaging verification.",
+    "Initial archive-versus-current-config check failed because frozen archives intentionally use per-function minimal config; corrected comparison to original archive-member hashes and source closures passed."
+  ],
+  "google_blocker": "Existing local credential parses and matches app Firebase project, but approved account/current deployment-source identity is UNKNOWN. Requested non-secret source confirmation; no credential exchange attempted."
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "nspname": "extensions",
+    "owner": "postgres",
+    "acl": "{postgres=UC/postgres,anon=U/postgres,authenticated=U/postgres,service_role=U/postgres,dashboard_user=UC/postgres}",
+    "anon_create": false,
+    "authenticated_create": false,
+    "service_create": false
+  },
+  {
+    "nspname": "storage",
+    "owner": "supabase_admin",
+    "acl": "{supabase_admin=UC/supabase_admin,postgres=U*/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin,supabase_storage_admin=U*C*/supabase_admin,dashboard_user=UC/supabase_admin}",
+    "anon_create": false,
+    "authenticated_create": false,
+    "service_create": false
+  },
+  {
+    "nspname": "public",
+    "owner": "pg_database_owner",
+    "acl": "{pg_database_owner=UC/pg_database_owner,=U/pg_database_owner,postgres=U/pg_database_owner,anon=U/pg_database_owner,authenticated=U/pg_database_owner,service_role=U/pg_database_owner}",
+    "anon_create": false,
+    "authenticated_create": false,
+    "service_create": false
+  }
+]

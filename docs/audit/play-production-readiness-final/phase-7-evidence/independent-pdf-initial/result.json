@@ -1,0 +1,8 @@
+{
+  "command": [
+    "node",
+    "docs/audit/play-production-readiness-final/phase-7-evidence/independent-pdf.cjs"
+  ],
+  "exit": 0,
+  "seconds": 0.81
+}

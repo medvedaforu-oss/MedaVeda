@@ -1,0 +1,38 @@
+REQUIRED INSTALLED-DEVICE ACCEPTANCE — NOT EXECUTED
+No AAB/APK build, version change, emulator screenshot or physical-device visual
+verification occurred. Available local hook/component harnesses exercised source
+layout contracts only. These are not Yoga measurements or TalkBack acceptance.
+
+Use a separately authorized signed AAB and licensed dedicated accounts after
+hosted parity and release approval. Keep standalone financial hold in place.
+- 320dp and 360dp portrait; landscape; 100/150/200% system font; display scaling;
+  cutouts/status bar; gesture and three-button navigation; keyboard visible.
+- Login, registration, password reset: all fields/buttons/errors reachable with
+  keyboard open, focus order, visible validation, readable primary actions.
+- Home: independent failures, empty and cached stale states, retry, pull refresh,
+  long course/package names, notification errors and badge behavior.
+- Store/product/checkout: large titles, adaptive posters, separate content/buy
+  targets, disabled states, safe insets, checkout/recovery scrolling and full IDs.
+- Purchases: owner-only rows, pending/failed/refunded badges, Play restore counts,
+  Razorpay status check, bundle year selection, repeated taps and support path.
+  Opening requires server entitlement; late/cancelled receipt races need the same
+  licensed-device acceptance as H03. Do not launch another payment to resolve one.
+- Profile/edit: initial failure never creates a blank editable form; unavailable
+  statistics never appear as zero. Name/phone partial-save and uncertain-outcome
+  reload; sign out/A-B-A switch mid-read/save; profiles.name is authoritative.
+- Notes/PDF: unchanged free-preview/paid signing/offline owner checks; expired
+  entitlement and revocation; normal pages, toolbar and failure dialog readable.
+- Question Papers: public metadata stays public, signed PDF still requires the
+  existing session/RLS. Network/sign/read/render stalls; 45s download deadline;
+  cancel/back/unmount; retry; Android picker background/resume; denial and 120s
+  picker expiry; account/course switch during picker; late create/write cleanup;
+  full disk and destination revocation; never export paid Notes via this flow.
+- Quiz: large text and wrapped navigation/actions; timing, back confirmations,
+  offline signatures and server answer restrictions preserved.
+- TalkBack/switch access: focus order, labels, state changes, 48dp actionable
+  targets, no clipped focus rings, announcements for loading/error/save/recovery.
+- Verify text contrast on actual displays, disabled/spinner states and screenshots.
+  Automated 4.5:1 action-text checks cover the explicitly listed source styles.
+- iOS export menu/cache lifetime and browser PDF object/download behavior require
+  their own acceptance if those platforms are supported; local mocks do not prove
+  native cancellation or file-provider latency. Timers require a running JS thread.

@@ -1,5 +1,9 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const {load}=require('./load.cjs');
+const route=process.env.MEDVEDA_PLAY_TEST_ROUTE || 'standalone-testing';
+assert.ok(['production','standalone-testing'].includes(route));
+const creator=route==='production'?'create-play-order':'create-standalone-play-order';
+const verifier=route==='production'?'verify-play-purchase':'verify-standalone-play-purchase';
 const plain=x=>JSON.parse(JSON.stringify(x)), tick=()=>new Promise(r=>setImmediate(r));
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
 const attempt={userId:'owner',internalOrderId:'11111111-1111-4111-8111-111111111111',productId:'notes',productTitle:'Notes',playSku:'price_5'};
@@ -24,12 +28,13 @@ function setup(enabled=true){
  const ports={projectUrl:'https://billing.invalid',AsyncStorage:{getItem:async k=>s.stored.get(k)??null,setItem:async(k,v)=>{s.stored.set(k,v);await s.onSave?.()},removeItem:async k=>s.stored.delete(k)},
  Platform:{OS:'android'},Application:{applicationId:'in.medveda.app',nativeApplicationVersion:'synthetic'},
  sha256:hash,purchasesEnabled:enabled,getAuthEpoch:()=>s.epoch,
- getOrdersByUser:async uid=>{s.orderUser=uid;return s.orders},
+ getPlayOrderById:async (uid,id)=>{s.orderUser=uid;const o=s.orders.find(o=>o.id===id&&o.provider==='play');return o?{userId:uid,...o}:null},
+ findPlayOrderForReceipt:async (uid,sku,matches)=>{s.orderUser=uid;return s.orders.map(o=>({userId:uid,...o})).find(o=>o.provider==='play'&&o.playSku===sku&&matches(o))??null},
  supabase:{auth:{getSession:async()=>({data:{session:s.user?{user:{id:s.user},access_token:'synthetic-session'}:null}})},rpc:async(name,args)=>{s.rpc={name,args};return {data:s.fulfillment??{success:false,pending:true},error:null}}},
  getNativeBilling:async()=>iap,
  fetch:async(url,init)=>{assert.equal(new URL(url).hostname,'billing.invalid');s.calls.push({url,init});return s.reply(url,init)},
  setTimeout:(fn,ms)=>{const key=Symbol();s.timers.set(key,{fn,ms});return key},clearTimeout:key=>s.timers.delete(key)};
- s.ports=ports;s.api=factory.createStandalonePlayBilling(ports);s.api.subscribePlayBilling(e=>s.events.push(e));s.seed=()=>s.stored.set('medveda:play-attempt:owner',JSON.stringify(attempt));return s;
+ s.iap=iap;s.ports=ports;s.api=factory.createStandalonePlayBilling(ports,route);s.api.subscribePlayBilling(e=>s.events.push(e));s.seed=()=>s.stored.set('medveda:play-attempt:owner',JSON.stringify(attempt));return s;
 }
 test('disabled gate blocks new order/catalog/purchase before native or HTTP',async()=>{
  const s=setup(false);for(const work of [()=>s.api.createPlayOrder('notes'),()=>s.api.fetchMatchingPlayProduct('price_5',5),()=>s.api.startPlayPurchase(attempt,'offer')])await assert.rejects(work(),/Standalone/);
@@ -44,17 +49,17 @@ test('native initializes once; request binds account/order and persists before d
 test('pending never verifies or grants; purchased confirms through exact backend interface',async()=>{
  const s=setup();await s.api.startPlayPurchase(attempt,'offer');s.updated(receipt('pending'));await tick();assert.equal(s.events.at(-1).type,'pending');assert.equal(s.calls.length,0);
  s.updated(receipt());await tick();await tick();assert.equal(s.events.at(-1).type,'success');assert.equal(s.stored.size,0);
- assert.equal(s.calls.length,1);assert.ok(s.calls[0].url.endsWith('/functions/v1/verify-standalone-play-purchase'));
+ assert.equal(s.calls.length,1);assert.ok(s.calls[0].url.endsWith('/functions/v1/'+verifier));
  assert.deepEqual(JSON.parse(s.calls[0].init.body),{purchaseToken:'synthetic-purchase-token',productId:'notes',internalOrderId:attempt.internalOrderId});
  assert.equal(s.calls[0].init.headers['x-medveda-application-id'],'in.medveda.app');
 });
-test('concurrent duplicate native events verify once; later replay relies on server idempotency',async()=>{
+test('duplicate native events verify once per authenticated epoch',async()=>{
  const s=setup();s.seed();await s.api.ensurePlayBilling();let resolve;s.reply=()=>new Promise(r=>resolve=r);
  s.updated(receipt());s.updated(receipt());await tick();assert.equal(s.calls.length,1);
  resolve(Response.json({success:true}));await tick();await tick();assert.equal(s.events.filter(x=>x.type==='success').length,1);
  s.orders=[{id:attempt.internalOrderId,provider:'play',playSku:'price_5',productId:'notes'}];
- s.reply=async()=>Response.json({success:true});s.updated(receipt());await tick();await tick();assert.equal(s.calls.length,2);
- assert.equal(JSON.parse(s.calls[1].init.body).internalOrderId,attempt.internalOrderId);
+ s.reply=async()=>Response.json({success:true});s.updated(receipt());await tick();await tick();assert.equal(s.calls.length,1);
+ assert.equal(s.events.filter(x=>x.type==='success').length,1);
 });
 test('native listener cancellation clears only owner attempt without verification',async()=>{
  const s=setup();await s.api.startPlayPurchase(attempt,'offer');s.errored({code:'user-cancelled'});await tick();assert.equal(s.events.at(-1).type,'cancel');assert.equal(s.stored.size,0);assert.equal(s.calls.length,0);
@@ -128,7 +133,7 @@ test('native product lookup requires exact SKU, INR and one standard offer',asyn
 test('server order interface preserves server price/BUY option and owner expectation',async()=>{
  const s=setup();s.reply=async()=>Response.json({internalOrderId:attempt.internalOrderId,playSku:'price_5',amountInr:5,purchaseOptionId:'buy'});
  const order=await s.api.createPlayOrder('notes','owner');assert.equal(order.amountInr,5);assert.equal(order.purchaseOptionId,'buy');
- assert.ok(s.calls[0].url.endsWith('/create-standalone-play-order'));assert.deepEqual(JSON.parse(s.calls[0].init.body),{productId:'notes'});
+ assert.ok(s.calls[0].url.endsWith('/'+creator));assert.deepEqual(JSON.parse(s.calls[0].init.body),route==='production'?{productId:'notes',billingMode:'standard-play'}:{productId:'notes'});
  s.switchUser('other');await assert.rejects(s.api.createPlayOrder('notes','owner'),/account changed/);assert.equal(s.calls.length,1);
  for(const code of ['price_tier_failed','price_tier_pending']){s.switchUser('owner');s.reply=async()=>Response.json({error:code},{status:400});await assert.rejects(s.api.createPlayOrder('notes','owner'),code==='price_tier_failed'?/unavailable/:/prepared/);}
 });
@@ -196,7 +201,7 @@ test('settled and consumed reusable SKU permits a second distinct Notes checkout
  const s=setup();await s.api.startPlayPurchase(attempt,'offer');s.updated(receipt());await tick();await tick();
  assert.equal(s.events.at(-1).type,'success');assert.equal(s.stored.size,0);
  const next={...attempt,internalOrderId:'22222222-2222-4222-8222-222222222222',productId:'other-notes'};
- s.reply=async url=>Response.json(url.endsWith('/create-standalone-play-order')
+ s.reply=async url=>Response.json(url.endsWith('/'+creator)
   ?{internalOrderId:next.internalOrderId,playSku:'price_5',amountInr:5,purchaseOptionId:'buy'}
   :{success:true,internalOrderId:next.internalOrderId});
  const order=await s.api.createPlayOrder(next.productId,'owner');assert.equal(order.playSku,attempt.playSku);
@@ -204,4 +209,160 @@ test('settled and consumed reusable SKU permits a second distinct Notes checkout
  s.updated(receipt('purchased',{purchaseToken:'second-synthetic-token',obfuscatedProfileIdAndroid:hash(next.internalOrderId)}));
  await tick();await tick();assert.equal(s.stored.size,0);assert.equal(s.events.at(-1).attempt.productId,'other-notes');
  assert.equal(s.events.at(-1).type,'success');
+});
+
+test('empty native results emit bounded pending and retain owner hint',async()=>{
+ for(const result of [undefined,null,[],{}]) {
+  const s=setup();s.nativeRequest=async()=>result;
+  await s.api.startPlayPurchase(attempt,'offer');
+  assert.equal(s.events.at(-1).type,'pending');assert.equal(s.calls.length,0);
+  assert.equal(s.timers.size,0);assert.equal(s.stored.size,1);
+  await assert.rejects(s.api.createPlayOrder('another','owner'),/awaiting/);
+ }
+});
+test('returned paid receipt verifies without an update callback',async()=>{
+ const s=setup();s.nativeRequest=async()=>[receipt()];await s.api.startPlayPurchase(attempt,'offer');
+ assert.equal(s.calls.length,1);assert.equal(s.events.at(-1).type,'success');
+ assert.equal(s.stored.size,0);assert.equal(s.timers.size,0);
+});
+test('returned and callback receipts in either order verify and emit success once',async()=>{
+ for(const when of ['before-return','after-return','while-verifying']) {
+  const s=setup();s.orders=[{id:attempt.internalOrderId,provider:'play',productId:'notes',playSku:'price_5'}];
+  let finish;
+  if(when==='while-verifying')s.reply=()=>new Promise(resolve=>finish=resolve);
+  s.nativeRequest=async()=>{if(when!=='after-return')s.updated(receipt());return [receipt(),receipt()]};
+  const work=s.api.startPlayPurchase(attempt,'offer');await tick();
+  if(finish){finish(Response.json({success:true}));await tick()}
+  await work;s.updated(receipt());await tick();await tick();
+  assert.equal(s.calls.length,1,when);assert.equal(s.events.filter(e=>e.type==='success').length,1,when);
+ }
+});
+test('returned pending receipt never verifies and outranks later cancellation',async()=>{
+ const s=setup();s.nativeRequest=async()=>receipt('pending');await s.api.startPlayPurchase(attempt,'offer');
+ s.errored({code:'user-cancelled'});await tick();
+ assert.equal(s.events.at(-1).type,'pending');assert.equal(s.stored.size,1);assert.equal(s.calls.length,0);
+});
+test('returned client purchased state is not proof of payment',async()=>{
+ const s=setup();s.nativeRequest=async()=>receipt();s.reply=async()=>Response.json({error:'receipt rejected'},{status:403});
+ await s.api.startPlayPurchase(attempt,'offer');assert.equal(s.events.at(-1).type,'error');
+ assert.equal(s.events.some(e=>e.type==='success'),false);assert.equal(s.stored.size,1);
+});
+test('late update callback recovers after empty dispatch',async()=>{
+ const s=setup();await s.api.startPlayPurchase(attempt,'offer');assert.equal(s.events.at(-1).type,'pending');
+ s.updated(receipt());await tick();await tick();assert.equal(s.events.at(-1).type,'success');assert.equal(s.stored.size,0);
+});
+test('orphaned hint reports pending instead of an all-zero restore',async()=>{
+ const s=setup();s.seed();const r=await s.api.restorePlayPurchases();
+ assert.equal(r.pending,1);assert.equal(r.confirmed,0);assert.equal(r.recoverableErrors,0);
+ assert.equal(s.events.at(-1).attempt.internalOrderId,attempt.internalOrderId);
+ assert.equal(s.events.at(-1).type,'pending');assert.equal(s.stored.size,1);
+ await assert.rejects(s.api.createPlayOrder('another','owner'),/awaiting/);
+});
+test('no native receipts and no hint is distinct from a recovery failure',async()=>{
+ const s=setup();const empty=await s.api.restorePlayPurchases();
+ assert.equal(Object.values(empty).reduce((a,b)=>a+b,0),0);
+ s.seed();s.iap.getAvailablePurchases=async()=>{throw Error('native unavailable')};
+ const failed=await s.api.restorePlayPurchases();assert.equal(failed.pending,1);assert.equal(failed.recoverableErrors,1);assert.equal(s.stored.size,1);
+ s.iap.getAvailablePurchases=async()=>[receipt()];assert.equal((await s.api.restorePlayPurchases()).confirmed,1);
+});
+test('process restart and resume recover the original owner/order without relaunch',async()=>{
+ const first=setup();await first.api.startPlayPurchase(attempt,'offer');
+ const restarted=setup(false);restarted.stored=first.stored;restarted.purchases=[receipt()];
+ assert.equal((await restarted.api.restorePlayPurchases()).confirmed,1);
+ assert.equal(restarted.requests.length,0);assert.equal(restarted.stored.size,0);
+});
+test('timed-out dispatch verifies a late owner-bound native return without a listener',async()=>{
+ const s=setup();let resolve;s.nativeRequest=()=>new Promise(r=>resolve=r);
+ const work=s.api.startPlayPurchase(attempt,'offer');await tick();[...s.timers.values()][0].fn();await work;
+ resolve([receipt()]);await tick();await tick();assert.equal(s.calls.length,1);
+ assert.equal(s.events.at(-1).type,'success');assert.equal(s.stored.size,0);
+ assert.equal(s.requests.length,1);
+});
+
+test('purchased callback arriving during pending lookup is processed after it',async()=>{
+ const s=setup();s.seed();await s.api.ensurePlayBilling();
+ const original=s.ports.AsyncStorage.getItem;let release;
+ s.ports.AsyncStorage.getItem=k=>new Promise(resolve=>{release=()=>resolve(original(k))});
+ s.updated(receipt('pending'));await tick();s.updated(receipt());await tick();
+ s.ports.AsyncStorage.getItem=original;release();await tick();await tick();
+ assert.equal(s.calls.length,1);assert.equal(s.events.at(-1).type,'success');assert.equal(s.stored.size,0);
+});
+
+test('cancel callback cannot discard a returned paid receipt still in native dispatch',async()=>{
+ const s=setup();let release;s.nativeRequest=()=>new Promise(resolve=>release=resolve);
+ const work=s.api.startPlayPurchase(attempt,'offer');await tick();s.errored({code:'user-cancelled'});await tick();
+ assert.equal(s.stored.size,1,'keep provenance until native dispatch resolves');
+ release([receipt()]);await work;await tick();
+ assert.equal(s.calls.length,1);assert.equal(s.events.at(-1).type,'success');assert.equal(s.stored.size,0);
+});
+
+test('late native receipts cannot cross an account epoch and remain restorable by the owner',async()=>{
+ const s=setup();let release;s.nativeRequest=()=>new Promise(resolve=>release=resolve);
+ const work=s.api.startPlayPurchase(attempt,'offer');await tick();[...s.timers.values()][0].fn();await work;
+ s.switchUser('other');release([receipt()]);await tick();assert.equal(s.calls.length,0);assert.equal(s.stored.size,1);
+ s.switchUser('owner');s.purchases=[receipt()];assert.equal((await s.api.restorePlayPurchases()).confirmed,1);
+ assert.equal(s.requests.length,1);assert.equal(s.stored.size,0);
+});
+
+test('late verification hold and duplicate return/listener preserve one recoverable attempt',async()=>{
+ const s=setup();let release;s.nativeRequest=()=>new Promise(resolve=>release=resolve);
+ s.reply=async()=>Response.json({success:false,pending:true,error:'Held; contact support, do not pay again.'},{status:409});
+ const work=s.api.startPlayPurchase(attempt,'offer');await tick();[...s.timers.values()][0].fn();await work;
+ release([receipt(),receipt()]);s.updated(receipt());await tick();await tick();
+ assert.equal(s.events.some(e=>e.type==='success'),false);assert.equal(s.stored.size,1);
+ assert.equal(s.events.at(-1).type,'pending');assert.equal(s.requests.length,1);
+});
+
+test('deferred cancellation with an empty return still releases an unpaid checkout',async()=>{
+ const s=setup();let release;s.nativeRequest=()=>new Promise(resolve=>release=resolve);
+ const work=s.api.startPlayPurchase(attempt,'offer');await tick();s.errored({code:'user-cancelled'});await tick();
+ release([]);await work;await tick();assert.equal(s.stored.size,0);assert.equal(s.calls.length,0);
+ assert.equal(s.events.at(-1).type,'cancel');assert.equal(s.timers.size,0);
+});
+
+test('purchased transition survives a failed concurrent pending lookup',async()=>{
+ const s=setup();s.seed();await s.api.ensurePlayBilling();
+ const original=s.ports.AsyncStorage.getItem;let fail;
+ s.ports.AsyncStorage.getItem=()=>new Promise((_resolve,reject)=>{fail=reject});
+ s.updated(receipt('pending'));await tick();s.updated(receipt());await tick();
+ s.ports.AsyncStorage.getItem=original;fail(Error('temporary storage failure'));await tick();await tick();
+ assert.equal(s.calls.length,1);assert.equal(s.events.at(-1).type,'success');assert.equal(s.stored.size,0);
+});
+test('partial listener registration failure removes installed listener and can retry',async()=>{
+ const s=setup();const original=s.iap.purchaseErrorListener;
+ s.iap.purchaseErrorListener=()=>{throw Error('registration failed')};
+ await assert.rejects(s.api.ensurePlayBilling(),/registration/);assert.equal(s.removed,1);
+ s.iap.purchaseErrorListener=original;await s.api.ensurePlayBilling();assert.ok(s.errored);
+});
+test('stalled durable save is bounded and cannot dispatch native payment',async()=>{
+ const s=setup();s.onSave=()=>new Promise(()=>{});
+ const work=s.api.startPlayPurchase(attempt,'offer');const rejected=assert.rejects(work,/timed out/);
+ await tick();assert.equal(s.requests.length,0);[...s.timers.values()][0].fn();await rejected;
+ assert.equal(s.requests.length,0);assert.equal(s.timers.size,0);
+});
+test('structured server hold remains pending and preserves support message',async()=>{
+ const s=setup();s.seed();s.purchases=[receipt()];
+ s.reply=async()=>Response.json({success:false,pending:true,code:'standalone_test_isolation_hold',error:'Contact support; do not pay again.'},{status:409});
+ const r=await s.api.restorePlayPurchases();assert.equal(r.pending,1);assert.equal(r.failed,0);
+ assert.match(s.events.at(-1).message,/do not pay again/);assert.equal(s.stored.size,1);
+});
+test('unproven paid hint and malformed hints remain recoverable without grants',async()=>{
+ for(const malformed of [false,true]) {
+  const s=setup();s.seed();if(malformed)s.stored.set('medveda:play-attempt:owner','invalid-json');
+  s.orders=[{id:attempt.internalOrderId,provider:'play',status:'paid'}];
+  const r=await s.api.restorePlayPurchases();assert.equal(r.pending,1);assert.equal(r.confirmed,0);assert.equal(s.stored.size,1);
+  assert.equal(r.recoverableErrors,malformed?1:0);
+ }
+});
+test('malformed hint survives unrelated or server-unmatched receipts',async()=>{
+ const s=setup();s.stored.set('medveda:play-attempt:owner','invalid-json');s.purchases=[receipt()];
+ const r=await s.api.restorePlayPurchases();assert.equal(r.pending,1);assert.equal(r.recoverableErrors,1);
+ assert.equal(s.stored.get('medveda:play-attempt:owner'),'invalid-json');assert.equal(s.calls.length,0);
+});
+test('backgrounded checkout returns pending and recovers on resume without relaunch',async()=>{
+ const s=setup();let foreground=true;s.nativeRequest=async()=>{foreground=false;return []};
+ await s.api.startPlayPurchase(attempt,'offer',()=>foreground);
+ assert.equal(s.events.at(-1).type,'pending');assert.equal(s.stored.size,1);
+ foreground=true;s.purchases=[receipt()];assert.equal((await s.api.restorePlayPurchases()).confirmed,1);
+ assert.equal(s.requests.length,1);assert.equal(s.stored.size,0);
 });

@@ -58,7 +58,7 @@ tests['AUD-002']=async()=>{
 tests['AUD-005']=async()=>{
  for(const outcome of ['reject','null']){
  const h=harness();let retry=false;
- const Screen=load('mobile-app/src/screens/referral/ReferralTermsScreen.tsx',{react:h.react,'react/jsx-runtime':jsx,'react-native':native,...themes,'@react-navigation/native':{useNavigation:()=>nav},'../../services/referralsService':{fetchReferralSettings:async()=>{if(retry)return {friendDiscountPercent:10,walletProductTypes:[]};if(outcome==='reject')throw Error('offline');return null},formatRupees:x=>String(x),walletProductsText:()=>''}}).default;
+ const Screen=load('mobile-app/src/screens/referral/ReferralTermsScreen.tsx',{react:h.react,'react/jsx-runtime':jsx,'react-native':native,...themes,'@react-navigation/native':{useNavigation:()=>nav},'../../config/paymentProvider':{paymentProvider:'razorpay'},'../../services/referralsService':{fetchReferralSettings:async()=>{if(retry)return {friendDiscountPercent:10,walletProductTypes:[]};if(outcome==='reject')throw Error('offline');return null},formatRupees:x=>String(x),walletProductsText:()=>''}}).default;
  const nav={goBack(){}};const render=()=>nodes(h.render(Screen));render();await tick();assert.ok(!render().some(n=>n.type==='Spinner'),outcome+' must finish loading');
  const button=render().find(n=>n.props?.accessibilityLabel==='Retry referral terms');assert.ok(button,'error must offer retry');retry=true;await button.props.onPress();await tick();assert.ok(render().some(n=>n.props?.children==='Referral terms'));
  }

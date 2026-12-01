@@ -14,12 +14,13 @@ function screenFor(resource, react, auth, recovery = async () => false, provider
   const mocks = {
     react, 'react/jsx-runtime': jsx,
     'react-native': { View: 'View', Text: 'Text', FlatList: 'List', ActivityIndicator: 'Spinner', StyleSheet: { create: x => x } },
-    '@react-navigation/native': { useFocusEffect: fn => react.useEffect(fn, [fn]) },
-    '../../hooks/usePurchaseResource': { __esModule: true, default: resource }, '../../services/authState': auth,
+    '@react-navigation/native': { useNavigation: () => ({ navigate() {} }), useFocusEffect: fn => react.useEffect(fn, [fn]) },
+    '../../hooks/usePurchaseResource': { __esModule: true, default: resource }, '../../services/authState': { getAuthEpoch: () => 0, ...auth },
+    '../../services/purchaseNavigation': {fetchPurchaseDestinations:async()=>{throw Error('Unexpected navigation');}},
     '../../services/purchasesService': {},
     '../../config/paymentProvider': { paymentProvider: provider }, '../../services/paymentService': { recoverMyPendingPayments: recovery },
   };
-  for (const name of ['EmptyState', 'ErrorState', 'BottomNav']) mocks['../../components/' + name] = { __esModule: true, default: name };
+  for (const name of ['EmptyState', 'ErrorState', 'BottomNav', 'CustomButton']) mocks['../../components/' + name] = { __esModule: true, default: name };
   for (const [file, key] of [['colors', 'COLORS'], ['fonts', 'FONT'], ['spacing', 'SPACING'], ['radius', 'RADIUS'], ['shadows', 'SHADOW']]) mocks['../../theme/' + file] = { [key]: {} };
   return load('mobile-app/src/screens/purchases/MyPurchasesScreen.tsx', mocks).default;
 }
@@ -107,10 +108,10 @@ function liveScreen() {
       '../utils/caseConvert': load('mobile-app/src/utils/caseConvert.ts', {}),
     });
     const service = serviceFor(repository.getPurchasesByUser);
-    const a = await service.fetchMyPurchases(); assert.equal(reads, 1); assert.deepEqual(ids(a), ['alice-success']);
-    assert.equal(a[0].purchasedAt, Date.parse('2026-11-10T00:00:00Z'));
+    const a = await service.fetchOwnedScopes(); assert.equal(reads, 1); assert.deepEqual(ids(a), ['alice-success']);
+    assert.equal(a[0].createdAt, '2026-11-10T00:00:00Z');
     assert.deepEqual(filters, [['user_id', 'alice'], ['status', 'success']]);
-    assert.deepEqual(ids(await service.fetchMyPurchases('bob')), ['bob-success']);
+    assert.deepEqual(ids(await service.fetchOwnedScopes('bob')), ['bob-success']);
   });
   await test('no user means empty history without repository reads', async () => {
     const service = serviceFor(() => { throw Error('unexpected query'); }, { getCurrentUser: () => null });
@@ -136,8 +137,19 @@ function liveScreen() {
       const texts = nodes(list.props.renderItem({ item })).map(n => n.props?.children);
       assert.ok(texts.some(t => Array.isArray(t) && t[0] === '₹' && t[1] === item.amount));
       assert.ok(texts.includes(new Date(input.find(p => p.id === item.id).createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })));
-      // Refunded is filtered by the repository; its existing fallback is preserved, not expanded by MV012.
-      assert.ok(texts.includes({ success: '✅ Paid', pending: '⏳ Pending', failed: '❌ Failed', refunded: '✅ Paid' }[item.status]));
+      assert.ok(texts.includes({ success: '✅ Paid', pending: '⏳ Pending', failed: '❌ Failed', refunded: 'Refunded' }[item.status]));
+    }
+    h.unmount();
+  });
+  await test('every unresolved/reversed history state has an accurate badge and never appears paid', async () => {
+    const expected = { created: '⏳ Awaiting payment', cancelled: 'Cancelled', duplicate: 'Payment review required',
+      chargeback: 'Reversed', unexpected: 'Status unavailable', missing: 'Status unavailable' };
+    const h = harness(), Screen = screenFor(() => ({ value: [], loading: false, refresh() {} }), h.react, { getCurrentUser: () => ({ id: 'alice' }) });
+    const list = nodes(h.render(Screen)).find(n => n.type === 'List');
+    for (const [status, label] of Object.entries(expected)) {
+      const tree = nodes(list.props.renderItem({ item: { id: status, title: status, status: status === 'missing' ? undefined : status } }));
+      const text = tree.map(n => n.props?.children);
+      assert.ok(text.includes(label)); assert.ok(!text.includes('✅ Paid'));
     }
     h.unmount();
   });

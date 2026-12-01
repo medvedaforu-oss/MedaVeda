@@ -16,8 +16,8 @@ import useStreak from "../hooks/useStreak";
 type Props = {
   name: string;
   email: string;
-  progressPercentage: number;
-  purchasedCount: number;
+  progressPercentage: number | null;
+  purchasedCount: number | null;
   // e.g. "BAMS · 1st Year" - the student's current course and year.
   courseLabel?: string;
   onPress?: () => void;
@@ -54,27 +54,27 @@ export default function StudentProfileCard({
         </View>
 
         <View style={styles.info}>
-          <Text style={styles.name} numberOfLines={1}>
+          <Text style={styles.name} >
             {name}
           </Text>
-          <Text style={styles.email} numberOfLines={1}>
+          <Text style={styles.email} >
             {email}
           </Text>
           {!!courseLabel && (
-            <Text style={styles.courseLabel} numberOfLines={1}>
+            <Text style={styles.courseLabel} >
               🎓 {courseLabel}
             </Text>
           )}
 
           <View style={styles.metaRow}>
             <Text style={styles.badgeText}>
-              📦 {purchasedCount} {purchasedCount === 1 ? "package" : "packages"}
+              {purchasedCount === null ? "Packages unavailable" : `📦 ${purchasedCount} ${purchasedCount === 1 ? "package" : "packages"}`}
             </Text>
             {!streakLoading && (streakError ? <Text style={styles.badgeText}>Streak unavailable</Text> : <StreakBadge days={currentStreak} />)}
           </View>
         </View>
 
-        <ProgressRing percentage={progressPercentage} size={72} strokeWidth={7} label="progress" />
+        {progressPercentage === null ? <Text style={styles.badgeText}>Progress unavailable</Text> : <ProgressRing percentage={progressPercentage} size={72} strokeWidth={7} label="progress" />}
       </View>
     </AnimatedPressable>
   );
@@ -83,6 +83,7 @@ export default function StudentProfileCard({
 const styles = StyleSheet.create({
   card: {
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "center",
     backgroundColor: COLORS.card,
     borderRadius: RADIUS.lg,
@@ -128,6 +129,7 @@ const styles = StyleSheet.create({
   info: {
     flex: 1,
     paddingRight: SPACING.sm,
+    minWidth: 120,
   },
 
   name: {
@@ -151,6 +153,7 @@ const styles = StyleSheet.create({
 
   metaRow: {
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "center",
     marginTop: 10,
     gap: 8,

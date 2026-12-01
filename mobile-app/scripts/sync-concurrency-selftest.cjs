@@ -4,6 +4,7 @@ const vm = require('node:vm');
 const ts = require('../node_modules/typescript');
 let resolveNetwork, calls = 0, reads = 0, fail = false;
 const mocks = {
+ './quizProgressEvents': { notifyQuizProgress() {} },
  '@react-native-community/netinfo': { __esModule: true, default: { fetch: () => { calls++; return fail ? Promise.reject(Error('offline')) : new Promise(r => { resolveNetwork = r; }); } } },
  '../config/database': { OFFLINE_DB_SUPPORTED: true, getDb: () => ({ getAllSync: () => { reads++; return []; } }) },
  '../config/supabase': { supabase: {auth:{getSession:async()=>({data:{session:{user:{id:'student'},access_token:'fixture'}}})}} }, '../utils/logger': { logDebug: () => {} }, '../services/authState': {},

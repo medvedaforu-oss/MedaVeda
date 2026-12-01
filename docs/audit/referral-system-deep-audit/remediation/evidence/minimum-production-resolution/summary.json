@@ -1,0 +1,32 @@
+{
+  "test": {
+    "candidate_concurrency_groups": 150,
+    "original_failure_ids_resolved": 4,
+    "original_negative_controls": 8,
+    "rollback_timeout_independence_controls": 8,
+    "financial_scenarios": 21,
+    "financial_executions": 42,
+    "financial_differences": 0,
+    "lifecycle_groups": 6,
+    "refund_reversal_groups": 10
+  },
+  "production": {
+    "candidate_concurrency_groups": 150,
+    "original_failure_ids_resolved": 4,
+    "original_negative_controls": 8,
+    "rollback_timeout_independence_controls": 8,
+    "financial_scenarios": 21,
+    "financial_executions": 42,
+    "financial_differences": 0,
+    "lifecycle_groups": 6,
+    "refund_reversal_groups": 10
+  },
+  "contracts": {
+    "groups": 39,
+    "all_pass": true
+  },
+  "final_checks": {
+    "groups": 37,
+    "all_expected_outcomes": true
+  }
+}

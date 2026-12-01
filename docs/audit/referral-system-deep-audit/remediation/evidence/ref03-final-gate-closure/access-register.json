@@ -1,0 +1,39 @@
+{
+  "authorization": "User's final REF-03 deployment gate closure request: one bounded read-only production verification",
+  "operations_in_order": [
+    {
+      "tool": "supabase_get_project",
+      "input_id": "xbvenkfmesugrbjuufyw",
+      "verified_result": {
+        "id": "xbvenkfmesugrbjuufyw",
+        "ref": "xbvenkfmesugrbjuufyw",
+        "organization_id": "wkqgfqmqukvhyyrlarzg",
+        "organization_slug": "wkqgfqmqukvhyyrlarzg",
+        "name": "MedVeda",
+        "region": "ap-northeast-2",
+        "status": "ACTIVE_HEALTHY",
+        "database_host": "db.xbvenkfmesugrbjuufyw.supabase.co",
+        "management_database_version": "17.6.1.147"
+      },
+      "target_match": true
+    },
+    {
+      "tool": "supabase_execute_sql",
+      "project_id": "xbvenkfmesugrbjuufyw",
+      "query_artifact": "production-verification.sql",
+      "decoded_response_artifact": "production-verification.json",
+      "response_observed_at": "2026-11-30T12:47:42.823168+00:00",
+      "read_only": true,
+      "statement_timeout": "10s",
+      "lock_timeout": "2s",
+      "idle_in_transaction_timeout": "15s",
+      "customer_rows_exported": 0,
+      "stored_migration_sql_exported": false,
+      "financial_rpc_invocations": 0
+    }
+  ],
+  "further_production_accesses": 0,
+  "production_writes": 0,
+  "unauthorized_production_changes": 0,
+  "stop_reason": "Actual invocation/runtime deadlines, deployed caller and worker parity, durable event delivery and permissible drain/resumption evidence remain incomplete."
+}

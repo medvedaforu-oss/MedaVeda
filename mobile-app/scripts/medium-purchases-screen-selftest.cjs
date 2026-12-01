@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict');const {harness,load,jsx,nodes,tick}=require('./ui-harness.cjs');
+function fixture(provider='disabled'){
+ const h=harness();let owner='A',epoch=1,focused=true,resolver,checks=0,loads=0;const navigated=[];
+ const refresh=async()=>{loads++};let rows=[{id:'receipt',status:'success',title:'Notes',scope:'chapter'}];
+ const mocks={react:h.react,'react/jsx-runtime':jsx,'react-native':{...Object.fromEntries(['View','Text','FlatList','ActivityIndicator','RefreshControl'].map(n=>[n,n])),StyleSheet:{create:x=>x}},'@react-navigation/native':{useFocusEffect:fn=>h.react.useEffect(fn,[fn]),useNavigation:()=>({isFocused:()=>focused,navigate:(...args)=>navigated.push(args)})},'../../hooks/usePurchaseResource':{__esModule:true,default:()=>({value:rows,loading:false,error:null,refresh})},'../../services/authState':{getCurrentUser:()=>({id:owner}),getAuthEpoch:()=>epoch},'../../services/purchasesService':{},'../../services/purchaseNavigation':{fetchPurchaseDestinations:()=>{checks++;return new Promise((resolve,reject)=>resolver={resolve,reject})}},'../../services/paymentService':{recoverMyPendingPayments:async()=>false},'../../config/paymentProvider':{paymentProvider:provider}};
+ for(const name of ['EmptyState','ErrorState','BottomNav','CustomButton'])mocks['../../components/'+name]={__esModule:true,default:name};for(const [p,key]of [['colors','COLORS'],['fonts','FONT'],['spacing','SPACING'],['radius','RADIUS'],['shadows','SHADOW']])mocks['../../theme/'+p]={[key]:{}};
+ const Screen=load('mobile-app/src/screens/purchases/MyPurchasesScreen.tsx',mocks).default,render=()=>h.render(Screen);
+ const list=()=>nodes(render()).find(n=>n.type==='FlatList'),row=()=>list().props.renderItem({item:rows[0]}),button=title=>nodes(row()).find(n=>n.props.title===title);
+ render();return {render,list,button,navigated,reply:value=>resolver.resolve(value),reject:()=>resolver.reject(Error('Access unavailable')),checks:()=>checks,loads:()=>loads,setRows:v=>rows=v,change(){owner='B';epoch++},blur(){focused=false},close:()=>h.unmount()};
+}
+const destination=yearId=>({label:yearId,route:'Subjects',params:{yearId,yearTitle:yearId}});
+(async()=>{
+ let cases=0,f=fixture();let b=f.button('Open purchased content');b.props.onPress();b.props.onPress();assert.equal(f.checks(),1);f.reply([destination('y')]);await tick();assert.equal(f.navigated[0][0],'Subjects');f.close();cases++;
+ f=fixture();f.button('Open purchased content').props.onPress();f.reject();await tick();assert.equal(f.navigated.length,0);assert.match(JSON.stringify(f.render()),/Access unavailable/);f.close();cases++;
+ f=fixture();f.button('Open purchased content').props.onPress();f.reply([destination('y1'),destination('y2')]);await tick();assert.equal(f.navigated.length,0);f.button('Open y2').props.onPress();assert.equal(f.checks(),2,'Bundle selection revalidates entitlement');f.reply([destination('y2')]);await tick();assert.equal(f.navigated[0][1].yearId,'y2');f.close();cases++;
+ for(const action of ['change','blur','close']){f=fixture();f.button('Open purchased content').props.onPress();f[action]();f.reply([destination('y')]);await tick();assert.equal(f.navigated.length,0);if(action!=='close')f.close();cases++}
+ f=fixture();for(const status of ['pending','failed','cancelled','refunded','duplicate']){f.setRows([{id:status,status,title:status}]);assert.equal(f.button('Open purchased content'),undefined)}const before=f.loads();f.list().props.refreshControl.props.onRefresh();assert.equal(f.loads(),before+1);assert.equal(f.checks(),0);f.close();cases++;
+ f=fixture('razorpay');await tick();assert.match(JSON.stringify(f.render()),/No additional purchase was confirmed/);const retry=nodes(f.render()).find(n=>n.props.title==='Check recent payment status');assert(retry);retry.props.onPress();f.render();await tick();assert.equal(f.checks(),0,'Status recovery never opens content without an entitlement check');f.close();cases++;
+ console.log(`PASS ${cases} actual purchase-screen navigation, duplicate tap, denied access, bundle revalidation, account/blur/unmount, status and refresh cases`);
+})().catch(e=>{console.error(e);process.exitCode=1});

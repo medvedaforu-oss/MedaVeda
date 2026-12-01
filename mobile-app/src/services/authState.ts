@@ -10,6 +10,10 @@ import { registerForPushNotifications, unregisterCurrentDeviceToken, resumePushA
 import { logDebug } from "../utils/logger";
 
 let currentUser: User | null = null;
+let profileName: string | undefined;
+export function setCurrentProfileName(uid: string, epoch: number, name: string): void {
+  if (currentUser?.id === uid && authEpoch === epoch) profileName = name;
+}
 let receivedAuthEvent = false;
 let authEpoch = 0;
 let offlineReadyEpoch = -1;
@@ -34,6 +38,7 @@ function updateCurrentUser(user: User | null): void {
   const previousId = currentUser?.id;
   if (previousId !== user?.id) {
     authEpoch++;
+    profileName = undefined;
     offlineReadyEpoch = -1;
   }
   currentUser = user;
@@ -41,11 +46,11 @@ function updateCurrentUser(user: User | null): void {
   if (previousId !== user?.id) userListeners.forEach(listener => listener());
 }
 
-// Paid notes are saved on the device for offline reading. They belong to whoever downloaded
-// them: they are wiped on every sign-out (Logout, blocked, session ended, account deletion),
-// and also when a DIFFERENT account signs in on a device that still has another account's
-// files (e.g. after a reinstall-less session loss), so a second student on a shared phone
-// can never open the first student's purchases.
+// Paid Notes are online-only. Offline storage belongs to its account, including
+// permitted downloads and any legacy files: wipe it on every sign-out (Logout,
+// blocked, session ended, account deletion), and when a DIFFERENT account signs in
+// on a device that still has another account's files, so shared devices cannot
+// expose the previous account's content.
 const OFFLINE_OWNER_KEY = "medveda:offline-owner";
 
 async function purgeOfflineContent(): Promise<boolean> {
@@ -205,9 +210,8 @@ export function getCurrentUser(): User | null {
   return currentUser;
 }
 
-// Firebase's User had `.displayName`; Supabase stores that in
-// `user_metadata.name` (set at signup - see RegisterScreen). This helper
-// reads it the same way `.displayName` used to be read.
+// profiles.name is authoritative. Auth metadata is a signup snapshot only;
+// displaying it after profile edits would resurrect an older name.
 export function getCurrentUserDisplayName(): string | undefined {
-  return currentUser?.user_metadata?.name;
+  return profileName;
 }

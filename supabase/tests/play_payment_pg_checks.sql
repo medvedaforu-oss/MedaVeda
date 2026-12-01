@@ -11,9 +11,9 @@ declare
   v_razorpay_before jsonb;
 begin
   insert into public.orders(id,user_id,product_id,scope,chapter_id,amount,list_price,course_id,status,
-    provider,play_sku,purchase_token,play_consumption_status)
+    provider,play_sku,purchase_token,play_consumption_status,play_order_lane)
   values('qa_play_1','5eed0000-0000-0000-0000-00000000000b','seed_product','chapter','seed_c',49,49,'bams',
-    'paid','play','notes_49','qa-token-play-000001','pending');
+    'paid','play','notes_49','qa-token-play-000001','pending','production');
   insert into public.orders(id,user_id,product_id,amount,list_price,course_id,status,
     provider,razorpay_order_id)
   values('qa_razorpay_1','5eed0000-0000-0000-0000-00000000000b','seed_product',49,49,'bams',

@@ -1,0 +1,13 @@
+{
+  "id": "68c7064c-489d-4e50-9315-88e8cf82af1f",
+  "slug": "play-payment-worker",
+  "name": "play-payment-worker",
+  "status": "ACTIVE",
+  "version": 4,
+  "created_at": 1792259132736,
+  "updated_at": 1792259132736,
+  "verify_jwt": false,
+  "import_map": false,
+  "entrypoint_path": "/tmp/user_fn_xbvenkfmesugrbjuufyw_68c7064c-489d-4e50-9315-88e8cf82af1f_1/source/supabase/functions/play-payment-worker/index.ts",
+  "ezbr_sha256": "27c88fc007237798492b4b659652b3f7bef8135c9476ffdc3b412e40b353285a"
+}

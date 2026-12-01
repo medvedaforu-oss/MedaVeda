@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   },
 
   buttonText: {
-    color: COLORS.textOnPrimary,
+    color: COLORS.background,
     fontSize: 15,
     fontWeight: "600",
   },

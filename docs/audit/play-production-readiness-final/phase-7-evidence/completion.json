@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-27T16:30:56.646865+00:00",
+  "report": "docs/audit/play-production-readiness-final/PHASE-7-INDEPENDENT-TARGETED-VERIFICATION.txt",
+  "report_sha256": "22198f72c8fd44791eaa80c52ac994e46d836b55951ec48cb6854c6b6b89332b",
+  "baseline_sha256": "5bc714483355ef8ed9e6cdf3af75c008e0c9bca7deb2d3e8f700f42fdd443637",
+  "candidate_manifest_sha256": "d96f8cd08f2117f872f5c1d3c91d5b443f449803d0e2fc080ad516be39b907e8",
+  "evidence_inventory_sha256": "3ae090118bcd04d6dad9a85fdedfaf6ad91d8ee0a5e68d0c2581eea31ed1ef71",
+  "evidence_files_indexed": 478,
+  "local_engineering_verification": "CONDITIONAL",
+  "production_release": "NO-GO",
+  "source_preserved": true,
+  "audit_disposable_infrastructure_removed": true
+}

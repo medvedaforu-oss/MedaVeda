@@ -1,0 +1,133 @@
+{
+  "functions": {
+    "baseline": 171,
+    "current": 171,
+    "missing": [],
+    "extra": [],
+    "different": [
+      {
+        "key": [
+          "am_i_admin()"
+        ],
+        "baseline": {
+          "acl": "{postgres=X/postgres,=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+          "owner": "postgres",
+          "sha256": "194410f62c8728cbc2c09e842dadcfcdf9f6306ee48a734960d9a15e76627290",
+          "definer": true,
+          "settings": [
+            "search_path=public"
+          ],
+          "signature": "am_i_admin()",
+          "volatility": "s"
+        },
+        "current": {
+          "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+          "owner": "postgres",
+          "sha256": "194410f62c8728cbc2c09e842dadcfcdf9f6306ee48a734960d9a15e76627290",
+          "definer": true,
+          "settings": [
+            "search_path=public"
+          ],
+          "signature": "am_i_admin()",
+          "volatility": "s"
+        }
+      },
+      {
+        "key": [
+          "user_owns_chapter(text)"
+        ],
+        "baseline": {
+          "acl": "{postgres=X/postgres,=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+          "owner": "postgres",
+          "sha256": "e72ba5aab5d266b8df9c6b3928f8613a92b0b50bfba4fff51333b442527921ce",
+          "definer": true,
+          "settings": [
+            "search_path=public"
+          ],
+          "signature": "user_owns_chapter(text)",
+          "volatility": "s"
+        },
+        "current": {
+          "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+          "owner": "postgres",
+          "sha256": "e72ba5aab5d266b8df9c6b3928f8613a92b0b50bfba4fff51333b442527921ce",
+          "definer": true,
+          "settings": [
+            "search_path=public"
+          ],
+          "signature": "user_owns_chapter(text)",
+          "volatility": "s"
+        }
+      },
+      {
+        "key": [
+          "normalize_phone(text)"
+        ],
+        "baseline": {
+          "acl": "{postgres=X/postgres,=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+          "owner": "postgres",
+          "sha256": "3ccd362c9ea5dd56877f380b1cadfc0aec86628e904d953d5187e2029468e0d7",
+          "definer": false,
+          "settings": [
+            "search_path=public, pg_temp"
+          ],
+          "signature": "normalize_phone(text)",
+          "volatility": "i"
+        },
+        "current": {
+          "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+          "owner": "postgres",
+          "sha256": "3ccd362c9ea5dd56877f380b1cadfc0aec86628e904d953d5187e2029468e0d7",
+          "definer": false,
+          "settings": [
+            "search_path=public, pg_temp"
+          ],
+          "signature": "normalize_phone(text)",
+          "volatility": "i"
+        }
+      }
+    ]
+  },
+  "relations": {
+    "baseline": 14,
+    "current": 14,
+    "missing": [],
+    "extra": [],
+    "different": []
+  },
+  "columns": {
+    "baseline": 180,
+    "current": 180,
+    "missing": [],
+    "extra": [],
+    "different": []
+  },
+  "constraints": {
+    "baseline": 92,
+    "current": 92,
+    "missing": [],
+    "extra": [],
+    "different": []
+  },
+  "indexes": {
+    "baseline": 63,
+    "current": 63,
+    "missing": [],
+    "extra": [],
+    "different": []
+  },
+  "triggers": {
+    "baseline": 29,
+    "current": 29,
+    "missing": [],
+    "extra": [],
+    "different": []
+  },
+  "policies": {
+    "baseline": 12,
+    "current": 12,
+    "missing": [],
+    "extra": [],
+    "different": []
+  }
+}

@@ -21,7 +21,7 @@ function fixture() {
       return Response.json(profile ? [profile] : []);
     } },
   });
-  const auth = { getCurrentUser: () => ({ id: 'student' }) };
+  const auth = { getAuthEpoch:()=>0, setCurrentProfileName(){}, getCurrentUser: () => ({ id: 'student' }) };
   const supabase = { from: client.from.bind(client), rpc: client.rpc.bind(client), auth: { onAuthStateChange() {} } };
   const users = load('mobile-app/src/services/usersService.ts', {
     '../repositories/usersRepository': load('mobile-app/src/repositories/usersRepository.ts', {

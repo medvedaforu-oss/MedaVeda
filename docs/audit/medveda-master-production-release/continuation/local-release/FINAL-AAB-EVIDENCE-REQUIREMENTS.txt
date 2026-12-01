@@ -1,0 +1,32 @@
+FINAL AAB PREPARATION | NO BUILD OR SIGNING CHANGE EXECUTED
+Profile: play-billing-production; package in.medveda.app; store/app-bundle;
+production environment; remote credentials; autoIncrement=false;
+MEDVEDA_PAYMENT_PROVIDER=play; MEDVEDA_DISTRIBUTION=google-play-production;
+backend xbvenkfmesugrbjuufyw; production Play runtime; OTA disabled.
+
+Required evidence before proposing one exact remote build:
+ - Current used/highest versionCodes across relevant Play tracks, including draft
+   uploads, and one eligible unused selected code. Do not assume 18 is available.
+ - Registered Play upload certificate and intended EAS upload certificate agree.
+   Play app-signing certificate is recorded separately; do not confuse the two.
+ - Compatible backend, eligible production catalog and existing transition gates.
+ - Exact source/lock/config state, production profile and approved selected version.
+Source is currently dirty; a HEAD alone cannot identify this build's inputs.
+
+Retained AAB remains testing-only/stale: v1.2.3/code17, 85401676 bytes,
+SHA256 a96195c247bb9c727c9f1d8f461e0fae3721737880ae114e6412b20cdd2b4e94.
+Retained upload certificate:
+8C:95:98:E4:EA:07:22:BC:D6:F2:69:0B:10:60:B0:01:D9:FF:F6:19:F7:C1:8B:4B:3B:B5:B0:92:A4:CB:F3:00
+Console agreement UNKNOWN. No final production AAB exists.
+
+After those prerequisites, request separate approval identifying the exact version,
+profile, signer and one remote Android build. Do not invoke EAS build yet.
+After an approved build, inspect the actual resulting AAB, never the retained v17:
+python3 mobile-app/scripts/inspect-android-bundle.py <actual.aab> --output <report.json>
+  --manifest <bundletool-manifest.xml> --release-config <exact-resolved-config.json>
+  --mapping-dir <exact-R8-mapping-dir> --expect-optimized
+  --min-version-code <established-floor> --play-production
+Arguments shown are an evidence template, not an executed command. Also retain
+artifact digest/size, package/version, provenance, signer verification, effective
+manifest/permissions/API, Billing dependency and native/generated-APK alignment.
+Device/Play-delivered acceptance and upload/submission/release remain separate.

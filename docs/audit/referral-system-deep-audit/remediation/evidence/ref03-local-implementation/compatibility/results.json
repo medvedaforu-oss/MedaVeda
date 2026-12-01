@@ -1,0 +1,104 @@
+[
+  {
+    "scenario_id": "private_purchase_history_checks",
+    "command": [
+      "psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/private_purchase_history_checks.sql"
+    ],
+    "database": "ap_ci_referral_8e909b936f",
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-local-implementation/compatibility/private_purchase_history_checks.log",
+    "result": "PASS",
+    "summary": null,
+    "pass_lines": []
+  },
+  {
+    "scenario_id": "medium_purchase_destinations_checks",
+    "command": [
+      "psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/medium_purchase_destinations_checks.sql"
+    ],
+    "database": "ap_ci_referral_0969e6ddd1",
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-local-implementation/compatibility/medium_purchase_destinations_checks.log",
+    "result": "PASS",
+    "summary": null,
+    "pass_lines": []
+  },
+  {
+    "scenario_id": "medium_financial_retention_checks",
+    "command": [
+      "psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/medium_financial_retention_checks.sql"
+    ],
+    "database": "ap_ci_referral_43f51b9f98",
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-local-implementation/compatibility/medium_financial_retention_checks.log",
+    "result": "PASS",
+    "summary": null,
+    "pass_lines": []
+  },
+  {
+    "scenario_id": "medium_admin_policy_checks",
+    "command": [
+      "psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/medium_admin_policy_checks.sql"
+    ],
+    "database": "ap_ci_referral_db5d5514c5",
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-local-implementation/compatibility/medium_admin_policy_checks.log",
+    "result": "PASS",
+    "summary": null,
+    "pass_lines": []
+  },
+  {
+    "scenario_id": "medium_security_privacy_checks",
+    "command": [
+      "psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/medium_security_privacy_checks.sql"
+    ],
+    "database": "ap_ci_referral_92560d9a1a",
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-local-implementation/compatibility/medium_security_privacy_checks.log",
+    "result": "PASS",
+    "summary": null,
+    "pass_lines": []
+  },
+  {
+    "scenario_id": "medium_question_paper_sessions_checks",
+    "command": [
+      "psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/tests/medium_question_paper_sessions_checks.sql"
+    ],
+    "database": "ap_ci_referral_2847b97786",
+    "exit": 0,
+    "log": "docs/audit/referral-system-deep-audit/remediation/evidence/ref03-local-implementation/compatibility/medium_question_paper_sessions_checks.log",
+    "result": "PASS",
+    "summary": null,
+    "pass_lines": []
+  }
+]

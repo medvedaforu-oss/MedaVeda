@@ -1,0 +1,8 @@
+{
+  "canonical_override_in_memory_only": "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/day-2-evidence/play-remediation-manifest.json",
+  "status": "ACCEPTED",
+  "input_hashes": 140,
+  "source_changes": 0,
+  "database_connections": 0,
+  "guard_unchanged": true
+}

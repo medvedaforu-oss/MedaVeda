@@ -1,0 +1,8 @@
+{
+  "files_checked": 1103,
+  "changed_existing_implementation_files": [],
+  "new_migrations": [
+    "/home/ganeshp8545/AyurPulse/supabase/migrations/20261129210503_ref03_transaction_coordination.sql"
+  ],
+  "unauthorized_production_changes": 0
+}

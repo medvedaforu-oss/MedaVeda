@@ -1,0 +1,382 @@
+[
+  {
+    "scenario_id": "guard_distinct_razorpay_1",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_razorpay_2",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_razorpay_3",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_razorpay_4",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_razorpay_5",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_razorpay_6",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_razorpay_7",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_razorpay_8",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_razorpay_9",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_razorpay_10",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_play_1",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_play_2",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_play_3",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_play_4",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_play_5",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_play_6",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_play_7",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_play_8",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_play_9",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_distinct_play_10",
+    "result": "PASS",
+    "actual": {
+      "purchases": 2,
+      "rewards": 1,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_reciprocal_wallets_1",
+    "result": "PASS",
+    "first": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "second": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_reciprocal_wallets_2",
+    "result": "PASS",
+    "first": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "second": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_reciprocal_wallets_3",
+    "result": "PASS",
+    "first": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "second": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_reciprocal_wallets_4",
+    "result": "PASS",
+    "first": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "second": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_reciprocal_wallets_5",
+    "result": "PASS",
+    "first": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "second": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_reciprocal_wallets_6",
+    "result": "PASS",
+    "first": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "second": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_reciprocal_wallets_7",
+    "result": "PASS",
+    "first": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "second": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_reciprocal_wallets_8",
+    "result": "PASS",
+    "first": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "second": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_reciprocal_wallets_9",
+    "result": "PASS",
+    "first": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "second": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    }
+  },
+  {
+    "scenario_id": "guard_reciprocal_wallets_10",
+    "result": "PASS",
+    "first": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    },
+    "second": {
+      "purchases": 1,
+      "payments": 1,
+      "rewards": 1,
+      "referrals": 1,
+      "first_order": true,
+      "discount": 0.0
+    }
+  }
+]

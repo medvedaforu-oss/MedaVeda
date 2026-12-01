@@ -3,6 +3,8 @@ import { View, Text, ScrollView, StyleSheet, Share, Alert, ActivityIndicator, To
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import * as Clipboard from "expo-clipboard";
 
+import { paymentProvider } from "../../config/paymentProvider";
+
 import CustomButton from "../../components/CustomButton";
 import EmptyState from "../../components/EmptyState";
 import ErrorState from "../../components/ErrorState";
@@ -107,12 +109,15 @@ export default function ReferralScreen() {
   };
 
   const shareCode = async () => {
-    if (!settings) return;
+    if (!settings?.enabled || paymentProvider === "disabled") return;
     try {
+      const current = await fetchReferralSettings();
+      if (!current?.enabled) { setSettings(current); return; }
       await Share.share({
         message:
           `Join me on MedVeda - the study app for Ayurveda students.\n\n` +
-          `Sign up with my referral code ${code} and get ${friendOfferText(settings)} on your first purchase.\n\n` +
+          `Sign up with my referral code ${code}. An eligible first purchase may earn me referral balance under the current program terms.\n` +
+          `Google Play purchases have no referral checkout discount or Wallet redemption.\n\n` +
           PLAY_STORE_URL,
       });
     } catch (err) {
@@ -153,8 +158,12 @@ export default function ReferralScreen() {
         <>
           {/* 1. Header */}
           <View style={styles.hero}>
-            <Text style={styles.heroTitle}>Invite friends, earn {formatRupees(settings.referrerCreditAmount)}</Text>
-            <Text style={styles.heroSub}>Your friend gets {friendOfferText(settings)}</Text>
+            <Text style={styles.heroTitle}>{paymentProvider === "disabled" ? "Refer & Earn" : `Eligible referrals may earn ${formatRupees(settings.referrerCreditAmount)}`}</Text>
+            <Text style={styles.heroSub}>{paymentProvider === "razorpay"
+              ? `Your friend gets ${friendOfferText(settings)} on an eligible first Razorpay checkout.`
+              : paymentProvider === "play"
+                ? "Eligible Google Play first purchases may earn referrer rewards. No referral checkout discount or Wallet redemption on Google Play."
+                : "Purchases are currently unavailable in this app."}</Text>
           </View>
 
           {/* 2. Code */}
@@ -165,15 +174,17 @@ export default function ReferralScreen() {
             </Text>
             <View style={styles.actions}>
               <View style={styles.action}>
-                <CustomButton title={copied ? "Copied ✓" : "Copy"} onPress={copyCode} disabled={!code} />
+                <CustomButton title={copied ? "Copied ✓" : "Copy"} onPress={copyCode} disabled={!code || paymentProvider === "disabled"} />
               </View>
               <View style={styles.action}>
-                <CustomButton title="Share" onPress={shareCode} disabled={!code} />
+                <CustomButton title="Share" onPress={shareCode} disabled={!code || paymentProvider === "disabled"} />
               </View>
             </View>
           </View>
         </>
       )}
+
+      {!settings?.enabled && <Text style={styles.statNote}>The referral program is currently disabled. Existing balances and referral history are shown below; new benefits are unavailable.</Text>}
 
       {/* 3. Wallet */}
       <Text style={styles.sectionTitle}>Your wallet</Text>
@@ -200,26 +211,30 @@ export default function ReferralScreen() {
         {settings?.enabled && (
           <View style={styles.badge}>
             <Text style={styles.badgeText}>
-              Usable on {walletProductsText(settings.walletProductTypes)} purchases only, up to{" "}
-              {settings.walletMaxPercent}% of the price
+              {paymentProvider === "razorpay"
+                ? `Usable on ${walletProductsText(settings.walletProductTypes)} purchases through Razorpay, up to ${settings.walletMaxPercent}% of the price after any referral discount.`
+                : paymentProvider === "play" ? "Wallet redemption is not available on Google Play purchases."
+                : "Wallet redemption is currently unavailable in this app."}
             </Text>
           </View>
         )}
       </View>
 
       {/* 4. How it works */}
-      {settings?.enabled && (
+      {settings?.enabled && paymentProvider !== "disabled" && (
         <>
           <Text style={styles.sectionTitle}>How it works</Text>
           <View style={styles.card}>
             <Step n={1} text="Share your code with a friend." />
             <Step
               n={2}
-              text={`They sign up with it and get ${friendOfferText(settings)} on their first purchase.`}
+              text={paymentProvider === "razorpay"
+                ? `They sign up with it and get ${friendOfferText(settings)} on an eligible first Razorpay checkout.`
+                : "They sign up with it. Google Play charges the listed price, with no referral checkout discount."}
             />
             <Step
               n={3}
-              text={`You get ${formatRupees(settings.referrerCreditAmount)} after their first payment (held for ${settings.creditHoldDays} days; reviews or disputes may delay release).`}
+              text={`An eligible first production purchase may earn you ${formatRupees(settings.referrerCreditAmount)} of referral balance (held for ${settings.creditHoldDays} days; reviews or disputes may delay release).`}
               last
             />
           </View>
@@ -229,7 +244,7 @@ export default function ReferralScreen() {
       {/* 5. List */}
       <Text style={styles.sectionTitle}>Your referrals</Text>
       {history.length === 0 ? (
-        <EmptyState title="No referrals yet. Share your code to get started." />
+        <EmptyState title={settings?.enabled && paymentProvider !== "disabled" ? "No referrals yet. Share your code to get started." : "No referrals yet."} />
       ) : (
         history.map((item) => (
           <View key={item.id} style={styles.row}>

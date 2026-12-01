@@ -1,0 +1,8 @@
+{
+  "command": [
+    "node",
+    "docs/audit/play-production-readiness-final/post-remediation-evidence/independent-probes.cjs"
+  ],
+  "exit": 0,
+  "seconds": 1.01
+}

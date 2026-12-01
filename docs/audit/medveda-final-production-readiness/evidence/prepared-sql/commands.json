@@ -1,0 +1,56 @@
+[
+  {
+    "id": "init",
+    "command": [
+      "/usr/lib/postgresql/17/bin/initdb",
+      "-D",
+      "/tmp/medveda-final-lane-64f026bc/data",
+      "-U",
+      "postgres",
+      "--auth-local=trust",
+      "--auth-host=reject",
+      "--no-instructions"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "start",
+    "command": [
+      "/usr/lib/postgresql/17/bin/pg_ctl",
+      "-D",
+      "/tmp/medveda-final-lane-64f026bc/data",
+      "-l",
+      "/tmp/medveda-final-lane-64f026bc/server.log",
+      "-w",
+      "start"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "identity",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "postgres",
+      "-c",
+      "select json_build_object('dir',current_setting('data_directory'),'socket',current_setting('unix_socket_directories'),'listen',current_setting('listen_addresses'),'addr',inet_server_addr());"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "stop",
+    "command": [
+      "/usr/lib/postgresql/17/bin/pg_ctl",
+      "-D",
+      "/tmp/medveda-final-lane-64f026bc/data",
+      "-m",
+      "fast",
+      "-w",
+      "stop"
+    ],
+    "exit_code": 0
+  }
+]

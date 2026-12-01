@@ -1,0 +1,9 @@
+{
+  "command": [
+    "node",
+    "docs/audit/play-production-readiness-final/phase-7-evidence/browser-pdf.cjs",
+    "browser-initial-details"
+  ],
+  "exit": 1,
+  "seconds": 0.93
+}

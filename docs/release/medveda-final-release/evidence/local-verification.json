@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-30 UTC",
+  "accepted_existing_files_compared": 2933,
+  "existing_drift": [],
+  "accepted_report_artifacts_compared": 263,
+  "report_drift": [],
+  "report_count": 16,
+  "accepted_tests_reused": {
+    "selected_command_suites": 61,
+    "sql_suites": 7,
+    "new_financial_or_concurrency_runs": 0
+  },
+  "focused_check": {
+    "command": "node scripts/play-billing-tests/build-inputs.cjs",
+    "cwd": "mobile-app",
+    "initial": "ENVIRONMENT_FAILURE: spawnSync node EPERM in sandbox",
+    "permitted_local_retry": "PASS both Play profiles: EAS upload exclusions, required source/assets/Firebase, pinned IAP and cloud-only native inclusion",
+    "remote_builds": 0
+  },
+  "lead_local_tools": {
+    "node": "v22.23.1",
+    "eas_cli": "24.14.0",
+    "java": "21.0.12.1",
+    "eas_build_help_confirms": [
+      "--platform android",
+      "--profile",
+      "--non-interactive",
+      "--no-wait",
+      "--freeze-credentials"
+    ]
+  },
+  "application_source_edits": 0,
+  "approved_migration_edits": 0,
+  "hosted_accesses": 0,
+  "production_changes": 0,
+  "builds_started": 0,
+  "final_validation": {
+    "accepted_existing_files_unchanged": 2933,
+    "accepted_report_artifacts_unchanged": 263,
+    "all_local_report_links_resolve": true,
+    "requested_report_sections": 13,
+    "only_new_release_handoff_files": [
+      "docs/release/medveda-final-release/RELEASE-EXECUTION-REPORT.md",
+      "docs/release/medveda-final-release/evidence/independent-review.txt",
+      "docs/release/medveda-final-release/evidence/local-verification.json",
+      "docs/release/medveda-final-release/evidence/release-inputs.json"
+    ]
+  }
+}

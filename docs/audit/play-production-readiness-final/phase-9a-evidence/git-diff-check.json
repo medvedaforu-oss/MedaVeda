@@ -1,0 +1,8 @@
+{
+  "command": "git diff --check",
+  "exit_code": 0,
+  "output": "",
+  "wall_time_seconds": 0.055837678,
+  "observed_at": "2026-11-27T17:34:48.332Z",
+  "note": "Read-only check of existing tracked diff; new report/evidence validated separately."
+}

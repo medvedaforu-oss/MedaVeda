@@ -1,0 +1,74 @@
+[
+  {
+    "sql": "create database ap_ci_referral_deep_67dfdbff0c template ap_ci_referral_template;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.referral_settings set enabled=true,friend_discount_percent=10,friend_discount_max=100,referrer_credit_amount=50,credit_hold_days=7,credit_expiry_days=null,wallet_max_percent=50,require_verified_phone=false,max_referrals_per_user=null where id=true;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.referral_settings set credit_hold_days=7 where id=true;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('e44cc500-7320-45a7-9439-324e39fb2cdc','refund-a-e44cc500-7320-45a7-9439-324e39fb2cdc@example.invalid');update public.profiles set course_id='bams' where id='e44cc500-7320-45a7-9439-324e39fb2cdc';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('86e3d56e-c1b6-4133-a0e0-413b2b930f25','refund-b-86e3d56e-c1b6-4133-a0e0-413b2b930f25@example.invalid');update public.profiles set course_id='bams' where id='86e3d56e-c1b6-4133-a0e0-413b2b930f25';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='e44cc500-7320-45a7-9439-324e39fb2cdc';",
+    "exit": 0,
+    "stdout": "BFJWX3U\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"86e3d56e-c1b6-4133-a0e0-413b2b930f25\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  bfjwx3u  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"86e3d56e-c1b6-4133-a0e0-413b2b930f25\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='86e3d56e-c1b6-4133-a0e0-413b2b930f25';",
+    "exit": 0,
+    "stdout": "fb7b1098-f3ad-45a2-a792-8aef555a6d5d\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('refund_1e25de455f','Synthetic refund','chapter',99,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "do $$ declare j record; begin loop select * into j from public.claim_play_price_sync();exit when not found;assert public.finish_play_price_sync(j.price_inr,j.lease_id,j.candidate_sku,'buy');end loop;end $$;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_play_order('86e3d56e-c1b6-4133-a0e0-413b2b930f25','refund_1e25de455f','production');",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"order_id\": \"b0febcbf-10e1-4b56-ad7a-622e12267b25\", \"play_sku\": \"notes_99_00_v_076c024dd7c84330ad7578ed19d19b76\", \"purchase_option_id\": \"buy\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_play_purchase('86e3d56e-c1b6-4133-a0e0-413b2b930f25','b0febcbf-10e1-4b56-ad7a-622e12267b25','refund_1e25de455f','notes_99_00_v_076c024dd7c84330ad7578ed19d19b76','synthetic-refund-9f6521829d294ddb92a934950ad0fa52',now(),'production');",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\nERROR:  canceling statement due to statement timeout\nCONTEXT:  SQL statement \"insert into public.payments(order_id,user_id,product_id,amount,provider,purchase_token,play_sku,status,verified_at)\n  values(v_order.id,v_order.user_id,v_order.product_id,v_order.amount,'play',p_purchase_token,v_order.play_sku,'success',now())\"\nPL/pgSQL function settle_play_purchase_lane_internal(uuid,text,text,text,text,timestamp with time zone) line 37 at SQL statement\nPL/pgSQL function settle_play_purchase(uuid,text,text,text,text,timestamp with time zone,text) line 27 at RETURN\n"
+  }
+]

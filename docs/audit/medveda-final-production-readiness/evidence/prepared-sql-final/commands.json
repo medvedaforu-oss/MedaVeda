@@ -1,0 +1,1572 @@
+[
+  {
+    "id": "init",
+    "command": [
+      "/usr/lib/postgresql/17/bin/initdb",
+      "-D",
+      "/tmp/medveda-final-lane-mjymhiyy/data",
+      "-U",
+      "postgres",
+      "--auth-local=trust",
+      "--auth-host=reject",
+      "--no-instructions"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "start",
+    "command": [
+      "/usr/lib/postgresql/17/bin/pg_ctl",
+      "-D",
+      "/tmp/medveda-final-lane-mjymhiyy/data",
+      "-l",
+      "/tmp/medveda-final-lane-mjymhiyy/server.log",
+      "-w",
+      "start"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "identity",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "postgres",
+      "-c",
+      "select json_build_object('dir',current_setting('data_directory'),'socket',current_setting('unix_socket_directories'),'listen',current_setting('listen_addresses'),'addr',inet_server_addr());"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "create",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "postgres",
+      "-c",
+      "create database ap_ci_final_lane"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "platform-stub",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "supabase/tests/support/supabase_stub.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260701000000_baseline_live_schema",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260701000000_baseline_live_schema.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260718_payment_backend",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260718_payment_backend.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260721_admin_orders_purchases_access",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260721_admin_orders_purchases_access.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260801150000_razorpay_webhook_atomic_grant",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260801150000_razorpay_webhook_atomic_grant.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260801_auth_verified_identities",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260801_auth_verified_identities.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260919120000_multi_course_and_referrals",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260919120000_multi_course_and_referrals.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260919130000_referral_history_rpc",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260919130000_referral_history_rpc.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260920120000_null_year_course_fallback",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260920120000_null_year_course_fallback.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260920130000_app_config",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260920130000_app_config.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260920140000_default_new_profile_course",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260920140000_default_new_profile_course.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260921120000_analytics_retention",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260921120000_analytics_retention.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260921130000_account_deletion_support",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260921130000_account_deletion_support.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260922100000_phase1a_sync_and_order_security",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260922100000_phase1a_sync_and_order_security.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260923100000_signup_profile_fields",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260923100000_signup_profile_fields.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260924100000_critical1_lock_settlement_functions",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260924100000_critical1_lock_settlement_functions.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260924110000_critical2_orders_server_only",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260924110000_critical2_orders_server_only.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260924120000_critical3_storage_profiles_rls",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260924120000_critical3_storage_profiles_rls.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260924130000_signup_name_phone_and_backfill",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260924130000_signup_name_phone_and_backfill.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260924140000_auth_rate_limits",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260924140000_auth_rate_limits.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260924150000_free_preview",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260924150000_free_preview.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260925100000_phase2_referral_config_and_product_type",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260925100000_phase2_referral_config_and_product_type.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260925110000_phase2_wallet_ledger",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260925110000_phase2_wallet_ledger.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260925120000_phase2_orders_pricing_and_settlement",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260925120000_phase2_orders_pricing_and_settlement.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260925130000_drop_debug_whoami",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260925130000_drop_debug_whoami.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260925140000_phase2_single_use_friend_discount",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260925140000_phase2_single_use_friend_discount.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260926100000_batch1_refund_dispute_revoke_access",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260926100000_batch1_refund_dispute_revoke_access.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260926110000_batch1_settle_wallet_and_flags",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260926110000_batch1_settle_wallet_and_flags.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260926120000_batch1_block_owned_product",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260926120000_batch1_block_owned_product.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260926130000_batch1_hygiene",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260926130000_batch1_hygiene.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260927100000_f7_drop_legacy_admin_policies",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260927100000_f7_drop_legacy_admin_policies.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260927110000_f8_revoke_excess_grants",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260927110000_f8_revoke_excess_grants.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260927120000_batch3_referral_hardening",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260927120000_batch3_referral_hardening.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260927130000_batch3b_antifarming",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260927130000_batch3b_antifarming.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260928100000_referral_settings_limits_and_audit",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260928100000_referral_settings_limits_and_audit.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260928110000_referral_off_blocks_wallet",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260928110000_referral_off_blocks_wallet.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260929100000_high_phone_change_rpc_and_notes_storage",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260929100000_high_phone_change_rpc_and_notes_storage.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260930100000_medium_db_hardening",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260930100000_medium_db_hardening.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20260930110000_low_grants_tightening",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20260930110000_low_grants_tightening.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261001100000_admin_mfa_aal2",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261001100000_admin_mfa_aal2.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261012100000_google_play_ucb",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261012100000_google_play_ucb.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261012110000_google_play_refunds",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261012110000_google_play_refunds.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261012120000_ucb_partial_refunds",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261012120000_ucb_partial_refunds.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261013090000_ucb_atomic_completion",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261013090000_ucb_atomic_completion.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261013100000_wallet_reservations",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261013100000_wallet_reservations.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261013110000_play_void_cursor",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261013110000_play_void_cursor.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261014100000_payment_audit_capture_inbox",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261014100000_payment_audit_capture_inbox.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261014110000_payment_job_leases",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261014110000_payment_job_leases.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261015100000_play_payment_jobs",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261015100000_play_payment_jobs.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261015120000_play_entitlement_order_snapshot",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261015120000_play_entitlement_order_snapshot.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261016090000_free_video_access",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261016090000_free_video_access.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261016100000_play_catalog_sync",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261016100000_play_catalog_sync.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261018100000_verified_quiz_attempts",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261018100000_verified_quiz_attempts.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261018110000_trusted_note_uploads",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261018110000_trusted_note_uploads.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261018120000_note_upload_deleted_retry",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261018120000_note_upload_deleted_retry.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261018130000_note_pdf_quarantine",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261018130000_note_pdf_quarantine.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261019150000_play_catalog_queue_fences",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261019150000_play_catalog_queue_fences.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261019151000_play_duplicate_settlement_result",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261019151000_play_duplicate_settlement_result.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261020100000_notes_service_reads",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261020100000_notes_service_reads.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261020101000_maintenance_mode_read",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261020101000_maintenance_mode_read.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261020102000_correct_stale_store_url",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261020102000_correct_stale_store_url.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261020103000_first_purchase_identity_retention",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261020103000_first_purchase_identity_retention.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261020104000_course_wide_content_browsing",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261020104000_course_wide_content_browsing.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261020105000_quiz_answer_read_boundary",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261020105000_quiz_answer_read_boundary.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261020110000_admin_url_mfa",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261020110000_admin_url_mfa.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261104100000_razorpay_snapshot_discount_retry",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261104100000_razorpay_snapshot_discount_retry.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261104110000_course_year_profile_confirmation",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261104110000_course_year_profile_confirmation.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261108100000_notes_choice_checkout",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261108100000_notes_choice_checkout.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261109100000_billing_settlement_recovery",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261109100000_billing_settlement_recovery.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261109120000_isolated_nonplay_test",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261109120000_isolated_nonplay_test.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261110100000_mv003_razorpay_entitlement_commitment",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261110100000_mv003_razorpay_entitlement_commitment.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261110120000_mv005_razorpay_order_transitions",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261110120000_mv005_razorpay_order_transitions.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261110130000_mv006_purchase_ownership_guard",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261110130000_mv006_purchase_ownership_guard.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261111100000_phase_c_final_mv003_commitment",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261111100000_phase_c_final_mv003_commitment.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261111110000_phase_c_play_entitlement_snapshot",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261111110000_phase_c_play_entitlement_snapshot.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261111120000_p0_classified_reversal_commitment",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261111120000_p0_classified_reversal_commitment.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261111175746_all_row_foreign_key_indexes",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261111175746_all_row_foreign_key_indexes.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261112104610_audit_batch1_refund_revocation",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261112104610_audit_batch1_refund_revocation.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261112150427_audit_checkout_publication_guard",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261112150427_audit_checkout_publication_guard.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261114040000_fix3_content_push_and_delete_guards",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261114040000_fix3_content_push_and_delete_guards.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261114040100_fix3_flag_resolution_row_count",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261114040100_fix3_flag_resolution_row_count.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261114050000_fix4_new_sales_disabled",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261114050000_fix4_new_sales_disabled.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261114050200_fix4_notification_requests",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261114050200_fix4_notification_requests.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261114050300_fix4_snapshot_rpcs",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261114050300_fix4_snapshot_rpcs.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261114050400_fix4_identity_retention_schedule",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261114050400_fix4_identity_retention_schedule.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261114090000_fix5_wallet_expiry_facts",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261118172019_question_papers",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261118172019_question_papers.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261124063324_play_terminal_recovery",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261124063324_play_terminal_recovery.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261124064112_admin_catalog_readiness_and_revisions",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261124064112_admin_catalog_readiness_and_revisions.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261124142010_play_india_price_validation",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261124142010_play_india_price_validation.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261125134113_question_papers_exam_sessions",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261125134113_question_papers_exam_sessions.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261125210000_restore_admin_product_entrypoint_privileges",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261125210000_restore_admin_product_entrypoint_privileges.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261125210100_drop_redundant_play_sku_unique_constraint",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261125210100_drop_redundant_play_sku_unique_constraint.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261126084815_razorpay_compensation_consumer_fence",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261126084815_razorpay_compensation_consumer_fence.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261126160000_question_paper_public_catalog",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261126160000_question_paper_public_catalog.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261126190000_private_purchase_history",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261126190000_private_purchase_history.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261126190100_private_payment_tokens",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261126190100_private_payment_tokens.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261126190200_play_token_digest_indexes",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261126190200_play_token_digest_indexes.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261127090000_play_order_lane_isolation",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261127090000_play_order_lane_isolation.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261127120000_worker_crash_retry_fences",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261127120000_worker_crash_retry_fences.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261127121000_explicit_test_analytics_isolation",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261127121000_explicit_test_analytics_isolation.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261127130000_purchase_content_destinations",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261127130000_purchase_content_destinations.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261127131000_financial_retention_review_only",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261127131000_financial_retention_review_only.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261127132000_admin_policy_fail_closed",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261127132000_admin_policy_fail_closed.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "20261129210503_ref03_transaction_coordination",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "/home/ganeshp8545/AyurPulse/supabase/migrations/20261129210503_ref03_transaction_coordination.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "synthetic-seed",
+    "command": [
+      "/usr/lib/postgresql/17/bin/psql",
+      "-XqAtw",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-d",
+      "ap_ci_final_lane",
+      "-f",
+      "supabase/tests/support/seed.sql"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "affected-runner",
+    "command": [
+      "python3",
+      "supabase/tests/run-play-lane-checks.py",
+      "--socket-dir",
+      "/tmp/medveda-final-lane-mjymhiyy/socket",
+      "--port",
+      "55482",
+      "--user",
+      "postgres",
+      "--database",
+      "ap_ci_final_lane",
+      "--output-dir",
+      "/home/ganeshp8545/AyurPulse/docs/audit/medveda-final-production-readiness/evidence/prepared-sql-final/lane-checks"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "stop",
+    "command": [
+      "/usr/lib/postgresql/17/bin/pg_ctl",
+      "-D",
+      "/tmp/medveda-final-lane-mjymhiyy/data",
+      "-m",
+      "fast",
+      "-w",
+      "stop"
+    ],
+    "exit_code": 0
+  }
+]

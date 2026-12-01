@@ -1,0 +1,43 @@
+set plpgsql.check_asserts=on;
+create temporary table medium_assertions(n integer);
+insert into medium_assertions values(0);
+create function pg_temp.medium_assertion_passed() returns void language sql security definer set search_path=pg_temp as $count$
+ update pg_temp.medium_assertions set n=n+1;
+$count$;
+begin;
+do $$ begin assert inet_server_addr() is null and current_database() ~ '^ap_ci_'; perform pg_temp.medium_assertion_passed(); end $$;
+insert into auth.users(id,email) values('66666666-6666-4666-8666-666666666666','medium-admin-policy@example.invalid');
+insert into public.admins(id,email) values('66666666-6666-4666-8666-666666666666','medium-admin-policy@example.invalid');
+update public.admin_settings set require_mfa=true;
+set local role authenticated;
+set local request.jwt.claims='{"sub":"66666666-6666-4666-8666-666666666666","role":"authenticated","aal":"aal1"}';
+do $$ begin assert not public.am_i_admin(),'AAL1 bypassed mandatory MFA'; perform pg_temp.medium_assertion_passed(); end $$;
+set local request.jwt.claims='{"sub":"66666666-6666-4666-8666-666666666666","role":"authenticated","aal":"aal2"}';
+do $$ begin assert public.am_i_admin(),'AAL2 admin denied'; perform pg_temp.medium_assertion_passed(); end $$;
+reset role;
+update public.admin_settings set require_mfa=false;
+set local role authenticated;
+set local request.jwt.claims='{"sub":"66666666-6666-4666-8666-666666666666","role":"authenticated","aal":"aal1"}';
+do $$ begin assert public.am_i_admin(),'Explicit MFA-off admin denied'; perform pg_temp.medium_assertion_passed(); end $$;
+reset role;
+delete from public.admin_settings where id=true;
+set local role authenticated;
+do $$ begin assert not public.am_i_admin(),'Missing policy treated as off'; perform pg_temp.medium_assertion_passed(); end $$;
+set local request.jwt.claims='{"sub":"66666666-6666-4666-8666-666666666666","role":"authenticated","aal":"aal2"}';
+do $$ begin
+  assert not public.am_i_admin(),'AAL2 must not establish a missing policy'; perform pg_temp.medium_assertion_passed();
+  begin perform public.save_note_with_upload(gen_random_uuid(),null,'Synthetic',null,'seed_c',1,true,false); raise exception 'Missing policy allowed note attachment';
+  exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+set local role service_role;
+do $$ begin
+  begin perform public.admin_mfa_required(); raise exception 'Missing policy returned MFA off'; exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+set local role authenticated;
+set local request.jwt.claims='{"sub":"5eed0000-0000-0000-0000-00000000000b","role":"authenticated","aal":"aal2"}';
+do $$ begin assert not public.am_i_admin(),'Nonadmin passed missing policy'; perform pg_temp.medium_assertion_passed(); end $$;
+reset role;
+select 'EXECUTED_ASSERTIONS='||n from pg_temp.medium_assertions;
+rollback;

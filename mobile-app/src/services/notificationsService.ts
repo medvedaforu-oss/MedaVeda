@@ -132,7 +132,7 @@ export async function markAllNotificationsRead(ids: string[]): Promise<void> {
   await updateOwnedList<string>(READ_IDS_KEY, items => [...new Set([...items, ...ids])]);
 }
 
-export async function getUnreadNotificationCount(): Promise<number> {
-  const { notifications } = await fetchNotificationsWithReadState();
+export async function getUnreadNotificationCount(options: { strict?: boolean } = {}): Promise<number> {
+  const { notifications } = await fetchNotificationsWithReadState(options);
   return notifications.filter((item) => !item.read).length;
 }

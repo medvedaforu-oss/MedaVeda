@@ -1,0 +1,32 @@
+[
+  {
+    "name": "aab-jar-signature",
+    "command": [
+      "jarsigner",
+      "-verify",
+      "build/medveda-remediation-20261126/MedVeda-1.2.3-17-remediation.aab"
+    ],
+    "exit": 0,
+    "seconds": 6.217
+  },
+  {
+    "name": "aab-upload-certificate",
+    "command": [
+      "keytool",
+      "-printcert",
+      "-jarfile",
+      "build/medveda-remediation-20261126/MedVeda-1.2.3-17-remediation.aab"
+    ],
+    "exit": 0,
+    "seconds": 2.425
+  },
+  {
+    "name": "website-local-links",
+    "command": [
+      "node",
+      "website/scripts/check-links.mjs"
+    ],
+    "exit": 0,
+    "seconds": 0.103
+  }
+]

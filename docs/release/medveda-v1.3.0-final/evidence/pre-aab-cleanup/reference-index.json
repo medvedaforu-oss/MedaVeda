@@ -1,0 +1,4971 @@
+[
+  {
+    "file": "admin-panel/src/App.tsx",
+    "references": [
+      "react",
+      "react-router-dom",
+      "./context/AuthContext",
+      "./components/ProtectedRoute",
+      "./layouts/AdminLayout",
+      "./pages/Login",
+      "./pages/Dashboard",
+      "./pages/Years",
+      "./pages/Subjects",
+      "./pages/Chapters",
+      "./pages/Users",
+      "./pages/Notes",
+      "./pages/Videos",
+      "./pages/Quiz",
+      "./pages/Notifications",
+      "./pages/Analytics",
+      "./pages/Settings",
+      "./pages/Products",
+      "./pages/Orders",
+      "./pages/Courses",
+      "./pages/Referrals",
+      "./pages/ReviewFlags",
+      "./features/question-papers/QuestionPapersPage"
+    ],
+    "dynamic_load_sites": 16
+  },
+  {
+    "file": "admin-panel/src/components/Button.tsx",
+    "references": [
+      "react"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/ChapterFormModal.tsx",
+    "references": [
+      "react",
+      "./Modal",
+      "./Input",
+      "./Button",
+      "./CoursePicker",
+      "../types/chapter",
+      "../types/year",
+      "../types/course",
+      "../types/subject"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/ChapterPicker.tsx",
+    "references": [
+      "react",
+      "./CoursePicker",
+      "../types/course",
+      "../types/year",
+      "../types/subject",
+      "../types/chapter"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/ChapterTable.tsx",
+    "references": [
+      "../types/chapter",
+      "../types/subject",
+      "../types/year"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/ConfirmDialog.tsx",
+    "references": [
+      "react",
+      "../hooks/useDialogFocus"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/CourseFormModal.tsx",
+    "references": [
+      "react",
+      "./Modal",
+      "./Input",
+      "./Button",
+      "../types/course"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/CoursePicker.tsx",
+    "references": [
+      "react",
+      "../types/course"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/CourseTable.tsx",
+    "references": [
+      "../types/course"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/Header.tsx",
+    "references": [
+      "react",
+      "../context/AuthContext"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/Input.tsx",
+    "references": [
+      "react"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/LookupStatus.tsx",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/Modal.tsx",
+    "references": [
+      "../hooks/useDialogFocus",
+      "react"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/NoteFormModal.tsx",
+    "references": [
+      "react",
+      "./Modal",
+      "./Input",
+      "./Button",
+      "./ChapterPicker",
+      "../services/storageService",
+      "../types/note",
+      "../types/year",
+      "../types/course",
+      "../types/subject",
+      "../types/chapter"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/NotesHeader.tsx",
+    "references": [
+      "./Button"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/NotesTable.tsx",
+    "references": [
+      "../types/note",
+      "../types/chapter"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/OrderFilter.tsx",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/OrdersTable.tsx",
+    "references": [
+      "../types/order"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/ProductFilter.tsx",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/ProductFormModal.tsx",
+    "references": [
+      "react",
+      "./Modal",
+      "./Input",
+      "./Button",
+      "./CoursePicker",
+      "../types/product",
+      "../types/year",
+      "../types/course",
+      "../types/subject",
+      "../types/chapter"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/ProductHeader.tsx",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/ProductTable.tsx",
+    "references": [
+      "../types/playBilling",
+      "../types/product"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/ProtectedRoute.tsx",
+    "references": [
+      "react-router-dom",
+      "../context/AuthContext"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/QuizFormModal.tsx",
+    "references": [
+      "react",
+      "./Modal",
+      "./Input",
+      "./Button",
+      "./SubjectPicker",
+      "../types/quiz",
+      "../types/year",
+      "../types/course",
+      "../types/subject",
+      "../utils/quizValidation"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/QuizHeader.tsx",
+    "references": [
+      "./Button"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/QuizTable.tsx",
+    "references": [
+      "../types/quiz",
+      "../types/subject",
+      "../types/year"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/ReviewFlagOrderLookup.tsx",
+    "references": [
+      "react",
+      "../services/orderService",
+      "../hooks/useRequestGuard",
+      "../utils/orderReference"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/RouteErrorBoundary.tsx",
+    "references": [
+      "react"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/SearchBar.tsx",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/Sidebar.tsx",
+    "references": [
+      "react-router-dom"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/StatCard.tsx",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/SubjectFormModal.tsx",
+    "references": [
+      "react",
+      "./Modal",
+      "./Input",
+      "./Button",
+      "./CoursePicker",
+      "../types/subject",
+      "../types/year",
+      "../types/course"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/SubjectPicker.tsx",
+    "references": [
+      "react",
+      "./CoursePicker",
+      "../types/course",
+      "../types/year",
+      "../types/subject"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/SubjectTable.tsx",
+    "references": [
+      "../types/subject",
+      "../types/year"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/TopProductsTable.tsx",
+    "references": [
+      "../services/analyticsService"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/UsersTable.tsx",
+    "references": [
+      "../types/user"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/VideoFormModal.tsx",
+    "references": [
+      "react",
+      "./Modal",
+      "./Input",
+      "./Button",
+      "./SubjectPicker",
+      "../types/video",
+      "../types/year",
+      "../types/course",
+      "../types/subject",
+      "../utils/videoUrl"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/VideosHeader.tsx",
+    "references": [
+      "./Button"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/VideosTable.tsx",
+    "references": [
+      "../types/video",
+      "../types/subject"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/YearFormModal.tsx",
+    "references": [
+      "react",
+      "./Modal",
+      "./Input",
+      "./Button",
+      "./CoursePicker",
+      "../types/year",
+      "../types/course"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/components/YearTable.tsx",
+    "references": [
+      "../types/year"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/config/supabase.ts",
+    "references": [
+      "@supabase/supabase-js"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/context/AuthContext.tsx",
+    "references": [
+      "react",
+      "@supabase/supabase-js",
+      "../config/supabase"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/features/question-papers/QuestionPaperForm.tsx",
+    "references": [
+      "react",
+      "../../hooks/useDialogFocus",
+      "../../utils/pdfValidation",
+      "../../types/course",
+      "../../types/year",
+      "../../types/subject",
+      "./types",
+      "./service"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/features/question-papers/QuestionPapersPage.tsx",
+    "references": [
+      "react",
+      "../../services/courseService",
+      "../../services/yearService",
+      "../../services/subjectService",
+      "../../types/course",
+      "../../types/year",
+      "../../types/subject",
+      "./types",
+      "./service",
+      "./QuestionPaperForm"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/features/question-papers/service.ts",
+    "references": [
+      "../../config/supabase",
+      "../../utils/pdfValidation",
+      "./validation",
+      "./validation",
+      "./types"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/features/question-papers/types.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/features/question-papers/validation.ts",
+    "references": [
+      "./types"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/hooks/useAnalytics.ts",
+    "references": [
+      "./useRequestGuard",
+      "react",
+      "../types/filters",
+      "../services/analyticsService"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/hooks/useChapters.ts",
+    "references": [
+      "./useRequestGuard",
+      "react",
+      "../types/filters",
+      "../services/chapterService",
+      "../types/chapter"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/hooks/useCourses.ts",
+    "references": [
+      "./useRequestGuard",
+      "react",
+      "../services/courseService",
+      "../types/course"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/hooks/useDashboard.ts",
+    "references": [
+      "react",
+      "../types/filters",
+      "../services/dashboardService",
+      "./useRequestGuard"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/hooks/useDialogFocus.ts",
+    "references": [
+      "react"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/hooks/useNotes.ts",
+    "references": [
+      "./useRequestGuard",
+      "react",
+      "../types/filters",
+      "../services/noteService",
+      "../types/note"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/hooks/useOrders.ts",
+    "references": [
+      "./useRequestGuard",
+      "react",
+      "../types/filters",
+      "../services/orderService",
+      "../types/order"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/hooks/useProducts.ts",
+    "references": [
+      "./useRequestGuard",
+      "react",
+      "../types/filters",
+      "../services/productService",
+      "../types/product"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/hooks/useQuiz.ts",
+    "references": [
+      "./useRequestGuard",
+      "react",
+      "../types/filters",
+      "../services/quizService",
+      "../types/quiz"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/hooks/useReferrals.ts",
+    "references": [
+      "./useRequestGuard",
+      "react",
+      "../services/referralService",
+      "../types/referral"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/hooks/useRequestGuard.ts",
+    "references": [
+      "react"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/hooks/useSettings.ts",
+    "references": [
+      "react",
+      "../services/settingsService",
+      "../types/settings"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/hooks/useSubjects.ts",
+    "references": [
+      "./useRequestGuard",
+      "react",
+      "../types/filters",
+      "../services/subjectService",
+      "../types/subject"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/hooks/useUsers.ts",
+    "references": [
+      "./useRequestGuard",
+      "react",
+      "../types/filters",
+      "../services/userService",
+      "../types/user"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/hooks/useVideos.ts",
+    "references": [
+      "./useRequestGuard",
+      "react",
+      "../types/filters",
+      "../services/videoService",
+      "../types/video"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/hooks/useYears.ts",
+    "references": [
+      "./useRequestGuard",
+      "react",
+      "../types/filters",
+      "../services/yearService",
+      "../types/year"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/index.css",
+    "references": [
+      "tailwindcss"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/layouts/AdminLayout.tsx",
+    "references": [
+      "react",
+      "react-router-dom",
+      "../components/Sidebar",
+      "../components/Header",
+      "../components/RouteErrorBoundary"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/main.tsx",
+    "references": [
+      "react",
+      "react-dom/client",
+      "./index.css",
+      "./App.tsx"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/pages/Analytics.tsx",
+    "references": [
+      "../components/LookupStatus",
+      "react",
+      "../hooks/useAnalytics",
+      "../hooks/useCourses",
+      "../components/StatCard",
+      "../components/TopProductsTable",
+      "../components/CoursePicker"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/pages/Chapters.tsx",
+    "references": [
+      "../components/LookupStatus",
+      "react",
+      "../hooks/useCourses",
+      "../components/CoursePicker",
+      "../hooks/useChapters",
+      "../hooks/useYears",
+      "../hooks/useSubjects",
+      "../components/ChapterTable",
+      "../components/ChapterFormModal",
+      "../components/ConfirmDialog",
+      "../components/Button",
+      "../types/chapter"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/pages/Courses.tsx",
+    "references": [
+      "react",
+      "../hooks/useCourses",
+      "../services/courseService",
+      "../components/CourseTable",
+      "../components/CourseFormModal",
+      "../components/ConfirmDialog",
+      "../components/SearchBar",
+      "../components/Button",
+      "../types/course"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/pages/Dashboard.tsx",
+    "references": [
+      "../components/LookupStatus",
+      "react",
+      "../hooks/useDashboard",
+      "../hooks/useCourses",
+      "../components/StatCard",
+      "../components/CoursePicker"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/pages/Login.tsx",
+    "references": [
+      "react",
+      "react-router-dom",
+      "../config/supabase"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/pages/Notes.tsx",
+    "references": [
+      "../components/LookupStatus",
+      "react",
+      "../hooks/useCourses",
+      "../components/CoursePicker",
+      "../hooks/useNotes",
+      "../hooks/useYears",
+      "../hooks/useSubjects",
+      "../hooks/useChapters",
+      "../components/NotesHeader",
+      "../components/NotesTable",
+      "../components/NoteFormModal",
+      "../components/ConfirmDialog",
+      "../components/SearchBar",
+      "../types/note",
+      "../services/noteService"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/pages/Notifications.tsx",
+    "references": [
+      "react",
+      "../services/notificationService"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/pages/Orders.tsx",
+    "references": [
+      "../components/LookupStatus",
+      "react",
+      "../hooks/useCourses",
+      "../components/CoursePicker",
+      "../hooks/useOrders",
+      "../components/OrdersTable",
+      "../components/OrderFilter",
+      "../components/SearchBar",
+      "../components/ConfirmDialog",
+      "../types/order"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/pages/Products.tsx",
+    "references": [
+      "../utils/productCovers",
+      "../components/LookupStatus",
+      "react",
+      "../hooks/useCourses",
+      "../components/CoursePicker",
+      "../hooks/useRequestGuard",
+      "../services/playBillingSyncService",
+      "../types/playBilling",
+      "../hooks/useProducts",
+      "../hooks/useYears",
+      "../hooks/useSubjects",
+      "../hooks/useChapters",
+      "../components/ProductHeader",
+      "../components/ProductFilter",
+      "../components/ProductTable",
+      "../components/ProductFormModal",
+      "../components/ConfirmDialog",
+      "../components/SearchBar",
+      "../types/product"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/pages/Quiz.tsx",
+    "references": [
+      "../components/LookupStatus",
+      "react",
+      "../hooks/useCourses",
+      "../components/CoursePicker",
+      "../hooks/useQuiz",
+      "../hooks/useYears",
+      "../hooks/useSubjects",
+      "../components/QuizHeader",
+      "../components/QuizTable",
+      "../components/QuizFormModal",
+      "../components/ConfirmDialog",
+      "../components/SearchBar",
+      "../types/quiz"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/pages/Referrals.tsx",
+    "references": [
+      "react",
+      "../hooks/useReferrals",
+      "../components/SearchBar",
+      "../components/Button",
+      "../components/Input",
+      "../components/Modal",
+      "../utils/referralLimits",
+      "../types/referral"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/pages/ReviewFlags.tsx",
+    "references": [
+      "../components/ReviewFlagOrderLookup",
+      "../hooks/useRequestGuard",
+      "react",
+      "../components/Button",
+      "../components/Modal",
+      "../services/reviewFlagService"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/pages/Settings.tsx",
+    "references": [
+      "react",
+      "../services/settingsService",
+      "../hooks/useSettings",
+      "../components/Input",
+      "../components/Button",
+      "../utils/appVersion",
+      "../types/settings"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/pages/Subjects.tsx",
+    "references": [
+      "../components/LookupStatus",
+      "react",
+      "../hooks/useCourses",
+      "../components/CoursePicker",
+      "../hooks/useSubjects",
+      "../hooks/useYears",
+      "../components/SubjectTable",
+      "../components/SubjectFormModal",
+      "../components/ConfirmDialog",
+      "../components/Button",
+      "../types/subject"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/pages/Users.tsx",
+    "references": [
+      "../components/LookupStatus",
+      "react",
+      "../hooks/useCourses",
+      "../components/CoursePicker",
+      "../hooks/useUsers",
+      "../components/UsersTable",
+      "../components/SearchBar",
+      "../components/ConfirmDialog",
+      "../types/user"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/pages/Videos.tsx",
+    "references": [
+      "../components/LookupStatus",
+      "react",
+      "../hooks/useCourses",
+      "../components/CoursePicker",
+      "../hooks/useVideos",
+      "../hooks/useYears",
+      "../hooks/useSubjects",
+      "../components/VideosHeader",
+      "../components/VideosTable",
+      "../components/VideoFormModal",
+      "../components/ConfirmDialog",
+      "../components/SearchBar",
+      "../types/video"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/pages/Years.tsx",
+    "references": [
+      "../components/LookupStatus",
+      "react",
+      "../hooks/useCourses",
+      "../components/CoursePicker",
+      "../hooks/useYears",
+      "../components/YearTable",
+      "../components/YearFormModal",
+      "../components/ConfirmDialog",
+      "../components/Button",
+      "../types/year"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/analyticsService.ts",
+    "references": [
+      "../config/supabase",
+      "../types/filters"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/chapterService.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/chapter",
+      "../utils/filters",
+      "../types/filters"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/courseService.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/course",
+      "../utils/filters"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/dashboardService.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/filters",
+      "../types/filters"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/noteService.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/note",
+      "../utils/filters",
+      "../types/filters"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/notificationService.ts",
+    "references": [
+      "../config/supabase"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/orderService.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/order",
+      "../utils/filters",
+      "../types/filters"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/playBillingSyncService.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/filters",
+      "../types/playBilling"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/productService.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/product",
+      "../utils/filters",
+      "../types/filters"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/quizService.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/quiz",
+      "../utils/filters",
+      "../types/filters"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/referralService.ts",
+    "references": [
+      "../utils/filters",
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/referral"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/reviewFlagService.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../utils/filters"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/settingsService.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../utils/appVersion",
+      "../types/settings"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/storageService.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/pdfValidation",
+      "./uploadError"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/subjectService.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/subject",
+      "../utils/filters",
+      "../types/filters"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/uploadError.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/userService.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/user",
+      "../utils/filters",
+      "../types/filters"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/videoService.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/video",
+      "../utils/filters",
+      "../types/filters"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/services/yearService.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/year",
+      "../utils/filters",
+      "../types/filters"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/src/vite-env.d.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/types/chapter.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/types/course.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/types/filters.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/types/note.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/types/order.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/types/playBilling.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/types/product.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/types/quiz.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/types/referral.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/types/settings.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/types/subject.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/types/user.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/types/video.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/types/year.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/utils/appVersion.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/utils/caseConvert.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/utils/filters.ts",
+    "references": [
+      "../types/filters"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/utils/orderReference.ts",
+    "references": [
+      "../types/order"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/utils/pdfValidation.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/utils/productCovers.ts",
+    "references": [
+      "../types/product",
+      "../types/year",
+      "../types/subject",
+      "../types/chapter"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/utils/quizValidation.ts",
+    "references": [
+      "../types/quiz"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/utils/referralLimits.ts",
+    "references": [
+      "../types/referral"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "admin-panel/src/utils/videoUrl.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/BottomNav.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing",
+      "../theme/shadows"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/BrandLogo.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../../assets/adaptive-icon.png",
+      "../../assets/icon.png",
+      "../../assets/branding/medveda-header-logo.png"
+    ],
+    "dynamic_load_sites": 3
+  },
+  {
+    "file": "mobile-app/src/components/ChapterCard.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing",
+      "../theme/radius",
+      "../theme/shadows"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/ConfirmationDialog.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing",
+      "../theme/radius",
+      "../theme/shadows"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/ContinueLearningCard.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing",
+      "../theme/radius",
+      "../theme/shadows"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/CustomButton.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/CustomInput.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/DailyQuoteCard.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing",
+      "../theme/radius",
+      "../utils/dailyQuote"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/EmptyState.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/ErrorBoundary.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../utils/logger",
+      "./motion/AnimatedPressable"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/ErrorState.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/FeatureCard.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/radius",
+      "../theme/shadows",
+      "../theme/typography",
+      "../theme/spacing",
+      "./motion/AnimatedPressable"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/FilterChip.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/GradientBackground.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../utils/gradient"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/HomeHeader.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "react-native-safe-area-context",
+      "../theme/colors",
+      "../theme/spacing",
+      "./GradientBackground",
+      "./NotificationBell",
+      "./SideDrawer",
+      "./BrandLogo"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/LoadError.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../hooks/useNetworkStatus",
+      "../theme/colors",
+      "../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/MiniChapterCard.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing",
+      "../theme/radius",
+      "../theme/shadows"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/NoteCard.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing",
+      "../theme/radius",
+      "../theme/shadows"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/NotificationBell.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/NotificationRow.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "react-native-gesture-handler",
+      "../theme/colors",
+      "../theme/typography",
+      "../theme/spacing",
+      "../theme/radius",
+      "../services/notificationsService"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/OptionCard.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "react-native-reanimated",
+      "../theme/colors",
+      "../theme/radius",
+      "../theme/shadows",
+      "../theme/spacing",
+      "../theme/motion",
+      "./motion/AnimatedPressable"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/ProductCard.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing",
+      "../theme/radius",
+      "../theme/shadows",
+      "../services/productsService"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/ProductPosterCard.tsx",
+    "references": [
+      "../config/paymentProvider",
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing",
+      "../theme/radius",
+      "../theme/shadows"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/ProfileAvatar.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/shadows",
+      "../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/ProfileMenuCard.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/radius",
+      "../theme/shadows",
+      "../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/ProgressBar.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/ProgressRing.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/fonts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/PurchaseOwnershipStatus.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "./ErrorState",
+      "../theme/colors"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/SearchBar.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/radius",
+      "../theme/shadows",
+      "../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/SectionFeedback.tsx",
+    "references": [
+      "react-native",
+      "../theme/colors"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/SectionHeader.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/SettingsItem.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing",
+      "../theme/radius",
+      "../theme/shadows"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/SideDrawer.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../services/authState",
+      "@expo/vector-icons/FontAwesome",
+      "./ConfirmationDialog",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing",
+      "../theme/radius",
+      "../theme/shadows",
+      "../services/usersService",
+      "../services/referralsService",
+      "../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/Skeleton.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/radius",
+      "../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/StaggerItem.tsx",
+    "references": [
+      "react",
+      "react-native"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/StatCard.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/shadows",
+      "../theme/radius",
+      "../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/StreakBadge.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "react-native-reanimated",
+      "../theme/colors",
+      "../theme/typography",
+      "../theme/motion"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/StudentProfileCard.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/typography",
+      "../theme/spacing",
+      "../theme/radius",
+      "../theme/shadows",
+      "./ProgressRing",
+      "./StreakBadge",
+      "./GradientBackground",
+      "./motion/AnimatedPressable",
+      "../hooks/useStreak"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/SubjectCard.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing",
+      "../theme/radius",
+      "../theme/shadows"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/TestCard.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing",
+      "../theme/radius",
+      "../theme/shadows"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/UnlockOptionsPanel.tsx",
+    "references": [
+      "../config/paymentProvider",
+      "react",
+      "react-native",
+      "../hooks/useBuyOptions",
+      "../hooks/usePurchase",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing",
+      "../theme/radius",
+      "../theme/shadows"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/VideoCard.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/radius",
+      "../theme/shadows",
+      "../theme/fonts",
+      "../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/WebLink.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing",
+      "../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/YearCard.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../theme/colors",
+      "../theme/fonts",
+      "../theme/spacing",
+      "../theme/radius",
+      "../theme/shadows",
+      "../utils/gradient"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/motion/AnimatedPressable.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "react-native-reanimated",
+      "../../theme/motion"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/motion/FadeSlideIn.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "react-native-reanimated",
+      "../../theme/motion"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/motion/SuccessBurst.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "react-native-reanimated",
+      "../../theme/colors",
+      "../../theme/motion"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/search/HighlightedText.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../../theme/colors"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/search/RecentSearchesRow.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "../../theme/radius",
+      "../../utils/recentSearches"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/search/SearchEmptyState.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "../../theme/radius"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/search/SearchFiltersSheet.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../FilterChip",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "../../theme/radius",
+      "../../types/search"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/components/search/SearchResultRow.tsx",
+    "references": [
+      "../../config/paymentProvider",
+      "react",
+      "react-native",
+      "./HighlightedText",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "../../theme/radius",
+      "../../types/search"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/config/database.ts",
+    "references": [
+      "react-native",
+      "expo-sqlite"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/config/paymentProvider.ts",
+    "references": [
+      "expo-constants",
+      "react-native",
+      "expo-application"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/config/secureSessionStorage.ts",
+    "references": [
+      "@react-native-async-storage/async-storage",
+      "./secureSessionStorage",
+      "react-native-get-random-values",
+      "aes-js",
+      "react-native",
+      "expo-secure-store",
+      "@react-native-async-storage/async-storage"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/config/sentry.ts",
+    "references": [
+      "@sentry/react-native",
+      "expo-application"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/config/supabase.ts",
+    "references": [
+      "react-native-url-polyfill/auto",
+      "react-native-url-polyfill/auto",
+      "react-native",
+      "@supabase/supabase-js",
+      "expo-constants",
+      "./secureSessionStorage",
+      "../features/auth/authFetch"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/constants/legal.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/constants/privacyInventory.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/auth/authFetch.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/auth/authService.ts",
+    "references": [
+      "../../config/supabase",
+      "./recoveryFlow",
+      "./identity"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/auth/deepLinkStore.ts",
+    "references": [
+      "react-native",
+      "expo-constants"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/auth/identity.ts",
+    "references": [
+      "../../utils/phone"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/auth/loginLockout.ts",
+    "references": [
+      "react-native",
+      "expo-secure-store",
+      "@react-native-async-storage/async-storage"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/auth/recoveryFlow.d.ts",
+    "references": [
+      "@supabase/supabase-js"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/auth/recoveryFlow.js",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/PaperLayout.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-native-community/netinfo",
+      "@expo/vector-icons",
+      "../../theme/colors",
+      "../../theme/spacing",
+      "../../theme/fonts",
+      "../../theme/radius"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/PaperReaderToolbar.tsx",
+    "references": [
+      "react-native",
+      "../../theme/colors",
+      "../sharing/shareLink",
+      "./questionPaperLinks",
+      "./PaperLayout",
+      "./usePaperPdf"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/deferredPaperLink.ts",
+    "references": [
+      "./questionPaperLinks"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/download.native.ts",
+    "references": [
+      "../../utils/deadline",
+      "expo-file-system/legacy",
+      "react-native",
+      "react-native-blob-util"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/download.web.ts",
+    "references": [
+      "../../utils/deadline"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/paperLinkQueue.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/paperLinkRuntime.ts",
+    "references": [
+      "react-native",
+      "expo-application",
+      "@react-native-async-storage/async-storage",
+      "../../services/authState",
+      "./questionPaperLinks",
+      "./paperLinkQueue",
+      "./deferredPaperLink",
+      "../sharing/contentDestination"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/presentation.ts",
+    "references": [
+      "./types"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/questionPaperLinks.d.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/questionPaperLinks.js",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/screens/QuestionPaperPdfScreen.native.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "react-native-pdf",
+      "@react-navigation/native-stack",
+      "../../../types/navigation",
+      "../PaperLayout",
+      "../PaperReaderToolbar",
+      "../usePaperPdf"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/screens/QuestionPaperPdfScreen.web.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native-stack",
+      "../../../types/navigation",
+      "../../../theme/colors",
+      "../../../theme/spacing",
+      "../PaperLayout",
+      "../PaperReaderToolbar",
+      "../usePaperPdf",
+      "../usePaperWebPreview"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/screens/QuestionPaperSessionsScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native-stack",
+      "../../../types/navigation",
+      "../../../hooks/useCourseYear",
+      "../PaperLayout",
+      "../usePaperResource",
+      "../service",
+      "../presentation"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/screens/QuestionPaperSubjectsScreen.tsx",
+    "references": [
+      "react",
+      "@react-navigation/native-stack",
+      "../../../types/navigation",
+      "../../../hooks/useCourseYear",
+      "../../../services/subjectsService",
+      "../PaperLayout",
+      "../usePaperResource"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/screens/QuestionPaperYearsScreen.tsx",
+    "references": [
+      "react",
+      "@react-navigation/native",
+      "@react-navigation/native-stack",
+      "../../../types/navigation",
+      "../../../hooks/useCourseYear",
+      "../../../services/yearsService",
+      "../PaperLayout",
+      "../usePaperResource"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/service.ts",
+    "references": [
+      "../../utils/deadline",
+      "../../config/supabase",
+      "../../services/authState",
+      "./types"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/types.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/usePaperPdf.ts",
+    "references": [
+      "react",
+      "../../hooks/useCourseYear",
+      "../../services/courseState",
+      "@react-navigation/native",
+      "../../services/authState",
+      "./service",
+      "./download",
+      "./usePaperResource"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/usePaperResource.ts",
+    "references": [
+      "../../utils/deadline",
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../services/authState"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/usePaperWebPreview.ts",
+    "references": [
+      "react",
+      "./download.web"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/question-papers/useQuestionPaperRouting.ts",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../services/authState",
+      "../../services/courseState",
+      "../sharing/contentDestination",
+      "./paperLinkRuntime"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/sharing/ContentShareButton.tsx",
+    "references": [
+      "react-native",
+      "@expo/vector-icons",
+      "../../theme/colors",
+      "../../theme/radius",
+      "../question-papers/questionPaperLinks",
+      "./shareLink"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/sharing/contentDestination.ts",
+    "references": [
+      "../../config/supabase",
+      "../../services/authState",
+      "../question-papers/service",
+      "../question-papers/questionPaperLinks"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/features/sharing/shareLink.ts",
+    "references": [
+      "react-native",
+      "expo-clipboard"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/useAccountProfile.ts",
+    "references": [
+      "react",
+      "@react-navigation/native",
+      "../services/authState",
+      "../services/usersService",
+      "../utils/deadline"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/useBuyOptions.ts",
+    "references": [
+      "react",
+      "../services/authState",
+      "../services/courseState",
+      "../services/productsService"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/useCourseYear.ts",
+    "references": [
+      "react",
+      "../services/courseState"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/useDashboardResource.ts",
+    "references": [
+      "react",
+      "../services/authState",
+      "../services/courseState",
+      "../utils/deadline",
+      "../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/useDebounce.ts",
+    "references": [
+      "react"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/useDownloads.ts",
+    "references": [
+      "react",
+      "react-native",
+      "../utils/downloadManager",
+      "../services/courseState",
+      "../types/offline",
+      "../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/useForceUpdate.ts",
+    "references": [
+      "react",
+      "react-native",
+      "../services/appConfigService"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/useGlobalSearch.ts",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "./useDebounce",
+      "./useDownloads",
+      "./useNetworkStatus",
+      "./usePurchases",
+      "./usePurchase",
+      "./useCourseYear",
+      "../services/searchService",
+      "../services/quizService",
+      "../utils/recentSearches",
+      "../types/search",
+      "../utils/logger",
+      "../services/authState",
+      "../utils/ownerStorage"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/useLoadResource.ts",
+    "references": [
+      "react",
+      "../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/useMaintenanceMode.ts",
+    "references": [
+      "react",
+      "react-native",
+      "../services/maintenanceService"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/useNetworkStatus.ts",
+    "references": [
+      "react",
+      "@react-native-community/netinfo"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/useNotificationRouting.ts",
+    "references": [
+      "react",
+      "@react-navigation/native",
+      "../config/supabase",
+      "../services/pushNotifications",
+      "../services/notificationRouting"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/usePreventScreenshot.ts",
+    "references": [
+      "react",
+      "react-native",
+      "expo-screen-capture",
+      "../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/usePurchase.ts",
+    "references": [
+      "@react-navigation/native",
+      "react-native",
+      "../services/productsService",
+      "../config/paymentProvider"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/usePurchaseResource.ts",
+    "references": [
+      "react",
+      "react-native",
+      "../services/authState",
+      "../services/courseState",
+      "../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/usePurchases.ts",
+    "references": [
+      "react",
+      "./usePurchaseResource",
+      "../services/courseState",
+      "../services/purchasesService",
+      "../services/productsService"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/useQuizStats.ts",
+    "references": [
+      "react",
+      "../config/supabase",
+      "../services/authState",
+      "../utils/logger",
+      "../services/quizProgressEvents"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/useStoreCatalog.ts",
+    "references": [
+      "react",
+      "../services/authState",
+      "../services/courseState",
+      "../services/storeCatalogService"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/hooks/useStreak.ts",
+    "references": [
+      "react",
+      "../utils/streakTracker",
+      "../services/authState"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/navigation/AppNavigator.tsx",
+    "references": [
+      "../config/sentry",
+      "@react-navigation/native",
+      "@react-navigation/native-stack",
+      "react",
+      "react-native",
+      "../hooks/useNotificationRouting",
+      "../features/question-papers/useQuestionPaperRouting",
+      "../features/question-papers/questionPaperLinks",
+      "../services/authState",
+      "../utils/logger",
+      "../theme/colors",
+      "../theme/fonts",
+      "../types/navigation",
+      "../services/studyReminderService",
+      "../hooks/usePreventScreenshot",
+      "../components/ErrorBoundary",
+      "../features/auth/deepLinkStore",
+      "../screens/auth/SplashScreen",
+      "../screens/auth/LoginScreen",
+      "../screens/auth/RegisterScreen",
+      "../screens/auth/ForgotPasswordScreen",
+      "../screens/auth/ResetPasswordScreen",
+      "../screens/home/HomeScreen",
+      "../screens/onboarding/SelectCourseYearScreen",
+      "../config/paymentProvider",
+      "react",
+      "../features/question-papers/screens/QuestionPaperYearsScreen",
+      "../features/question-papers/screens/QuestionPaperSubjectsScreen",
+      "../features/question-papers/screens/QuestionPaperSessionsScreen",
+      "../features/question-papers/screens/QuestionPaperPdfScreen",
+      "../screens/years/YearsScreen",
+      "../screens/subjects/SubjectsScreen",
+      "../screens/chapters/ChaptersScreen",
+      "../screens/details/ChapterDetailsScreen",
+      "../screens/store/StoreScreen",
+      "../screens/notes/NotesScreen",
+      "../screens/videos/VideosScreen",
+      "../screens/quiz/TestListScreen",
+      "../screens/quiz/QuizInfoScreen",
+      "../screens/quiz/QuizScreen",
+      "../screens/profile/ProfileScreen",
+      "../screens/profile/EditProfileScreen",
+      "../screens/referral/ReferralScreen",
+      "../screens/referral/ReferralTermsScreen",
+      "../screens/payment/PlayOrderSummaryScreen",
+      "../screens/payment/OrderSummaryScreen",
+      "../screens/profile/ChangePasswordScreen",
+      "../screens/purchases/MyPurchasesScreen",
+      "../screens/downloads/DownloadsScreen",
+      "../screens/pdf/PdfViewerScreen",
+      "../screens/search/SearchScreen",
+      "../screens/settings/SettingsScreen",
+      "../screens/reminder/StudyReminderScreen",
+      "../screens/notifications/NotificationsScreen",
+      "../screens/notifications/NotificationPreferencesScreen",
+      "../screens/payment/PaymentSuccessScreen",
+      "../screens/payment/PaymentFailedScreen",
+      "../screens/payment/PaymentCheckoutScreen",
+      "../screens/about/AboutScreen",
+      "../screens/contact/ContactScreen",
+      "../screens/privacy/PrivacyScreen",
+      "../screens/terms/TermsScreen",
+      "../services/playBillingService"
+    ],
+    "dynamic_load_sites": 38
+  },
+  {
+    "file": "mobile-app/src/navigation/withRouteValidation.tsx",
+    "references": [
+      "react",
+      "@react-navigation/native",
+      "../components/ErrorState"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/repositories/chaptersRepository.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/chapter",
+      "../config/paymentProvider",
+      "../services/nonplayTestService"
+    ],
+    "dynamic_load_sites": 1
+  },
+  {
+    "file": "mobile-app/src/repositories/coursesRepository.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/course"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/repositories/notesRepository.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/note",
+      "../config/paymentProvider",
+      "../services/nonplayTestService"
+    ],
+    "dynamic_load_sites": 1
+  },
+  {
+    "file": "mobile-app/src/repositories/ordersRepository.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/order",
+      "../utils/deadline"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/repositories/productsRepository.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/product",
+      "../config/paymentProvider",
+      "../services/nonplayTestService",
+      "../services/nonplayTestService"
+    ],
+    "dynamic_load_sites": 2
+  },
+  {
+    "file": "mobile-app/src/repositories/purchasesRepository.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../config/paymentProvider",
+      "../services/nonplayTestService",
+      "../services/nonplayTestService"
+    ],
+    "dynamic_load_sites": 2
+  },
+  {
+    "file": "mobile-app/src/repositories/quizRepository.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/quiz"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/repositories/referralsRepository.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../config/paymentProvider",
+      "../types/referral",
+      "../services/nonplayTestService"
+    ],
+    "dynamic_load_sites": 1
+  },
+  {
+    "file": "mobile-app/src/repositories/searchCatalogRepository.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "./searchPagination"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/repositories/searchPagination.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/repositories/subjectsRepository.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/subject"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/repositories/usersRepository.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/repositories/videosRepository.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../utils/videoDiagnostics",
+      "../types/video"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/repositories/yearsRepository.ts",
+    "references": [
+      "../config/supabase",
+      "../utils/caseConvert",
+      "../types/year"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/about/AboutScreen.tsx",
+    "references": [
+      "react",
+      "expo-application",
+      "expo-constants",
+      "react-native",
+      "../../components/WebLink",
+      "../../constants/legal",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/auth/ForgotPasswordScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "react-hook-form",
+      "@hookform/resolvers/yup",
+      "../../validation/forgotPasswordSchema",
+      "../../features/auth/identity",
+      "../../features/auth/authService",
+      "../../theme/colors",
+      "../../theme/radius",
+      "../../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/auth/LoginScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@expo/vector-icons/Ionicons",
+      "@react-navigation/native",
+      "react-native-safe-area-context",
+      "react-hook-form",
+      "@hookform/resolvers/yup",
+      "../../validation/loginSchema",
+      "../../services/usersService",
+      "../../utils/logger",
+      "../../features/auth/identity",
+      "../../features/auth/authService",
+      "../../features/auth/loginLockout",
+      "../../theme/colors",
+      "../../theme/radius",
+      "../../theme/spacing",
+      "../../services/authState",
+      "../../services/courseState",
+      "../../components/BrandLogo"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/auth/RegisterScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "react-native-safe-area-context",
+      "react-hook-form",
+      "@hookform/resolvers/yup",
+      "../../validation/registerSchema",
+      "../../features/auth/identity",
+      "../../features/auth/authService",
+      "../../utils/passwordStrength",
+      "../../utils/pendingReferral",
+      "../../theme/colors",
+      "../../theme/radius",
+      "../../theme/spacing",
+      "../../components/BrandLogo"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/auth/ResetPasswordScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "react-hook-form",
+      "@hookform/resolvers/yup",
+      "../../validation/resetPasswordSchema",
+      "../../features/auth/authService",
+      "../../features/auth/deepLinkStore",
+      "../../features/auth/recoveryFlow",
+      "../../theme/colors",
+      "../../theme/radius",
+      "../../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/auth/SplashScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../../theme/colors",
+      "../../theme/spacing",
+      "../../config/supabase",
+      "../../services/courseState",
+      "../../features/question-papers/questionPaperLinks",
+      "../../components/BrandLogo",
+      "../../components/ErrorState"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/chapters/ChaptersScreen.tsx",
+    "references": [
+      "../../components/PurchaseOwnershipStatus",
+      "../../navigation/withRouteValidation",
+      "../../components/LoadError",
+      "../../hooks/useLoadResource",
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../components/ChapterCard",
+      "../../components/SearchBar",
+      "../../services/chaptersService",
+      "../../hooks/usePurchases",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/contact/ContactScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "react-hook-form",
+      "@hookform/resolvers/yup",
+      "@expo/vector-icons/FontAwesome",
+      "../../components/CustomInput",
+      "../../components/CustomButton",
+      "../../components/WebLink",
+      "../../constants/legal",
+      "../../validation/contactSchema",
+      "../../utils/logger",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "../../theme/radius"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/details/ChapterDetailsScreen.tsx",
+    "references": [
+      "../../components/PurchaseOwnershipStatus",
+      "../../components/UnlockOptionsPanel",
+      "../../navigation/withRouteValidation",
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../components/FeatureCard",
+      "../../hooks/usePurchases",
+      "../../utils/recentActivity",
+      "../../services/courseState",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/downloads/DownloadsScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../components/EmptyState",
+      "../../config/database",
+      "../../components/ConfirmationDialog",
+      "../../components/BottomNav",
+      "../../hooks/useDownloads",
+      "../../hooks/useNetworkStatus",
+      "../../types/offline",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "../../theme/radius",
+      "../../theme/shadows"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/home/HomeScreen.tsx",
+    "references": [
+      "../../components/SectionFeedback",
+      "../../components/PurchaseOwnershipStatus",
+      "../../hooks/usePurchaseResource",
+      "../../hooks/useDashboardResource",
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../services/yearsService",
+      "../../services/productsService",
+      "../../services/purchasesService",
+      "../../services/notificationsService",
+      "../../services/chaptersService",
+      "../../utils/recentActivity",
+      "../../hooks/useQuizStats",
+      "../../hooks/usePurchases",
+      "../../hooks/usePurchase",
+      "../../hooks/useCourseYear",
+      "../../services/courseState",
+      "../../services/analyticsService",
+      "../../services/referralsService",
+      "../../services/authState",
+      "../../components/YearCard",
+      "../../components/HomeHeader",
+      "../../components/StudentProfileCard",
+      "../../components/ContinueLearningCard",
+      "../../components/DailyQuoteCard",
+      "../../components/SectionHeader",
+      "../../components/NotificationRow",
+      "../../components/MiniChapterCard",
+      "../../components/BottomNav",
+      "../../components/StaggerItem",
+      "../../components/ProductCard",
+      "../../components/ProductPosterCard",
+      "../../components/FeatureCard",
+      "../../components/Skeleton",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "../../theme/radius",
+      "../../theme/shadows",
+      "../../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/maintenance/MaintenanceScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../../components/CustomButton",
+      "../../theme/colors",
+      "../../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/notes/NotesScreen.tsx",
+    "references": [
+      "../../components/PurchaseOwnershipStatus",
+      "../../hooks/usePurchases",
+      "../../navigation/withRouteValidation",
+      "../../components/LoadError",
+      "../../hooks/useLoadResource",
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../features/sharing/ContentShareButton",
+      "../../components/NoteCard",
+      "../../components/EmptyState",
+      "../../components/SearchBar",
+      "../../components/UnlockOptionsPanel",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "../../services/notesService",
+      "../../services/authState",
+      "../../services/secureNotesService",
+      "../../hooks/useDownloads",
+      "../../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/notifications/NotificationPreferencesScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../../theme/colors",
+      "../../theme/typography",
+      "../../theme/spacing",
+      "../../theme/radius",
+      "../../utils/notificationPreferences",
+      "../../services/notificationsService"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/notifications/NotificationsScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../components/NotificationRow",
+      "../../components/EmptyState",
+      "../../components/ErrorState",
+      "../../services/notificationsService",
+      "../../theme/colors",
+      "../../theme/typography",
+      "../../theme/spacing",
+      "../../utils/logger",
+      "../../services/authState",
+      "../../utils/ownerStorage"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/onboarding/SelectCourseYearScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../components/OptionCard",
+      "../../components/CustomButton",
+      "../../components/EmptyState",
+      "../../components/ErrorState",
+      "../../services/coursesService",
+      "../../services/yearsService",
+      "../../services/courseState",
+      "../../hooks/useCourseYear",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "../../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/payment/OrderSummaryScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../components/CustomButton",
+      "../../components/ErrorState",
+      "../../services/referralsService",
+      "../../services/paymentService",
+      "../../config/paymentProvider",
+      "../../services/authState",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/radius",
+      "../../theme/spacing",
+      "../../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/payment/PaymentCheckoutScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "react-native-webview",
+      "@react-navigation/native",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "./checkoutHtmlTemplate",
+      "../../services/authState",
+      "../../services/paymentService",
+      "../../services/ordersService",
+      "./checkoutNavigation",
+      "../../config/paymentProvider"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/payment/PaymentFailedScreen.tsx",
+    "references": [
+      "react-native-safe-area-context",
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "../../theme/radius",
+      "../../theme/shadows",
+      "../../services/authState",
+      "../../services/paymentService"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/payment/PaymentSuccessScreen.tsx",
+    "references": [
+      "react-native-safe-area-context",
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "../../theme/radius",
+      "../../theme/shadows",
+      "../../config/supabase",
+      "../../config/paymentProvider",
+      "../../services/authState",
+      "../../services/nonplayTestService"
+    ],
+    "dynamic_load_sites": 1
+  },
+  {
+    "file": "mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "react-native-safe-area-context",
+      "../../components/CustomButton",
+      "../../services/authState",
+      "../../services/playBillingService",
+      "../../theme/colors"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/payment/checkoutHtmlTemplate.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/payment/checkoutNavigation.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/pdf/PdfViewerScreen.native.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "expo-file-system/legacy",
+      "react-native-pdf",
+      "@react-navigation/native",
+      "../../features/sharing/ContentShareButton",
+      "../../components/ErrorState",
+      "../../utils/downloadManager",
+      "../../services/offlineNoteAccess",
+      "../../config/supabase",
+      "../../services/authState",
+      "../../services/secureNotesService",
+      "../../theme/fonts",
+      "../../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/pdf/PdfViewerScreen.web.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../features/sharing/ContentShareButton",
+      "../../components/ErrorState",
+      "../../config/supabase",
+      "../../services/authState",
+      "../../services/secureNotesService"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/privacy/PrivacyScreen.tsx",
+    "references": [
+      "../../constants/privacyInventory",
+      "react",
+      "react-native",
+      "../../components/WebLink",
+      "../../constants/legal",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/profile/ChangePasswordScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../config/supabase",
+      "../../services/authState",
+      "../../utils/logger",
+      "../../theme/colors",
+      "../../theme/radius",
+      "../../theme/spacing",
+      "../../validation/passwordPolicy"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/profile/EditProfileScreen.tsx",
+    "references": [
+      "react-native-safe-area-context",
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../hooks/useAccountProfile",
+      "../../components/CustomButton",
+      "../../components/ErrorState",
+      "../../services/authState",
+      "../../services/usersService",
+      "../../utils/phone",
+      "../../theme/colors",
+      "../../theme/radius",
+      "../../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/profile/ProfileScreen.tsx",
+    "references": [
+      "react-native-safe-area-context",
+      "react",
+      "react-native",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "@react-navigation/native",
+      "../../components/ProfileAvatar",
+      "../../components/ProfileMenuCard",
+      "../../components/StatCard",
+      "../../components/ConfirmationDialog",
+      "../../components/BottomNav",
+      "../../hooks/useQuizStats",
+      "../../services/authState",
+      "../../hooks/useAccountProfile",
+      "../../components/SectionFeedback",
+      "../../services/referralsService",
+      "../../theme/spacing",
+      "../../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/purchases/MyPurchasesScreen.tsx",
+    "references": [
+      "react-native-safe-area-context",
+      "../../hooks/usePurchaseResource",
+      "../../services/authState",
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../components/EmptyState",
+      "../../components/ErrorState",
+      "../../components/BottomNav",
+      "../../components/CustomButton",
+      "../../services/purchaseNavigation",
+      "../../services/purchasesService",
+      "../../services/productsService",
+      "../../config/paymentProvider",
+      "../../services/paymentService",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "../../theme/radius",
+      "../../theme/shadows",
+      "../../services/playBillingService"
+    ],
+    "dynamic_load_sites": 1
+  },
+  {
+    "file": "mobile-app/src/screens/quiz/QuizInfoScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../hooks/useLoadResource",
+      "../../components/LoadError",
+      "../../components/EmptyState",
+      "../../features/sharing/ContentShareButton",
+      "../../features/sharing/contentDestination",
+      "../../services/quizService",
+      "../../services/authState",
+      "../../theme/colors",
+      "../../theme/spacing",
+      "../../theme/fonts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/quiz/QuizScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../../components/ErrorState",
+      "../../services/quizSession",
+      "../../services/quizSessionStore",
+      "../../components/EmptyState",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "../../theme/radius",
+      "@react-navigation/native",
+      "../../components/OptionCard",
+      "../../components/ProgressBar",
+      "../../services/authState",
+      "../../utils/logger",
+      "../../services/quizService",
+      "../../services/quizAttempts",
+      "../../config/database",
+      "../../utils/downloadManager",
+      "../../components/motion/SuccessBurst"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/quiz/TestListScreen.tsx",
+    "references": [
+      "../../navigation/withRouteValidation",
+      "../../components/LoadError",
+      "../../hooks/useLoadResource",
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../features/sharing/ContentShareButton",
+      "../../components/TestCard",
+      "../../components/EmptyState",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "../../services/quizService",
+      "../../hooks/useDownloads"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/referral/ReferralScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "expo-clipboard",
+      "../../config/paymentProvider",
+      "../../components/CustomButton",
+      "../../components/EmptyState",
+      "../../components/ErrorState",
+      "../../services/authState",
+      "../../services/usersService",
+      "../../services/referralsService",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/radius",
+      "../../theme/spacing",
+      "../../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/referral/ReferralTermsScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../../config/paymentProvider",
+      "../../services/referralsService",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/reminder/StudyReminderScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-native-community/datetimepicker",
+      "../../services/studyReminderService",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "../../theme/radius"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/search/SearchScreen.tsx",
+    "references": [
+      "../../components/PurchaseOwnershipStatus",
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../components/SearchBar",
+      "../../components/SectionHeader",
+      "../../components/Skeleton",
+      "../../components/motion/FadeSlideIn",
+      "../../components/search/SearchResultRow",
+      "../../components/search/SearchFiltersSheet",
+      "../../components/search/RecentSearchesRow",
+      "../../components/search/SearchEmptyState",
+      "../../hooks/useGlobalSearch",
+      "../../types/search",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "../../theme/radius"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/settings/SettingsScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../components/SettingsItem",
+      "../../components/ConfirmationDialog",
+      "../../theme/colors",
+      "../../theme/spacing",
+      "../../services/usersService",
+      "../../services/authState",
+      "../../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/store/StoreScreen.tsx",
+    "references": [
+      "../../components/PurchaseOwnershipStatus",
+      "../../config/paymentProvider",
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../components/ProductPosterCard",
+      "../../components/SectionHeader",
+      "../../components/EmptyState",
+      "../../components/ErrorState",
+      "../../hooks/useStoreCatalog",
+      "../../services/storeCatalogService",
+      "../../components/BottomNav",
+      "../../services/productsService",
+      "../../services/yearsService",
+      "../../services/subjectsService",
+      "../../hooks/usePurchases",
+      "../../hooks/usePurchase",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "../../theme/radius"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/subjects/SubjectsScreen.tsx",
+    "references": [
+      "../../navigation/withRouteValidation",
+      "../../components/LoadError",
+      "../../hooks/useLoadResource",
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../components/SubjectCard",
+      "../../components/SearchBar",
+      "../../services/subjectsService",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/terms/TermsScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../../config/paymentProvider",
+      "../../components/WebLink",
+      "../../constants/legal",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/update/UpdateRequiredScreen.tsx",
+    "references": [
+      "react",
+      "react-native",
+      "../../components/CustomButton",
+      "../../theme/colors",
+      "../../theme/spacing",
+      "../../components/BrandLogo"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/videos/VideosScreen.tsx",
+    "references": [
+      "../../navigation/withRouteValidation",
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../components/VideoCard",
+      "../../components/ErrorState",
+      "../../utils/videoLink",
+      "../../types/navigation",
+      "../../components/EmptyState",
+      "../../components/SearchBar",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing",
+      "../../services/videosService",
+      "../../utils/videoDiagnostics",
+      "../../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/screens/years/YearsScreen.tsx",
+    "references": [
+      "../../navigation/withRouteValidation",
+      "../../components/LoadError",
+      "../../hooks/useLoadResource",
+      "react",
+      "react-native",
+      "@react-navigation/native",
+      "../../components/YearCard",
+      "../../services/yearsService",
+      "../../hooks/useCourseYear",
+      "../../theme/colors",
+      "../../theme/fonts",
+      "../../theme/spacing"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/analyticsService.ts",
+    "references": [
+      "react-native",
+      "expo-application",
+      "../config/supabase",
+      "./authState",
+      "../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/appConfigService.ts",
+    "references": [
+      "expo-application",
+      "../config/supabase",
+      "../utils/version",
+      "../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/authState.ts",
+    "references": [
+      "@supabase/supabase-js",
+      "../config/supabase",
+      "@react-native-async-storage/async-storage",
+      "./pushNotifications",
+      "../utils/logger",
+      "../utils/downloadManager",
+      "../utils/downloadManager"
+    ],
+    "dynamic_load_sites": 2
+  },
+  {
+    "file": "mobile-app/src/services/chaptersService.ts",
+    "references": [
+      "../utils/localCache",
+      "../repositories/chaptersRepository",
+      "../utils/logger",
+      "../config/paymentProvider",
+      "./purchasesService",
+      "../types/purchase",
+      "../types/chapter",
+      "../types/chapter"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/courseState.ts",
+    "references": [
+      "../config/supabase",
+      "./authState",
+      "./usersService",
+      "../utils/recentActivity",
+      "../utils/recentSearches",
+      "../utils/localCache",
+      "../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/coursesService.ts",
+    "references": [
+      "../utils/localCache",
+      "../repositories/coursesRepository",
+      "../types/course"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/maintenanceService.ts",
+    "references": [
+      "../config/supabase"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/nonplayTestService.ts",
+    "references": [
+      "@react-native-async-storage/async-storage",
+      "expo-application",
+      "../config/supabase",
+      "../config/paymentProvider",
+      "./paymentService",
+      "../utils/caseConvert",
+      "../types/product",
+      "../types/chapter",
+      "../types/note",
+      "../types/referral"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/notesService.ts",
+    "references": [
+      "../repositories/notesRepository",
+      "../types/note"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/notificationRouting.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/notificationsService.ts",
+    "references": [
+      "../utils/ownerStorage",
+      "../config/supabase",
+      "../utils/notificationPreferences",
+      "../utils/logger",
+      "./authState"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/offlineNoteAccess.ts",
+    "references": [
+      "@react-native-async-storage/async-storage",
+      "./authState",
+      "./secureNotesService",
+      "../utils/downloadManager",
+      "./offlineNoteVerification",
+      "../config/supabase"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/offlineNoteVerification.ts",
+    "references": [
+      "@react-native-async-storage/async-storage",
+      "react-native",
+      "expo-secure-store",
+      "js-sha256"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/ordersService.ts",
+    "references": [
+      "../types/order",
+      "../config/paymentProvider",
+      "../types/order",
+      "./nonplayTestService"
+    ],
+    "dynamic_load_sites": 1
+  },
+  {
+    "file": "mobile-app/src/services/paymentService.ts",
+    "references": [
+      "../config/supabase",
+      "react-native",
+      "expo-application",
+      "../config/paymentProvider",
+      "./authState",
+      "./nonplayTestService",
+      "./nonplayTestService",
+      "./nonplayTestService",
+      "./nonplayTestService"
+    ],
+    "dynamic_load_sites": 4
+  },
+  {
+    "file": "mobile-app/src/services/playBillingCore.ts",
+    "references": [
+      "./ports",
+      "./playOfferSelection",
+      "../repositories/ordersRepository"
+    ],
+    "dynamic_load_sites": 1
+  },
+  {
+    "file": "mobile-app/src/services/playBillingService.ts",
+    "references": [
+      "@react-native-async-storage/async-storage",
+      "react-native",
+      "expo-application",
+      "js-sha256",
+      "../config/supabase",
+      "../config/paymentProvider",
+      "./authState",
+      "../repositories/ordersRepository",
+      "./playBillingCore",
+      "expo-iap"
+    ],
+    "dynamic_load_sites": 1
+  },
+  {
+    "file": "mobile-app/src/services/playOfferSelection.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/ports.ts",
+    "references": [
+      "./playOfferSelection",
+      "../repositories/ordersRepository",
+      "../repositories/ordersRepository"
+    ],
+    "dynamic_load_sites": 3
+  },
+  {
+    "file": "mobile-app/src/services/productsService.ts",
+    "references": [
+      "../repositories/productsRepository",
+      "../types/product"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/purchaseNavigation.ts",
+    "references": [
+      "../config/supabase",
+      "./authState",
+      "../utils/deadline"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/purchasesService.ts",
+    "references": [
+      "./authState",
+      "../repositories/purchasesRepository",
+      "../types/product",
+      "../types/purchase",
+      "../types/purchase"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/pushNotifications.ts",
+    "references": [
+      "react-native",
+      "expo-constants",
+      "expo-notifications",
+      "../config/supabase",
+      "@supabase/supabase-js",
+      "../utils/logger",
+      "expo-notifications"
+    ],
+    "dynamic_load_sites": 2
+  },
+  {
+    "file": "mobile-app/src/services/quizAttemptRecovery.ts",
+    "references": [
+      "react-native",
+      "../config/database",
+      "./authState",
+      "./quizSession",
+      "./quizAttempts",
+      "../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/quizAttempts.ts",
+    "references": [
+      "../config/database",
+      "./syncEngine",
+      "../utils/logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/quizProgressEvents.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/quizService.ts",
+    "references": [
+      "../repositories/quizRepository",
+      "../types/quiz"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/quizSession.ts",
+    "references": [
+      "../types/quiz"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/quizSessionStore.ts",
+    "references": [
+      "../config/database",
+      "./authState",
+      "../types/quiz",
+      "./quizSession"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/referralsService.ts",
+    "references": [
+      "./authState",
+      "../utils/pendingReferral",
+      "../repositories/referralsRepository",
+      "../types/referral",
+      "../utils/logger",
+      "../types/referral",
+      "../utils/pendingReferral"
+    ],
+    "dynamic_load_sites": 1
+  },
+  {
+    "file": "mobile-app/src/services/searchService.ts",
+    "references": [
+      "../repositories/searchCatalogRepository",
+      "./purchasesService",
+      "./notificationsService",
+      "../utils/localCache",
+      "../utils/recentActivity",
+      "./courseState",
+      "../utils/textMatch",
+      "../types/chapter",
+      "../types/year",
+      "../types/subject",
+      "../types/note",
+      "../types/video",
+      "../types/quiz",
+      "../types/product",
+      "./authState",
+      "../types/purchase",
+      "../types/search"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/secureNotesService.ts",
+    "references": [
+      "../config/supabase",
+      "../config/paymentProvider",
+      "./nonplayTestService"
+    ],
+    "dynamic_load_sites": 1
+  },
+  {
+    "file": "mobile-app/src/services/storeCatalogService.ts",
+    "references": [
+      "../repositories/yearsRepository",
+      "../repositories/subjectsRepository",
+      "./productsService",
+      "./yearsService",
+      "./subjectsService"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/studyReminderService.ts",
+    "references": [
+      "@react-native-async-storage/async-storage",
+      "react-native",
+      "expo-constants",
+      "expo-notifications",
+      "expo-notifications",
+      "./notificationRouting",
+      "../utils/logger",
+      "../utils/notificationPreferences",
+      "expo-notifications",
+      "expo-notifications",
+      "expo-notifications"
+    ],
+    "dynamic_load_sites": 5
+  },
+  {
+    "file": "mobile-app/src/services/subjectsService.ts",
+    "references": [
+      "../utils/localCache",
+      "../repositories/subjectsRepository",
+      "../types/subject"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/syncEngine.ts",
+    "references": [
+      "@react-native-community/netinfo",
+      "../config/database",
+      "../config/supabase",
+      "../types/offline",
+      "../utils/logger",
+      "./authState",
+      "./quizProgressEvents"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/usersService.ts",
+    "references": [
+      "../repositories/usersRepository",
+      "../types/user",
+      "../config/supabase",
+      "./authState",
+      "../types/user"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/videosService.ts",
+    "references": [
+      "../repositories/videosRepository",
+      "../types/video"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/services/yearsService.ts",
+    "references": [
+      "../utils/localCache",
+      "../repositories/yearsRepository",
+      "./authState",
+      "../types/year",
+      "../types/year"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/theme/colors.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/theme/fonts.ts",
+    "references": [
+      "../theme/fonts",
+      "./typography"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/theme/motion.ts",
+    "references": [
+      "react-native-reanimated",
+      "react-native"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/theme/radius.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/theme/shadows.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/theme/spacing.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/theme/typography.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/types/chapter.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/types/course.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/types/index.ts",
+    "references": [
+      "../types",
+      "./course",
+      "./year",
+      "./subject",
+      "./chapter",
+      "./product",
+      "./note",
+      "./video",
+      "./quiz",
+      "./order",
+      "./purchase",
+      "./user",
+      "./referral"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/types/navigation.ts",
+    "references": [
+      "../screens/payment/PaymentFailedScreen"
+    ],
+    "dynamic_load_sites": 1
+  },
+  {
+    "file": "mobile-app/src/types/note.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/types/offline.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/types/order.ts",
+    "references": [
+      "./product"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/types/product.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/types/purchase.ts",
+    "references": [
+      "./product"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/types/quiz.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/types/referral.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/types/search.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/types/subject.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/types/user.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/types/video.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/types/year.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/caseConvert.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/dailyQuote.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/deadline.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/downloadManager.ts",
+    "references": [
+      "../services/courseState",
+      "expo-file-system/legacy",
+      "@react-native-async-storage/async-storage",
+      "../config/database",
+      "../types/offline",
+      "../services/secureNotesService",
+      "../services/authState",
+      "../services/offlineNoteVerification"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/gradient.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/localCache.ts",
+    "references": [
+      "@react-native-async-storage/async-storage",
+      "./logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/logger.ts",
+    "references": [
+      "../config/sentry"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/notificationPreferences.ts",
+    "references": [
+      "@react-native-async-storage/async-storage",
+      "../services/notificationsService"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/ownerStorage.ts",
+    "references": [
+      "@react-native-async-storage/async-storage",
+      "../services/authState"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/passwordStrength.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/pendingReferral.ts",
+    "references": [
+      "@react-native-async-storage/async-storage",
+      "./logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/phone.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/recentActivity.ts",
+    "references": [
+      "./ownerStorage",
+      "./logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/recentSearches.ts",
+    "references": [
+      "./ownerStorage",
+      "./logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/streakTracker.ts",
+    "references": [
+      "@react-native-async-storage/async-storage",
+      "../services/authState"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/textMatch.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/version.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/videoDiagnostics.ts",
+    "references": [
+      "../config/sentry",
+      "./logger"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/videoLink.ts",
+    "references": [
+      "react-native",
+      "expo-web-browser",
+      "expo-clipboard",
+      "./videoUrl",
+      "./videoDiagnostics",
+      "./videoUrl"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/utils/videoUrl.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/validation/contactSchema.ts",
+    "references": [
+      "yup"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/validation/forgotPasswordSchema.ts",
+    "references": [
+      "yup",
+      "../features/auth/identity"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/validation/loginSchema.ts",
+    "references": [
+      "yup",
+      "../features/auth/identity"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/validation/passwordPolicy.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/validation/registerSchema.ts",
+    "references": [
+      "yup",
+      "./passwordPolicy",
+      "../features/auth/identity"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "mobile-app/src/validation/resetPasswordSchema.ts",
+    "references": [
+      "yup",
+      "./passwordPolicy"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/boundedFormData.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/cors.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/createOrderHandler.ts",
+    "references": [
+      "./newOrderGate.ts",
+      "./cors.ts",
+      "./supabaseAdmin.ts",
+      "./razorpay.ts",
+      "./rateLimit.ts",
+      "./ucbStates.ts",
+      "./paymentGate.ts",
+      "./notesChoiceGate.ts",
+      "./nonPlayTestCheckout.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/externalReporting.ts",
+    "references": [
+      "./supabaseAdmin.ts",
+      "./googlePlay.ts",
+      "./ucbStates.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/googlePlay.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/newOrderGate.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/nonPlayTestCheckout.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/nonplayTestConfig.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/nonplayTestHandlers.ts",
+    "references": [
+      "npm:@supabase/supabase-js@2.118.0",
+      "./nonplayTestConfig.ts",
+      "./nonplayTestProvider.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/nonplayTestProvider.ts",
+    "references": [
+      "./nonplayTestConfig.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/nonplayTestRuntime.ts",
+    "references": [
+      "./supabaseAdmin.ts",
+      "./nonplayTestHandlers.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/notePdfHash.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/notePdfUpload.ts",
+    "references": [
+      "./validatePdfStructure.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/noteQuarantine.ts",
+    "references": [
+      "./rateLimit.ts",
+      "./supabaseAdmin.ts",
+      "./cors.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/notesChoiceAuthorization.ts",
+    "references": [
+      "./supabaseAdmin.ts",
+      "./razorpay.ts",
+      "./externalReporting.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/notesChoiceGate.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/notesChoiceOrder.ts",
+    "references": [
+      "./newOrderGate.ts",
+      "./cors.ts",
+      "./supabaseAdmin.ts",
+      "./razorpay.ts",
+      "./rateLimit.ts",
+      "./ucbStates.ts",
+      "./notesChoiceGate.ts",
+      "./paymentGate.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/pages.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/paymentGate.ts",
+    "references": [
+      "./supabaseAdmin.ts"
+    ],
+    "dynamic_load_sites": 1
+  },
+  {
+    "file": "supabase/functions/_shared/paymentQueue.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/paymentQueueFix3.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/phone.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/playCatalog.ts",
+    "references": [
+      "./googlePlay.ts",
+      "./googlePlay.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/playPurchaseValidation.ts",
+    "references": [
+      "./googlePlay.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/processNotePdfJob.ts",
+    "references": [
+      "./validatePdfStructure.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/rateLimit.ts",
+    "references": [
+      "./supabaseAdmin.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/razorpay.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/razorpayCompensation.ts",
+    "references": [
+      "./razorpay.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/settle.ts",
+    "references": [
+      "./supabaseAdmin.ts",
+      "./razorpay.ts",
+      "./externalReporting.ts",
+      "./ucbAlert.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/supabaseAdmin.ts",
+    "references": [
+      "npm:@supabase/supabase-js@2.118.0"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/ucbAlert.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/ucbStates.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/_shared/validatePdfStructure.ts",
+    "references": [
+      "npm:pdf-lib@1.17.1"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/attach-external-token/index.ts",
+    "references": [
+      "../_shared/cors.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/rateLimit.ts",
+      "../_shared/notesChoiceGate.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/create-order/index.ts",
+    "references": [
+      "../_shared/createOrderHandler.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/create-order-nonplay-test/index.ts",
+    "references": [
+      "../_shared/nonplayTestRuntime.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/create-order-play-choice/index.ts",
+    "references": [
+      "../_shared/notesChoiceOrder.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/create-play-order/index.ts",
+    "references": [
+      "../_shared/newOrderGate.ts",
+      "../_shared/cors.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/rateLimit.ts",
+      "../_shared/notesChoiceGate.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/create-standalone-play-order/index.ts",
+    "references": [
+      "../_shared/newOrderGate.ts",
+      "../_shared/cors.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/rateLimit.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/delete-account/index.ts",
+    "references": [
+      "../_shared/cors.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/rateLimit.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/deno.d.ts",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/get-note-url/index.ts",
+    "references": [
+      "../_shared/cors.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/rateLimit.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/get-note-url-nonplay-test/index.ts",
+    "references": [
+      "../_shared/nonplayTestRuntime.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/get-video-url/index.ts",
+    "references": [
+      "../_shared/cors.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/rateLimit.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/login-with-mobile/index.ts",
+    "references": [
+      "npm:@supabase/supabase-js@2.118.0",
+      "../_shared/cors.ts",
+      "../_shared/phone.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/rateLimit.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/nonplay-test-catalog/index.ts",
+    "references": [
+      "../_shared/nonplayTestRuntime.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/play-payment-worker/index.ts",
+    "references": [
+      "../_shared/cors.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/googlePlay.ts",
+      "../_shared/paymentQueue.ts",
+      "../_shared/ucbAlert.ts",
+      "../_shared/playPurchaseValidation.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/question-paper-access/boundedParser.ts",
+    "references": [
+      "npm:pdf-lib@1.17.1"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/question-paper-access/handler.ts",
+    "references": [
+      "./validate.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/question-paper-access/index.ts",
+    "references": [
+      "https://esm.sh/@supabase/supabase-js@2.47.10",
+      "./handler.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/question-paper-access/validate.ts",
+    "references": [
+      "npm:pdf-lib@1.17.1",
+      "./boundedParser.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/razorpay-compensation-worker/index.ts",
+    "references": [
+      "../_shared/cors.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/razorpayCompensation.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/razorpay-webhook/index.ts",
+    "references": [
+      "../_shared/settle.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/notesChoiceAuthorization.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/razorpay-webhook-nonplay-test/index.ts",
+    "references": [
+      "../_shared/nonplayTestRuntime.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/report-external-transaction/index.fix3.ts",
+    "references": [
+      "../_shared/cors.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/externalReporting.ts",
+      "../_shared/googlePlay.ts",
+      "../_shared/ucbAlert.ts",
+      "../_shared/settle.ts",
+      "../_shared/notesChoiceAuthorization.ts",
+      "../_shared/razorpay.ts",
+      "../_shared/paymentQueueFix3.ts",
+      "../_shared/playPurchaseValidation.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/report-external-transaction/index.ts",
+    "references": [
+      "../_shared/cors.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/externalReporting.ts",
+      "../_shared/googlePlay.ts",
+      "../_shared/ucbAlert.ts",
+      "../_shared/settle.ts",
+      "../_shared/notesChoiceAuthorization.ts",
+      "../_shared/razorpay.ts",
+      "../_shared/paymentQueue.ts",
+      "../_shared/playPurchaseValidation.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/request-password-reset-by-mobile/index.ts",
+    "references": [
+      "unknown",
+      "npm:@supabase/supabase-js@2.118.0",
+      "../_shared/cors.ts",
+      "../_shared/phone.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/rateLimit.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/send-push-notification/index.ts",
+    "references": [
+      "../_shared/cors.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/rateLimit.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/sync-play-catalog/index.ts",
+    "references": [
+      "../_shared/cors.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/googlePlay.ts",
+      "../_shared/playCatalog.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/upload-note-pdf/index.ts",
+    "references": [
+      "../_shared/noteQuarantine.ts",
+      "../_shared/boundedFormData.ts",
+      "../_shared/cors.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/notePdfHash.ts",
+      "../_shared/rateLimit.ts",
+      "../_shared/notePdfUpload.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/verify-payment/index.ts",
+    "references": [
+      "../_shared/cors.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/razorpay.ts",
+      "../_shared/settle.ts",
+      "../_shared/rateLimit.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/verify-payment-nonplay-test/index.ts",
+    "references": [
+      "../_shared/nonplayTestRuntime.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/verify-play-purchase/index.ts",
+    "references": [
+      "../_shared/cors.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/rateLimit.ts",
+      "../_shared/googlePlay.ts",
+      "../_shared/playPurchaseValidation.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "supabase/functions/verify-standalone-play-purchase/index.ts",
+    "references": [
+      "../_shared/cors.ts",
+      "../_shared/supabaseAdmin.ts",
+      "../_shared/rateLimit.ts",
+      "../_shared/googlePlay.ts",
+      "../_shared/playPurchaseValidation.ts"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/faq.mjs",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/icons.mjs",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/layout.mjs",
+    "references": [
+      "./faq.mjs",
+      "./icons.mjs",
+      "node:crypto",
+      "node:fs"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/404.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/about.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/account-verified.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/contact.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/courses.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/delete-account.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/disclaimer.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/download.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/faq.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/features.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/how-it-works.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/index.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/note.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/privacy-policy.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/question-paper.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/quiz.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/refund-policy.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/reset-password.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/shipping-policy.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/pages/terms.html",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/question-paper-catalog.mjs",
+    "references": [
+      "node:buffer",
+      "./layout.mjs",
+      "./question-paper-display.mjs"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/_src/question-paper-display.mjs",
+    "references": [],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/scripts/account-verified-selftest.cjs",
+    "references": [
+      "node:assert/strict",
+      "node:fs",
+      "node:vm"
+    ],
+    "dynamic_load_sites": 3
+  },
+  {
+    "file": "website/scripts/build.mjs",
+    "references": [
+      "node:fs",
+      "node:path",
+      "node:url",
+      "../_src/layout.mjs"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/scripts/check-links.mjs",
+    "references": [
+      "node:fs",
+      "node:path",
+      "node:url",
+      "node:crypto"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/scripts/configure-assetlinks.mjs",
+    "references": [
+      "node:crypto",
+      "node:fs",
+      "node:url"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/scripts/content-sharing-selftest.cjs",
+    "references": [
+      "node:assert/strict",
+      "node:fs",
+      "node:vm",
+      "../../mobile-app/src/features/question-papers/questionPaperLinks.js",
+      "node:path"
+    ],
+    "dynamic_load_sites": 5
+  },
+  {
+    "file": "website/scripts/preview.mjs",
+    "references": [
+      "node:http",
+      "node:fs/promises",
+      "node:path",
+      "node:url",
+      "../api/question-papers.mjs",
+      "../_src/question-paper-catalog.mjs"
+    ],
+    "dynamic_load_sites": 0
+  },
+  {
+    "file": "website/scripts/question-paper-catalog-selftest.mjs",
+    "references": [
+      "node:assert/strict",
+      "node:fs",
+      "node:vm",
+      "node:module",
+      "../api/question-papers.mjs",
+      "../_src/question-paper-catalog.mjs",
+      "../_src/question-paper-display.mjs",
+      "../assets/js/question-paper-links.js",
+      "node:http"
+    ],
+    "dynamic_load_sites": 2
+  },
+  {
+    "file": "website/scripts/question-paper-navigation-browser.mjs",
+    "references": [
+      "node:assert/strict",
+      "node:fs/promises",
+      "node:http",
+      "node:url",
+      "../api/question-papers.mjs",
+      "../_src/question-paper-catalog.mjs",
+      "../_src/question-paper-display.mjs"
+    ],
+    "dynamic_load_sites": 1
+  },
+  {
+    "file": "website/scripts/question-paper-selftest.cjs",
+    "references": [
+      "node:assert/strict",
+      "node:fs",
+      "node:path",
+      "node:vm",
+      "../../mobile-app/src/features/question-papers/questionPaperLinks.js"
+    ],
+    "dynamic_load_sites": 5
+  },
+  {
+    "file": "website/scripts/visual-check.mjs",
+    "references": [
+      "node:assert/strict",
+      "node:fs/promises",
+      "node:url",
+      "../_src/question-paper-catalog.mjs"
+    ],
+    "dynamic_load_sites": 1
+  }
+]

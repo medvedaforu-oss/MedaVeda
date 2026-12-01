@@ -1,0 +1,43 @@
+{
+  "observed_at": "2026-11-30T20:35:50.970Z",
+  "build": {
+    "id": "0e4074b0-0b68-47be-8030-c67cd88ba959",
+    "status": "FINISHED",
+    "platform": "ANDROID",
+    "buildProfile": "play-billing-production",
+    "appIdentifier": "in.medveda.app",
+    "appVersion": "1.3.0",
+    "appBuildVersion": "18",
+    "createdAt": "2026-11-30T19:50:31.076Z",
+    "updatedAt": "2026-11-30T20:35:41.927Z",
+    "completedAt": "2026-11-30T20:35:41.640Z",
+    "queuePosition": null,
+    "estimatedWaitTimeLeftSeconds": null,
+    "app": {
+      "id": "2d642c70-8ec1-4d7b-a388-2f2f99e8a8df",
+      "slug": "ayurpulse",
+      "ownerAccount": {
+        "name": "ganeshp0305",
+        "__typename": "Account"
+      },
+      "__typename": "App"
+    },
+    "error": null,
+    "artifacts": {
+      "buildUrl": "https://expo.dev/artifacts/eas/JokVPtPFZT7qABwxay7DFMOrD-LhItXcHhOVPl3mLic.aab",
+      "applicationArchiveUrl": "https://expo.dev/artifacts/eas/JokVPtPFZT7qABwxay7DFMOrD-LhItXcHhOVPl3mLic.aab",
+      "buildArtifactsUrl": null,
+      "__typename": "BuildArtifacts"
+    },
+    "logFiles": [
+      "https://storage.googleapis.com/eas-workflows-production/logs/2d642c70-8ec1-4d7b-a388-2f2f99e8a8df/0e4074b0-0b68-47be-8030-c67cd88ba959/2026-11-30T20%3A19%3A05Z-ebaa2202-9720-4583-bfd5-883b2e0caae7.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=www-production%40exponentjs.iam.gserviceaccount.com%2F20261130%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261130T203550Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=82c5a3b861587f15a4c37e6ff40e5afc47a957c1f292f894f8771107d12fb7ec3a6ab6b9145c5fec9ce90a594ce58c23bf9da91d6e087f52fe136812729c0a3299800cf3b6eef372fe1e42f114f109079c7361ba481eafbf6f360c8d246ac8684108dabcdcc71b8eb39c3b95dfc84b01f8e4c62acc32ce343bb71a24b9ef64be5c824bdbda549231e131a79d4b50780610f50201a1fa819e08b0743014c8ef2646180243221a5eb1b39268a60c4ac03312a188730d4b3d49382dac21d0d9d368f16611b6ce0aeeabbe5f260790cd2d801f0cdba3715d6d0620984d1acc30621735f72e80cf095f896f92a84b1a2b3bf4c4c18bc84cbc99920843f5e1e828bdeb"
+    ],
+    "metrics": {
+      "buildWaitTime": 1270,
+      "buildQueueTime": 1717980,
+      "buildDuration": 991314,
+      "__typename": "BuildMetrics"
+    },
+    "__typename": "Build"
+  }
+}

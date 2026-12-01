@@ -1,0 +1,119 @@
+ M .github/workflows/ci.yml
+ M admin-panel/src/services/orderService.ts
+ M mobile-app/__tests__/MOB-01.cjs
+ M mobile-app/__tests__/MOB-05.cjs
+ M mobile-app/__tests__/MOB-09.cjs
+ M mobile-app/__tests__/MOB-14-backoff.cjs
+ M mobile-app/__tests__/MOB-14.cjs
+ M mobile-app/__tests__/MOB-17.cjs
+ M mobile-app/modules/medveda-offline-vault/android/.gradle/buildOutputCleanup/buildOutputCleanup.lock
+ M mobile-app/modules/medveda-offline-vault/android/.gradle/buildOutputCleanup/cache.properties
+ M mobile-app/package-lock.json
+ M mobile-app/package.json
+ M mobile-app/scripts/android-bundle-validator-selftest.py
+ M mobile-app/scripts/final-play-launch-selftest.cjs
+ M mobile-app/scripts/home-context-selftest.cjs
+ M mobile-app/scripts/inspect-android-bundle.py
+ M mobile-app/scripts/list-states-selftest.cjs
+ M mobile-app/scripts/mv008-ownership-selftest.cjs
+ M mobile-app/scripts/mv012-history-selftest.cjs
+ M mobile-app/scripts/play-billing-tests/backend.cjs
+ M mobile-app/scripts/play-billing-tests/lifecycle.test.cjs
+ M mobile-app/scripts/play-billing-tests/summary.cjs
+ M mobile-app/scripts/play-billing-tests/verification.cjs
+ M mobile-app/scripts/quiz-screen-harness.cjs
+ M mobile-app/scripts/startup-web-smoke.cjs
+ M mobile-app/scripts/sync-concurrency-selftest.cjs
+ M mobile-app/src/features/sharing/shareLink.ts
+ M mobile-app/src/hooks/useLoadResource.ts
+ M mobile-app/src/hooks/useQuizStats.ts
+ M mobile-app/src/repositories/ordersRepository.ts
+ M mobile-app/src/repositories/purchasesRepository.ts
+ M mobile-app/src/screens/home/HomeScreen.tsx
+ M mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx
+ M mobile-app/src/screens/purchases/MyPurchasesScreen.tsx
+ M mobile-app/src/screens/quiz/QuizInfoScreen.tsx
+ M mobile-app/src/services/playBillingCore.ts
+ M mobile-app/src/services/purchasesService.ts
+ M mobile-app/src/services/searchService.ts
+ M mobile-app/src/services/syncEngine.ts
+ M scripts/check-readiness-local.py
+ M scripts/p2-quality-selftest.cjs
+ M supabase/config.toml
+ M supabase/functions/.env.example
+ M supabase/functions/_shared/googlePlay.ts
+ M supabase/functions/create-play-order/index.ts
+ M supabase/functions/create-standalone-play-order/index.ts
+ M supabase/functions/play-payment-worker/index.ts
+ M supabase/functions/razorpay-compensation-worker/index.ts
+ M supabase/functions/sync-play-catalog/index.ts
+ M supabase/functions/verify-play-purchase/index.ts
+ M supabase/functions/verify-standalone-play-purchase/index.ts
+ M supabase/tests/billing-settlement-recovery.sql
+ M supabase/tests/f8_checks.sql
+ M supabase/tests/mv006-restoration-selftest.cjs
+ M supabase/tests/notes-choice-checkout.sql
+ M supabase/tests/notes-choice-concurrency.py
+ M supabase/tests/payment-concurrency.sh
+ M supabase/tests/phase-c-contracts.sql
+ M supabase/tests/phase-c-play-duplicates.sql
+ M supabase/tests/play-catalog-creation-selftest.cjs
+ M supabase/tests/play-catalog-worker-selftest.cjs
+ M supabase/tests/play-consumption-guards-selftest.cjs
+ M supabase/tests/play-consumption-selftest.cjs
+ M supabase/tests/play-payment-worker-selftest.cjs
+ M supabase/tests/play-verification-selftest.cjs
+ M supabase/tests/play_catalog_failure_access_checks.sql
+ M supabase/tests/play_catalog_sync_checks.sql
+ M supabase/tests/play_duplicate_settlement_checks.sql
+ M supabase/tests/play_entitlement_snapshot_checks.sql
+ M supabase/tests/play_india_price_validation_checks.sql
+ M supabase/tests/play_payment_pg_checks.sql
+ M supabase/tests/play_terminal_recovery_checks.sql
+ M supabase/tests/razorpay-compensation-worker-selftest.cjs
+ M supabase/tests/referral_switch_off_paths.sql
+ M supabase/tests/run-all.sh
+ M supabase/tests/run-remaining-audit-local.py
+ M supabase/tests/standalone-play-entitlement-selftest.cjs
+ M supabase/tests/ucb_checks.sql
+?? docs/audit/billing-remediation-20261126/
+?? docs/audit/google-play-catalog-20261124/supported-price-release/release-candidate.tar.gz
+?? docs/audit/play-production-readiness-20261126/
+?? docs/audit/play-production-readiness-final/
+?? docs/audit/question-papers-20261118/executor-remediation-20261121/original.sql
+?? docs/audit/question-papers-20261118/executor-verification-20261121/package/
+?? docs/audit/question-papers-20261118/integration-baseline/
+?? docs/audit/targeted-rollout-20261124/deployed/
+?? docs/audit/targeted-rollout-20261124/release-candidate.tar.gz
+?? mobile-app/docs/play-billing-20261123/app.config.js.before
+?? mobile-app/docs/play-billing-20261123/app.json.before
+?? mobile-app/docs/play-billing-20261123/eas.json.before
+?? mobile-app/docs/play-billing-20261123/package-lock.json.before
+?? mobile-app/docs/play-billing-20261123/package.json.before
+?? mobile-app/modules/medveda-offline-vault/android/.gradle/9.6.1/
+?? mobile-app/modules/medveda-offline-vault/android/.gradle/9.8.1/
+?? mobile-app/modules/medveda-offline-vault/android/.gradle/nb-cache/
+?? mobile-app/scripts/browser-sharing-selftest.cjs
+?? mobile-app/scripts/play-billing-tests/restore-summary.cjs
+?? mobile-app/scripts/purchase-history-selftest.cjs
+?? mobile-app/src/services/quizProgressEvents.ts
+?? scripts/check-play-release-contracts.cjs
+?? supabase/migrations/20261126190000_private_purchase_history.sql
+?? supabase/migrations/20261126190100_private_payment_tokens.sql
+?? supabase/migrations/20261126190200_play_token_digest_indexes.sql
+?? supabase/migrations/20261127090000_play_order_lane_isolation.sql
+?? supabase/migrations/20261127120000_worker_crash_retry_fences.sql
+?? supabase/migrations/20261127121000_explicit_test_analytics_isolation.sql
+?? supabase/tests/__pycache__/
+?? supabase/tests/disposable-db-env.sh
+?? supabase/tests/play-lane-fixtures-selftest.cjs
+?? supabase/tests/play-release-contracts-selftest.cjs
+?? supabase/tests/play-settlement-concurrency-local.py
+?? supabase/tests/play-test-boundary-selftest.cjs
+?? supabase/tests/play-worker-boundary-selftest.cjs
+?? supabase/tests/play-worker-concurrency-local.py
+?? supabase/tests/play_order_lane_checks.sql
+?? supabase/tests/play_prepared_runner_test.py
+?? supabase/tests/play_test_financial_isolation_checks.sql
+?? supabase/tests/private_purchase_history_checks.sql
+?? supabase/tests/run-play-lane-checks.py

@@ -1,0 +1,10 @@
+{
+  "docs/audit/play-production-readiness-final/DAY-3-APPROVAL-A-PREFLIGHT-RESULT.txt": "61aba1a38b4081fe3db8a3b49c5b34d6f7ca1b5d5b63a4a362b82c17b8d52986",
+  "docs/audit/play-production-readiness-final/day-3-approval-a-evidence/capture-platform-metadata.py": "bdb2f9f830ede4a3d75d609036098e04a6f0fd1548e98d20b4179d72293f87c5",
+  "docs/audit/play-production-readiness-final/day-3-approval-a-evidence/compare-contracts.py": "4a5bd9530f957a62665e5d7232a4cd1268b6ab2b4dae8bc8ec06341350d5924b",
+  "docs/audit/play-production-readiness-final/day-3-approval-a-evidence/contract-comparison.json": "ed0b7aad59481bcfe898aa8a2ca23185c1ff6651a802ce1cef32a354435241ff",
+  "docs/audit/play-production-readiness-final/day-3-approval-a-evidence/execution.json": "ea49ae043ca2981033c27872a4ae2d00d84b0c2b1b3271962c99facf5647f9c3",
+  "docs/audit/play-production-readiness-final/day-3-approval-a-evidence/platform-metadata.json": "65d1e89ddb9da3ee916e8efbd625ed0c16dab5c118cc97ff9a58bf2710503603",
+  "docs/audit/play-production-readiness-final/day-3-approval-a-evidence/platform-network-limited-attempt.json": "de394d0cf13f4d686614adc9fabb08ed16eef4929ffd9bc3054023af6191309c",
+  "docs/audit/play-production-readiness-final/day-3-approval-a-evidence/sql-results.json": "97592584e4511da5822a8a90ce683e8cc3e06874323cc8d16140e33839e2ca63"
+}

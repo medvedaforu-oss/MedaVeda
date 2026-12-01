@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "mobile-app/node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "-p",
+    "mobile-app/tsconfig.json"
+  ],
+  "exit": 0,
+  "seconds": 14.19
+}

@@ -1,0 +1,113 @@
+{
+  "work": "/tmp/medveda-day2-compat-kbvmhg4k",
+  "started": true,
+  "stopped": true,
+  "no_tcp_listener": true,
+  "no_hosted_connection": true,
+  "records": [
+    {
+      "label": "init",
+      "exit": 0
+    },
+    {
+      "label": "start",
+      "exit": 0
+    },
+    {
+      "label": "identity",
+      "exit": 0
+    },
+    {
+      "label": "roles",
+      "exit": 0
+    },
+    {
+      "label": "defer-privacy-create",
+      "exit": 0
+    },
+    {
+      "label": "defer-privacy-setup",
+      "exit": 0
+    },
+    {
+      "label": "defer-privacy-lane",
+      "exit": 0
+    },
+    {
+      "label": "defer-privacy-checks",
+      "exit": 0
+    },
+    {
+      "label": "defer-privacy-grants",
+      "exit": 0
+    },
+    {
+      "label": "defer-privacy-metadata-read",
+      "exit": 0
+    },
+    {
+      "label": "privacy-first-create",
+      "exit": 0
+    },
+    {
+      "label": "privacy-first-setup",
+      "exit": 0
+    },
+    {
+      "label": "privacy-first-privacy",
+      "exit": 0
+    },
+    {
+      "label": "privacy-first-lane",
+      "exit": 0
+    },
+    {
+      "label": "privacy-first-checks",
+      "exit": 0
+    },
+    {
+      "label": "privacy-first-grants",
+      "exit": 0
+    },
+    {
+      "label": "privacy-first-metadata-read",
+      "exit": 0
+    },
+    {
+      "label": "privacy-last-create",
+      "exit": 0
+    },
+    {
+      "label": "privacy-last-setup",
+      "exit": 0
+    },
+    {
+      "label": "privacy-last-lane",
+      "exit": 0
+    },
+    {
+      "label": "privacy-last-privacy",
+      "exit": 0
+    },
+    {
+      "label": "privacy-last-checks",
+      "exit": 0
+    },
+    {
+      "label": "privacy-last-grants",
+      "exit": 0
+    },
+    {
+      "label": "privacy-last-metadata-read",
+      "exit": 0
+    },
+    {
+      "label": "result-write-placeholder",
+      "exit": 0
+    },
+    {
+      "label": "stop",
+      "exit": 0
+    }
+  ]
+}

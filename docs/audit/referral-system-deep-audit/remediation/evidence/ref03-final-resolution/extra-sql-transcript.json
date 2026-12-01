@@ -1,0 +1,1010 @@
+[
+  {
+    "sql": "create database ap_ci_referral_deep_303200e172 template ap_ci_ref03_candidate;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.referral_settings set enabled=true,friend_discount_percent=10,friend_discount_max=100,referrer_credit_amount=50,credit_hold_days=7,credit_expiry_days=null,wallet_max_percent=50,require_verified_phone=false,max_referrals_per_user=null where id=true;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.referral_settings set credit_hold_days=7 where id=true;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('11c85a64-d9fa-455f-bf80-53e354989767','refund-a-11c85a64-d9fa-455f-bf80-53e354989767@example.invalid');update public.profiles set course_id='bams' where id='11c85a64-d9fa-455f-bf80-53e354989767';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('b366f410-77d0-4cda-b6a7-214ccc638cbb','refund-b-b366f410-77d0-4cda-b6a7-214ccc638cbb@example.invalid');update public.profiles set course_id='bams' where id='b366f410-77d0-4cda-b6a7-214ccc638cbb';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='11c85a64-d9fa-455f-bf80-53e354989767';",
+    "exit": 0,
+    "stdout": "ANH6MXF\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"b366f410-77d0-4cda-b6a7-214ccc638cbb\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  anh6mxf  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"b366f410-77d0-4cda-b6a7-214ccc638cbb\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='b366f410-77d0-4cda-b6a7-214ccc638cbb';",
+    "exit": 0,
+    "stdout": "803a12c9-37c8-41df-ae8f-c19c0b89723e\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('refund_3676335df8','Synthetic refund','chapter',99,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('b366f410-77d0-4cda-b6a7-214ccc638cbb','refund_3676335df8',false);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic refund\", \"amount\": 89.10, \"order_id\": \"edcb6567-1782-4836-bc72-7e4809af0712\", \"list_price\": 99.00, \"wallet_amount\": 0.00, \"timeout_seconds\": 1800, \"referral_discount\": 9.90}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_edcb6567-1782-4836-bc72-7e4809af0712' where id='edcb6567-1782-4836-bc72-7e4809af0712';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_edcb6567-1782-4836-bc72-7e4809af0712','order_edcb6567-1782-4836-bc72-7e4809af0712','pay_edcb6567-1782-4836-bc72-7e4809af0712',8910,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.handle_payment_refund('pay_edcb6567-1782-4836-bc72-7e4809af0712',true);",
+    "exit": 0,
+    "stdout": "{\"amount\": 50.00, \"status\": \"credit_cancelled\", \"wallet_restored\": 0.00, \"purchases_revoked\": 1}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.handle_payment_refund('pay_edcb6567-1782-4836-bc72-7e4809af0712',true);",
+    "exit": 0,
+    "stdout": "{\"status\": \"already_cancelled\", \"wallet_restored\": 0.00, \"purchases_revoked\": 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('available',(select available from public.wallet_balance_of('11c85a64-d9fa-455f-bf80-53e354989767')),'pending',(select pending from public.wallet_balance_of('11c85a64-d9fa-455f-bf80-53e354989767')),'reversal_entries',(select count(*) from public.wallet_ledger where order_id='edcb6567-1782-4836-bc72-7e4809af0712' and entry_type='reversal'),'reversed',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id='edcb6567-1782-4836-bc72-7e4809af0712' and entry_type='reversal'),'unrecovered',(select count(*) from public.order_review_flags where order_id='edcb6567-1782-4836-bc72-7e4809af0712' and reason='referral_credit_unrecovered'),'access',(select count(*) from public.purchases where order_id='edcb6567-1782-4836-bc72-7e4809af0712' and status='success')); ",
+    "exit": 0,
+    "stdout": "{\"available\" : 0.00, \"pending\" : 0.00, \"reversal_entries\" : 0, \"reversed\" : 0, \"unrecovered\" : 0, \"access\" : 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.referral_settings set credit_hold_days=0 where id=true;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('0afc719e-9555-4a99-bdc0-39b9b1b473bf','refund-a-0afc719e-9555-4a99-bdc0-39b9b1b473bf@example.invalid');update public.profiles set course_id='bams' where id='0afc719e-9555-4a99-bdc0-39b9b1b473bf';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('e4eceacd-87b5-4ec4-abba-52dfc633f102','refund-b-e4eceacd-87b5-4ec4-abba-52dfc633f102@example.invalid');update public.profiles set course_id='bams' where id='e4eceacd-87b5-4ec4-abba-52dfc633f102';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='0afc719e-9555-4a99-bdc0-39b9b1b473bf';",
+    "exit": 0,
+    "stdout": "6EYCESB\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"e4eceacd-87b5-4ec4-abba-52dfc633f102\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  6eycesb  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"e4eceacd-87b5-4ec4-abba-52dfc633f102\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='e4eceacd-87b5-4ec4-abba-52dfc633f102';",
+    "exit": 0,
+    "stdout": "f1c20d56-286f-4dc4-8037-bae666036e5f\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('refund_1958080cc2','Synthetic refund','chapter',99,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('e4eceacd-87b5-4ec4-abba-52dfc633f102','refund_1958080cc2',false);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic refund\", \"amount\": 89.10, \"order_id\": \"aa7c98fc-a94e-4639-9391-04ba0ba3d262\", \"list_price\": 99.00, \"wallet_amount\": 0.00, \"timeout_seconds\": 1800, \"referral_discount\": 9.90}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_aa7c98fc-a94e-4639-9391-04ba0ba3d262' where id='aa7c98fc-a94e-4639-9391-04ba0ba3d262';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_aa7c98fc-a94e-4639-9391-04ba0ba3d262','order_aa7c98fc-a94e-4639-9391-04ba0ba3d262','pay_aa7c98fc-a94e-4639-9391-04ba0ba3d262',8910,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.release_due_wallet_credits('0afc719e-9555-4a99-bdc0-39b9b1b473bf');",
+    "exit": 0,
+    "stdout": "1\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.handle_payment_refund('pay_aa7c98fc-a94e-4639-9391-04ba0ba3d262',true);",
+    "exit": 0,
+    "stdout": "{\"amount\": 50.00, \"status\": \"credit_reversed\", \"reversed\": 50.00, \"ledger_id\": \"cd55a9ff-6038-4c08-996c-0f78c4ef77d7\", \"wallet_restored\": 0.00, \"purchases_revoked\": 1}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.handle_payment_refund('pay_aa7c98fc-a94e-4639-9391-04ba0ba3d262',true);",
+    "exit": 0,
+    "stdout": "{\"status\": \"already_reversed\", \"ledger_id\": \"cd55a9ff-6038-4c08-996c-0f78c4ef77d7\", \"wallet_restored\": 0.00, \"purchases_revoked\": 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('available',(select available from public.wallet_balance_of('0afc719e-9555-4a99-bdc0-39b9b1b473bf')),'pending',(select pending from public.wallet_balance_of('0afc719e-9555-4a99-bdc0-39b9b1b473bf')),'reversal_entries',(select count(*) from public.wallet_ledger where order_id='aa7c98fc-a94e-4639-9391-04ba0ba3d262' and entry_type='reversal'),'reversed',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id='aa7c98fc-a94e-4639-9391-04ba0ba3d262' and entry_type='reversal'),'unrecovered',(select count(*) from public.order_review_flags where order_id='aa7c98fc-a94e-4639-9391-04ba0ba3d262' and reason='referral_credit_unrecovered'),'access',(select count(*) from public.purchases where order_id='aa7c98fc-a94e-4639-9391-04ba0ba3d262' and status='success')); ",
+    "exit": 0,
+    "stdout": "{\"available\" : 0.00, \"pending\" : 0.00, \"reversal_entries\" : 1, \"reversed\" : 50.00, \"unrecovered\" : 0, \"access\" : 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.referral_settings set credit_hold_days=0 where id=true;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('0e05cbf2-6fe1-4e18-91c7-fb5363788b2c','refund-a-0e05cbf2-6fe1-4e18-91c7-fb5363788b2c@example.invalid');update public.profiles set course_id='bams' where id='0e05cbf2-6fe1-4e18-91c7-fb5363788b2c';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('126b55d7-e5a9-4506-8a26-51a4cbbadd93','refund-b-126b55d7-e5a9-4506-8a26-51a4cbbadd93@example.invalid');update public.profiles set course_id='bams' where id='126b55d7-e5a9-4506-8a26-51a4cbbadd93';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='0e05cbf2-6fe1-4e18-91c7-fb5363788b2c';",
+    "exit": 0,
+    "stdout": "JWTQ7G2\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"126b55d7-e5a9-4506-8a26-51a4cbbadd93\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  jwtq7g2  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"126b55d7-e5a9-4506-8a26-51a4cbbadd93\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='126b55d7-e5a9-4506-8a26-51a4cbbadd93';",
+    "exit": 0,
+    "stdout": "c8141281-0c98-4331-b0d3-266de159b4b4\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('refund_10ef39c9fd','Synthetic refund','chapter',99,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('126b55d7-e5a9-4506-8a26-51a4cbbadd93','refund_10ef39c9fd',false);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic refund\", \"amount\": 89.10, \"order_id\": \"58075c9e-7b0c-4d65-914f-ae24653993b5\", \"list_price\": 99.00, \"wallet_amount\": 0.00, \"timeout_seconds\": 1800, \"referral_discount\": 9.90}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_58075c9e-7b0c-4d65-914f-ae24653993b5' where id='58075c9e-7b0c-4d65-914f-ae24653993b5';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_58075c9e-7b0c-4d65-914f-ae24653993b5','order_58075c9e-7b0c-4d65-914f-ae24653993b5','pay_58075c9e-7b0c-4d65-914f-ae24653993b5',8910,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.release_due_wallet_credits('0e05cbf2-6fe1-4e18-91c7-fb5363788b2c');",
+    "exit": 0,
+    "stdout": "1\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('reward-redemption_ed0683cccb','Synthetic reward-redemption','chapter',40,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('0e05cbf2-6fe1-4e18-91c7-fb5363788b2c','reward-redemption_ed0683cccb',true);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic reward-redemption\", \"amount\": 20.00, \"order_id\": \"a58922e4-ab90-49e4-931a-434f1bb80248\", \"list_price\": 40.00, \"wallet_amount\": 20.00, \"timeout_seconds\": 1800, \"referral_discount\": 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_a58922e4-ab90-49e4-931a-434f1bb80248' where id='a58922e4-ab90-49e4-931a-434f1bb80248';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_a58922e4-ab90-49e4-931a-434f1bb80248','order_a58922e4-ab90-49e4-931a-434f1bb80248','pay_a58922e4-ab90-49e4-931a-434f1bb80248',2000,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.handle_payment_refund('pay_58075c9e-7b0c-4d65-914f-ae24653993b5',true);",
+    "exit": 0,
+    "stdout": "{\"amount\": 50.00, \"status\": \"credit_reversed\", \"reversed\": 30.00, \"ledger_id\": \"926972f6-59bb-4b80-a60b-1bf2f7ffc556\", \"wallet_restored\": 0.00, \"purchases_revoked\": 1}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.handle_payment_refund('pay_58075c9e-7b0c-4d65-914f-ae24653993b5',true);",
+    "exit": 0,
+    "stdout": "{\"status\": \"already_reversed\", \"ledger_id\": \"926972f6-59bb-4b80-a60b-1bf2f7ffc556\", \"wallet_restored\": 0.00, \"purchases_revoked\": 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('available',(select available from public.wallet_balance_of('0e05cbf2-6fe1-4e18-91c7-fb5363788b2c')),'pending',(select pending from public.wallet_balance_of('0e05cbf2-6fe1-4e18-91c7-fb5363788b2c')),'reversal_entries',(select count(*) from public.wallet_ledger where order_id='58075c9e-7b0c-4d65-914f-ae24653993b5' and entry_type='reversal'),'reversed',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id='58075c9e-7b0c-4d65-914f-ae24653993b5' and entry_type='reversal'),'unrecovered',(select count(*) from public.order_review_flags where order_id='58075c9e-7b0c-4d65-914f-ae24653993b5' and reason='referral_credit_unrecovered'),'access',(select count(*) from public.purchases where order_id='58075c9e-7b0c-4d65-914f-ae24653993b5' and status='success')); ",
+    "exit": 0,
+    "stdout": "{\"available\" : 0.00, \"pending\" : 0.00, \"reversal_entries\" : 1, \"reversed\" : 30.00, \"unrecovered\" : 1, \"access\" : 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.referral_settings set credit_hold_days=0 where id=true;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('a05b3414-41f5-46b7-891a-275170f9f5ae','refund-a-a05b3414-41f5-46b7-891a-275170f9f5ae@example.invalid');update public.profiles set course_id='bams' where id='a05b3414-41f5-46b7-891a-275170f9f5ae';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('9debda9f-27ab-4439-afb9-1c3128286aa4','refund-b-9debda9f-27ab-4439-afb9-1c3128286aa4@example.invalid');update public.profiles set course_id='bams' where id='9debda9f-27ab-4439-afb9-1c3128286aa4';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='a05b3414-41f5-46b7-891a-275170f9f5ae';",
+    "exit": 0,
+    "stdout": "K2WF9B5\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"9debda9f-27ab-4439-afb9-1c3128286aa4\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  k2wf9b5  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"9debda9f-27ab-4439-afb9-1c3128286aa4\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='9debda9f-27ab-4439-afb9-1c3128286aa4';",
+    "exit": 0,
+    "stdout": "a922d6b8-c94b-4d3c-a462-b2cbda852cd2\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('refund_823297eefa','Synthetic refund','chapter',99,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('9debda9f-27ab-4439-afb9-1c3128286aa4','refund_823297eefa',false);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic refund\", \"amount\": 89.10, \"order_id\": \"e33f4901-41d3-4ae3-89cc-33c2702124f7\", \"list_price\": 99.00, \"wallet_amount\": 0.00, \"timeout_seconds\": 1800, \"referral_discount\": 9.90}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_e33f4901-41d3-4ae3-89cc-33c2702124f7' where id='e33f4901-41d3-4ae3-89cc-33c2702124f7';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_e33f4901-41d3-4ae3-89cc-33c2702124f7','order_e33f4901-41d3-4ae3-89cc-33c2702124f7','pay_e33f4901-41d3-4ae3-89cc-33c2702124f7',8910,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.release_due_wallet_credits('a05b3414-41f5-46b7-891a-275170f9f5ae');",
+    "exit": 0,
+    "stdout": "1\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('reward-redemption_6e1d4031a8','Synthetic reward-redemption','chapter',100,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('a05b3414-41f5-46b7-891a-275170f9f5ae','reward-redemption_6e1d4031a8',true);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic reward-redemption\", \"amount\": 50.00, \"order_id\": \"4a13ccc2-c29c-4ce4-bd8b-1b190860aad8\", \"list_price\": 100.00, \"wallet_amount\": 50.00, \"timeout_seconds\": 1800, \"referral_discount\": 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_4a13ccc2-c29c-4ce4-bd8b-1b190860aad8' where id='4a13ccc2-c29c-4ce4-bd8b-1b190860aad8';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_4a13ccc2-c29c-4ce4-bd8b-1b190860aad8','order_4a13ccc2-c29c-4ce4-bd8b-1b190860aad8','pay_4a13ccc2-c29c-4ce4-bd8b-1b190860aad8',5000,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.handle_payment_refund('pay_e33f4901-41d3-4ae3-89cc-33c2702124f7',true);",
+    "exit": 0,
+    "stdout": "{\"amount\": 50.00, \"status\": \"credit_reversed\", \"reversed\": 0.00, \"ledger_id\": \"5e645b61-ab16-4b1e-a365-3f630fdbbf45\", \"wallet_restored\": 0.00, \"purchases_revoked\": 1}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.handle_payment_refund('pay_e33f4901-41d3-4ae3-89cc-33c2702124f7',true);",
+    "exit": 0,
+    "stdout": "{\"status\": \"already_reversed\", \"ledger_id\": \"5e645b61-ab16-4b1e-a365-3f630fdbbf45\", \"wallet_restored\": 0.00, \"purchases_revoked\": 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('available',(select available from public.wallet_balance_of('a05b3414-41f5-46b7-891a-275170f9f5ae')),'pending',(select pending from public.wallet_balance_of('a05b3414-41f5-46b7-891a-275170f9f5ae')),'reversal_entries',(select count(*) from public.wallet_ledger where order_id='e33f4901-41d3-4ae3-89cc-33c2702124f7' and entry_type='reversal'),'reversed',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id='e33f4901-41d3-4ae3-89cc-33c2702124f7' and entry_type='reversal'),'unrecovered',(select count(*) from public.order_review_flags where order_id='e33f4901-41d3-4ae3-89cc-33c2702124f7' and reason='referral_credit_unrecovered'),'access',(select count(*) from public.purchases where order_id='e33f4901-41d3-4ae3-89cc-33c2702124f7' and status='success')); ",
+    "exit": 0,
+    "stdout": "{\"available\" : 0.00, \"pending\" : 0.00, \"reversal_entries\" : 0, \"reversed\" : 0, \"unrecovered\" : 1, \"access\" : 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.referral_settings set credit_hold_days=7 where id=true;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('ed15d872-9a81-40a8-82f9-092ea7812c2a','refund-a-ed15d872-9a81-40a8-82f9-092ea7812c2a@example.invalid');update public.profiles set course_id='bams' where id='ed15d872-9a81-40a8-82f9-092ea7812c2a';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('75644bec-5992-4ec9-9bb7-6771ce52e091','refund-b-75644bec-5992-4ec9-9bb7-6771ce52e091@example.invalid');update public.profiles set course_id='bams' where id='75644bec-5992-4ec9-9bb7-6771ce52e091';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='ed15d872-9a81-40a8-82f9-092ea7812c2a';",
+    "exit": 0,
+    "stdout": "Y9C23VW\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"75644bec-5992-4ec9-9bb7-6771ce52e091\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  y9c23vw  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"75644bec-5992-4ec9-9bb7-6771ce52e091\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='75644bec-5992-4ec9-9bb7-6771ce52e091';",
+    "exit": 0,
+    "stdout": "19f911bf-e553-4c0f-99b5-9314d5856c36\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('refund_bf5fa22398','Synthetic refund','chapter',99,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "do $$ declare j record; begin loop select * into j from public.claim_play_price_sync();exit when not found;assert public.finish_play_price_sync(j.price_inr,j.lease_id,j.candidate_sku,'buy');end loop;end $$;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_play_order('75644bec-5992-4ec9-9bb7-6771ce52e091','refund_bf5fa22398','production');",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"order_id\": \"7f3e5587-dd7b-47b0-93bb-2a065e1f8e91\", \"play_sku\": \"notes_99_00_v_7979d119d44740578695c38606596a75\", \"purchase_option_id\": \"buy\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_play_purchase('75644bec-5992-4ec9-9bb7-6771ce52e091','7f3e5587-dd7b-47b0-93bb-2a065e1f8e91','refund_bf5fa22398','notes_99_00_v_7979d119d44740578695c38606596a75','synthetic-refund-9c47778f101747969ba853c71f17c707',now(),'production');",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": false}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.reverse_play_payment('synthetic-refund-9c47778f101747969ba853c71f17c707');",
+    "exit": 0,
+    "stdout": "{\"amount\": 50.00, \"status\": \"credit_cancelled\", \"wallet_restored\": 0.00, \"purchases_revoked\": 1}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.reverse_play_payment('synthetic-refund-9c47778f101747969ba853c71f17c707');",
+    "exit": 0,
+    "stdout": "{\"status\": \"already_cancelled\", \"wallet_restored\": 0.00, \"purchases_revoked\": 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('available',(select available from public.wallet_balance_of('ed15d872-9a81-40a8-82f9-092ea7812c2a')),'pending',(select pending from public.wallet_balance_of('ed15d872-9a81-40a8-82f9-092ea7812c2a')),'reversal_entries',(select count(*) from public.wallet_ledger where order_id='7f3e5587-dd7b-47b0-93bb-2a065e1f8e91' and entry_type='reversal'),'reversed',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id='7f3e5587-dd7b-47b0-93bb-2a065e1f8e91' and entry_type='reversal'),'unrecovered',(select count(*) from public.order_review_flags where order_id='7f3e5587-dd7b-47b0-93bb-2a065e1f8e91' and reason='referral_credit_unrecovered'),'access',(select count(*) from public.purchases where order_id='7f3e5587-dd7b-47b0-93bb-2a065e1f8e91' and status='success')); ",
+    "exit": 0,
+    "stdout": "{\"available\" : 0.00, \"pending\" : 0.00, \"reversal_entries\" : 0, \"reversed\" : 0, \"unrecovered\" : 0, \"access\" : 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.referral_settings set credit_hold_days=0 where id=true;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('c08e9620-8391-4eb6-8ec7-ee0a01415f6c','refund-a-c08e9620-8391-4eb6-8ec7-ee0a01415f6c@example.invalid');update public.profiles set course_id='bams' where id='c08e9620-8391-4eb6-8ec7-ee0a01415f6c';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('97dcdd4b-e6d1-4e6d-9640-48666b3f5cd7','refund-b-97dcdd4b-e6d1-4e6d-9640-48666b3f5cd7@example.invalid');update public.profiles set course_id='bams' where id='97dcdd4b-e6d1-4e6d-9640-48666b3f5cd7';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='c08e9620-8391-4eb6-8ec7-ee0a01415f6c';",
+    "exit": 0,
+    "stdout": "KJQZQVR\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"97dcdd4b-e6d1-4e6d-9640-48666b3f5cd7\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  kjqzqvr  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"97dcdd4b-e6d1-4e6d-9640-48666b3f5cd7\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='97dcdd4b-e6d1-4e6d-9640-48666b3f5cd7';",
+    "exit": 0,
+    "stdout": "9f94e26a-170e-4b36-a2f6-cff434c19ec8\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('refund_f2641b2034','Synthetic refund','chapter',99,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "do $$ declare j record; begin loop select * into j from public.claim_play_price_sync();exit when not found;assert public.finish_play_price_sync(j.price_inr,j.lease_id,j.candidate_sku,'buy');end loop;end $$;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_play_order('97dcdd4b-e6d1-4e6d-9640-48666b3f5cd7','refund_f2641b2034','production');",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"order_id\": \"48f8b334-32c5-45d6-9d0f-7c100d965d76\", \"play_sku\": \"notes_99_00_v_7979d119d44740578695c38606596a75\", \"purchase_option_id\": \"buy\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_play_purchase('97dcdd4b-e6d1-4e6d-9640-48666b3f5cd7','48f8b334-32c5-45d6-9d0f-7c100d965d76','refund_f2641b2034','notes_99_00_v_7979d119d44740578695c38606596a75','synthetic-refund-2526c36bde94467caca411322c59d73f',now(),'production');",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": false}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.release_due_wallet_credits('c08e9620-8391-4eb6-8ec7-ee0a01415f6c');",
+    "exit": 0,
+    "stdout": "1\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.reverse_play_payment('synthetic-refund-2526c36bde94467caca411322c59d73f');",
+    "exit": 0,
+    "stdout": "{\"amount\": 50.00, \"status\": \"credit_reversed\", \"reversed\": 50.00, \"ledger_id\": \"ab95333b-7935-406d-813c-bff9e41e2f6e\", \"wallet_restored\": 0.00, \"purchases_revoked\": 1}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.reverse_play_payment('synthetic-refund-2526c36bde94467caca411322c59d73f');",
+    "exit": 0,
+    "stdout": "{\"status\": \"already_reversed\", \"ledger_id\": \"ab95333b-7935-406d-813c-bff9e41e2f6e\", \"wallet_restored\": 0.00, \"purchases_revoked\": 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('available',(select available from public.wallet_balance_of('c08e9620-8391-4eb6-8ec7-ee0a01415f6c')),'pending',(select pending from public.wallet_balance_of('c08e9620-8391-4eb6-8ec7-ee0a01415f6c')),'reversal_entries',(select count(*) from public.wallet_ledger where order_id='48f8b334-32c5-45d6-9d0f-7c100d965d76' and entry_type='reversal'),'reversed',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id='48f8b334-32c5-45d6-9d0f-7c100d965d76' and entry_type='reversal'),'unrecovered',(select count(*) from public.order_review_flags where order_id='48f8b334-32c5-45d6-9d0f-7c100d965d76' and reason='referral_credit_unrecovered'),'access',(select count(*) from public.purchases where order_id='48f8b334-32c5-45d6-9d0f-7c100d965d76' and status='success')); ",
+    "exit": 0,
+    "stdout": "{\"available\" : 0.00, \"pending\" : 0.00, \"reversal_entries\" : 1, \"reversed\" : 50.00, \"unrecovered\" : 0, \"access\" : 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.referral_settings set credit_hold_days=0 where id=true;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('a5ab7a86-ca58-436c-8292-82c581f7cc3c','refund-a-a5ab7a86-ca58-436c-8292-82c581f7cc3c@example.invalid');update public.profiles set course_id='bams' where id='a5ab7a86-ca58-436c-8292-82c581f7cc3c';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('51632a42-dbcf-4596-8583-86fcc7a6e0de','refund-b-51632a42-dbcf-4596-8583-86fcc7a6e0de@example.invalid');update public.profiles set course_id='bams' where id='51632a42-dbcf-4596-8583-86fcc7a6e0de';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='a5ab7a86-ca58-436c-8292-82c581f7cc3c';",
+    "exit": 0,
+    "stdout": "FUWNEB2\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"51632a42-dbcf-4596-8583-86fcc7a6e0de\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  fuwneb2  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"51632a42-dbcf-4596-8583-86fcc7a6e0de\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='51632a42-dbcf-4596-8583-86fcc7a6e0de';",
+    "exit": 0,
+    "stdout": "22a03941-84d1-4a60-8605-2d876c3abc98\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('refund_eb21a72a36','Synthetic refund','chapter',99,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "do $$ declare j record; begin loop select * into j from public.claim_play_price_sync();exit when not found;assert public.finish_play_price_sync(j.price_inr,j.lease_id,j.candidate_sku,'buy');end loop;end $$;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_play_order('51632a42-dbcf-4596-8583-86fcc7a6e0de','refund_eb21a72a36','production');",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"order_id\": \"ab170574-6211-4cc8-b5cc-59125f8477f7\", \"play_sku\": \"notes_99_00_v_7979d119d44740578695c38606596a75\", \"purchase_option_id\": \"buy\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_play_purchase('51632a42-dbcf-4596-8583-86fcc7a6e0de','ab170574-6211-4cc8-b5cc-59125f8477f7','refund_eb21a72a36','notes_99_00_v_7979d119d44740578695c38606596a75','synthetic-refund-8fec70bcdf6f48bd805223437014a7fb',now(),'production');",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": false}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.release_due_wallet_credits('a5ab7a86-ca58-436c-8292-82c581f7cc3c');",
+    "exit": 0,
+    "stdout": "1\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('reward-redemption_3cc075c43c','Synthetic reward-redemption','chapter',40,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('a5ab7a86-ca58-436c-8292-82c581f7cc3c','reward-redemption_3cc075c43c',true);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic reward-redemption\", \"amount\": 20.00, \"order_id\": \"2ecdf5ad-38a8-4f57-9cff-9a27ccdc93d6\", \"list_price\": 40.00, \"wallet_amount\": 20.00, \"timeout_seconds\": 1800, \"referral_discount\": 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_2ecdf5ad-38a8-4f57-9cff-9a27ccdc93d6' where id='2ecdf5ad-38a8-4f57-9cff-9a27ccdc93d6';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_2ecdf5ad-38a8-4f57-9cff-9a27ccdc93d6','order_2ecdf5ad-38a8-4f57-9cff-9a27ccdc93d6','pay_2ecdf5ad-38a8-4f57-9cff-9a27ccdc93d6',2000,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.reverse_play_payment('synthetic-refund-8fec70bcdf6f48bd805223437014a7fb');",
+    "exit": 0,
+    "stdout": "{\"amount\": 50.00, \"status\": \"credit_reversed\", \"reversed\": 30.00, \"ledger_id\": \"ad2313d4-d73b-4e0e-bba9-e5f5cddc9d44\", \"wallet_restored\": 0.00, \"purchases_revoked\": 1}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.reverse_play_payment('synthetic-refund-8fec70bcdf6f48bd805223437014a7fb');",
+    "exit": 0,
+    "stdout": "{\"status\": \"already_reversed\", \"ledger_id\": \"ad2313d4-d73b-4e0e-bba9-e5f5cddc9d44\", \"wallet_restored\": 0.00, \"purchases_revoked\": 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('available',(select available from public.wallet_balance_of('a5ab7a86-ca58-436c-8292-82c581f7cc3c')),'pending',(select pending from public.wallet_balance_of('a5ab7a86-ca58-436c-8292-82c581f7cc3c')),'reversal_entries',(select count(*) from public.wallet_ledger where order_id='ab170574-6211-4cc8-b5cc-59125f8477f7' and entry_type='reversal'),'reversed',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id='ab170574-6211-4cc8-b5cc-59125f8477f7' and entry_type='reversal'),'unrecovered',(select count(*) from public.order_review_flags where order_id='ab170574-6211-4cc8-b5cc-59125f8477f7' and reason='referral_credit_unrecovered'),'access',(select count(*) from public.purchases where order_id='ab170574-6211-4cc8-b5cc-59125f8477f7' and status='success')); ",
+    "exit": 0,
+    "stdout": "{\"available\" : 0.00, \"pending\" : 0.00, \"reversal_entries\" : 1, \"reversed\" : 30.00, \"unrecovered\" : 1, \"access\" : 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.referral_settings set credit_hold_days=0 where id=true;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('d0d499f4-ae99-4a5f-834b-0129e1f38540','refund-a-d0d499f4-ae99-4a5f-834b-0129e1f38540@example.invalid');update public.profiles set course_id='bams' where id='d0d499f4-ae99-4a5f-834b-0129e1f38540';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('2df022d2-6fb1-4df6-901a-c08332726237','refund-b-2df022d2-6fb1-4df6-901a-c08332726237@example.invalid');update public.profiles set course_id='bams' where id='2df022d2-6fb1-4df6-901a-c08332726237';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='d0d499f4-ae99-4a5f-834b-0129e1f38540';",
+    "exit": 0,
+    "stdout": "F4JWZVZ\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"2df022d2-6fb1-4df6-901a-c08332726237\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  f4jwzvz  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"2df022d2-6fb1-4df6-901a-c08332726237\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='2df022d2-6fb1-4df6-901a-c08332726237';",
+    "exit": 0,
+    "stdout": "51f64f0e-b37c-45a5-bcab-c90b80a582ef\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('refund_10385eac24','Synthetic refund','chapter',99,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "do $$ declare j record; begin loop select * into j from public.claim_play_price_sync();exit when not found;assert public.finish_play_price_sync(j.price_inr,j.lease_id,j.candidate_sku,'buy');end loop;end $$;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_play_order('2df022d2-6fb1-4df6-901a-c08332726237','refund_10385eac24','production');",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"order_id\": \"1dea693a-9dab-4354-a09d-a1b19b2bea13\", \"play_sku\": \"notes_99_00_v_7979d119d44740578695c38606596a75\", \"purchase_option_id\": \"buy\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_play_purchase('2df022d2-6fb1-4df6-901a-c08332726237','1dea693a-9dab-4354-a09d-a1b19b2bea13','refund_10385eac24','notes_99_00_v_7979d119d44740578695c38606596a75','synthetic-refund-fef8ddbcb8784f7791860cb65b8d9715',now(),'production');",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"amount\": 99.00, \"duplicate\": false, \"already_settled\": false}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.release_due_wallet_credits('d0d499f4-ae99-4a5f-834b-0129e1f38540');",
+    "exit": 0,
+    "stdout": "1\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('reward-redemption_5735ec3d0b','Synthetic reward-redemption','chapter',100,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('d0d499f4-ae99-4a5f-834b-0129e1f38540','reward-redemption_5735ec3d0b',true);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic reward-redemption\", \"amount\": 50.00, \"order_id\": \"742bea07-05d7-4aa8-976a-8e9fe2c16aa6\", \"list_price\": 100.00, \"wallet_amount\": 50.00, \"timeout_seconds\": 1800, \"referral_discount\": 0.00}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_742bea07-05d7-4aa8-976a-8e9fe2c16aa6' where id='742bea07-05d7-4aa8-976a-8e9fe2c16aa6';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_742bea07-05d7-4aa8-976a-8e9fe2c16aa6','order_742bea07-05d7-4aa8-976a-8e9fe2c16aa6','pay_742bea07-05d7-4aa8-976a-8e9fe2c16aa6',5000,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.reverse_play_payment('synthetic-refund-fef8ddbcb8784f7791860cb65b8d9715');",
+    "exit": 0,
+    "stdout": "{\"amount\": 50.00, \"status\": \"credit_reversed\", \"reversed\": 0.00, \"ledger_id\": \"6344380e-e6ec-4cd7-9900-bdb1d05a794f\", \"wallet_restored\": 0.00, \"purchases_revoked\": 1}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.reverse_play_payment('synthetic-refund-fef8ddbcb8784f7791860cb65b8d9715');",
+    "exit": 0,
+    "stdout": "{\"status\": \"already_reversed\", \"ledger_id\": \"6344380e-e6ec-4cd7-9900-bdb1d05a794f\", \"wallet_restored\": 0.00, \"purchases_revoked\": 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('available',(select available from public.wallet_balance_of('d0d499f4-ae99-4a5f-834b-0129e1f38540')),'pending',(select pending from public.wallet_balance_of('d0d499f4-ae99-4a5f-834b-0129e1f38540')),'reversal_entries',(select count(*) from public.wallet_ledger where order_id='1dea693a-9dab-4354-a09d-a1b19b2bea13' and entry_type='reversal'),'reversed',(select coalesce(sum(amount),0) from public.wallet_ledger where order_id='1dea693a-9dab-4354-a09d-a1b19b2bea13' and entry_type='reversal'),'unrecovered',(select count(*) from public.order_review_flags where order_id='1dea693a-9dab-4354-a09d-a1b19b2bea13' and reason='referral_credit_unrecovered'),'access',(select count(*) from public.purchases where order_id='1dea693a-9dab-4354-a09d-a1b19b2bea13' and status='success')); ",
+    "exit": 0,
+    "stdout": "{\"available\" : 0.00, \"pending\" : 0.00, \"reversal_entries\" : 0, \"reversed\" : 0, \"unrecovered\" : 1, \"access\" : 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.referral_settings set credit_hold_days=0 where id=true;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('77131bc6-0e6c-47ef-afef-137d9bd9b6c5','reverse-race-a-77131bc6-0e6c-47ef-afef-137d9bd9b6c5@example.invalid');update public.profiles set course_id='bams' where id='77131bc6-0e6c-47ef-afef-137d9bd9b6c5';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('662f765d-34e4-4ab3-8bfd-bc442e2f4c90','reverse-race-b-662f765d-34e4-4ab3-8bfd-bc442e2f4c90@example.invalid');update public.profiles set course_id='bams' where id='662f765d-34e4-4ab3-8bfd-bc442e2f4c90';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='77131bc6-0e6c-47ef-afef-137d9bd9b6c5';",
+    "exit": 0,
+    "stdout": "3X49A9W\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"662f765d-34e4-4ab3-8bfd-bc442e2f4c90\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  3x49a9w  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"662f765d-34e4-4ab3-8bfd-bc442e2f4c90\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='662f765d-34e4-4ab3-8bfd-bc442e2f4c90';",
+    "exit": 0,
+    "stdout": "34731e04-91aa-4e31-ac50-11efc77f4599\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('reverse-race_e3b0ea0810','Synthetic reverse-race','chapter',99,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('662f765d-34e4-4ab3-8bfd-bc442e2f4c90','reverse-race_e3b0ea0810',false);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic reverse-race\", \"amount\": 89.10, \"order_id\": \"cb1edc8a-53c2-4e6b-941b-46d03346f8a4\", \"list_price\": 99.00, \"wallet_amount\": 0.00, \"timeout_seconds\": 1800, \"referral_discount\": 9.90}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_cb1edc8a-53c2-4e6b-941b-46d03346f8a4' where id='cb1edc8a-53c2-4e6b-941b-46d03346f8a4';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_cb1edc8a-53c2-4e6b-941b-46d03346f8a4','order_cb1edc8a-53c2-4e6b-941b-46d03346f8a4','pay_cb1edc8a-53c2-4e6b-941b-46d03346f8a4',8910,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.handle_payment_refund('pay_cb1edc8a-53c2-4e6b-941b-46d03346f8a4',true);",
+    "exit": 0,
+    "stdout": "{\"amount\": 50.00, \"status\": \"credit_cancelled\", \"wallet_restored\": 0.00, \"purchases_revoked\": 1}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.release_due_wallet_credits('77131bc6-0e6c-47ef-afef-137d9bd9b6c5');",
+    "exit": 0,
+    "stdout": "0\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.release_due_wallet_credits('77131bc6-0e6c-47ef-afef-137d9bd9b6c5');",
+    "exit": 0,
+    "stdout": "0\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_cb1edc8a-53c2-4e6b-941b-46d03346f8a4','order_cb1edc8a-53c2-4e6b-941b-46d03346f8a4','pay_cb1edc8a-53c2-4e6b-941b-46d03346f8a4',8910,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.release_due_wallet_credits('77131bc6-0e6c-47ef-afef-137d9bd9b6c5');",
+    "exit": 0,
+    "stdout": "0\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_cb1edc8a-53c2-4e6b-941b-46d03346f8a4','order_cb1edc8a-53c2-4e6b-941b-46d03346f8a4','pay_cb1edc8a-53c2-4e6b-941b-46d03346f8a4',8910,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_cb1edc8a-53c2-4e6b-941b-46d03346f8a4','order_cb1edc8a-53c2-4e6b-941b-46d03346f8a4','pay_cb1edc8a-53c2-4e6b-941b-46d03346f8a4',8910,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.handle_payment_refund('pay_cb1edc8a-53c2-4e6b-941b-46d03346f8a4',true);",
+    "exit": 0,
+    "stdout": "{\"status\": \"already_cancelled\", \"wallet_restored\": 0.00, \"purchases_revoked\": 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.handle_payment_refund('pay_cb1edc8a-53c2-4e6b-941b-46d03346f8a4',true);",
+    "exit": 0,
+    "stdout": "{\"status\": \"already_cancelled\", \"wallet_restored\": 0.00, \"purchases_revoked\": 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('available',(select available from public.wallet_balance_of('77131bc6-0e6c-47ef-afef-137d9bd9b6c5')),'pending',(select pending from public.wallet_balance_of('77131bc6-0e6c-47ef-afef-137d9bd9b6c5')),'reward_count',(select count(*) from public.wallet_ledger where referral_id='34731e04-91aa-4e31-ac50-11efc77f4599' and entry_type='credit'),'access',(select count(*) from public.purchases where order_id='cb1edc8a-53c2-4e6b-941b-46d03346f8a4' and status='success'),'max_reversal',(select count(*)<=1 from public.wallet_ledger where referral_id='34731e04-91aa-4e31-ac50-11efc77f4599' and entry_type='reversal')); ",
+    "exit": 0,
+    "stdout": "{\"available\" : 0.00, \"pending\" : 0.00, \"reward_count\" : 1, \"access\" : 0, \"max_reversal\" : true}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.referral_settings set credit_hold_days=0 where id=true;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('ed13487d-c7e1-4609-922f-36e541e3f49c','reverse-race-a-ed13487d-c7e1-4609-922f-36e541e3f49c@example.invalid');update public.profiles set course_id='bams' where id='ed13487d-c7e1-4609-922f-36e541e3f49c';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into auth.users(id,email) values('b92ec37e-17df-4046-8329-6937e01f44dd','reverse-race-b-b92ec37e-17df-4046-8329-6937e01f44dd@example.invalid');update public.profiles set course_id='bams' where id='b92ec37e-17df-4046-8329-6937e01f44dd';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select referral_code from public.profiles where id='ed13487d-c7e1-4609-922f-36e541e3f49c';",
+    "exit": 0,
+    "stdout": "UZGYDGC\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "begin;select set_config('request.jwt.claims','{\"sub\":\"b92ec37e-17df-4046-8329-6937e01f44dd\",\"role\":\"authenticated\"}',true);select public.apply_referral_code('  uzgydgc  ');commit;",
+    "exit": 0,
+    "stdout": "{\"sub\":\"b92ec37e-17df-4046-8329-6937e01f44dd\",\"role\":\"authenticated\"}\n{\"status\": \"success\", \"message\": \"Referral applied successfully.\"}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select id from public.referrals where referred_id='b92ec37e-17df-4046-8329-6937e01f44dd';",
+    "exit": 0,
+    "stdout": "2bfbf12e-0556-43e2-b640-c5334959f254\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "insert into public.products(id,title,scope,price,chapter_id,course_id,active,product_type) values('reverse-race_c2e909dc8b','Synthetic reverse-race','chapter',99,'seed_c','bams',true,'notes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.create_priced_order('b92ec37e-17df-4046-8329-6937e01f44dd','reverse-race_c2e909dc8b',false);",
+    "exit": 0,
+    "stdout": "{\"ok\": true, \"title\": \"Synthetic reverse-race\", \"amount\": 89.10, \"order_id\": \"31c1ec55-e107-4d57-9b9a-37473afbb2a8\", \"list_price\": 99.00, \"wallet_amount\": 0.00, \"timeout_seconds\": 1800, \"referral_discount\": 9.90}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "update public.orders set razorpay_order_id='order_31c1ec55-e107-4d57-9b9a-37473afbb2a8' where id='31c1ec55-e107-4d57-9b9a-37473afbb2a8';",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_31c1ec55-e107-4d57-9b9a-37473afbb2a8','order_31c1ec55-e107-4d57-9b9a-37473afbb2a8','pay_31c1ec55-e107-4d57-9b9a-37473afbb2a8',8910,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.release_due_wallet_credits('ed13487d-c7e1-4609-922f-36e541e3f49c');",
+    "exit": 0,
+    "stdout": "1\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.release_due_wallet_credits('ed13487d-c7e1-4609-922f-36e541e3f49c');",
+    "exit": 0,
+    "stdout": "0\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_31c1ec55-e107-4d57-9b9a-37473afbb2a8','order_31c1ec55-e107-4d57-9b9a-37473afbb2a8','pay_31c1ec55-e107-4d57-9b9a-37473afbb2a8',8910,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_31c1ec55-e107-4d57-9b9a-37473afbb2a8','order_31c1ec55-e107-4d57-9b9a-37473afbb2a8','pay_31c1ec55-e107-4d57-9b9a-37473afbb2a8',8910,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.settle_razorpay_payment('evt_31c1ec55-e107-4d57-9b9a-37473afbb2a8','order_31c1ec55-e107-4d57-9b9a-37473afbb2a8','pay_31c1ec55-e107-4d57-9b9a-37473afbb2a8',8910,now());",
+    "exit": 0,
+    "stdout": "\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.release_due_wallet_credits('ed13487d-c7e1-4609-922f-36e541e3f49c');",
+    "exit": 0,
+    "stdout": "0\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.handle_payment_refund('pay_31c1ec55-e107-4d57-9b9a-37473afbb2a8',true);",
+    "exit": 0,
+    "stdout": "{\"amount\": 50.00, \"status\": \"credit_reversed\", \"reversed\": 50.00, \"ledger_id\": \"ff5bfcd5-e373-4a7c-8324-89b1ca6e561b\", \"wallet_restored\": 0.00, \"purchases_revoked\": 1}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.handle_payment_refund('pay_31c1ec55-e107-4d57-9b9a-37473afbb2a8',true);",
+    "exit": 0,
+    "stdout": "{\"status\": \"already_reversed\", \"ledger_id\": \"ff5bfcd5-e373-4a7c-8324-89b1ca6e561b\", \"wallet_restored\": 0.00, \"purchases_revoked\": 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select public.handle_payment_refund('pay_31c1ec55-e107-4d57-9b9a-37473afbb2a8',true);",
+    "exit": 0,
+    "stdout": "{\"status\": \"already_reversed\", \"ledger_id\": \"ff5bfcd5-e373-4a7c-8324-89b1ca6e561b\", \"wallet_restored\": 0.00, \"purchases_revoked\": 0}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  },
+  {
+    "sql": "select json_build_object('available',(select available from public.wallet_balance_of('ed13487d-c7e1-4609-922f-36e541e3f49c')),'pending',(select pending from public.wallet_balance_of('ed13487d-c7e1-4609-922f-36e541e3f49c')),'reward_count',(select count(*) from public.wallet_ledger where referral_id='2bfbf12e-0556-43e2-b640-c5334959f254' and entry_type='credit'),'access',(select count(*) from public.purchases where order_id='31c1ec55-e107-4d57-9b9a-37473afbb2a8' and status='success'),'max_reversal',(select count(*)<=1 from public.wallet_ledger where referral_id='2bfbf12e-0556-43e2-b640-c5334959f254' and entry_type='reversal')); ",
+    "exit": 0,
+    "stdout": "{\"available\" : 0.00, \"pending\" : 0.00, \"reward_count\" : 1, \"access\" : 0, \"max_reversal\" : true}\n",
+    "stderr": "WARNING: password file \"/dev/null\" is not a plain file\n"
+  }
+]

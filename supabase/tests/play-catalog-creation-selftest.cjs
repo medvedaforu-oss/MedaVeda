@@ -19,12 +19,15 @@ function setup() {
   let handler;
   const state = { product: null, calls: [], rpc: [], error: null, overrides: {}, created: false, activated: false,
     version: '2022/02', ready: 0, eligible: true, leaseValid: true, knownTier: false, candidate: sku,
-    price: '137.25', validationError: null, validationUnavailable: false };
+    price: '137.25', writeApprovals: 'approved', validationError: null, validationUnavailable: false };
   const env = { GOOGLE_PLAY_PACKAGE_NAME: 'in.medveda.app', GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: account,
     PLAY_CATALOG_CRON_SECRET: secret };
-  const deno = { env: { get: name => name === 'PLAY_CATALOG_REGIONS_VERSION' ? state.version : env[name] },
+  const deno = { env: { get: name => name === 'PLAY_CATALOG_REGIONS_VERSION' ? state.version :
+    name === 'PLAY_CATALOG_WRITE_APPROVALS' ? (state.writeApprovals === 'approved' ?
+      JSON.stringify([{sku:state.candidate,purchaseOptionId:'buy',priceInr:state.price}]) : state.writeApprovals) : env[name] },
     serve: fn => { handler = fn; } };
   const fetch = async (input, init = {}) => {
+    if (state.providerStageMs) state.clock += state.providerStageMs;
     const url = new URL(String(input));
     const stage = url.hostname === 'oauth2.googleapis.com' ? 'oauth' : init.method === 'PATCH' ? 'patch' :
       url.pathname.endsWith('purchaseOptions:batchUpdateStates') ? 'activate' : state.activated ? 'activated' :
@@ -73,6 +76,7 @@ function setup() {
     return state.product ? json(state.product) : json({}, 404);
   };
   const context = { TextEncoder, crypto, btoa, atob, URLSearchParams, AbortSignal, fetch, Deno: deno,
+    Date: class extends Date { static now() { return state.clock ?? Date.now(); } },
     console: { error() {} } };
   const load = (name, mocks = {}) => {
     const module = { exports: {} };
@@ -92,8 +96,10 @@ function setup() {
       rpc: async (name, args) => {
         state.rpc.push({ name, args });
         let data = true;
+        if (name === 'requeue_stale_play_price_sync') data = Object.hasOwn(state,'requeueReply') ? state.requeueReply : 0;
         if (name === 'play_price_validation') return {data: state.validationError,
           error: state.validationUnavailable ? {code:'PGRST202'} : null};
+        if (name === 'claim_play_price_sync' && Object.hasOwn(state,'claimReply')) return {data:state.claimReply,error:null};
         if (name === 'claim_play_price_sync') data = [{ price_inr: state.price, candidate_sku: state.candidate,
           purchase_option_id: 'buy', lease_id: 'fixture-lease' }];
         if (name === 'play_price_has_eligible_product') data = state.eligible;
@@ -121,6 +127,38 @@ function setup() {
   account = JSON.stringify({ client_email: 'fixture@example.invalid',
     private_key: `-----BEGIN PRIVATE KEY-----\n${btoa(String.fromCharCode(...bytes))}\n-----END PRIVATE KEY-----` });
   let cases = 0;
+  {
+    // Six serial 15s provider calls previously consumed the entire 90s cron
+    // timeout. Stop before the next stage and resume the same SKU on retry.
+    const f=setup();f.state.clock=1_000_000;f.state.providerStageMs=15_000;
+    assert.equal((await f.invoke()).body.status,'retry');
+    assert.equal(f.state.ready,0);assert.equal(f.state.created,true);assert.equal(f.state.activated,false);
+    assert.equal(f.state.rpc.find(c=>c.name==='fail_play_price_sync').args.p_retry,true);
+    assert.equal((await f.invoke()).body.status,'ready');
+    assert.equal(f.state.ready,1);assert.equal(f.state.candidate,sku);
+    assert.equal(f.state.calls.filter(c=>c.stage==='patch').length,1);
+    assert.equal(f.state.calls.filter(c=>c.stage==='activate').length,1);cases++;
+  }
+  {
+    const f = setup(); f.state.validationError = 'synthetic-private-database-value';
+    assert.equal((await f.invoke()).body.status, 'failed');
+    const failed = f.state.rpc.find(c => c.name === 'fail_play_price_sync');
+    assert.equal(failed.args.p_reason, 'Catalog configuration requires review');
+    assert.equal(failed.args.p_retry, false);
+    assert.equal(f.state.calls.length, 0);
+    cases++;
+  }
+  for (const claimReply of [null, {}, false, '', [{}], [{price_inr:49}],
+    [{price_inr:49,candidate_sku:'x',purchase_option_id:'buy',lease_id:''}], [{},{}]]) {
+    const f=setup();f.state.claimReply=claimReply;
+    assert.equal((await f.invoke()).status,503);assert.equal(f.state.calls.length,0);assert.equal(f.state.ready,0);cases++;
+  }
+  {const f=setup();f.state.claimReply=[];const r=await f.invoke();assert.equal(r.status,200);assert.equal(r.body.processed,0);assert.equal(f.state.calls.length,0);cases++;}
+  for (const requeueReply of [null,true,'0',{},-1]) {
+    const f=setup();f.state.requeueReply=requeueReply;
+    assert.equal((await f.invoke()).status,503);assert.equal(f.state.calls.length,0);
+    assert.ok(!f.state.rpc.some(call=>call.name==='claim_play_price_sync'));cases++;
+  }
   // A stale/older queue cannot bypass the authoritative server pricing rule.
   for (const price of ['0', '1', '2', '3.99', '84000.01']) {
     const f = setup(); f.state.price = price;
@@ -232,14 +270,35 @@ function setup() {
   for (const knownTier of [false, true]) {
     const f = setup(); f.state.knownTier = knownTier; f.state.product = structuredClone(active);
     f.state.product.purchaseOptions[0].regionalPricingAndAvailabilityConfigs[0].price.units = '138';
-    assert.equal((await f.invoke()).body.status, knownTier ? 'ready' : 'failed');
-    assert.equal(f.state.calls.filter(c => c.stage === 'patch').length, knownTier ? 1 : 0);
-    if (knownTier) assert.equal(f.state.product.productId, rotatedSku);
+    assert.equal((await f.invoke()).body.status, 'failed');
+    assert.equal(f.state.calls.filter(c => c.stage === 'patch').length, 0);
+    assert.equal(f.state.rpc.filter(c => c.name === 'rotate_play_price_sku').length, 0);
+    assert.equal(f.state.product.productId, sku);
+    cases++;
+  }
+  // No write or SKU replacement is authorized by the cron secret alone.
+  for (const approvals of [undefined, '', 'true', 'null', '{}', '[]', '[null]',
+    JSON.stringify([{sku, purchaseOptionId:'buy', priceInr:'137.25'}, {sku:'bad'}]),
+    JSON.stringify([{sku:'other_sku', purchaseOptionId:'buy', priceInr:'137.25'}]),
+    JSON.stringify([{sku, purchaseOptionId:'other', priceInr:'137.25'}]),
+    JSON.stringify([{sku, purchaseOptionId:'buy', priceInr:'138'}])]) {
+    for (const product of [null, draft, active]) {
+      const f = setup(); f.state.writeApprovals = approvals; f.state.product = structuredClone(product);
+      assert.equal((await f.invoke()).body.status, product === active ? 'ready' : 'failed');
+      assert.equal(f.state.calls.filter(c => c.stage === 'patch' || c.stage === 'activate').length, 0);
+      assert.equal(f.state.rpc.filter(c => c.name === 'rotate_play_price_sku').length, 0);
+      cases++;
+    }
+  }
+  for (const eligible of [null, 'true', 'false', 1, {}]) {
+    const f = setup(); f.state.eligible = eligible;
+    assert.equal((await f.invoke()).body.status, 'failed');
+    assert.equal(f.state.calls.length, 0, 'inconclusive eligibility contacted Google');
     cases++;
   }
   const expired = setup(); expired.state.leaseValid = false;
   assert.equal((await expired.invoke()).body.status, 'retry'); assert.equal(expired.state.ready, 0);
   const ineligible = setup(); ineligible.state.eligible = false;
   assert.equal((await ineligible.invoke()).body.status, 'failed'); assert.equal(ineligible.state.calls.length, 0);
-  console.log(`PASS real catalog creation worker: ${cases + 5} scenarios; exact INR/India, explicit version, auth, failures, retries, idempotency, rotation and lease fences`);
+  console.log(`PASS real catalog creation worker: ${cases + 5} scenarios; exact INR/India, explicit version, auth, failures, retries, idempotency, exact owner write approvals, blocked SKU replacement and lease fences`);
 })().catch(error => { console.error(error); process.exitCode = 1; });

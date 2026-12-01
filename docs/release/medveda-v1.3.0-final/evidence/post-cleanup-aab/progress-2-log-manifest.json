@@ -1,0 +1,15 @@
+{
+  "observed_at": "2026-11-30T20:29:11.130247+00:00",
+  "build_id": "0e4074b0-0b68-47be-8030-c67cd88ba959",
+  "status": "IN_PROGRESS",
+  "logs": [
+    {
+      "index": 0,
+      "path": "progress-2-logs/000.log",
+      "content_encoding": "br",
+      "content_type": "text/plain;charset=utf-8",
+      "bytes": 63583,
+      "sha256": "d26faaaf71189d8d1727705a10e1bd41bfa722845c414241894b1096c363f752"
+    }
+  ]
+}

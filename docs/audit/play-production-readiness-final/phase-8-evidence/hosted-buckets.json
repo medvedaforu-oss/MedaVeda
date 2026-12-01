@@ -1,0 +1,45 @@
+[
+  {
+    "id": "nonplay-test-notes",
+    "name": "nonplay-test-notes",
+    "public": false,
+    "file_size_limit": 10485760,
+    "allowed_mime_types": [
+      "application/pdf"
+    ]
+  },
+  {
+    "id": "note-quarantine",
+    "name": "note-quarantine",
+    "public": false,
+    "file_size_limit": 52428800,
+    "allowed_mime_types": [
+      "application/pdf"
+    ]
+  },
+  {
+    "id": "notes",
+    "name": "notes",
+    "public": false,
+    "file_size_limit": 52428800,
+    "allowed_mime_types": [
+      "application/pdf"
+    ]
+  },
+  {
+    "id": "question-papers",
+    "name": "question-papers",
+    "public": false,
+    "file_size_limit": 52428800,
+    "allowed_mime_types": [
+      "application/pdf"
+    ]
+  },
+  {
+    "id": "thumbnails",
+    "name": "thumbnails",
+    "public": true,
+    "file_size_limit": null,
+    "allowed_mime_types": null
+  }
+]

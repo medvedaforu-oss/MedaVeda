@@ -1,0 +1,20 @@
+[
+  {
+    "command": [
+      "node",
+      "website/scripts/question-paper-catalog-selftest.mjs"
+    ],
+    "exit": 0,
+    "seconds": 0.47,
+    "log": "00.log"
+  },
+  {
+    "command": [
+      "node",
+      "website/scripts/question-paper-selftest.cjs"
+    ],
+    "exit": 0,
+    "seconds": 0.05,
+    "log": "01.log"
+  }
+]

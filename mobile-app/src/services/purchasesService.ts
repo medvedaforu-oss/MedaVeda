@@ -33,7 +33,7 @@ function purchaseTime(value: unknown): number | undefined {
 export async function fetchMyPurchases(uid = getCurrentUser()?.id): Promise<MyPurchase[]> {
   if (!uid) return [];
 
-  const docs = await getPurchasesByUser(uid);
+  const docs = await getPurchasesByUser(uid, true);
 
   const results = docs.map((data: any) => ({
     id: data.id,

@@ -1,0 +1,52 @@
+[
+  {
+    "name": "closed-testing",
+    "command": [
+      "node",
+      "mobile-app/scripts/closed-testing-selftest.cjs"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit": 0,
+    "seconds": 28.51
+  },
+  {
+    "name": "build-inputs",
+    "command": [
+      "node",
+      "mobile-app/scripts/play-billing-tests/build-inputs.cjs"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit": 0,
+    "seconds": 1.13
+  },
+  {
+    "name": "runner-guards",
+    "command": [
+      "python3",
+      "supabase/tests/play_prepared_runner_test.py"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit": 0,
+    "seconds": 1.07
+  },
+  {
+    "name": "website-catalog",
+    "command": [
+      "node",
+      "website/scripts/question-paper-catalog-selftest.mjs"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit": 0,
+    "seconds": 0.61
+  },
+  {
+    "name": "website-papers",
+    "command": [
+      "node",
+      "website/scripts/question-paper-selftest.cjs"
+    ],
+    "cwd": "/home/ganeshp8545/AyurPulse",
+    "exit": 0,
+    "seconds": 0.07
+  }
+]

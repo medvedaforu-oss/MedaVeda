@@ -1,0 +1,571 @@
+MEDVEDA — PHASE 2 DISPOSABLE DATABASE VERIFICATION AND HIGH-SEVERITY CLOSURE
+2026-11-27 UTC
+Repository: /home/ganeshp8545/AyurPulse
+FINAL PRODUCTION VERDICT: NO-GO
+
+1. EXECUTIVE SUMMARY
+
+Executed real PostgreSQL migration replay, SQL regression, authorization and
+independent-session concurrency tests in a new isolated local PostgreSQL instance.
+Original chain: 98/98 migrations passed. Final chain: 100/100 migrations passed.
+No migration failure was skipped or repaired manually. The two additions address
+four reproduced defects: Play payment crash retries, catalog crash retries,
+expired compensation failure completion, and explicit test-lane revenue reporting.
+All previous migration files and H03 runtime source remain byte-for-byte unchanged.
+
+Final integrated run-all.sh: exit 0, ALL SUITES PASSED. Its 48 principal SQL
+suites comprise seven prepared suites plus 41 direct suites; additional historical
+migration/integration checks execute within their dedicated helpers. Final focused
+suites completed 964 successful PL/pgSQL ASSERT executions. Fourteen older suites
+reported 571 passing framework checks and zero failures. These are separate
+counts; other exception traps/integration checks are not assigned invented totals.
+Worker regression: 39 checks passed, five eight-session races. Existing settlement
+races, rollback/retry, long tokens, duplicate provider events and entitlement
+commitment tests passed on actual PostgreSQL. Synthetic provider/HTTP doubles
+were used; no live provider transaction occurred.
+
+The existing standalone financial hold remains in both Edge source and SQL.
+No isolated test-entitlement scheme was invented. Hosted parity, active recovery
+jobs, historical financial adjudication, real provider acceptance and installed
+AAB/device gates remain unverified. Local evidence does not authorize sales.
+
+2. DISPOSABLE ENVIRONMENT AND SAFETY VERIFICATION
+
+PostgreSQL server: 17.12; psql client: 18.7; Node: 22.23.1; Deno: 2.9.7.
+Server binaries for 16/17/18 existed; selected 17 matches the repository CI major.
+Runner minimum is PostgreSQL 15+. Supabase CLI was unavailable. Docker existed
+but its API socket was inaccessible; no Docker state was changed. rg was absent;
+subsequent searches used grep/find. No dependency installation was needed.
+
+New cluster root: /tmp/medveda-phase2-hde46q2s, owned by the current user, mode 0700.
+Data: /tmp/medveda-phase2-hde46q2s/data.
+Socket: /tmp/medveda-phase2-hde46q2s/socket, directory/socket mode 0700.
+Port: 55439. listen_addresses='' (TCP disabled); max_connections=40.
+System identifier: 7712808057471631376. Database identities:
+ ap_ci_phase2: original chain and reproductions;
+ ap_ci_phase2_final: worker correction;
+ ap_ci_phase2_acceptance: final chain including analytics correction.
+Integrated runners also created/dropped their own synthetic clones inside THIS
+instance. Webhook harness retained ap_wh; it was removed with the cluster.
+
+A new random local-only password was supplied via a 0600 initdb password file,
+never printed/copied to evidence. Host authentication was SCRAM but TCP disabled.
+Unix local trust was confined by the private 0700 filesystem boundary. Runners
+use -X/-w, no interactive credentials, sanitized PG settings, /dev/null password
+file and bounded connection/statement/lock settings. No app env/database URL,
+PGSERVICE, PGHOSTADDR, inherited password or hosted project was reused.
+
+Before every database driver mode, a real connection checked database/user,
+exact data directory, socket, port, disabled TCP, inet_server_addr() IS NULL,
+server version and the saved cluster system identifier. The newly created test
+database identity was captured before stub/migrations. Filesystem name checks
+were not treated as sufficient endpoint identity proof. READ ONLY prepared
+preflight checked exact wrapper body hashes/arguments/returns, ownership/ACLs,
+pinned search paths, required columns, trigger, constraint and synthetic seed.
+
+Initial socket bind/connection attempts were denied by the sandbox. Reviewed
+local permission allowed the authorized private socket; no hosted fallback was
+used. All such failures and parser/guard setup errors are retained separately.
+No automatic approval review rejected an action.
+
+The support stub supplies auth/storage schemas and API roles (anon,
+authenticated, service_role, authenticator, supabase_admin/auth_admin/storage_admin,
+dashboard_user), auth.uid/jwt/role and hosted-style grants. Extensions pgcrypto
+and uuid-ossp live in extensions; plpgsql is installed. service_role bypasses
+RLS as in Supabase. Storage/auth are minimal test substitutes. pg_cron is a no-op
+stub, pg_net/Vault/provider services were not installed or activated. Scheduling
+and gateway behavior cannot be certified by this database. No cron setup script
+or hosted scheduler was invoked.
+
+Safety coverage: final 18/18 guard tests passed. Tested missing/ordinary/symlink
+sockets, traversal/URI/TCP targets, production names, injection, libpq redirection,
+stale/partial manifests, failed SQL, preserved logs and both concurrency scripts.
+TCP is deliberately unsupported and was tested as rejected, not as functioning.
+Older integration helpers have weaker independent guards; they were invoked only
+under the identity-verified sanitized parent against this private instance. This
+report does not certify those helpers as safe independent hosted-capable runners.
+
+3. MIGRATION REPLAY RESULTS
+
+Full applicable timestamped migration chain applied in lexicographic repository
+order after support/supabase_stub.sql, followed by support/seed.sql. Stub and seed
+both exited 0. All 98 original migrations passed unchanged. Final replay applied
+all 100 migrations from empty state, including privacy/history/digest/lane and
+both new corrections. Each migration has an exact command, exit code, SHA-256
+and log in replay-acceptance/results.json and migrations.json. No migration was
+skipped after failure, no dependency fabricated to hide a defect.
+
+Both new migrations were additionally reapplied twice on the disposable database:
+exit 0 throughout; fingerprints of orders, payments, purchases, wallet, first-
+purchase identities, referrals, catalog queue and compensation rows were unchanged.
+The integrated historical legacy-catalog replay and remaining-audit migration/
+repeatability/ACL checks also passed. No hosted ledger parity is inferred.
+
+Final per-migration exit ledger (each has its own retained log):
+  exit 0  20260701000000_baseline_live_schema.sql
+  exit 0  20260718_payment_backend.sql
+  exit 0  20260721_admin_orders_purchases_access.sql
+  exit 0  20260801150000_razorpay_webhook_atomic_grant.sql
+  exit 0  20260801_auth_verified_identities.sql
+  exit 0  20260919120000_multi_course_and_referrals.sql
+  exit 0  20260919130000_referral_history_rpc.sql
+  exit 0  20260920120000_null_year_course_fallback.sql
+  exit 0  20260920130000_app_config.sql
+  exit 0  20260920140000_default_new_profile_course.sql
+  exit 0  20260921120000_analytics_retention.sql
+  exit 0  20260921130000_account_deletion_support.sql
+  exit 0  20260922100000_phase1a_sync_and_order_security.sql
+  exit 0  20260923100000_signup_profile_fields.sql
+  exit 0  20260924100000_critical1_lock_settlement_functions.sql
+  exit 0  20260924110000_critical2_orders_server_only.sql
+  exit 0  20260924120000_critical3_storage_profiles_rls.sql
+  exit 0  20260924130000_signup_name_phone_and_backfill.sql
+  exit 0  20260924140000_auth_rate_limits.sql
+  exit 0  20260924150000_free_preview.sql
+  exit 0  20260925100000_phase2_referral_config_and_product_type.sql
+  exit 0  20260925110000_phase2_wallet_ledger.sql
+  exit 0  20260925120000_phase2_orders_pricing_and_settlement.sql
+  exit 0  20260925130000_drop_debug_whoami.sql
+  exit 0  20260925140000_phase2_single_use_friend_discount.sql
+  exit 0  20260926100000_batch1_refund_dispute_revoke_access.sql
+  exit 0  20260926110000_batch1_settle_wallet_and_flags.sql
+  exit 0  20260926120000_batch1_block_owned_product.sql
+  exit 0  20260926130000_batch1_hygiene.sql
+  exit 0  20260927100000_f7_drop_legacy_admin_policies.sql
+  exit 0  20260927110000_f8_revoke_excess_grants.sql
+  exit 0  20260927120000_batch3_referral_hardening.sql
+  exit 0  20260927130000_batch3b_antifarming.sql
+  exit 0  20260928100000_referral_settings_limits_and_audit.sql
+  exit 0  20260928110000_referral_off_blocks_wallet.sql
+  exit 0  20260929100000_high_phone_change_rpc_and_notes_storage.sql
+  exit 0  20260930100000_medium_db_hardening.sql
+  exit 0  20260930110000_low_grants_tightening.sql
+  exit 0  20261001100000_admin_mfa_aal2.sql
+  exit 0  20261012100000_google_play_ucb.sql
+  exit 0  20261012110000_google_play_refunds.sql
+  exit 0  20261012120000_ucb_partial_refunds.sql
+  exit 0  20261013090000_ucb_atomic_completion.sql
+  exit 0  20261013100000_wallet_reservations.sql
+  exit 0  20261013110000_play_void_cursor.sql
+  exit 0  20261014100000_payment_audit_capture_inbox.sql
+  exit 0  20261014110000_payment_job_leases.sql
+  exit 0  20261015100000_play_payment_jobs.sql
+  exit 0  20261015120000_play_entitlement_order_snapshot.sql
+  exit 0  20261016090000_free_video_access.sql
+  exit 0  20261016100000_play_catalog_sync.sql
+  exit 0  20261018100000_verified_quiz_attempts.sql
+  exit 0  20261018110000_trusted_note_uploads.sql
+  exit 0  20261018120000_note_upload_deleted_retry.sql
+  exit 0  20261018130000_note_pdf_quarantine.sql
+  exit 0  20261019150000_play_catalog_queue_fences.sql
+  exit 0  20261019151000_play_duplicate_settlement_result.sql
+  exit 0  20261020100000_notes_service_reads.sql
+  exit 0  20261020101000_maintenance_mode_read.sql
+  exit 0  20261020102000_correct_stale_store_url.sql
+  exit 0  20261020103000_first_purchase_identity_retention.sql
+  exit 0  20261020104000_course_wide_content_browsing.sql
+  exit 0  20261020105000_quiz_answer_read_boundary.sql
+  exit 0  20261020110000_admin_url_mfa.sql
+  exit 0  20261104100000_razorpay_snapshot_discount_retry.sql
+  exit 0  20261104110000_course_year_profile_confirmation.sql
+  exit 0  20261108100000_notes_choice_checkout.sql
+  exit 0  20261109100000_billing_settlement_recovery.sql
+  exit 0  20261109120000_isolated_nonplay_test.sql
+  exit 0  20261110100000_mv003_razorpay_entitlement_commitment.sql
+  exit 0  20261110120000_mv005_razorpay_order_transitions.sql
+  exit 0  20261110130000_mv006_purchase_ownership_guard.sql
+  exit 0  20261111100000_phase_c_final_mv003_commitment.sql
+  exit 0  20261111110000_phase_c_play_entitlement_snapshot.sql
+  exit 0  20261111120000_p0_classified_reversal_commitment.sql
+  exit 0  20261111175746_all_row_foreign_key_indexes.sql
+  exit 0  20261112104610_audit_batch1_refund_revocation.sql
+  exit 0  20261112150427_audit_checkout_publication_guard.sql
+  exit 0  20261114040000_fix3_content_push_and_delete_guards.sql
+  exit 0  20261114040100_fix3_flag_resolution_row_count.sql
+  exit 0  20261114050000_fix4_new_sales_disabled.sql
+  exit 0  20261114050200_fix4_notification_requests.sql
+  exit 0  20261114050300_fix4_snapshot_rpcs.sql
+  exit 0  20261114050400_fix4_identity_retention_schedule.sql
+  exit 0  20261114090000_fix5_wallet_expiry_facts.sql
+  exit 0  20261118172019_question_papers.sql
+  exit 0  20261124063324_play_terminal_recovery.sql
+  exit 0  20261124064112_admin_catalog_readiness_and_revisions.sql
+  exit 0  20261124142010_play_india_price_validation.sql
+  exit 0  20261125134113_question_papers_exam_sessions.sql
+  exit 0  20261125210000_restore_admin_product_entrypoint_privileges.sql
+  exit 0  20261125210100_drop_redundant_play_sku_unique_constraint.sql
+  exit 0  20261126084815_razorpay_compensation_consumer_fence.sql
+  exit 0  20261126160000_question_paper_public_catalog.sql
+  exit 0  20261126190000_private_purchase_history.sql
+  exit 0  20261126190100_private_payment_tokens.sql
+  exit 0  20261126190200_play_token_digest_indexes.sql
+  exit 0  20261127090000_play_order_lane_isolation.sql
+  exit 0  20261127120000_worker_crash_retry_fences.sql
+  exit 0  20261127121000_explicit_test_analytics_isolation.sql
+
+4. ACTUAL SQL ASSERTION RESULTS
+
+Seven original, uninstrumented prepared suites passed on the final acceptance DB.
+Separate evidence-only copies retained every original ASSERT, appended a temporary
+successful-execution counter, and printed the count before rollback. Assertions
+were explicitly enabled. Counts include loop iterations; they exclude caught
+negative-test exceptions and Python checks. Instrumentation source/copies/hashes
+and original-suite runs are retained. Nothing in application SQL was instrumented.
+  play_duplicate_settlement_checks: 5 successful ASSERT executions; exit 0
+  play_entitlement_snapshot_checks: 3 successful ASSERT executions; exit 0
+  play_order_lane_checks: 36 successful ASSERT executions; exit 0
+  play_payment_pg_checks: 62 successful ASSERT executions; exit 0
+  play_terminal_recovery_checks: 13 successful ASSERT executions; exit 0
+  play_test_financial_isolation_checks: 55 successful ASSERT executions; exit 0
+  private_purchase_history_checks: 790 successful ASSERT executions; exit 0
+  TOTAL: 964 successful ASSERT executions.
+
+All 41 directly registered SQL suite commands also ran individually with exact
+exit codes/raw output in sql-all-acceptance/. The older counter-based suites
+reported 571 PASS / 0 FAIL (their individual summaries are retained). A zero exit
+alone is not an invented assertion count for other suites. Negative role/RLS
+attacks, including actual anon/authenticated/service-role execution attempts,
+also ran; they were not merely privilege predicates.
+
+Direct suite result ledger:
+  exit 0  play_catalog_queue_regression_checks
+  exit 0  play_catalog_failure_access_checks
+  exit 0  f7_checks
+  exit 0  f8_checks
+  exit 0  batch1_checks
+  exit 0  batch3_checks
+  exit 0  batch3b_checks
+  exit 0  phase2_referral_wallet_checks
+  exit 0  referral_limits_checks
+  exit 0  referral_off_wallet_checks
+  exit 0  high_phone_and_notes_checks
+  exit 0  medium_db_checks
+  exit 0  low_grants_checks
+  exit 0  admin_mfa_checks
+  exit 0  ucb_checks
+  exit 0  verified_content_checks
+  exit 0  account_deletion_checks
+  exit 0  critical_fixes_checks
+  exit 0  app_config_checks
+  exit 0  null_year_fallback_checks
+  exit 0  course_wide_browsing_checks
+  exit 0  course_year_profile_checks
+  exit 0  readiness_validation
+  exit 0  content_publication_checks
+  exit 0  quiz_answer_and_admin_mfa_checks
+  exit 0  payment_queue_checks
+  exit 0  referral_switch_off_paths
+  exit 0  play_catalog_sync_checks
+  exit 0  play_india_price_validation_checks
+  exit 0  razorpay_snapshot_retry_checks
+  exit 0  notes-choice-checkout
+  exit 0  billing-settlement-recovery
+  exit 0  nonplay-test-isolation
+  exit 0  phase-c-contracts
+  exit 0  phase-c-play-duplicates
+  exit 0  admin_catalog_remediation_checks
+  exit 0  p0-classified-reversal
+  exit 0  fk-index-coverage
+  exit 0  audit-checkout-publication
+  exit 0  razorpay_compensation_consumer_checks
+  exit 0  final_product_permissions_checks
+
+5. ACTUAL CONCURRENCY RESULTS
+
+Final full-acceptance/full.log, exit 0:
+ - Eight Play settlement sessions: exactly one payment and successful purchase;
+   same receipt replays recover idempotently; another account cannot reuse it.
+ - 4096-character opaque synthetic token settles and deduplicates void records
+   without btree tuple overflow. Token contents are not reported.
+ - Forced entitlement persistence failure rolls back payment/order atomically;
+   retry with the original token commits exactly one entitlement.
+ - Eight mixed production/forged-lane paid replays retain one commitment.
+ - Eight held test callbacks create zero payment, purchase or wallet credit.
+ - Separate parallel Play cross-account token and Razorpay webhook/client sessions
+   grant once. Wallet reservation/spend, discount, Razorpay retry and notes-choice
+   races pass. Product edits conflict safely; simultaneous catalog reservations
+   produce one job/SKU reservation without forging a verified provider tier.
+
+New play-worker-concurrency-local.py: 39 checks, zero scenario failures, five
+races of eight independent psql sessions. Barriers plus 150ms transaction holds
+exercise overlapping row-lock claims. Observed one lease/dispatch owner for each
+single-row queue/cursor/fence; stale lease completions fail. Verified expired
+lease recovery, backoff, failed-page cursor retention, retry exhaustion visibility,
+admin retry/new verification budgets and durable refund dispatch fencing across
+lease replacement. All clone creation/drop stayed inside the verified instance.
+This is SQL concurrency evidence, not proof of provider exactly-once delivery.
+
+6. FINANCIAL ISOLATION VERIFICATION
+
+DATABASE VERIFIED for the current held standalone path on the tested final chain:
+ - Tester-lane fixture with a separate ordinary referrer cannot change shared
+   orders/payments/purchases/referrals/wallet/first-purchase identities/discount
+   reservations/captures/compensations/jobs while held.
+ - Three created/cancelled/paid synthetic test-state replays each remain held.
+ - Test creation does not cancel an existing production checkout.
+ - Production after held test attempts grants once and credits the ordinary
+   referrer once; duplicate receipt/events do not duplicate financial effects.
+ - A test attempt after a production purchase stays held and leaves financial
+   state unchanged. Paid production callbacks cannot cross into the test lane.
+ - Unknown-token reversal cannot manufacture payment/refund/wallet effects.
+   Real settled synthetic refunds/voids revoke correctly and replay idempotently.
+ - New unknown/NULL-lane settlement denies; known legacy committed fulfillment
+   remains owner-readable; no legacy origin is inferred. Cross-account reads and
+   settlement/RPC bypasses deny; the internal financial function is owner-only.
+ - Held paid accounting facts remain pending in private history without an
+   entitlement. Owner history stays paginated/token-free and RLS-bound.
+ - Synthetic successful payment revenue remains 49; an explicit paid test order
+   no longer doubles production revenue/paid order count/top-product revenue.
+
+The analytics correction filters explicit standalone_test orders from production
+order statistics. It does not change rows, grants, wallet balances or eligibility.
+NULL lanes retain prior reporting treatment; they remain UNKNOWN, not certified
+production. Historical successful test entitlements/rewards, if present, are not
+removed or repaired. Historical financial correctness remains an owner gate.
+
+7. NEWLY DISCOVERED DEFECTS AND ORIGINAL FAILURES
+
+D1 — Play payment claim reclaimed expired attempt 12 as attempt 13 when a worker
+crashed before finish. D2 — catalog claim had the same unbounded crash retry.
+Before-fix independent SQL reproductions failed for both; no mocked SQL claim.
+D3 — finish_razorpay_compensation(...,NULL) lacked an expiry predicate and could
+clear an expired lease before replacement. Final before-fix reproduction failed
+with 'expired compensation lease changed queue'. The provider dispatch fence
+itself was already durable and was preserved.
+D4 — get_admin_analytics counted explicitly paid standalone_test fixtures as
+production revenue. The new financial suite failed with SQLSTATE P0004 and the
+sanitized assertion 'explicit paid test order inflated production revenue'.
+
+Additional harness defects: the shell guard test inherited PGPORT=55439 while
+its synthetic socket was always 5432 (17/18 passed initially); it now pins its
+fixture port/user. Existing compensation consumer and final product-permission
+SQL suites were registered only in specialized helpers, not run-all; now included.
+The worker race's first compensation setup incorrectly expected unknown-order
+settlement to create a queue; that setup failed P0001. It was replaced by an
+explicit synthetic durable capture/queue fixture. This is not claimed as a
+production defect. Initial failing attempts remain in their own evidence dirs.
+
+8. CONCRETE FIXES IMPLEMENTED
+
+20261127120000_worker_crash_retry_fences.sql:
+ - Park exhausted expired Play payment claims and expose existing parked metrics.
+ - Fail exhausted expired catalog claims once with a failure log, retaining SKU.
+ - Reset catalog attempt budget only for an explicit authorized admin retry or
+   a new stale-ready verification cycle; ongoing backoff is not bypassed.
+ - Deny failure completion from expired compensation leases. No fence is reset.
+ - Retain signatures, role restrictions, admin MFA, lease duration and financial
+   settlement behavior. No migration-time financial or historical update.
+
+20261127121000_explicit_test_analytics_isolation.sql:
+ - Filter only explicit standalone test provenance from existing admin order/
+   revenue aggregation; preserve MFA, grants, response shape and unknown lanes.
+
+Added real worker races, expanded financial assertions, registered existing SQL
+suites, fixed self-contained guard fixtures and refreshed the source review
+manifest. Prior successful payment/mobile implementations were not rewritten.
+
+9. FILES MODIFIED AND SOURCE REFERENCES
+
+New:
+ supabase/migrations/20261127120000_worker_crash_retry_fences.sql:5,31,63,75,89
+ supabase/migrations/20261127121000_explicit_test_analytics_isolation.sql:6,11
+ supabase/tests/play-worker-concurrency-local.py:1,57,83,108,122
+
+Existing task-relative edits:
+ supabase/tests/play_test_financial_isolation_checks.sql:93
+ supabase/tests/run-all.sh:55,65
+ supabase/tests/play_prepared_runner_test.py:136,145,184
+ scripts/check-play-release-contracts.cjs:199
+ supabase/tests/play-lane-fixtures-selftest.cjs:32
+ supabase/tests/play-release-contracts-selftest.cjs:28
+ docs/audit/play-production-readiness-final/play-remediation-manifest.json:1
+
+Report and high-database-verification-evidence/ are additions. Baseline inventory:
+1,595 files hashed; 1,588 unchanged; seven intentionally edited; zero missing.
+Both prior remediation reports, the consolidated audit, all previous migrations,
+all mobile/runtime/native/version files and all other prior changes are unchanged.
+No Git reset/cleanup/commit/push occurred. preservation.json records exact hashes.
+
+10. WORKER VERIFICATION RESULTS AND H01 LOCAL COMPATIBILITY
+
+Worker source checks passed: 101 boundary cases, existing payment retry/consume/
+reconcile/void scenarios, 189 catalog creation scenarios plus provider-status
+cases, strict partial-response/no-progress cursor tests, and compensation auth/
+cutoff/fence/failure cases. Existing synthetic timeout/budget/read-back behavior
+was preserved. Actual SQL verifies locks, expiry, parking, cursor and fence races.
+No additional unproven provider workaround was introduced.
+
+Local H01 contract checks passed for seven transitive Edge dependency graphs,
+31 named RPC call sites and two mobile RPC call sites; 18 deliberate manifest/
+compatibility regressions rejected. Compared 27 distinct manifested pg_proc
+bodies, input names, security-definer flags and owners with the final database;
+captured ACLs/search paths and schema/index/RLS inventories. Prepared preflight
+and real role attacks establish protected lane/internal/history boundaries.
+All final manifest inputs are fresh. Manifest SHA-256:
+17ff5bb2af270cfce956bee9b568d3054a96e28fb58417d121556a910adc2c0b
+
+The review generator intentionally still says LOCAL_REVIEW_ONLY and
+sql_execution_verified=false: it is a source manifest, not a database/deployment
+receipt. This report and real SQL logs supply separate local execution evidence.
+Old prepared release bundles are historical artifacts; no old capture is treated
+as current hosted parity. No hosted bundle was read, uploaded or deployed.
+
+Rollout requirements: inspect current hosted ledger/schema first, apply ONLY
+independently reviewed missing migrations in dependency order, coordinate both
+creator and verifier with explicit-lane overloads, and install history/privacy/
+digest prerequisites before dependent callers. Old arities intentionally deny;
+no insecure compatibility fallback or zero-downtime claim exists. Existing paid
+owner fulfillment remains available without new unknown-lane settlement.
+The new worker/analytics migrations follow the lane column and existing worker
+contracts. They change no Edge named arguments or supported client result shape.
+Do not reapply an earlier migration over newer guarded function definitions.
+
+Rollback/forward recovery: prefer a reviewed forward correction preserving lane
+hold, token privacy, owner proof, queue leases and durable dispatch fences. Do
+not restore unbounded claims, drop provenance, erase queues or reset ambiguous
+refund fences as rollback. No data/schema rollback was performed. The new DDL
+uses CREATE OR REPLACE with retained signatures and short lock timeout; hosted
+lock/load behavior still needs an approved maintenance/release plan.
+
+11. COMPLETE TEST COMMANDS AND EXIT CODES
+
+Full exact child command arrays/exits/raw logs: high-database-verification-evidence/
+commands.json and every referenced results.json. Per-migration commands are in
+replay-acceptance/results.json; per-suite commands in prepared-acceptance/sql/
+results.json and sql-all-acceptance/results.json. Driver and counter source are
+retained. The task's explicit sanitized PGHOST/PGPORT/PGUSER and identity query
+are in verify.py and identity.json; no application credentials are needed.
+
+Principal commands, from repository root with this PRIVATE instance only:
+ python3 scripts/check-readiness-local.py --output /tmp/medveda-phase2-hde46q2s/evidence/regression-original
+  exit 1: 232 commands, 230 passed, two nested subprocess EPERM failures.
+ node mobile-app/scripts/closed-testing-selftest.cjs
+  permitted rerun exit 0: 30/30 suites; original EPERM retained.
+ node mobile-app/scripts/play-billing-tests/build-inputs.cjs
+  permitted rerun exit 0: autolinking fixture resolution only, no native build.
+ python3 supabase/tests/play_prepared_runner_test.py
+  first permitted run exit 1 (inherited port); final exit 0, 18/18 tests.
+
+Environment for database children: PGHOST=/tmp/medveda-phase2-hde46q2s/socket
+ PGPORT=55439 PGUSER=postgres, all other inherited PG* options removed;
+ TEMPLATE_DB=ap_ci_phase2_acceptance for independent clone/race commands.
+ bash supabase/tests/run-all.sh
+  original, worker-corrected and final acceptance runs each exit 0.
+ python3 supabase/tests/run-play-lane-checks.py --socket-dir /tmp/medveda-phase2-hde46q2s/socket --port 55439 --database ap_ci_phase2_acceptance --output-dir /tmp/medveda-phase2-hde46q2s/evidence/prepared-acceptance/sql
+  exit 0: read-only preflight plus seven final rollback suites.
+ python3 supabase/tests/play-settlement-concurrency-local.py
+  exit 0 through integrated runner; real independent SQL sessions.
+ python3 supabase/tests/play-worker-concurrency-local.py
+  before fix exit 1; corrected and final integrated runs exit 0, 39 checks.
+ python3 supabase/tests/run-remaining-audit-local.py
+  exit 0: migration repeatability, financial fingerprints and service-only ACL.
+
+Focused command batch, exit 0 throughout (exact arrays in focused-final/results.json):
+ node scripts/check-play-release-contracts.cjs
+ node supabase/tests/play-release-contracts-selftest.cjs
+ node supabase/tests/play-lane-fixtures-selftest.cjs
+ node mobile-app/node_modules/typescript/bin/tsc --noEmit -p mobile-app/tsconfig.json
+ node supabase/tests/play-worker-boundary-selftest.cjs
+ node supabase/tests/play-payment-worker-selftest.cjs
+ node supabase/tests/play-catalog-worker-selftest.cjs
+ node supabase/tests/play-catalog-creation-selftest.cjs
+ node supabase/tests/razorpay-compensation-worker-selftest.cjs
+ node mobile-app/scripts/play-billing-tests/lifecycle.test.cjs
+ node mobile-app/scripts/final-play-launch-selftest.cjs
+ bash -n supabase/tests/run-all.sh supabase/tests/disposable-db-env.sh supabase/tests/payment-concurrency.sh
+ git diff --check
+
+Broad passing checks also include mobile/admin TypeScript and lint, cached checks
+of 26 Edge entrypoints plus PDF worker, 63/63 Deno unit tests, mobile lifecycle
+53/53, final launch 81/81, and payment/auth/history/catalog/provider-double suites.
+No --full export/build was used. Original failures remain failures in their own
+results files. Earlier reports' unexecuted SQL claims were not converted to passes;
+this report records newly executed PostgreSQL evidence.
+
+Full SQL scope: current payment/application suites and dedicated replay helpers
+ran. Historical backfill fixtures and hosted-only read-only preflight scripts
+were not mistaken for current-schema suites. Separate question-paper specialized
+runners were not invoked; that unrelated module's migrations did replay. No
+claim is made that every SQL file in the repository is a standalone current suite.
+
+12. REMAINING HOSTED VERIFICATION REQUIREMENTS
+
+HOSTED VERIFICATION PENDING: independently authorize and capture the intended
+project identity, actual migration ledger, current pg_proc definitions/owners/ACLs/
+search paths, token privacy/indexes/RLS, deployed transitive function bundles and
+JWT settings against this final manifest. Test actual supported-client history
+and creator/verifier ordering without removing the hold. Inspect actual CI
+execution/artifacts separately; no GitHub workflow was triggered here.
+
+For play-catalog-sync, play-consume, play-reconcile and play-voids, independently
+verify intended schedule/active state, phases, dedicated secret header, private
+Vault/Edge secret agreement and 90s delivery. Observe at least ten intended
+schedule periods, correlate cron -> pg_net -> Edge IDs, inspect sanitized response
+outcomes/queue age/retries/parked counts/cursor progress. Cron success or HTTP 200
+alone does not prove recovery. Razorpay compensation additionally needs approved
+cutoff/enable/secret and its 120s delivery contract. No scheduler was activated.
+
+Provider acceptance must prove consume/read-back interruption, refund/void replay,
+partial responses/timeouts and real authorization in a separately approved
+facility. Four claims per invocation and catalog budget need measured backlog/
+latency acceptance. Local SQL/doubles do not establish provider latency or 90s
+end-to-end completion. No live provider credentials/transactions were used.
+
+13. HISTORICAL FINANCIAL REVIEW REQUIREMENTS
+
+No production counts, customer records or balances were queried or copied.
+Review explicit old test-lane paid orders/payments/purchases, ordinary referrer
+rewards, spent wallet credits, first-purchase eligibility and reporting separately.
+NULL provenance cannot be inferred from dates/tokens/client flags. Identity facts
+lack an adequate order mapping for automatic cleanup. The analytics read filter
+for known test provenance is not financial restitution or historical settlement
+repair. Legacy unknown revenue remains potentially mixed pending adjudication.
+Preserve provider/order evidence and obtain separate authorization for any change.
+
+14. OWNER DECISIONS REQUIRED
+
+ - Keep the standalone hard hold, or separately approve/design isolated test
+   entitlements and financial policies. This task retains the hold.
+ - Approve evidence-based handling of historical rewards/eligibility/unknown lanes;
+   no automatic reclassification or balance changes are authorized here.
+ - Set measurable worker backlog/latency/retry escalation and manual reconciliation
+   limits, especially parked catalog/payment jobs and ambiguous refund fences.
+ - Authorize coordinated hosted parity/deployment/provider checks and later release.
+ - Independently choose future signed AAB/version from real Console/EAS state and
+   complete installed licensed-device acceptance. No version assumption is made.
+
+15. UPDATED H01–H05 STATUS
+
+ H01 LOCALLY VERIFIED / DATABASE VERIFIED — HOSTED VERIFICATION PENDING.
+     Local schema/caller contracts, privacy/history prerequisites and manifest pass.
+ H02 DATABASE VERIFIED for current held path — HOSTED VERIFICATION PENDING.
+     Financial isolation and explicit test analytics pass; historical adjudication
+     remains BLOCKED — OWNER ACTION REQUIRED. No past accounting is certified.
+ H03 LOCALLY VERIFIED source regression preserved — AAB/DEVICE VERIFICATION PENDING.
+     No mobile runtime source changed in Phase 2; earlier H03 fixes still require
+     a new authorized signed AAB and installed-device acceptance. No build occurred.
+ H04 DATABASE VERIFIED / LOCALLY VERIFIED — HOSTED VERIFICATION PENDING.
+     Migration replay, 48 registered principal SQL suites, actual races and guards
+     pass locally. Real CI/hosted deployment acceptance remains unverified.
+ H05 PARTIALLY FIXED.
+     Reproduced local worker defects are DATABASE VERIFIED / LOCALLY VERIFIED.
+     Original hosted scheduler/delivery/provider operations remain HOSTED
+     VERIFICATION PENDING and BLOCKED — OWNER ACTION REQUIRED for acceptance.
+
+16. DISPOSABLE ENVIRONMENT CLEANUP
+
+Private PostgreSQL stopped successfully. Task-created data directory, credential
+file and socket removed. cleanup-complete/cleanup.json records all four booleans
+true and unrelated_services_modified=false. No task database remains reachable.
+Only sanitized evidence and harness sources remain in the repository and private
+/tmp task directory. Raw server log and local password were not packaged.
+Initial cleanup guard refused the harness-created ap_wh clone before any cleanup;
+source verification and a repeated system-identity check preceded final cleanup.
+
+17. FINAL PRODUCTION READINESS VERDICT
+
+NO-GO. Mandatory hosted parity/recovery delivery, historical financial review,
+provider acceptance, new AAB/device tests and independent release gates remain.
+No production/staging access, hosted migration/deployment, sales enablement,
+scheduler activation, live transaction, secret rotation/exposure, historical
+record modification, AAB/APK build, version increment or Git commit/push occurred.

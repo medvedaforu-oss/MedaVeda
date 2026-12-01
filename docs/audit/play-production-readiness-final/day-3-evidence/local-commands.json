@@ -1,0 +1,740 @@
+[
+  {
+    "label": "initdb",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.517
+  },
+  {
+    "label": "start",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.111
+  },
+  {
+    "label": "identity",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.023
+  },
+  {
+    "label": "create-db",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.027
+  },
+  {
+    "label": "platform-only-stub",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.039
+  },
+  {
+    "label": "predecessor-20260701000000_baseline_live_schema.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.101
+  },
+  {
+    "label": "predecessor-20260718_payment_backend.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.013
+  },
+  {
+    "label": "predecessor-20260721_admin_orders_purchases_access.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.01
+  },
+  {
+    "label": "predecessor-20260801150000_razorpay_webhook_atomic_grant.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.022
+  },
+  {
+    "label": "predecessor-20260801_auth_verified_identities.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.011
+  },
+  {
+    "label": "predecessor-20260919120000_multi_course_and_referrals.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.063
+  },
+  {
+    "label": "predecessor-20260919130000_referral_history_rpc.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.01
+  },
+  {
+    "label": "predecessor-20260920120000_null_year_course_fallback.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.019
+  },
+  {
+    "label": "predecessor-20260920130000_app_config.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.014
+  },
+  {
+    "label": "predecessor-20260920140000_default_new_profile_course.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.009
+  },
+  {
+    "label": "predecessor-20260921120000_analytics_retention.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.018
+  },
+  {
+    "label": "predecessor-20260921130000_account_deletion_support.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.016
+  },
+  {
+    "label": "predecessor-20260922100000_phase1a_sync_and_order_security.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.062
+  },
+  {
+    "label": "predecessor-20260923100000_signup_profile_fields.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.009
+  },
+  {
+    "label": "predecessor-20260924100000_critical1_lock_settlement_functions.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.028
+  },
+  {
+    "label": "predecessor-20260924110000_critical2_orders_server_only.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.027
+  },
+  {
+    "label": "predecessor-20260924120000_critical3_storage_profiles_rls.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.031
+  },
+  {
+    "label": "predecessor-20260924130000_signup_name_phone_and_backfill.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.047
+  },
+  {
+    "label": "predecessor-20260924140000_auth_rate_limits.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.033
+  },
+  {
+    "label": "predecessor-20260924150000_free_preview.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.035
+  },
+  {
+    "label": "predecessor-20260925100000_phase2_referral_config_and_product_type.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.019
+  },
+  {
+    "label": "predecessor-20260925110000_phase2_wallet_ledger.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.029
+  },
+  {
+    "label": "predecessor-20260925120000_phase2_orders_pricing_and_settlement.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.031
+  },
+  {
+    "label": "predecessor-20260925130000_drop_debug_whoami.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.015
+  },
+  {
+    "label": "predecessor-20260925140000_phase2_single_use_friend_discount.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.02
+  },
+  {
+    "label": "predecessor-20260926100000_batch1_refund_dispute_revoke_access.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.016
+  },
+  {
+    "label": "predecessor-20260926110000_batch1_settle_wallet_and_flags.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.014
+  },
+  {
+    "label": "predecessor-20260926120000_batch1_block_owned_product.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.015
+  },
+  {
+    "label": "predecessor-20260926130000_batch1_hygiene.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.024
+  },
+  {
+    "label": "predecessor-20260927100000_f7_drop_legacy_admin_policies.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.018
+  },
+  {
+    "label": "predecessor-20260927110000_f8_revoke_excess_grants.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.012
+  },
+  {
+    "label": "predecessor-20260927120000_batch3_referral_hardening.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.017
+  },
+  {
+    "label": "predecessor-20260927130000_batch3b_antifarming.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.023
+  },
+  {
+    "label": "predecessor-20260928100000_referral_settings_limits_and_audit.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.02
+  },
+  {
+    "label": "predecessor-20260928110000_referral_off_blocks_wallet.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.014
+  },
+  {
+    "label": "predecessor-20260929100000_high_phone_change_rpc_and_notes_storage.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.012
+  },
+  {
+    "label": "predecessor-20260930100000_medium_db_hardening.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.035
+  },
+  {
+    "label": "predecessor-20260930110000_low_grants_tightening.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.015
+  },
+  {
+    "label": "predecessor-20261001100000_admin_mfa_aal2.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.022
+  },
+  {
+    "label": "predecessor-20261012100000_google_play_ucb.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.028
+  },
+  {
+    "label": "predecessor-20261012110000_google_play_refunds.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.012
+  },
+  {
+    "label": "predecessor-20261012120000_ucb_partial_refunds.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.016
+  },
+  {
+    "label": "predecessor-20261013090000_ucb_atomic_completion.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.021
+  },
+  {
+    "label": "predecessor-20261013100000_wallet_reservations.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.026
+  },
+  {
+    "label": "predecessor-20261013110000_play_void_cursor.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.019
+  },
+  {
+    "label": "predecessor-20261014100000_payment_audit_capture_inbox.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.035
+  },
+  {
+    "label": "predecessor-20261014110000_payment_job_leases.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.024
+  },
+  {
+    "label": "predecessor-20261015100000_play_payment_jobs.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.027
+  },
+  {
+    "label": "predecessor-20261015120000_play_entitlement_order_snapshot.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.014
+  },
+  {
+    "label": "predecessor-20261016090000_free_video_access.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.016
+  },
+  {
+    "label": "predecessor-20261016100000_play_catalog_sync.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.038
+  },
+  {
+    "label": "predecessor-20261018100000_verified_quiz_attempts.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.02
+  },
+  {
+    "label": "predecessor-20261018110000_trusted_note_uploads.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.016
+  },
+  {
+    "label": "predecessor-20261018120000_note_upload_deleted_retry.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.01
+  },
+  {
+    "label": "predecessor-20261018130000_note_pdf_quarantine.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.016
+  },
+  {
+    "label": "predecessor-20261019150000_play_catalog_queue_fences.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.009
+  },
+  {
+    "label": "predecessor-20261019151000_play_duplicate_settlement_result.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.01
+  },
+  {
+    "label": "predecessor-20261020100000_notes_service_reads.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.009
+  },
+  {
+    "label": "predecessor-20261020101000_maintenance_mode_read.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.008
+  },
+  {
+    "label": "predecessor-20261020102000_correct_stale_store_url.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.01
+  },
+  {
+    "label": "predecessor-20261020103000_first_purchase_identity_retention.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.01
+  },
+  {
+    "label": "predecessor-20261020104000_course_wide_content_browsing.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.015
+  },
+  {
+    "label": "predecessor-20261020105000_quiz_answer_read_boundary.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.012
+  },
+  {
+    "label": "predecessor-20261020110000_admin_url_mfa.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.01
+  },
+  {
+    "label": "predecessor-20261104100000_razorpay_snapshot_discount_retry.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.015
+  },
+  {
+    "label": "predecessor-20261104110000_course_year_profile_confirmation.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.01
+  },
+  {
+    "label": "predecessor-20261108100000_notes_choice_checkout.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.016
+  },
+  {
+    "label": "predecessor-20261109100000_billing_settlement_recovery.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.016
+  },
+  {
+    "label": "predecessor-20261109120000_isolated_nonplay_test.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.055
+  },
+  {
+    "label": "predecessor-20261110100000_mv003_razorpay_entitlement_commitment.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.012
+  },
+  {
+    "label": "predecessor-20261110120000_mv005_razorpay_order_transitions.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.01
+  },
+  {
+    "label": "predecessor-20261110130000_mv006_purchase_ownership_guard.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.011
+  },
+  {
+    "label": "predecessor-20261111100000_phase_c_final_mv003_commitment.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.012
+  },
+  {
+    "label": "predecessor-20261111110000_phase_c_play_entitlement_snapshot.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.012
+  },
+  {
+    "label": "predecessor-20261111120000_p0_classified_reversal_commitment.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.012
+  },
+  {
+    "label": "predecessor-20261111175746_all_row_foreign_key_indexes.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.013
+  },
+  {
+    "label": "predecessor-20261112104610_audit_batch1_refund_revocation.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.014
+  },
+  {
+    "label": "predecessor-20261112150427_audit_checkout_publication_guard.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.012
+  },
+  {
+    "label": "predecessor-20261114040000_fix3_content_push_and_delete_guards.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.013
+  },
+  {
+    "label": "predecessor-20261114040100_fix3_flag_resolution_row_count.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.01
+  },
+  {
+    "label": "predecessor-20261114050000_fix4_new_sales_disabled.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.011
+  },
+  {
+    "label": "predecessor-20261114050200_fix4_notification_requests.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.016
+  },
+  {
+    "label": "predecessor-20261114050300_fix4_snapshot_rpcs.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.011
+  },
+  {
+    "label": "predecessor-20261114050400_fix4_identity_retention_schedule.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.011
+  },
+  {
+    "label": "predecessor-20261114090000_fix5_wallet_expiry_facts.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.035
+  },
+  {
+    "label": "predecessor-20261118172019_question_papers.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.022
+  },
+  {
+    "label": "predecessor-20261124063324_play_terminal_recovery.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.012
+  },
+  {
+    "label": "predecessor-20261124064112_admin_catalog_readiness_and_revisions.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.018
+  },
+  {
+    "label": "predecessor-20261124142010_play_india_price_validation.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.015
+  },
+  {
+    "label": "predecessor-20261125134113_question_papers_exam_sessions.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.015
+  },
+  {
+    "label": "predecessor-20261125210000_restore_admin_product_entrypoint_privileges.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.011
+  },
+  {
+    "label": "predecessor-20261125210100_drop_redundant_play_sku_unique_constraint.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.015
+  },
+  {
+    "label": "predecessor-20261126084815_razorpay_compensation_consumer_fence.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.014
+  },
+  {
+    "label": "predecessor-20261126160000_question_paper_public_catalog.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.011
+  },
+  {
+    "label": "seed",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.024
+  },
+  {
+    "label": "clone-pristine",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.041
+  },
+  {
+    "label": "legacy-before",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.053
+  },
+  {
+    "label": "selected-20261126190000_private_purchase_history.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.012
+  },
+  {
+    "label": "selected-20261127130000_purchase_content_destinations.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.016
+  },
+  {
+    "label": "expected-lock-timeout-20261126190200_play_token_digest_indexes.sql",
+    "exit": 3,
+    "expected_exit": 3,
+    "seconds": 1.01
+  },
+  {
+    "label": "selected-20261126190200_play_token_digest_indexes.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.022
+  },
+  {
+    "label": "expected-lock-timeout-20261127090000_play_order_lane_isolation.sql",
+    "exit": 3,
+    "expected_exit": 3,
+    "seconds": 5.012
+  },
+  {
+    "label": "selected-20261127090000_play_order_lane_isolation.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.014
+  },
+  {
+    "label": "legacy-after",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.025
+  },
+  {
+    "label": "clean-selected-20261126190000_private_purchase_history.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.014
+  },
+  {
+    "label": "clean-selected-20261127130000_purchase_content_destinations.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.014
+  },
+  {
+    "label": "clean-selected-20261126190200_play_token_digest_indexes.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.021
+  },
+  {
+    "label": "clean-selected-20261127090000_play_order_lane_isolation.sql",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.015
+  },
+  {
+    "label": "suite-play_order_lane_checks",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.074
+  },
+  {
+    "label": "suite-play_duplicate_settlement_checks",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.043
+  },
+  {
+    "label": "suite-play_entitlement_snapshot_checks",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.036
+  },
+  {
+    "label": "suite-play_terminal_recovery_checks",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.047
+  },
+  {
+    "label": "suite-play_payment_pg_checks",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.037
+  },
+  {
+    "label": "suite-medium_purchase_destinations_checks",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.027
+  },
+  {
+    "label": "suite-razorpay_snapshot_retry_checks",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.126
+  },
+  {
+    "label": "suite-phase2_referral_wallet_checks",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.379
+  },
+  {
+    "label": "digest-history-contracts",
+    "exit": 3,
+    "expected_exit": 0,
+    "seconds": 0.019
+  },
+  {
+    "label": "stop",
+    "exit": 0,
+    "expected_exit": 0,
+    "seconds": 0.102
+  }
+]

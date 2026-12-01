@@ -1,0 +1,35 @@
+[
+  {
+    "project_ref": "xbvenkfmesugrbjuufyw",
+    "method": "GET",
+    "path": "/v1/projects/xbvenkfmesugrbjuufyw/database/backups",
+    "started_at": "2026-11-27T20:21:52.949154+00:00",
+    "http_status": 200,
+    "metadata": {
+      "region": "ap-northeast-2",
+      "walg_enabled": true,
+      "pitr_enabled": false,
+      "physical_backup_data": {},
+      "backups": []
+    },
+    "result": "SUCCESS",
+    "finished_at": "2026-11-27T20:21:53.152138+00:00"
+  },
+  {
+    "project_ref": "xbvenkfmesugrbjuufyw",
+    "method": "GET",
+    "path": "/v1/projects/xbvenkfmesugrbjuufyw/secrets",
+    "started_at": "2026-11-27T20:21:53.152154+00:00",
+    "http_status": 200,
+    "metadata": {
+      "names": [
+        "GOOGLE_PLAY_PACKAGE_NAME",
+        "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON",
+        "PLAY_CATALOG_CRON_SECRET",
+        "PLAY_PAYMENT_CRON_SECRET"
+      ]
+    },
+    "result": "SUCCESS",
+    "finished_at": "2026-11-27T20:21:53.306546+00:00"
+  }
+]

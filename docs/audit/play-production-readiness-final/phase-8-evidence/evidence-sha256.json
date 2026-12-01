@@ -1,0 +1,889 @@
+{
+  "generated_at_utc": "2026-11-27T17:04:19.538932+00:00",
+  "files": {
+    "docs/audit/play-production-readiness-final/phase-8-evidence/__pycache__/capture_edge_sources.cpython-313.pyc": {
+      "bytes": 9373,
+      "sha256": "e7326c5a52a98f11cbdad20c6bebd624a5cf8e448cbc432752e6d358fab75c62"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/__pycache__/capture_metadata.cpython-313.pyc": {
+      "bytes": 11113,
+      "sha256": "e9cc70d67114c1b0b8e210b38032b20b059b5020ab0f563bfc29fdb9a28a2273"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/__pycache__/hosted_readonly.cpython-313.pyc": {
+      "bytes": 11130,
+      "sha256": "c1146175308c3f8118e1430e3c6621faa8a4cd4c1c92652140ccbe0cfc754581"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/account-identity-request.json": {
+      "bytes": 360,
+      "sha256": "d46b6475c1c7950f2fd687e9cd18fcc9ca10e240f5f1d0e988ab9780a80f14f8"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/api-request-ledger-rechecked.json": {
+      "bytes": 39963,
+      "sha256": "62277c87be483d823bcec67f7a1c96dc7f5b55c18b72170b75e7a7ea1a09bf4b"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/api-request-ledger.json": {
+      "bytes": 39963,
+      "sha256": "62277c87be483d823bcec67f7a1c96dc7f5b55c18b72170b75e7a7ea1a09bf4b"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/auth-config-request.json": {
+      "bytes": 391,
+      "sha256": "8b8e50071e8625db91caccbbec0021c4ca65cbc5d742d3e7ca8bfa54d21e9054"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/auth-config.json": {
+      "bytes": 8948,
+      "sha256": "d0d6d3cbf0bfac961dce05cfeebdf2b5a860b432f0f5ca6b0b544334ec12f812"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/auth-signing-metadata-request.json": {
+      "bytes": 404,
+      "sha256": "055b590efdd8ed9ff0495d64f62e88db1ba747905d1826f7f1b54678b206efd9"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/auth-signing-metadata.json": {
+      "bytes": 488,
+      "sha256": "ad992cc4c2b62dbb13a96ac1b75d38244e00c98e4afe62d839e8e98ba8ecbc4c"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/authorization.json": {
+      "bytes": 1681,
+      "sha256": "0519ffe88bf115f9b9ae291a6e03a8e022bd74882aaba29dfc42209e11853a11"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/baseline.json": {
+      "bytes": 1419989,
+      "sha256": "1659111b85a51c8fc4e0c9f3c3cecf01728121b175d7f4b76729ef506df864c5"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/caller-rpc-contract-matrix.json": {
+      "bytes": 54617,
+      "sha256": "147e79ad4a13b5ab5505d9ff4cedbeb84c34bd71fa61c98953d456f8511ae736"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/candidate-comparison.json": {
+      "bytes": 582825,
+      "sha256": "9a6f179c8a33d7db7e7ff6489e5ec2cfcb535d64c5b198662764bf96f6544e4d"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/capture_delivery_details.py": {
+      "bytes": 993,
+      "sha256": "243d4a07f6bb52bd5851d3606caa66274186611d1929fb75ea14520fe0e81a04"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/capture_edge_sources.py": {
+      "bytes": 5128,
+      "sha256": "5385edce48084a93cca3e48838dcda4745d57e3f7040476406c012ef3c30f387"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/capture_flag_agreement.py": {
+      "bytes": 2015,
+      "sha256": "63b572f9f0ca3be6b6f9c132cbc49b60b0b30b541a9863e465f72f7080db6de7"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/capture_job_references.py": {
+      "bytes": 606,
+      "sha256": "997e652da8dfc7ffd7cf0d2c5ca57ca4cfcbecaae074ce6a4076b42807388068"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/capture_metadata.py": {
+      "bytes": 9312,
+      "sha256": "05765dc63b8fc955047998693e21f34c086673a9a55c0cc8bfbaa42b1ef6b5ba"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/capture_operations.py": {
+      "bytes": 4854,
+      "sha256": "cb701c5df2451a0593ffa94ca447d460a7044e999a19c026b11d76d0b7c405d8"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/capture_postflight.py": {
+      "bytes": 1430,
+      "sha256": "7ab3449e192b922a1eec0a137cb559c9ca219dcaf77e06dcc0bcb3bf5b73506e"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/capture_secret_presence.py": {
+      "bytes": 1667,
+      "sha256": "3ee72ebb696389d5402b995f4c30dfd928aba70cff51a46b1b191186e4f05fe2"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/command-ledger-rechecked.json": {
+      "bytes": 3631,
+      "sha256": "30f5e8885f12a116fa2e877d4b0490d69a049795b0aa11666b18076f289147d6"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/command-ledger.json": {
+      "bytes": 3631,
+      "sha256": "89d56b2f7819ec334c68c7a11235eabc71f95406ca70f84f694678991059a1e1"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/compare_edge_contracts.py": {
+      "bytes": 5479,
+      "sha256": "99961e1f29d20e26f7f1a25a812cb87d35aecd6bf93bf679c442029092bf2407"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/compare_local_hosted.py": {
+      "bytes": 7712,
+      "sha256": "e752ef5b0425d0c5c32b639889ebd68d1dee7a1b288b7905439e61077bad8cce"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/credential-pattern-review-rechecked.json": {
+      "bytes": 271,
+      "sha256": "a2f3bdef9cd985b7fbeb0efb0af3afa81a573515db3cbc2fd3a4aca51662c065"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/credential-pattern-review.json": {
+      "bytes": 271,
+      "sha256": "0076faa0b7027faaa81a438d23614cad379a6f192c6148f7beb88c08248748cc"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-create-play-order-extracted.json": {
+      "bytes": 131795,
+      "sha256": "ab457cc7b1ee8f850323f4acc65a5da800c4b746e02e1b35aca3217fd51b04bb"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-create-play-order.json": {
+      "bytes": 115525,
+      "sha256": "9a79310564ab268a4bae35c0cf8ff194ab176817aed9b721ae29aac8ada59780"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-create-standalone-play-order-extracted-unparsed.json": {
+      "bytes": 203,
+      "sha256": "916386619574f74ba66fbfce6df31cb85286ca3aa54a4c8d214449f94638eb58"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-create-standalone-play-order-full.json": {
+      "bytes": 464186,
+      "sha256": "1fe917bbf1893a27dba7fa5c7bc7e2dcba1ec740faade4d16563b03d3d137c59"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-create-standalone-play-order-unparsed.json": {
+      "bytes": 203,
+      "sha256": "916386619574f74ba66fbfce6df31cb85286ca3aa54a4c8d214449f94638eb58"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-diagnose-play-matrix-extracted.json": {
+      "bytes": 163426,
+      "sha256": "e913a9b27c14a4dfe9166eb0591d112986b8e47eaaa6ddac3bbae81ab37a96a4"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-diagnose-play-matrix.json": {
+      "bytes": 115824,
+      "sha256": "118d3519f3b564a1d92a1bc8e3f14726a837e49b8cfffc3128e2e6c48c4ddf5b"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-diagnose-play-pricing-extracted.json": {
+      "bytes": 160331,
+      "sha256": "11d55dab4b1ddc31b834a0a335070aa3244e3475b180aace4bee4f90f8fcc247"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-diagnose-play-pricing.json": {
+      "bytes": 115846,
+      "sha256": "33f8eafe2e65f220b9b53070b05371874023e57dc8cfc6f10c31e75c2c03e929"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-diagnose-play-service-account-extracted.json": {
+      "bytes": 127962,
+      "sha256": "79187ef46d5ec20a9a4c2e986059143540b1654a5cba9523cd0a5d1314d6c00e"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-diagnose-play-service-account.json": {
+      "bytes": 115268,
+      "sha256": "34e3b8cbdb18cac9149762e493d114271b237e8bd8d54b8e0bf1205c277f3fcf"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-play-payment-worker-extracted.json": {
+      "bytes": 167063,
+      "sha256": "896f24c421f23bfc243ad62a035dce5f898898c1f0d4ba0495e8f2e4d5571642"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-play-payment-worker.json": {
+      "bytes": 116093,
+      "sha256": "d2de3b94c133132c3f88846c53468575c87a66071276af38dc0616455f2dcff3"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-question-paper-access-extracted-unparsed.json": {
+      "bytes": 196,
+      "sha256": "878da0f681cf6ea9ee54b80603180badcebb0ca35371d6ef5ae117592c3092bc"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-question-paper-access-full.json": {
+      "bytes": 331311,
+      "sha256": "efa966b06cda3a5aee0a2eb39ac1191ecdf9b4dabde1759786a3a829eb287cb6"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-question-paper-access-normalized.json": {
+      "bytes": 386054,
+      "sha256": "463dce0ca434ec46e35b0fa432da85b3a4c6c3e67221f5c6ffc2725e44706452"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-question-paper-access-unparsed.json": {
+      "bytes": 196,
+      "sha256": "878da0f681cf6ea9ee54b80603180badcebb0ca35371d6ef5ae117592c3092bc"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-razorpay-compensation-worker-extracted.json": {
+      "bytes": 162085,
+      "sha256": "5f0b8552265a05e5392b184176a0ae7fcbb74a26df4edde20a51b70540acdb2f"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-razorpay-compensation-worker.json": {
+      "bytes": 115838,
+      "sha256": "81edf45f93130140b703c8afa8e1ed46c5ee0b3d94a324950ab832d0018eb69d"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-sync-play-catalog-extracted.json": {
+      "bytes": 194225,
+      "sha256": "4c9d9188787a6c524fe659c745da47bcdf85fb9dc0c175566539ad8bbfa7be5c"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-sync-play-catalog.json": {
+      "bytes": 115810,
+      "sha256": "07486b93cbdb9157a87e982f0f9a5092fb6a38a213ab158d4813e8d6aab1d7cf"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-upload-note-pdf-extracted-unparsed.json": {
+      "bytes": 190,
+      "sha256": "cb9fc8cae6b8cd51326f89d3123f7c8b5b0c977b2dd65630bc9d77f1c48f1f7d"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-upload-note-pdf-full.json": {
+      "bytes": 485436,
+      "sha256": "e1e8c11e835f4544c7de35eecb868b0feae28128b37015da4496020cde566ab1"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-upload-note-pdf-unparsed.json": {
+      "bytes": 190,
+      "sha256": "cb9fc8cae6b8cd51326f89d3123f7c8b5b0c977b2dd65630bc9d77f1c48f1f7d"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-verify-play-purchase-extracted.json": {
+      "bytes": 158319,
+      "sha256": "36c151b43cb7839bc66937cdd43b5811fe658c4ceb8e1d55140356396d9641b1"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-verify-play-purchase.json": {
+      "bytes": 116107,
+      "sha256": "63a7a60dca877ee905a6781d905c5e7730fa1f6523f1ad539607eb817ec7b7ca"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-verify-standalone-play-purchase-extracted-unparsed.json": {
+      "bytes": 206,
+      "sha256": "d4534636d7719f09d8fba0e2a38f8d7e18f4b81b51a22574458c886443722864"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-verify-standalone-play-purchase-full.json": {
+      "bytes": 518525,
+      "sha256": "a7cb3d7bbbfd1d0a793df386ad233ebdfb85087049abe34103dfcefb1cc012d5"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/deployed-source-verify-standalone-play-purchase-unparsed.json": {
+      "bytes": 206,
+      "sha256": "d4534636d7719f09d8fba0e2a38f8d7e18f4b81b51a22574458c886443722864"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/edge-control-flag-booleans.json": {
+      "bytes": 630,
+      "sha256": "736dd8edbc5af248b04dec19ef4be313eb0900b9e3ada3c279e6516546cd4309"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/edge-function-parity-matrix.json": {
+      "bytes": 99469,
+      "sha256": "49c8951d44b43893a59f93807d6cb397020d57d406bb8f6dcd104afe39167bbd"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/edge-inventory-observation-consistency.json": {
+      "bytes": 165,
+      "sha256": "60e64a77327d8494d2b031a2e6bc29a9f350205e1bfc77bb47666f7e0c90c99f"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/edge-inventory-postflight-request.json": {
+      "bytes": 416,
+      "sha256": "8d73509bbc8946bcd5a9f1c0bdbd39ea213a58cf582566a9cef6c9950ebc907f"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/edge-inventory-postflight.json": {
+      "bytes": 14106,
+      "sha256": "008de1f3a30d180bb71ff0e4137e7d2db1a7b83386eebade763d2f1a66faa644"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/edge-inventory-request.json": {
+      "bytes": 389,
+      "sha256": "16e2432ec161906e5521cd77d703d9d2b85f25b8be706b957d0546f43dd109c6"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/edge-inventory.json": {
+      "bytes": 14106,
+      "sha256": "a1e8353fa1a10fb29a1af6e6959a77dc3fb6e0a996191b1f0ec09a42563697df"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/edge-secret-names-final-request.json": {
+      "bytes": 413,
+      "sha256": "825332004e8c33dca326a1c2d33109ee34227abf62b8b903f870d2d99d188b5b"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/edge-secret-names-request.json": {
+      "bytes": 387,
+      "sha256": "50109f10682ffe42576da0fba88ed6bf8a39400d22fa9b67ce303227ea62f4eb"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/edge-secret-presence.json": {
+      "bytes": 1747,
+      "sha256": "3175d2effa2e507d73a087089183548c65ef2ba848a9340b15fb91df9542a1bb"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/existing-http-outcome-projection-request.json": {
+      "bytes": 479,
+      "sha256": "2dfc87e001b82d0e3e2e148ae9f6b4a7c864ab5f11f792477fa4ff5c09600ea2"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/existing-http-outcome-projection-sql.json": {
+      "bytes": 637,
+      "sha256": "e7d380a7767025882794a76cc5c005182f793a9bf6607d31fc23eb432cec062d"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/existing-http-outcome-projection.json": {
+      "bytes": 18094,
+      "sha256": "757263f8bb6753479780f037fd1c01a591a104b81f170211f942656add30e642"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/finalize_audit.py": {
+      "bytes": 8534,
+      "sha256": "c27556402d5f01088a93e4a61c0702a26675e5365383412b30d4f25420955637"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/git-after.txt": {
+      "bytes": 81442,
+      "sha256": "ec24b7acee39a2d1e7d8b600d537a62c8a6239a4088147cd4a4c614f4e629dd7"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/git-before.txt": {
+      "bytes": 60230,
+      "sha256": "9d31cd265e64b3f081957a9f5c02f8fd5afb9c488c41b0efcdb5f8299f4c2494"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-buckets-request.json": {
+      "bytes": 452,
+      "sha256": "8656e41c6ac54f7766cfbe7c7c87173a079f642d8a11faecd2bbbae983c44b1e"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-buckets-sql.json": {
+      "bytes": 201,
+      "sha256": "995f691c5c65e621054993b82118c62e2885846f2b1009eaa2dc4e4f9527e0a4"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-buckets.json": {
+      "bytes": 852,
+      "sha256": "d10a7b63b85a1d595cd484735af28262e96aab2bade61eba0f28fab31f40e865"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-catalog-aggregate-request.json": {
+      "bytes": 452,
+      "sha256": "06a71948f47b7ffb954577008aca539b9135a275300049d7ac33afad2fd31ac9"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-catalog-aggregate-sql.json": {
+      "bytes": 574,
+      "sha256": "e850e8a6bb145c9f07dd2ef0779cfcf91e3e6a27db564cb237e794063fa51555"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-catalog-aggregate.json": {
+      "bytes": 252,
+      "sha256": "ded06f5ac6033243f29dd9ca56ea056029bf53e2bcb1cb4b1b6b5bb0dc8db658"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-columns-request.json": {
+      "bytes": 452,
+      "sha256": "80fce670ae2041a2ca09eda4d77db4cf822b9563e3db33a5307435000ddff257"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-columns-sql.json": {
+      "bytes": 1044,
+      "sha256": "c856c7698186a68029ddb0fda652b3cb74cf0fbede74cf2368e95322da2cf10f"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-columns.json": {
+      "bytes": 217070,
+      "sha256": "60025f9600eb5cf143b50c559942ccbbd39448fe41d8f8349bc0eff5d7474cbd"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-compensation-aggregate-request.json": {
+      "bytes": 452,
+      "sha256": "b102faa97de9fd0f287a1a2c0819f9b135366d9686d621b78a53f5c36381ff02"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-compensation-aggregate-sql.json": {
+      "bytes": 555,
+      "sha256": "685245ffc7eb92f3f8c383a9d5164cfa8233bfce87f2c4bdbdcbdd63070bee6e"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-compensation-aggregate.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-constraints-request.json": {
+      "bytes": 452,
+      "sha256": "5a888ae1fa615b9daf5be27ea74268415a850cb51a856c866fbb8de01083a88c"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-constraints-sql.json": {
+      "bytes": 508,
+      "sha256": "8c227951d19f3173d379ab696a8bae28a4a843ac527d4f9f10f031b624a5b099"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-constraints.json": {
+      "bytes": 71152,
+      "sha256": "a7ed3bc11b48febefe3bd17dee0fc171f8a9dc83ba948ecc144ddee55b5cc27d"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-extension-inventory-request.json": {
+      "bytes": 452,
+      "sha256": "dfddbcc929984c5e8d59760bf0fd9e9f7f8ccddc4e7db68a703d5dd9abd61fdd"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-extension-inventory-sql.json": {
+      "bytes": 274,
+      "sha256": "5bbb10137a0e17133d2d7370e05399980771293a569970e5d9f56071ad647005"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-extension-inventory.json": {
+      "bytes": 635,
+      "sha256": "3f6cbbc07e68635312755327b5e009653eb495efb83d1d92808ddd466236d73a"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-functions-request.json": {
+      "bytes": 452,
+      "sha256": "1568f73acf33a2dc362668ded4a96a58c090e1672d49352167652d73514e4f56"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-functions-sql.json": {
+      "bytes": 950,
+      "sha256": "f316752600a373e535d3e2fe97dc3dc23e37a5fcd29a0442699bdce923827cba"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-functions.json": {
+      "bytes": 362867,
+      "sha256": "756de54a59df1e45ceb4068fe56bfd385473d9b79100a020f98227588873d4ea"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-indexes-request.json": {
+      "bytes": 452,
+      "sha256": "bab004a750acfc249e3a2a12067b5ab661e69d8a401601adbe294644907da4a7"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-indexes-sql.json": {
+      "bytes": 575,
+      "sha256": "be6f8afb818136aa5f7abb29244c84d7d13433642c2163dd8bffc396bb89e1b6"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-indexes.json": {
+      "bytes": 64616,
+      "sha256": "6ebf1e0416a61f74b3d952a170c6b3bda88cf75319e11c61f818a3a679280c5d"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-job-history-request.json": {
+      "bytes": 452,
+      "sha256": "5ca35f350a9777dad894f5e14438185436a1f7a120f8d99ab0d2c99a879f4b23"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-job-history-sql.json": {
+      "bytes": 654,
+      "sha256": "b7f84ef83dabb4cd1cce28c093553a5b364481e3131d34156eed4ffdd9e2764f"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-job-history-summary-request.json": {
+      "bytes": 452,
+      "sha256": "5c007fd108e4fee5a5ba188f59a6ee9e2426970b0f6593005524ac86850b91ac"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-job-history-summary-sql.json": {
+      "bytes": 726,
+      "sha256": "eb8a6b472e9f5cc7c41972e12a12de1d24ec90520d49560c89d8744e921409a4"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-job-history-summary.json": {
+      "bytes": 1314,
+      "sha256": "af54ea87a75b59ade42a55262e1b733b51317d803f2a86cddfcdfd94e06ec181"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-job-history.json": {
+      "bytes": 63358,
+      "sha256": "a3ee8380b1ae6c83347c92bff2642fdb6fe30712897f6be680c353cc1020bd7e"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-jobs-corrected-request.json": {
+      "bytes": 452,
+      "sha256": "6fd0ed3b7f409a5aec83c5dfb3a2edf5f20356585b76a41807c3382305f8b8ea"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-jobs-corrected-sql.json": {
+      "bytes": 774,
+      "sha256": "1437a13cef4c115a3588d99fa40736b2c7654734de5f27bffdc8a90ab6a7f486"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-jobs-corrected.json": {
+      "bytes": 3444,
+      "sha256": "86f8588b116e08e605119ddb8e313e7ba1d75d51afadd6fe530019245950928d"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-jobs-request.json": {
+      "bytes": 453,
+      "sha256": "acbf000e8f3717131371af7e2a9693f7da07375ade65c3d78f1902c8b357c016"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-jobs-sql.json": {
+      "bytes": 807,
+      "sha256": "843be85083f19b22eaf71500c7e9f6ef885cd53fca1cd40857b2d88d0fc5571e"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-ledger-request.json": {
+      "bytes": 452,
+      "sha256": "f9befbab99329757827f6fa872587c06a773f0bb93efdf81990b514faba6369b"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-ledger-sql.json": {
+      "bytes": 333,
+      "sha256": "f2a4399f020070a896ccc4a93546a1811bdd21e9d82c1bb8ec92cad602cab5d4"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-ledger.json": {
+      "bytes": 15686,
+      "sha256": "f8b408a74ba52d0088a32b0b418b48bd5133e775e0e2441f9b2a69c2c8eefafe"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-net-history-metadata-request.json": {
+      "bytes": 452,
+      "sha256": "7dfe10fc7dfde7d83781200014766b95677b02c377ede6e7abbbbbb720069df1"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-net-history-metadata-sql.json": {
+      "bytes": 328,
+      "sha256": "6877b275486a8933b420f3687c551034318fecaaa7fb593aacbd6dab2ce58afa"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-net-history-metadata.json": {
+      "bytes": 15593,
+      "sha256": "462bcab692055d567f18b68a2f59f749670f8e7fd2acab2191f6da182e9cb246"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-payment-queue-aggregate-request.json": {
+      "bytes": 452,
+      "sha256": "a09c131f55afefd887b3ad819e7a1628ed1cb9b47d12102a3724c4a34801ca51"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-payment-queue-aggregate-sql.json": {
+      "bytes": 531,
+      "sha256": "cd663860af98cfa195de6b0cc51ab8b550f7ac69d3718fcebfd775d6d0028a0b"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-payment-queue-aggregate.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-play-queue-aggregate-request.json": {
+      "bytes": 452,
+      "sha256": "89868d0e92da81860c7f0dbf78658c5cf8ec24cff9a2086d5c9ca6082f7999f5"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-play-queue-aggregate-sql.json": {
+      "bytes": 605,
+      "sha256": "d4024038d56d99edc465f235eb05dc4d2bfff9b4df7c8294838120aa8e5c091f"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-play-queue-aggregate.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-policies-request.json": {
+      "bytes": 452,
+      "sha256": "96e1c7d1bf98155bf362d8d77cf197692c5d29b080d35af63ee162065c8c8d9b"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-policies-sql.json": {
+      "bytes": 230,
+      "sha256": "a04841d0bdae83b92a2d03b65b59dd95017be9972da91004901dd4c30a102add"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-policies.json": {
+      "bytes": 20613,
+      "sha256": "cf1607bac95561e76cb296a521026b679b9a048984e566530c883e308f49bdfe"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-postflight-request.json": {
+      "bytes": 477,
+      "sha256": "179cbe03179c2dacf7c4f8b2546997982a5a2c7d15e079fdd71c3644854d2db7"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-postflight-sql.json": {
+      "bytes": 541,
+      "sha256": "2a34b3f10547c1343c07cd657b4023b87d319c097199f436bdeec74443da301a"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-postflight.json": {
+      "bytes": 229,
+      "sha256": "794c4259e197af5f531175312ecb0439e6a4e1e34392e9e793ea6e8d9e83ee55"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-recovery-cursor-metadata-request.json": {
+      "bytes": 452,
+      "sha256": "24a2fd8cf2f305b7b4f1bae85a11219d776982693a8191a1761c506e446b6970"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-recovery-cursor-metadata-sql.json": {
+      "bytes": 365,
+      "sha256": "936eaf1265f83d40b167fc955f32d72c0eced7ff205b1b11a636819ad3cdd70a"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-recovery-cursor-metadata.json": {
+      "bytes": 293,
+      "sha256": "795601aae2f01f5e99b3f0de1d398bc9eb8b3b8e6f5ea918a8d8c66d650cd7fc"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-relations-request.json": {
+      "bytes": 452,
+      "sha256": "9d0384b89f9150634ae4e365573efe157f9805fcb0d0959c703b9822f55063dd"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-relations-sql.json": {
+      "bytes": 577,
+      "sha256": "c64df435e6b8ac09f5ec69c7e16297535b43acf6ac8803495a3a29ca77ed7411"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-relations.json": {
+      "bytes": 23581,
+      "sha256": "915e0e6b9ae9fc881bcc3c730d9ac6f59c8a8542832ed574332ea6d01afe896b"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-schema-acls-request.json": {
+      "bytes": 452,
+      "sha256": "b727f6112294dbf7ce6bc2f4c058c97decac7bed68c43d49671b4832a2d38298"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-schema-acls-sql.json": {
+      "bytes": 535,
+      "sha256": "8e495fdbdec2984b364c02c3394d5e37dfd32d1a73206c2cfcd6b29064ad79c6"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-schema-acls.json": {
+      "bytes": 1028,
+      "sha256": "7e61fea8c192496909b2637b4387650225f781b85b945d210d789b957e5c8b70"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-security-switches-request.json": {
+      "bytes": 452,
+      "sha256": "d99eaac0c2d58efcd640804d691fff9a1f1e4875f55a04145135868712c027ce"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-security-switches-sql.json": {
+      "bytes": 405,
+      "sha256": "93c7cc60402009e7801ba0e31772030fe3f027f58962337a0028758520de321c"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-security-switches.json": {
+      "bytes": 169,
+      "sha256": "a4076e280517fecca9444ffeffced845a8bb73dde12d2f5adbef7fea04aab5df"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-target-size-estimates-request.json": {
+      "bytes": 452,
+      "sha256": "a6215712cd0f545aea6d75654950ff4f71a079f2632f1a26c3a7183ed956fd17"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-target-size-estimates-sql.json": {
+      "bytes": 449,
+      "sha256": "d5b6aef121545b019ad6572da061a254cfb6d60744a5ba72adceb59760be6c2e"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-target-size-estimates.json": {
+      "bytes": 342,
+      "sha256": "71dabd34cf68098e99eaddc21cbf8f2936e34fe08708582ac92a39854c2045ad"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-triggers-request.json": {
+      "bytes": 452,
+      "sha256": "a470daa9d096a795d86d9191bf92277466e78408105a606ec5dc407acb08ac96"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-triggers-sql.json": {
+      "bytes": 499,
+      "sha256": "b2d4e6c05cd06993a914d64a5f9748f82a85a11fd0152a6d0db5374f02c9f0e9"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted-triggers.json": {
+      "bytes": 18912,
+      "sha256": "2dde9790892b05f377eda0dc02b2074104160f68bf568a3b788425a9e65cf3db"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/hosted_readonly.py": {
+      "bytes": 6980,
+      "sha256": "77d1d4f80187088bb7e7c4d90090874ac01539723df619e548d9a42cc3bce4fa"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/job-vault-name-references-request.json": {
+      "bytes": 477,
+      "sha256": "a12d44d0305816949848b4329549fd39ec85c6e0f6f0dab0e4ccac1673f295bc"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/job-vault-name-references-sql.json": {
+      "bytes": 554,
+      "sha256": "eb133443d3ab75b2cd1bbf395ac07ff9873152840c63a55a248d90cc7f758c2e"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/job-vault-name-references.json": {
+      "bytes": 921,
+      "sha256": "9e7970833268bd8013158cc53f5f9de72d38d76fb5b08311b0629836a4c42767"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/local-contract-check.json": {
+      "bytes": 341,
+      "sha256": "4416d16e1e0f0a81413e2e68ce1a7d8097520d0d7cdb0f1455fb1c2c37f9b6b8"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/migration-parity-matrix.json": {
+      "bytes": 85510,
+      "sha256": "0f092ef067a91593e81fe340c06b12f4eafc832e3f2d2cbab7b548e72ed0e7d3"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/normalize_metadata_comparison.py": {
+      "bytes": 1551,
+      "sha256": "f8ffaa78f89c3950c43fa58016cd93409c0d6bc41680b54888ee35f80b23e552"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/permitted-account-identity-request.json": {
+      "bytes": 304,
+      "sha256": "e610419059a347c731a18fdad96b7c08e1546720c399fb44d7967b2e9fb6dbb4"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/permitted-account-identity.json": {
+      "bytes": 164,
+      "sha256": "aea5bb21cad4ef56277fcfe4c8e9c77ca9f1c0d0f3d4c591bc51026098813465"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/permitted-project-identity-request.json": {
+      "bytes": 326,
+      "sha256": "38aad4d243038e69b567386aeb261093dc8a7a86758ae9e36faeac281e2767a1"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/permitted-project-identity.json": {
+      "bytes": 381,
+      "sha256": "8cb86fe9580335a6a0a7616f899c40d9fd8bd038ee96e57cf4db15ee92689d72"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/postgrest-config-request.json": {
+      "bytes": 389,
+      "sha256": "885934d16c14569d1470b7fb3442d316c6506d7adc9e1681081ff543cb52fe29"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/postgrest-config.json": {
+      "bytes": 130,
+      "sha256": "a629afc1b82267fee51806d957672ba3af681c81ca6e5ee5327127e9831313b2"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/preservation-final-rechecked.json": {
+      "bytes": 23155,
+      "sha256": "5b1287c485908967fe6fa1d761b18f85ce87f2131c88cdb6d1ee4d61720e0eb6"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/preservation-final.json": {
+      "bytes": 22599,
+      "sha256": "9b49a05b6544c24f884a9112c7d8c896ee9ddf9fee88e76c865a7aa3a7ac8105"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/release-gates-g01-g24.json": {
+      "bytes": 20218,
+      "sha256": "460e0eab20e84afa1ce0a912cb04f2087d6215486a117acef16a2aa09c52485b"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/report-validation-rechecked.json": {
+      "bytes": 987,
+      "sha256": "864b8ce5ede7b9d50e9a2830f61e9a826d5afbcc0fb6f0a63207068b8b927284"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/report-validation.json": {
+      "bytes": 988,
+      "sha256": "440ef6640fc04c9daf9b39bf16dab785a983a6a524f1e2859ee9121d8b36d2d8"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/retained-artifact-identity.json": {
+      "bytes": 297,
+      "sha256": "36e7f08cc17f76cd6171447cacb89b404e00a0d3755f0801c17af93dbca7319c"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/reviewed-evidence-hashes.json": {
+      "bytes": 2080,
+      "sha256": "030cf14d06a28e8d2dca9b4dbc2ed867c8573b2048beffe74f453324ee5140fb"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/schema-rpc-parity-matrix-normalized.json": {
+      "bytes": 260836,
+      "sha256": "0e6105468ff6f70f6151b0c0082731f9a8ef5a864b6e565c26d97ba53136c529"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/schema-rpc-parity-matrix.json": {
+      "bytes": 258875,
+      "sha256": "e7186136650ff4c874546066a4a8c41d33c7e11286a65e804a196e3c59a8de11"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/secret-agreement-PLAY_CATALOG_CRON_SECRET-request.json": {
+      "bytes": 453,
+      "sha256": "fec9ac439863fd39ee853e7d7291748d906ed7349b5f7a7704991c736b81bd6a"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/secret-agreement-PLAY_CATALOG_CRON_SECRET-sql.json": {
+      "bytes": 357,
+      "sha256": "a556d35a42532ba86a53971916b87f2c30f06c536479b49eb27698f6cb5e4f58"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/secret-agreement-PLAY_PAYMENT_CRON_SECRET-request.json": {
+      "bytes": 453,
+      "sha256": "7eb9383da68faedd518124e4f647021facb74236f8f4efc4f144712b5b12b87d"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/secret-agreement-PLAY_PAYMENT_CRON_SECRET-sql.json": {
+      "bytes": 357,
+      "sha256": "a556d35a42532ba86a53971916b87f2c30f06c536479b49eb27698f6cb5e4f58"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/secret-agreement-RAZORPAY_COMPENSATION_WORKER_SECRET-request.json": {
+      "bytes": 453,
+      "sha256": "2020c1c8674fa9ca78eb88f5692cf2036a8b9a71cc47ae1486f652e5cc9ecfe8"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/secret-agreement-RAZORPAY_COMPENSATION_WORKER_SECRET-sql.json": {
+      "bytes": 357,
+      "sha256": "a556d35a42532ba86a53971916b87f2c30f06c536479b49eb27698f6cb5e4f58"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/secret-agreement-final-PLAY_CATALOG_CRON_SECRET-request.json": {
+      "bytes": 494,
+      "sha256": "872e97bc1a9c3a4452041a1d6cd7f5f60e26300012be8c67463f5c8483becdf4"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/secret-agreement-final-PLAY_CATALOG_CRON_SECRET-sql.json": {
+      "bytes": 358,
+      "sha256": "e5732ac0a278b35c544468640413d2e173c3b69a87a70ca22aeab7aa1ff02644"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/secret-agreement-final-PLAY_PAYMENT_CRON_SECRET-request.json": {
+      "bytes": 494,
+      "sha256": "73eb1137bc52ab76adead7182b12a8bb1cd02e410cae8a50dd7bf77cc5ac794c"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/secret-agreement-final-PLAY_PAYMENT_CRON_SECRET-sql.json": {
+      "bytes": 358,
+      "sha256": "e5732ac0a278b35c544468640413d2e173c3b69a87a70ca22aeab7aa1ff02644"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/secret-agreement-final-RAZORPAY_COMPENSATION_WORKER_SECRET-request.json": {
+      "bytes": 494,
+      "sha256": "6fedecc3da6d386ff9441386bffc908d7062fc496ff5e5a9bd4ad7d91a6ac1eb"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/secret-agreement-final-RAZORPAY_COMPENSATION_WORKER_SECRET-sql.json": {
+      "bytes": 358,
+      "sha256": "e5732ac0a278b35c544468640413d2e173c3b69a87a70ca22aeab7aa1ff02644"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-create-play-order-request.json": {
+      "bytes": 405,
+      "sha256": "93125443b15ed289fbf8b343b8f2c969a3e45f9778640d602470df5c33f622c7"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-create-standalone-play-order-request.json": {
+      "bytes": 416,
+      "sha256": "c42f0081909a4022c10c283cf1a49d294efd07134a4175e067619669178e877e"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-diagnose-play-matrix-request.json": {
+      "bytes": 408,
+      "sha256": "f190edb12bc08ed7a9c86c1a57b81e4315f8e4550fe33ffca4be2c303fb90cc8"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-diagnose-play-pricing-request.json": {
+      "bytes": 409,
+      "sha256": "18ca6929fa8711992b3519c7930d1a48fa56de4dae46ce14617fb63de0c09faa"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-diagnose-play-service-account-request.json": {
+      "bytes": 417,
+      "sha256": "cb5027ef931d40591ce66b92f8f57ddac048640c4d30541883d20ca3f2130bbe"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-extracted-create-play-order-request.json": {
+      "bytes": 405,
+      "sha256": "2834ebacd7b9d55ad78deae64d05b6ae6ccaacaf20a9a397a28a7ec39a389638"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-extracted-create-standalone-play-order-request.json": {
+      "bytes": 416,
+      "sha256": "4e6cbc8f78a358171760aad6823b7b5f43718f245d7b574025b4f2e988bee986"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-extracted-diagnose-play-matrix-request.json": {
+      "bytes": 408,
+      "sha256": "3556aa0d57d6d9181f93a74c56270bdbe6218635b511e826e3a3813aeb10e5d7"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-extracted-diagnose-play-pricing-request.json": {
+      "bytes": 409,
+      "sha256": "43ac698800febbd052172d5456bdab633a275793c67b84c81828a3c9f2c59c22"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-extracted-diagnose-play-service-account-request.json": {
+      "bytes": 417,
+      "sha256": "af2c0b32f4fc8920656c84bd7b47b7b0e307f92349c3208c8c08616d664d0508"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-extracted-play-payment-worker-request.json": {
+      "bytes": 407,
+      "sha256": "0855c40d184e27c7d18fb965c46d8d1617a8eb9046710e1421de15c34e2dfc50"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-extracted-question-paper-access-request.json": {
+      "bytes": 409,
+      "sha256": "627982365e8ea84250b17f23c27ecda86453f09985d70b150c5892d5de1f1bb1"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-extracted-razorpay-compensation-worker-request.json": {
+      "bytes": 416,
+      "sha256": "28b20a3cc96321156bfef9d935fcd0c2851ba0bb4c65ba26a31ca2d70e0dc9e5"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-extracted-sync-play-catalog-request.json": {
+      "bytes": 405,
+      "sha256": "74a7600c1dab8271c9eb93685681b6aaee076c827af07fc2c2b9342d1006cb92"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-extracted-upload-note-pdf-request.json": {
+      "bytes": 403,
+      "sha256": "bb733a9f81fc70deecd636309d11d5cb5f543abd82526b4843b58a624d1b665b"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-extracted-verify-play-purchase-request.json": {
+      "bytes": 408,
+      "sha256": "ac39fa150b1d696ed9bafa34c7f686a4401326fdbd87b7e774fd2e7adb367989"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-extracted-verify-standalone-play-purchase-request.json": {
+      "bytes": 419,
+      "sha256": "f6896816cb1da5af3ef85c68604e1bf128bc81c13b8507b806f366b548267322"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-full-create-standalone-play-order-request.json": {
+      "bytes": 446,
+      "sha256": "43b77331923a74ee33dc987f2a1eff7f7ae3101aa9061773d1b55eac2be992ba"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-full-question-paper-access-request.json": {
+      "bytes": 439,
+      "sha256": "85099b9e54e1d64168b51561aeaab3138a50f731bf0708a6a70082e91f12f420"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-full-upload-note-pdf-request.json": {
+      "bytes": 433,
+      "sha256": "e644533fc20f54c6041a3ffebb4a4f0497b82828edb66cf57c3e474792690fc0"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-full-verify-standalone-play-purchase-request.json": {
+      "bytes": 449,
+      "sha256": "8400b92c26a79bc6868702c761e3259e410cbf3656e13aa299c983b184d7c61a"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-normalized-question-paper-access-request.json": {
+      "bytes": 439,
+      "sha256": "a8203ed867f3977db3d1b2a838ac4e4fe7de4d750c0bd3940d754867561740c3"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-play-payment-worker-request.json": {
+      "bytes": 407,
+      "sha256": "11730617c5d20b2fcd57aab7555a5edace955fa5feec10194fd41838934a22ee"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-probe-format.json": {
+      "bytes": 160,
+      "sha256": "d18127055656132dfa96c4c1e268cfad4ad96107c4c681956a0ed7976f7c8699"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-probe-request.json": {
+      "bytes": 405,
+      "sha256": "08728e5d649517f0d4e4c36fcd4c3d13656c5669ae55e1e40f7ff10047ebd1f3"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-question-paper-access-request.json": {
+      "bytes": 409,
+      "sha256": "f9c6410677ee5b5f7e7d01e885a720a066ea5257627b8c88c9fd04010f81726d"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-razorpay-compensation-worker-request.json": {
+      "bytes": 416,
+      "sha256": "f42d046636fecd94dfe4e6e7be2609ca7cf995f2eb0a1d730b3b36b6bfa137a2"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-sync-play-catalog-request.json": {
+      "bytes": 405,
+      "sha256": "17d88ab3e17e16374c2b6050b5d382f555a61a419b4f6bb18746342d2d1ddfc3"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-upload-note-pdf-request.json": {
+      "bytes": 403,
+      "sha256": "f635c43190c78705b0dd7c0596ba50a558f42a8a83c3d690863a50ece3223369"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-verify-play-purchase-request.json": {
+      "bytes": 408,
+      "sha256": "14f2c487a0f70ab5a6980cb92fe5319638ecf39dbdcec9d05053677fc651832c"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source-verify-standalone-play-purchase-request.json": {
+      "bytes": 419,
+      "sha256": "5a7cc3f95429bcf40172025e94aac55b2e0d76922b146cf86941fa33099c5bc4"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/source_probe.py": {
+      "bytes": 540,
+      "sha256": "d5218ef639d8dba79da7d1124e1b30a2cb7471acb079572bea18e23c9aac35d9"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/sql-preflight-request.json": {
+      "bytes": 414,
+      "sha256": "f7dab59ed7565d4ca26d439797f7d9884c4244df5614bb526a46feb21a4c2df3"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/sql-preflight-result.json": {
+      "bytes": 345,
+      "sha256": "ebb3ceb42b7dddcc62f1a90f3f35eaac5fafb750864bef22e4bc35c492a25f9d"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/sql-preflight.sql.json": {
+      "bytes": 531,
+      "sha256": "b5e839ddc154b32b19906ad7b6a992b4ee7a59bbf51b0424b97a041d80567379"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/supported-client-source-comparison.json": {
+      "bytes": 93543,
+      "sha256": "175c14fe0ed7e2946f7c9db32a634139df5967abc9ca52abe643e9394d9d512e"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/vault-secret-name-metadata-request.json": {
+      "bytes": 476,
+      "sha256": "4e2893c8da20d14ac30b7efc918f02b387a0b632c2df88bb968f8126cef1cfae"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/vault-secret-name-metadata-sql.json": {
+      "bytes": 336,
+      "sha256": "363758d37cfddb2c77142ffbd20531970a10d10bd9521769628cbf176d6f0f64"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/vault-secret-name-metadata.json": {
+      "bytes": 131,
+      "sha256": "4502c2ad1a471fc7836fc5b4bc310882308eb0e56cbf64d0c2c282397b3c87c6"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/worker-secret-agreement-final.json": {
+      "bytes": 379,
+      "sha256": "305adac095703cb396ee83095fea61ac2f53f2c27884a2ea487e1e0545d79eb9"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/worker-secret-agreement.json": {
+      "bytes": 550,
+      "sha256": "80f6064b80ed8ba99a214d05be75b5fd888240b23a6b8e4ad04d7d3fedcd7d68"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/write_gates.py": {
+      "bytes": 13553,
+      "sha256": "6bc11319543b39f2ca410506a38ad747d8a2ce82c0d10d000472f9cf84dfd668"
+    },
+    "docs/audit/play-production-readiness-final/phase-8-evidence/write_report.py": {
+      "bytes": 61467,
+      "sha256": "62b370c8d5ced0175a9a26dfb753048947e6e5dd1d5695fa97e6b9052d2d4a2e"
+    }
+  }
+}

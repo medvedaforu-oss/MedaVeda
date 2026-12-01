@@ -1,0 +1,2466 @@
+[
+  {
+    "schema": "public",
+    "relation": "admin_settings",
+    "name": "admin_settings_id_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "admin_settings",
+    "name": "admin_settings_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "admins",
+    "name": "admins_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (id) REFERENCES auth.users(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "admins",
+    "name": "admins_id_key",
+    "type": "u",
+    "validated": true,
+    "definition": "UNIQUE (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "admins",
+    "name": "admins_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (email)"
+  },
+  {
+    "schema": "public",
+    "relation": "analytics_events",
+    "name": "analytics_events_name_len",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((char_length(name) >= 1) AND (char_length(name) <= 64)))"
+  },
+  {
+    "schema": "public",
+    "relation": "analytics_events",
+    "name": "analytics_events_params_size",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((octet_length((params)::text) <= 4096))"
+  },
+  {
+    "schema": "public",
+    "relation": "analytics_events",
+    "name": "analytics_events_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "analytics_events",
+    "name": "analytics_events_user_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "app_config",
+    "name": "app_config_min_app_version_format",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((key <> 'min_app_version'::text) OR (value ~ '^[0-9]+(\\.[0-9]+){0,2}$'::text)))"
+  },
+  {
+    "schema": "public",
+    "relation": "app_config",
+    "name": "app_config_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (key)"
+  },
+  {
+    "schema": "public",
+    "relation": "app_config",
+    "name": "app_config_store_url_https",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((key <> 'store_url'::text) OR (value ~ '^https://'::text)))"
+  },
+  {
+    "schema": "public",
+    "relation": "app_settings",
+    "name": "app_settings_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "app_settings",
+    "name": "single_row",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((id = 1))"
+  },
+  {
+    "schema": "public",
+    "relation": "chapters",
+    "name": "chapters_course_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE RESTRICT"
+  },
+  {
+    "schema": "public",
+    "relation": "chapters",
+    "name": "chapters_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "chapters",
+    "name": "chapters_subject_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "chapters",
+    "name": "chapters_year_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (year_id) REFERENCES years(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "courses",
+    "name": "courses_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "first_discount_reservations",
+    "name": "first_discount_reservations_order_id_key",
+    "type": "u",
+    "validated": true,
+    "definition": "UNIQUE (order_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "first_discount_reservations",
+    "name": "first_discount_reservations_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (user_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "first_purchase_identities",
+    "name": "first_purchase_identities_kind_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((kind = ANY (ARRAY['email'::text, 'phone'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "first_purchase_identities",
+    "name": "first_purchase_identities_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (identity_hash)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_attempts",
+    "name": "nonplay_test_attempts_amount_paise_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((amount_paise >= 100))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_attempts",
+    "name": "nonplay_test_attempts_order_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (order_id) REFERENCES nonplay_test_orders(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_attempts",
+    "name": "nonplay_test_attempts_payment_id_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((payment_id ~ '^pay_[A-Za-z0-9]+$'::text))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_attempts",
+    "name": "nonplay_test_attempts_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (payment_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_attempts",
+    "name": "nonplay_test_attempts_status_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((status = ANY (ARRAY['created'::text, 'authorized'::text, 'captured'::text, 'failed'::text, 'refunded'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_audit",
+    "name": "nonplay_test_audit_event_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((event = ANY (ARRAY['reserved'::text, 'attached'::text, 'created'::text, 'authorized'::text, 'captured'::text, 'failed'::text, 'refunded'::text, 'checkout_cancelled'::text, 'checkout_failed'::text, 'checkout_pending'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_audit",
+    "name": "nonplay_test_audit_order_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (order_id) REFERENCES nonplay_test_orders(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_audit",
+    "name": "nonplay_test_audit_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_checkouts",
+    "name": "nonplay_test_checkouts_order_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (order_id) REFERENCES nonplay_test_orders(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_checkouts",
+    "name": "nonplay_test_checkouts_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (order_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_checkouts",
+    "name": "nonplay_test_checkouts_provider_create_claimed_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (provider_create_claimed)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_checkouts",
+    "name": "nonplay_test_checkouts_state_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((state = ANY (ARRAY['pending'::text, 'open'::text, 'failed'::text, 'cancelled'::text, 'complete'::text, 'reversed'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_config",
+    "name": "nonplay_test_config_environment_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((environment = 'production-isolated-razorpay-test-v1'::text))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_config",
+    "name": "nonplay_test_config_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (environment)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_entitlements",
+    "name": "nonplay_test_entitlements_order_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (order_id) REFERENCES nonplay_test_orders(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_entitlements",
+    "name": "nonplay_test_entitlements_order_id_key",
+    "type": "u",
+    "validated": true,
+    "definition": "UNIQUE (order_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_entitlements",
+    "name": "nonplay_test_entitlements_payment_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (payment_id) REFERENCES nonplay_test_attempts(payment_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_entitlements",
+    "name": "nonplay_test_entitlements_payment_id_key",
+    "type": "u",
+    "validated": true,
+    "definition": "UNIQUE (payment_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_entitlements",
+    "name": "nonplay_test_entitlements_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (user_id, product_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_entitlements",
+    "name": "nonplay_test_entitlements_product_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (product_id) REFERENCES nonplay_test_products(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_entitlements",
+    "name": "nonplay_test_entitlements_user_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES nonplay_test_users(user_id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_notes",
+    "name": "nonplay_test_notes_id_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((id ~ '^npt_note_[0-9a-f-]{36}$'::text))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_notes",
+    "name": "nonplay_test_notes_object_path_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((object_path ~ '^synthetic/[A-Za-z0-9/_-]+[.]pdf$'::text) AND (object_path !~~ '%..%'::text)))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_notes",
+    "name": "nonplay_test_notes_object_path_key",
+    "type": "u",
+    "validated": true,
+    "definition": "UNIQUE (object_path)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_notes",
+    "name": "nonplay_test_notes_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_notes",
+    "name": "nonplay_test_notes_product_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (product_id) REFERENCES nonplay_test_products(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_notes",
+    "name": "nonplay_test_notes_title_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((title ~~ '[TEST] %'::text))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_orders",
+    "name": "nonplay_test_orders_amount_paise_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((amount_paise >= 100))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_orders",
+    "name": "nonplay_test_orders_currency_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((currency = 'INR'::text))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_orders",
+    "name": "nonplay_test_orders_environment_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (environment) REFERENCES nonplay_test_config(environment)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_orders",
+    "name": "nonplay_test_orders_key_id_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((key_id ~ '^rzp_test_[A-Za-z0-9]+$'::text))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_orders",
+    "name": "nonplay_test_orders_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_orders",
+    "name": "nonplay_test_orders_product_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (product_id) REFERENCES nonplay_test_products(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_orders",
+    "name": "nonplay_test_orders_razorpay_order_id_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((razorpay_order_id ~ '^order_[A-Za-z0-9]+$'::text))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_orders",
+    "name": "nonplay_test_orders_razorpay_order_id_key",
+    "type": "u",
+    "validated": true,
+    "definition": "UNIQUE (razorpay_order_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_orders",
+    "name": "nonplay_test_orders_status_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'created'::text, 'paid'::text, 'expired'::text, 'reversed'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_orders",
+    "name": "nonplay_test_orders_user_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES nonplay_test_users(user_id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_orders",
+    "name": "nonplay_test_orders_user_id_idempotency_key_key",
+    "type": "u",
+    "validated": true,
+    "definition": "UNIQUE (user_id, idempotency_key)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_products",
+    "name": "nonplay_test_products_chapter_id_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((chapter_id ~ '^npt_chapter_[0-9a-f-]{36}$'::text))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_products",
+    "name": "nonplay_test_products_chapter_id_key",
+    "type": "u",
+    "validated": true,
+    "definition": "UNIQUE (chapter_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_products",
+    "name": "nonplay_test_products_id_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((id ~ '^npt_product_[0-9a-f-]{36}$'::text))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_products",
+    "name": "nonplay_test_products_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_products",
+    "name": "nonplay_test_products_price_paise_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((price_paise >= 100) AND (price_paise <= 1000000)))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_products",
+    "name": "nonplay_test_products_title_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((title ~~ '[TEST] %'::text))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_users",
+    "name": "nonplay_test_users_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (user_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_users",
+    "name": "nonplay_test_users_user_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_webhooks",
+    "name": "nonplay_test_webhooks_event_id_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((length(event_id) >= 1) AND (length(event_id) <= 200)))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_webhooks",
+    "name": "nonplay_test_webhooks_payload_hash_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((payload_hash ~ '^[0-9a-f]{64}$'::text))"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_webhooks",
+    "name": "nonplay_test_webhooks_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (event_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "nonplay_test_webhooks",
+    "name": "nonplay_test_webhooks_status_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((status = ANY (ARRAY['received'::text, 'processed'::text, 'failed'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "note_pdf_validation_jobs",
+    "name": "note_pdf_validation_jobs_expected_bytes_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((expected_bytes >= 1) AND (expected_bytes <= 52428800)))"
+  },
+  {
+    "schema": "public",
+    "relation": "note_pdf_validation_jobs",
+    "name": "note_pdf_validation_jobs_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (request_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "note_pdf_validation_jobs",
+    "name": "note_pdf_validation_jobs_request_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (request_id) REFERENCES note_upload_requests(request_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "note_pdf_validation_jobs",
+    "name": "note_pdf_validation_jobs_status_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'working'::text, 'complete'::text, 'rejected'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "note_upload_requests",
+    "name": "note_upload_requests_note_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (note_id) REFERENCES notes(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "note_upload_requests",
+    "name": "note_upload_requests_object_path_key",
+    "type": "u",
+    "validated": true,
+    "definition": "UNIQUE (object_path)"
+  },
+  {
+    "schema": "public",
+    "relation": "note_upload_requests",
+    "name": "note_upload_requests_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (request_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "note_upload_requests",
+    "name": "note_upload_requests_sha256_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((sha256 ~ '^[0-9a-f]{64}$'::text))"
+  },
+  {
+    "schema": "public",
+    "relation": "note_upload_requests",
+    "name": "note_upload_requests_status_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((status = ANY (ARRAY['reserved'::text, 'uploaded'::text, 'attached'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "notes",
+    "name": "notes_chapter_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (chapter_id) REFERENCES chapters(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "notes",
+    "name": "notes_course_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE RESTRICT"
+  },
+  {
+    "schema": "public",
+    "relation": "notes",
+    "name": "notes_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "notes",
+    "name": "notes_year_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (year_id) REFERENCES years(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "notes_choice_checkouts",
+    "name": "notes_choice_checkouts_choice_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (choice_id) REFERENCES orders(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "notes_choice_checkouts",
+    "name": "notes_choice_checkouts_order_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "notes_choice_checkouts",
+    "name": "notes_choice_checkouts_order_id_key",
+    "type": "u",
+    "validated": true,
+    "definition": "UNIQUE (order_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "notes_choice_checkouts",
+    "name": "notes_choice_checkouts_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (choice_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "notes_choice_checkouts",
+    "name": "notes_choice_checkouts_state_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((state = ANY (ARRAY['creating'::text, 'ready'::text, 'unknown'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "notification_requests",
+    "name": "notification_requests_admin_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (admin_id) REFERENCES admins(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "notification_requests",
+    "name": "notification_requests_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (admin_id, request_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "notification_requests",
+    "name": "notification_requests_status_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((status = ANY (ARRAY['reserved'::text, 'completed'::text, 'unknown_outcome'::text, 'enumeration_failed'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "notifications",
+    "name": "notifications_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "order_review_flags",
+    "name": "order_review_flags_order_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "order_review_flags",
+    "name": "order_review_flags_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "order_review_flags",
+    "name": "order_review_flags_reason_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((reason = ANY (ARRAY['stale_order_paid'::text, 'discount_reused'::text, 'referral_credit_unrecovered'::text, 'wallet_shortfall'::text, 'duplicate_purchase'::text, 'referral_shared_network'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "order_review_flags",
+    "name": "order_review_flags_user_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "orders",
+    "name": "orders_amount_positive",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((amount > (0)::numeric))"
+  },
+  {
+    "schema": "public",
+    "relation": "orders",
+    "name": "orders_course_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (course_id) REFERENCES courses(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "orders",
+    "name": "orders_phase2_amounts",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((referral_discount >= (0)::numeric) AND (wallet_amount >= (0)::numeric) AND ((list_price IS NULL) OR (((list_price - referral_discount) - wallet_amount) = amount))))"
+  },
+  {
+    "schema": "public",
+    "relation": "orders",
+    "name": "orders_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "orders",
+    "name": "orders_product_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (product_id) REFERENCES products(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "orders",
+    "name": "orders_referral_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (referral_id) REFERENCES referrals(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "orders",
+    "name": "orders_status_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((status = ANY (ARRAY['created'::text, 'paid'::text, 'failed'::text, 'cancelled'::text, 'pending'::text, 'refunded'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "orders",
+    "name": "orders_ucb_choice_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((provider <> 'play'::text) OR ((play_sku IS NOT NULL) AND (razorpay_order_id IS NULL))))"
+  },
+  {
+    "schema": "public",
+    "relation": "orders",
+    "name": "orders_ucb_consumption_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((play_consumption_status IS NULL) OR (play_consumption_status = ANY (ARRAY['pending'::text, 'failed'::text, 'consumed'::text]))))"
+  },
+  {
+    "schema": "public",
+    "relation": "orders",
+    "name": "orders_ucb_provider_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((provider = ANY (ARRAY['razorpay'::text, 'play'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "orders",
+    "name": "orders_ucb_report_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((external_report_status IS NULL) OR (external_report_status = ANY (ARRAY['pending'::text, 'failed'::text, 'reported'::text]))))"
+  },
+  {
+    "schema": "public",
+    "relation": "orders",
+    "name": "orders_user_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "payment_captures",
+    "name": "payment_captures_amount_paise_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((amount_paise > 0))"
+  },
+  {
+    "schema": "public",
+    "relation": "payment_captures",
+    "name": "payment_captures_order_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "payment_captures",
+    "name": "payment_captures_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (payment_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "payment_captures",
+    "name": "payment_captures_status_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((status = ANY (ARRAY['captured'::text, 'granted'::text, 'compensation_pending'::text, 'reversal_pending'::text, 'reversed'::text, 'compensated'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "payment_compensations",
+    "name": "payment_compensations_amount_paise_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((amount_paise > 0))"
+  },
+  {
+    "schema": "public",
+    "relation": "payment_compensations",
+    "name": "payment_compensations_order_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "payment_compensations",
+    "name": "payment_compensations_payment_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (payment_id) REFERENCES payment_captures(payment_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "payment_compensations",
+    "name": "payment_compensations_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (payment_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "payment_compensations",
+    "name": "payment_compensations_refund_request_id_key",
+    "type": "u",
+    "validated": true,
+    "definition": "UNIQUE (refund_request_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "payment_compensations",
+    "name": "payment_compensations_status_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'processing'::text, 'refunded'::text, 'parked'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "payment_jobs",
+    "name": "payment_jobs_kind_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((kind = ANY (ARRAY['reports'::text, 'refunds'::text, 'consume'::text, 'reconcile'::text, 'compensate'::text, 'events'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "payment_jobs",
+    "name": "payment_jobs_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (kind, target_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "payment_jobs",
+    "name": "payment_jobs_status_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'leased'::text, 'done'::text, 'parked'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "payment_sessions",
+    "name": "payment_sessions_order_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "payment_sessions",
+    "name": "payment_sessions_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "payment_sessions",
+    "name": "payment_sessions_product_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "payment_sessions",
+    "name": "payment_sessions_user_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "payments",
+    "name": "payments_order_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE RESTRICT"
+  },
+  {
+    "schema": "public",
+    "relation": "payments",
+    "name": "payments_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "payments",
+    "name": "payments_product_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "payments",
+    "name": "payments_razorpay_payment_id_key",
+    "type": "u",
+    "validated": true,
+    "definition": "UNIQUE (razorpay_payment_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "payments",
+    "name": "payments_ucb_provider_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((((provider = 'razorpay'::text) AND (razorpay_order_id IS NOT NULL) AND (razorpay_payment_id IS NOT NULL) AND (purchase_token IS NULL)) OR ((provider = 'play'::text) AND (razorpay_order_id IS NULL) AND (razorpay_payment_id IS NULL) AND (purchase_token IS NOT NULL) AND (play_sku IS NOT NULL))))"
+  },
+  {
+    "schema": "public",
+    "relation": "payments",
+    "name": "payments_user_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "play_payment_jobs",
+    "name": "play_payment_jobs_attempts_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((attempts >= 0))"
+  },
+  {
+    "schema": "public",
+    "relation": "play_payment_jobs",
+    "name": "play_payment_jobs_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((status = 'leased'::text) = ((lease_id IS NOT NULL) AND (lease_until IS NOT NULL))))"
+  },
+  {
+    "schema": "public",
+    "relation": "play_payment_jobs",
+    "name": "play_payment_jobs_kind_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((kind = ANY (ARRAY['consume'::text, 'reconcile'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "play_payment_jobs",
+    "name": "play_payment_jobs_order_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "play_payment_jobs",
+    "name": "play_payment_jobs_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (kind, order_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "play_payment_jobs",
+    "name": "play_payment_jobs_status_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'leased'::text, 'done'::text, 'parked'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "play_price_sync",
+    "name": "play_price_sync_candidate_sku_key",
+    "type": "u",
+    "validated": true,
+    "definition": "UNIQUE (candidate_sku)"
+  },
+  {
+    "schema": "public",
+    "relation": "play_price_sync",
+    "name": "play_price_sync_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (price_inr)"
+  },
+  {
+    "schema": "public",
+    "relation": "play_price_sync",
+    "name": "play_price_sync_price_inr_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((price_inr > (0)::numeric))"
+  },
+  {
+    "schema": "public",
+    "relation": "play_price_sync",
+    "name": "play_price_sync_status_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'running'::text, 'ready'::text, 'failed'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "play_price_sync_logs",
+    "name": "play_price_sync_logs_event_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((event = ANY (ARRAY['queued'::text, 'claimed'::text, 'verified'::text, 'retry'::text, 'failed'::text, 'rotated'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "play_price_sync_logs",
+    "name": "play_price_sync_logs_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "play_price_tiers",
+    "name": "play_price_tiers_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (play_sku)"
+  },
+  {
+    "schema": "public",
+    "relation": "play_price_tiers",
+    "name": "play_price_tiers_price_inr_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((price_inr > (0)::numeric))"
+  },
+  {
+    "schema": "public",
+    "relation": "play_recovery_cursor",
+    "name": "play_recovery_cursor_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((lease_id IS NULL) = (lease_until IS NULL)))"
+  },
+  {
+    "schema": "public",
+    "relation": "play_recovery_cursor",
+    "name": "play_recovery_cursor_id_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "play_recovery_cursor",
+    "name": "play_recovery_cursor_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "play_void_sweep_state",
+    "name": "play_void_sweep_state_id_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "play_void_sweep_state",
+    "name": "play_void_sweep_state_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "play_void_tokens",
+    "name": "play_void_tokens_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (purchase_token)"
+  },
+  {
+    "schema": "public",
+    "relation": "products",
+    "name": "original_price_gte_price",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((original_price IS NULL) OR (original_price >= price)))"
+  },
+  {
+    "schema": "public",
+    "relation": "products",
+    "name": "products_chapter_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (chapter_id) REFERENCES chapters(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "products",
+    "name": "products_course_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE RESTRICT"
+  },
+  {
+    "schema": "public",
+    "relation": "products",
+    "name": "products_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "products",
+    "name": "products_product_type_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((product_type = ANY (ARRAY['notes'::text, 'notes_bundle'::text, 'video'::text, 'other'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "products",
+    "name": "products_revision_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((revision > 0))"
+  },
+  {
+    "schema": "public",
+    "relation": "products",
+    "name": "products_scope_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((scope = ANY (ARRAY['chapter'::text, 'subject'::text, 'year'::text, 'bundle'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "products",
+    "name": "products_subject_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "products",
+    "name": "products_year_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (year_id) REFERENCES years(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "profiles",
+    "name": "profiles_course_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "profiles",
+    "name": "profiles_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "profiles",
+    "name": "profiles_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "profiles",
+    "name": "profiles_referral_code_upper",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((referral_code = upper(referral_code)))"
+  },
+  {
+    "schema": "public",
+    "relation": "profiles",
+    "name": "profiles_year_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (year_id) REFERENCES years(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "provider_events",
+    "name": "provider_events_payload_hash_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((payload_hash ~ '^[0-9a-f]{64}$'::text))"
+  },
+  {
+    "schema": "public",
+    "relation": "provider_events",
+    "name": "provider_events_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (event_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "provider_events",
+    "name": "provider_events_status_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'applied'::text, 'parked'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "purchase_settings",
+    "name": "purchase_settings_id_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "purchase_settings",
+    "name": "purchase_settings_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "purchases",
+    "name": "purchases_chapter_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (chapter_id) REFERENCES chapters(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "purchases",
+    "name": "purchases_course_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (course_id) REFERENCES courses(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "purchases",
+    "name": "purchases_order_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "purchases",
+    "name": "purchases_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "purchases",
+    "name": "purchases_product_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (product_id) REFERENCES products(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "purchases",
+    "name": "purchases_scope_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((scope = ANY (ARRAY['chapter'::text, 'subject'::text, 'year'::text, 'bundle'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "purchases",
+    "name": "purchases_status_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((status = ANY (ARRAY['success'::text, 'refunded'::text, 'disputed'::text, 'chargeback'::text, 'duplicate'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "purchases",
+    "name": "purchases_subject_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "purchases",
+    "name": "purchases_user_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "purchases",
+    "name": "purchases_year_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (year_id) REFERENCES years(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "push_tokens",
+    "name": "push_tokens_expo_push_token_key",
+    "type": "u",
+    "validated": true,
+    "definition": "UNIQUE (expo_push_token)"
+  },
+  {
+    "schema": "public",
+    "relation": "push_tokens",
+    "name": "push_tokens_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "push_tokens",
+    "name": "push_tokens_platform_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((platform = ANY (ARRAY['ios'::text, 'android'::text, 'web'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "push_tokens",
+    "name": "push_tokens_token_format",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((expo_push_token ~ '^Expo(nent)?PushToken\\[[A-Za-z0-9_-]{10,}\\]$'::text))"
+  },
+  {
+    "schema": "public",
+    "relation": "push_tokens",
+    "name": "push_tokens_user_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "question_paper_validated_objects",
+    "name": "question_paper_validated_objects_byte_size_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((byte_size >= 5) AND (byte_size <= 52428800)))"
+  },
+  {
+    "schema": "public",
+    "relation": "question_paper_validated_objects",
+    "name": "question_paper_validated_objects_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (object_path)"
+  },
+  {
+    "schema": "public",
+    "relation": "question_papers",
+    "name": "question_papers_exam_month_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((exam_month >= 1) AND (exam_month <= 12)))"
+  },
+  {
+    "schema": "public",
+    "relation": "question_papers",
+    "name": "question_papers_exam_period",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((((exam_session IS NULL) AND (exam_month IS NOT NULL)) OR ((exam_session IS NOT NULL) AND (exam_month IS NULL) AND (length(btrim(title)) > 0))))"
+  },
+  {
+    "schema": "public",
+    "relation": "question_papers",
+    "name": "question_papers_exam_session_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((length(exam_session) >= 1) AND (length(exam_session) <= 60)))"
+  },
+  {
+    "schema": "public",
+    "relation": "question_papers",
+    "name": "question_papers_exam_year_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((exam_year >= 1900) AND (exam_year <= 9999)))"
+  },
+  {
+    "schema": "public",
+    "relation": "question_papers",
+    "name": "question_papers_identity",
+    "type": "u",
+    "validated": true,
+    "definition": "UNIQUE (subject_id, exam_year, exam_month, paper_type, paper_number)"
+  },
+  {
+    "schema": "public",
+    "relation": "question_papers",
+    "name": "question_papers_object_path_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((object_path ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.pdf$'::text))"
+  },
+  {
+    "schema": "public",
+    "relation": "question_papers",
+    "name": "question_papers_object_path_key",
+    "type": "u",
+    "validated": true,
+    "definition": "UNIQUE (object_path)"
+  },
+  {
+    "schema": "public",
+    "relation": "question_papers",
+    "name": "question_papers_paper_number_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((length(paper_number) <= 40))"
+  },
+  {
+    "schema": "public",
+    "relation": "question_papers",
+    "name": "question_papers_paper_type_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((length(paper_type) <= 80))"
+  },
+  {
+    "schema": "public",
+    "relation": "question_papers",
+    "name": "question_papers_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "question_papers",
+    "name": "question_papers_revision_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((revision > 0))"
+  },
+  {
+    "schema": "public",
+    "relation": "question_papers",
+    "name": "question_papers_subject_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "question_papers",
+    "name": "question_papers_title_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((length(title) <= 200))"
+  },
+  {
+    "schema": "public",
+    "relation": "quiz_scores",
+    "name": "quiz_scores_course_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (course_id) REFERENCES courses(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "quiz_scores",
+    "name": "quiz_scores_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "quiz_scores",
+    "name": "quiz_scores_sane",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((total > 0) AND (score >= 0) AND (score <= total) AND ((percentage >= 0) AND (percentage <= 100))))"
+  },
+  {
+    "schema": "public",
+    "relation": "quiz_scores",
+    "name": "quiz_scores_subject_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "quiz_scores",
+    "name": "quiz_scores_test_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (test_id) REFERENCES quiz_tests(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "quiz_scores",
+    "name": "quiz_scores_user_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "quiz_tests",
+    "name": "quiz_tests_course_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE RESTRICT"
+  },
+  {
+    "schema": "public",
+    "relation": "quiz_tests",
+    "name": "quiz_tests_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "quiz_tests",
+    "name": "quiz_tests_subject_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "quiz_tests",
+    "name": "quiz_tests_year_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (year_id) REFERENCES years(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "rate_limits",
+    "name": "rate_limits_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (key, window_start)"
+  },
+  {
+    "schema": "public",
+    "relation": "razorpay_webhook_events",
+    "name": "razorpay_webhook_events_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (event_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "referral_settings",
+    "name": "referral_settings_apply_window_days_range",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((apply_window_days >= 1) AND (apply_window_days <= 30)))"
+  },
+  {
+    "schema": "public",
+    "relation": "referral_settings",
+    "name": "referral_settings_credit_hold_days_range",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((credit_hold_days >= 0) AND (credit_hold_days <= 90)))"
+  },
+  {
+    "schema": "public",
+    "relation": "referral_settings",
+    "name": "referral_settings_expiry_duration_safe",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((credit_expiry_days IS NULL) OR (credit_expiry_days <= 36500)))"
+  },
+  {
+    "schema": "public",
+    "relation": "referral_settings",
+    "name": "referral_settings_friend_discount_max_range",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((friend_discount_max IS NULL) OR ((friend_discount_max >= (1)::numeric) AND (friend_discount_max <= (10000)::numeric))))"
+  },
+  {
+    "schema": "public",
+    "relation": "referral_settings",
+    "name": "referral_settings_friend_discount_percent_range",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((friend_discount_percent >= (0)::numeric) AND (friend_discount_percent <= (50)::numeric)))"
+  },
+  {
+    "schema": "public",
+    "relation": "referral_settings",
+    "name": "referral_settings_id_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "referral_settings",
+    "name": "referral_settings_max_referrals_per_user_range",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((max_referrals_per_user IS NULL) OR ((max_referrals_per_user >= 1) AND (max_referrals_per_user <= 1000))))"
+  },
+  {
+    "schema": "public",
+    "relation": "referral_settings",
+    "name": "referral_settings_other_ranges",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((((credit_expiry_days IS NULL) OR (credit_expiry_days > 0)) AND ((checkout_expiry_minutes >= 5) AND (checkout_expiry_minutes <= 240)) AND (wallet_product_types <@ ARRAY['notes'::text, 'notes_bundle'::text, 'video'::text, 'other'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "referral_settings",
+    "name": "referral_settings_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "referral_settings",
+    "name": "referral_settings_qualify_on_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((qualify_on = ANY (ARRAY['signup'::text, 'first_purchase'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "referral_settings",
+    "name": "referral_settings_referrer_credit_amount_range",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((referrer_credit_amount >= (0)::numeric) AND (referrer_credit_amount <= (10000)::numeric)))"
+  },
+  {
+    "schema": "public",
+    "relation": "referral_settings",
+    "name": "referral_settings_reward_type_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((reward_type = ANY (ARRAY['none'::text, 'discount_percent'::text, 'discount_flat'::text, 'credit'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "referral_settings",
+    "name": "referral_settings_wallet_max_percent_range",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((wallet_max_percent >= (1)::numeric) AND (wallet_max_percent <= (100)::numeric)))"
+  },
+  {
+    "schema": "public",
+    "relation": "referral_settings_audit",
+    "name": "referral_settings_audit_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "referrals",
+    "name": "referrals_discount_order_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (discount_order_id) REFERENCES orders(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "referrals",
+    "name": "referrals_first_order_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (first_order_id) REFERENCES orders(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "referrals",
+    "name": "referrals_no_self_referral",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((referrer_id <> referred_id))"
+  },
+  {
+    "schema": "public",
+    "relation": "referrals",
+    "name": "referrals_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "referrals",
+    "name": "referrals_referred_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (referred_id) REFERENCES profiles(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "referrals",
+    "name": "referrals_referred_id_key",
+    "type": "u",
+    "validated": true,
+    "definition": "UNIQUE (referred_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "referrals",
+    "name": "referrals_referrer_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (referrer_id) REFERENCES profiles(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "referrals",
+    "name": "referrals_status_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'qualified'::text, 'rewarded'::text, 'rejected'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "subjects",
+    "name": "subjects_course_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE RESTRICT"
+  },
+  {
+    "schema": "public",
+    "relation": "subjects",
+    "name": "subjects_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "subjects",
+    "name": "subjects_year_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (year_id) REFERENCES years(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "ucb_external_refunds",
+    "name": "ucb_external_refunds_amount_paise_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((amount_paise > 0))"
+  },
+  {
+    "schema": "public",
+    "relation": "ucb_external_refunds",
+    "name": "ucb_external_refunds_order_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "ucb_external_refunds",
+    "name": "ucb_external_refunds_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (refund_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "ucb_external_refunds",
+    "name": "ucb_external_refunds_pre_tax_paise_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((pre_tax_paise > 0))"
+  },
+  {
+    "schema": "public",
+    "relation": "ucb_external_refunds",
+    "name": "ucb_external_refunds_status_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'processing'::text, 'failed'::text, 'reported'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "verified_quiz_attempts",
+    "name": "verified_quiz_attempts_answers_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((jsonb_typeof(answers) = 'array'::text))"
+  },
+  {
+    "schema": "public",
+    "relation": "verified_quiz_attempts",
+    "name": "verified_quiz_attempts_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((total > 0) AND (score <= total)))"
+  },
+  {
+    "schema": "public",
+    "relation": "verified_quiz_attempts",
+    "name": "verified_quiz_attempts_id_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((length(id) >= 8) AND (length(id) <= 160)))"
+  },
+  {
+    "schema": "public",
+    "relation": "verified_quiz_attempts",
+    "name": "verified_quiz_attempts_percentage_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((percentage >= 0) AND (percentage <= 100)))"
+  },
+  {
+    "schema": "public",
+    "relation": "verified_quiz_attempts",
+    "name": "verified_quiz_attempts_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "verified_quiz_attempts",
+    "name": "verified_quiz_attempts_score_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((score >= 0))"
+  },
+  {
+    "schema": "public",
+    "relation": "verified_quiz_attempts",
+    "name": "verified_quiz_attempts_user_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "videos",
+    "name": "videos_course_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE RESTRICT"
+  },
+  {
+    "schema": "public",
+    "relation": "videos",
+    "name": "videos_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "videos",
+    "name": "videos_subject_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "videos",
+    "name": "videos_year_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (year_id) REFERENCES years(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_credit_consumption",
+    "name": "wallet_credit_consumption_amount_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((amount > (0)::numeric))"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_credit_consumption",
+    "name": "wallet_credit_consumption_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((entry_id <> credit_id))"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_credit_consumption",
+    "name": "wallet_credit_consumption_credit_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (credit_id) REFERENCES wallet_ledger(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_credit_consumption",
+    "name": "wallet_credit_consumption_entry_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (entry_id) REFERENCES wallet_ledger(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_credit_consumption",
+    "name": "wallet_credit_consumption_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (entry_id, credit_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_credit_policy",
+    "name": "wallet_credit_policy_credit_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (credit_id) REFERENCES wallet_ledger(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_credit_policy",
+    "name": "wallet_credit_policy_duration_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((duration IS NULL) OR (duration >= '00:00:00'::interval)))"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_credit_policy",
+    "name": "wallet_credit_policy_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (credit_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_ledger",
+    "name": "wallet_expiry_target_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((((entry_type = 'expiry'::text) AND (expiry_credit_id IS NOT NULL) AND (status = 'available'::text)) OR ((entry_type <> 'expiry'::text) AND (expiry_credit_id IS NULL))))"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_ledger",
+    "name": "wallet_ledger_amount_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((amount > (0)::numeric))"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_ledger",
+    "name": "wallet_ledger_entry_type_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((entry_type = ANY (ARRAY['credit'::text, 'debit'::text, 'reversal'::text, 'expiry'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_ledger",
+    "name": "wallet_ledger_expiry_credit_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (expiry_credit_id) REFERENCES wallet_ledger(id)"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_ledger",
+    "name": "wallet_ledger_only_credits_pend",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((entry_type = 'credit'::text) OR (status <> 'pending'::text)))"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_ledger",
+    "name": "wallet_ledger_order_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_ledger",
+    "name": "wallet_ledger_pending_needs_date",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((status <> 'pending'::text) OR (available_at IS NOT NULL)))"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_ledger",
+    "name": "wallet_ledger_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_ledger",
+    "name": "wallet_ledger_referral_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (referral_id) REFERENCES referrals(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_ledger",
+    "name": "wallet_ledger_reverses_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (reverses_id) REFERENCES wallet_ledger(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_ledger",
+    "name": "wallet_ledger_source_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((source = ANY (ARRAY['referral_reward'::text, 'order_payment'::text, 'order_refund'::text, 'admin_adjustment'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_ledger",
+    "name": "wallet_ledger_status_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'available'::text, 'cancelled'::text])))"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_ledger",
+    "name": "wallet_ledger_user_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE SET NULL"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_order_reservations",
+    "name": "wallet_order_reservations_amount_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((amount > (0)::numeric))"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_order_reservations",
+    "name": "wallet_order_reservations_order_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "public",
+    "relation": "wallet_order_reservations",
+    "name": "wallet_order_reservations_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (order_id)"
+  },
+  {
+    "schema": "public",
+    "relation": "years",
+    "name": "years_course_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE RESTRICT"
+  },
+  {
+    "schema": "public",
+    "relation": "years",
+    "name": "years_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "storage",
+    "relation": "bucket_lifecycle_states",
+    "name": "bucket_lifecycle_continuation_object_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((continuation IS NULL) OR (jsonb_typeof(continuation) = 'object'::text)))"
+  },
+  {
+    "schema": "storage",
+    "relation": "bucket_lifecycle_states",
+    "name": "bucket_lifecycle_failure_count_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((failure_count >= 0))"
+  },
+  {
+    "schema": "storage",
+    "relation": "bucket_lifecycle_states",
+    "name": "bucket_lifecycle_last_result_object_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((last_result IS NULL) OR (jsonb_typeof(last_result) = 'object'::text)))"
+  },
+  {
+    "schema": "storage",
+    "relation": "bucket_lifecycle_states",
+    "name": "bucket_lifecycle_recovery_due_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((next_run_at IS NOT NULL) OR (NOT jsonb_path_exists(COALESCE(continuation, '{}'::jsonb), '$.\"batch\".\"inFlight\"'::jsonpath))))"
+  },
+  {
+    "schema": "storage",
+    "relation": "bucket_lifecycle_states",
+    "name": "bucket_lifecycle_states_bucket_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (bucket_id) REFERENCES storage.buckets(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "storage",
+    "relation": "bucket_lifecycle_states",
+    "name": "bucket_lifecycle_states_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (bucket_id)"
+  },
+  {
+    "schema": "storage",
+    "relation": "buckets",
+    "name": "buckets_lifecycle_configuration_pair_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((lifecycle_configuration IS NULL) = (lifecycle_configuration_generation IS NULL)))"
+  },
+  {
+    "schema": "storage",
+    "relation": "buckets",
+    "name": "buckets_lifecycle_configuration_shape_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((lifecycle_configuration IS NULL) OR ((jsonb_typeof(lifecycle_configuration) = 'object'::text) AND (lifecycle_configuration ? 'rules'::text) AND\nCASE\n    WHEN (jsonb_typeof((lifecycle_configuration -> 'rules'::text)) = 'array'::text) THEN ((jsonb_array_length((lifecycle_configuration -> 'rules'::text)) >= 1) AND (jsonb_array_length((lifecycle_configuration -> 'rules'::text)) <= 1000))\n    ELSE false\nEND)))"
+  },
+  {
+    "schema": "storage",
+    "relation": "buckets",
+    "name": "buckets_lifecycle_configuration_standard_only_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((type = 'STANDARD'::storage.buckettype) OR ((lifecycle_configuration IS NULL) AND (lifecycle_configuration_generation IS NULL))))"
+  },
+  {
+    "schema": "storage",
+    "relation": "buckets",
+    "name": "buckets_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "storage",
+    "relation": "buckets",
+    "name": "buckets_versioning_standard_only_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK (((type = 'STANDARD'::storage.buckettype) OR (versioning_status = 'DISABLED'::text)))"
+  },
+  {
+    "schema": "storage",
+    "relation": "buckets",
+    "name": "buckets_versioning_status_check",
+    "type": "c",
+    "validated": true,
+    "definition": "CHECK ((versioning_status = ANY (ARRAY['DISABLED'::text, 'ENABLED'::text, 'SUSPENDED'::text])))"
+  },
+  {
+    "schema": "storage",
+    "relation": "buckets_analytics",
+    "name": "buckets_analytics_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "storage",
+    "relation": "buckets_vectors",
+    "name": "buckets_vectors_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "storage",
+    "relation": "lifecycle_abandoned_artifacts",
+    "name": "lifecycle_abandoned_artifacts_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (bucket_id, key)"
+  },
+  {
+    "schema": "storage",
+    "relation": "migrations",
+    "name": "migrations_name_key",
+    "type": "u",
+    "validated": true,
+    "definition": "UNIQUE (name)"
+  },
+  {
+    "schema": "storage",
+    "relation": "migrations",
+    "name": "migrations_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "storage",
+    "relation": "objects",
+    "name": "objects_bucketId_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (bucket_id) REFERENCES storage.buckets(id)"
+  },
+  {
+    "schema": "storage",
+    "relation": "objects",
+    "name": "objects_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "storage",
+    "relation": "s3_multipart_uploads",
+    "name": "s3_multipart_uploads_bucket_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (bucket_id) REFERENCES storage.buckets(id)"
+  },
+  {
+    "schema": "storage",
+    "relation": "s3_multipart_uploads",
+    "name": "s3_multipart_uploads_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "storage",
+    "relation": "s3_multipart_uploads_parts",
+    "name": "s3_multipart_uploads_parts_bucket_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (bucket_id) REFERENCES storage.buckets(id)"
+  },
+  {
+    "schema": "storage",
+    "relation": "s3_multipart_uploads_parts",
+    "name": "s3_multipart_uploads_parts_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "schema": "storage",
+    "relation": "s3_multipart_uploads_parts",
+    "name": "s3_multipart_uploads_parts_upload_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (upload_id) REFERENCES storage.s3_multipart_uploads(id) ON DELETE CASCADE"
+  },
+  {
+    "schema": "storage",
+    "relation": "vector_indexes",
+    "name": "vector_indexes_bucket_id_fkey",
+    "type": "f",
+    "validated": true,
+    "definition": "FOREIGN KEY (bucket_id) REFERENCES storage.buckets_vectors(id)"
+  },
+  {
+    "schema": "storage",
+    "relation": "vector_indexes",
+    "name": "vector_indexes_pkey",
+    "type": "p",
+    "validated": true,
+    "definition": "PRIMARY KEY (id)"
+  }
+]

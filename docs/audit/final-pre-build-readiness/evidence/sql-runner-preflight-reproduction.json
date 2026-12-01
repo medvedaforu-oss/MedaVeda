@@ -1,0 +1,7 @@
+{
+  "command": "runpy.run_path(supabase/tests/run-play-lane-checks.py)[checked_manifest]()",
+  "database_connections": 0,
+  "manifest": "/home/ganeshp8545/AyurPulse/docs/audit/play-production-readiness-final/play-remediation-manifest.json",
+  "status": "FAIL_STALE_MANIFEST",
+  "error": "Stale local review manifest; no SQL executed"
+}

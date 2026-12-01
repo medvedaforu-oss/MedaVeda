@@ -8,7 +8,7 @@ const {harness,load,jsx,nodes,tick}=require('./ui-harness.cjs');
   '@react-navigation/native':{useFocusEffect:cb=>h.react.useEffect(cb,[]),useNavigation:()=>navigation},'expo-clipboard':{},
   '../../components/CustomButton':{default:'CustomButton'},'../../components/EmptyState':{default:'EmptyState'},'../../components/ErrorState':{default:'ErrorState'},
   '../../services/authState':{getCurrentUser:()=>({id:'synthetic'})},'../../services/usersService':{fetchUserProfile:async()=>({})},
-  '../../services/referralsService':{fetchReferralSettings:async()=>({enabled:false}),fetchMyWallet:async()=>({available:0,pending:0,totalEarned:0,expired:50}),fetchMyReferralList:async()=>[],formatRupees:n=>`₹${n??0}`,walletProductsText:()=> 'notes'},
+  '../../config/paymentProvider':{paymentProvider:'razorpay'},'../../services/referralsService':{fetchReferralSettings:async()=>({enabled:false}),fetchMyWallet:async()=>({available:0,pending:0,totalEarned:0,expired:50}),fetchMyReferralList:async()=>[],formatRupees:n=>`₹${n??0}`,walletProductsText:()=> 'notes'},
   '../../theme/colors':{COLORS:{}},'../../theme/fonts':{FONT:{}},'../../theme/spacing':{SPACING:{}},'../../theme/radius':{RADIUS:{}},'../../utils/logger':{logError(){}}
  }).default;
  h.render(Screen);await tick();await tick();

@@ -5,6 +5,7 @@ import { supabase } from "../config/supabase";
 import { SyncEntityType, SyncQueueItem } from "../types/offline";
 import { logDebug } from "../utils/logger";
 import { getCurrentUser, getAuthEpoch } from "./authState";
+import { notifyQuizProgress } from "./quizProgressEvents";
 
 let syncInProgress = false;
 // Timing is deliberately in memory: restarts retry retained durable failures.
@@ -164,6 +165,7 @@ async function syncOne(item: SyncQueueItem, current: () => boolean, bearer: stri
       throw new Error("Quiz verification returned an invalid result");
     }
     markQuizLocal(attemptId, "verified", data.score, data.total);
+    notifyQuizProgress(String(payload.user_id));
     return;
   }
 

@@ -1,0 +1,105 @@
+[
+  {
+    "scenario_id": "PENDING-rate_limited-1",
+    "expected": "Keep retryable response; next invocation applies successfully",
+    "actual": {
+      "pending_retained": false,
+      "rpc_calls": 1
+    },
+    "result": "FAIL",
+    "issue": "REF-01"
+  },
+  {
+    "scenario_id": "PENDING-rate_limited-2",
+    "expected": "Keep retryable response; next invocation applies successfully",
+    "actual": {
+      "pending_retained": false,
+      "rpc_calls": 1
+    },
+    "result": "FAIL",
+    "issue": "REF-01"
+  },
+  {
+    "scenario_id": "PENDING-phone_not_verified-1",
+    "expected": "Keep retryable response; next invocation applies successfully",
+    "actual": {
+      "pending_retained": false,
+      "rpc_calls": 1
+    },
+    "result": "FAIL",
+    "issue": "REF-01"
+  },
+  {
+    "scenario_id": "PENDING-phone_not_verified-2",
+    "expected": "Keep retryable response; next invocation applies successfully",
+    "actual": {
+      "pending_retained": false,
+      "rpc_calls": 1
+    },
+    "result": "FAIL",
+    "issue": "REF-01"
+  },
+  {
+    "scenario_id": "PENDING-error-1",
+    "expected": "Keep retryable response; next invocation applies successfully",
+    "actual": {
+      "pending_retained": false,
+      "rpc_calls": 1
+    },
+    "result": "FAIL",
+    "issue": "REF-01"
+  },
+  {
+    "scenario_id": "PENDING-error-2",
+    "expected": "Keep retryable response; next invocation applies successfully",
+    "actual": {
+      "pending_retained": false,
+      "rpc_calls": 1
+    },
+    "result": "FAIL",
+    "issue": "REF-01"
+  },
+  {
+    "scenario_id": "UI-CODE-COPY",
+    "expected": "copy displayed own referral code",
+    "actual": "ABC2345",
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "UI-SHARE",
+    "expected": "shared message contains correct code and store URL",
+    "actual": {
+      "message": "Join me on MedVeda - the study app for Ayurveda students.\n\nSign up with my referral code ABC2345 and get 10% off (up to ₹100) on your first purchase.\n\nhttps://play.google.com/store/apps/details?id=in.medveda.app"
+    },
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "UI-BALANCES",
+    "expected": "show fetched pending, available and earned",
+    "actual": "Invite friends, earn  ₹50 Your friend gets  10% off (up to ₹100) Your referral code ABC2345 Your wallet Available balance ₹25 ₹50 Pending Awaiting release; review or dispute holds may apply ₹75 Total earned Usable on  notes  purchases only, up to   50 % of the price How it works Your referrals Referral terms & conditions",
+    "result": "PASS",
+    "issue": null
+  },
+  {
+    "scenario_id": "UI-PLAY-OFFER",
+    "expected": "Play referral messaging discloses no checkout discount or Wallet redemption",
+    "actual": {
+      "text": "Invite friends, earn  ₹50 Your friend gets  10% off (up to ₹100) Your referral code ABC2345 Your wallet Available balance ₹25 ₹50 Pending Awaiting release; review or dispute holds may apply ₹75 Total earned Usable on  notes  purchases only, up to   50 % of the price How it works Your referrals Referral terms & conditions",
+      "share": "Join me on MedVeda - the study app for Ayurveda students.\n\nSign up with my referral code ABC2345 and get 10% off (up to ₹100) on your first purchase.\n\nhttps://play.google.com/store/apps/details?id=in.medveda.app",
+      "provider_check_in_source": false
+    },
+    "result": "FAIL",
+    "issue": "REF-02"
+  },
+  {
+    "scenario_id": "UI-PLAY-TERMS",
+    "expected": "provider-specific checkout terms reflect Play zero discount and zero Wallet",
+    "actual": {
+      "text": "Referral terms 1 .  A referral code can be used only once, when a new user signs up. It cannot be added later, and you cannot use your own code. 2 .  The friend gets 10% off, up to ₹100, on their first purchase. The discount is calculated on the selling price shown in the app. 3 .  You get ₹50 of referral balance after your friend's first successful payment. One reward per friend. 4 .  New rewards are held for 7 days; a review or a dispute may delay availability. If your friend's payment is refunded during the hold, the reward is cancelled. A refund after release may recover the reward from your available balance. 5 .  Referral balance can be used on notes purchases only, and pays up to 50% of an order's price. The rest is paid normally. 6 .  Referral balance has no cash value and cannot be withdrawn or transferred. 7 .  Accounts found abusing the program (fake accounts, self-referrals) may lose rewards or be suspended. MedVeda may change or end the program at any time. Expiry changes apply to newly earned credits. Existing credits keep their dates."
+    },
+    "result": "FAIL",
+    "issue": "REF-02"
+  }
+]

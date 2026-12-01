@@ -1,0 +1,20 @@
+PLAY CONSOLE CHECKLIST | ACTUAL CONSOLE EVIDENCE NOT AVAILABLE
+No Console edits, upload, submission or public release executed.
+
+Record evidence source and UTC observation for each existing acceptance item:
+[ ] App identity in.medveda.app; developer account eligibility and production access.
+[ ] Used versionCodes, selected unused code, registered upload and app-signing certs.
+[ ] Supported testing tracks/artifacts and transition obligations (companion template).
+[ ] Final AAB package/version/digest, processed status and intended authorized track.
+[ ] Store listing/assets/contact/support; content rating, audience and ads declarations.
+[ ] Data Safety/privacy/terms/deletion declarations agree with actual app/SDK behavior.
+[ ] Published policy/deletion URLs; local MR-01 copy correction still awaits publication.
+[ ] Reviewer account/access/instructions and applicable closed-test/production-access evidence.
+[ ] Pre-launch/device results for the actual final Play-delivered artifact.
+[ ] Approved receipt/payment strategy preserves production test-receipt isolation.
+[ ] No unresolved processing, compatibility or policy errors for that exact artifact.
+[ ] Distinct exact upload/submission/release approval after mandatory gates pass.
+
+Each empty box is UNKNOWN, not an assertion that Console rejects the app.
+This checklist records evidence requirements; it does not introduce new policy claims
+or authorize a Console operation. Reuse the existing 12 acceptance gates.

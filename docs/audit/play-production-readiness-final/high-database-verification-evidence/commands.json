@@ -1,0 +1,352 @@
+{
+  "executions": [
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "replay",
+        "replay-original"
+      ],
+      "exit": 1,
+      "results": "replay-original/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "replay",
+        "replay-verified"
+      ],
+      "exit": 0,
+      "results": "replay-verified/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "prepared",
+        "prepared-original"
+      ],
+      "exit": 0,
+      "results": "prepared-original/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "full",
+        "full-original"
+      ],
+      "exit": 0,
+      "results": "full-original/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "worker-race",
+        "worker-race-before"
+      ],
+      "exit": 1,
+      "results": "worker-race-before/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "worker-race",
+        "worker-race-before-diagnostic"
+      ],
+      "exit": 1,
+      "results": "worker-race-before-diagnostic/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "reruns",
+        "environment-reruns"
+      ],
+      "exit": 1,
+      "results": "environment-reruns/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "status",
+        "status"
+      ],
+      "exit": 0,
+      "results": "status/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "worker-race",
+        "worker-race-repro-final"
+      ],
+      "exit": 1,
+      "results": "worker-race-repro-final/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "replay",
+        "replay-final",
+        "ap_ci_phase2_final"
+      ],
+      "exit": 0,
+      "results": "replay-final/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "worker-race",
+        "worker-race-after-initial",
+        "ap_ci_phase2_final"
+      ],
+      "exit": 0,
+      "results": "worker-race-after-initial/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "counted",
+        "assertions-counted",
+        "ap_ci_phase2_final"
+      ],
+      "exit": 0,
+      "results": "assertions-counted/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "contracts",
+        "database-contracts",
+        "ap_ci_phase2_final"
+      ],
+      "exit": 0,
+      "results": "database-contracts/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "full",
+        "full-final",
+        "ap_ci_phase2_final"
+      ],
+      "exit": 0,
+      "results": "full-final/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "guards",
+        "guards-final",
+        "ap_ci_phase2_final"
+      ],
+      "exit": 0,
+      "results": "guards-final/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "remaining",
+        "remaining-audit-final",
+        "ap_ci_phase2_final"
+      ],
+      "exit": 0,
+      "results": "remaining-audit-final/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "prepared",
+        "financial-revenue-before",
+        "ap_ci_phase2_final"
+      ],
+      "exit": 1,
+      "results": "financial-revenue-before/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "replay",
+        "replay-acceptance",
+        "ap_ci_phase2_acceptance"
+      ],
+      "exit": 0,
+      "results": "replay-acceptance/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "focused",
+        "focused-final",
+        "ap_ci_phase2_final"
+      ],
+      "exit": 0,
+      "results": "focused-final/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "full",
+        "full-acceptance",
+        "ap_ci_phase2_acceptance"
+      ],
+      "exit": 0,
+      "results": "full-acceptance/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "prepared",
+        "prepared-acceptance",
+        "ap_ci_phase2_acceptance"
+      ],
+      "exit": 0,
+      "results": "prepared-acceptance/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "sql-all",
+        "sql-all-acceptance",
+        "ap_ci_phase2_acceptance"
+      ],
+      "exit": 0,
+      "results": "sql-all-acceptance/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "counted-final",
+        "assertions-counted-final",
+        "ap_ci_phase2_acceptance"
+      ],
+      "exit": 0,
+      "results": "assertions-counted-final/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "guards",
+        "guards-acceptance",
+        "ap_ci_phase2_acceptance"
+      ],
+      "exit": 0,
+      "results": "guards-acceptance/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "contracts",
+        "contracts-acceptance",
+        "ap_ci_phase2_acceptance"
+      ],
+      "exit": 0,
+      "results": "contracts-acceptance/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "repeat-new",
+        "migration-repeat-acceptance",
+        "ap_ci_phase2_acceptance"
+      ],
+      "exit": 0,
+      "results": "migration-repeat-acceptance/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "cleanup",
+        "cleanup-final",
+        "ap_ci_phase2_acceptance"
+      ],
+      "exit": 1,
+      "results": "cleanup-final/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "/tmp/medveda-phase2-hde46q2s/verify.py",
+        "cleanup",
+        "cleanup-complete",
+        "ap_ci_phase2_acceptance"
+      ],
+      "exit": 0,
+      "results": "cleanup-complete/results.json"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check-readiness-local.py",
+        "--output",
+        "/tmp/medveda-phase2-hde46q2s/evidence/regression-original"
+      ],
+      "exit": 1,
+      "results": "regression-original/results.json"
+    }
+  ],
+  "leaf_results": [
+    "assertions-counted/results.json",
+    "assertions-counted-final/results.json",
+    "cleanup-complete/results.json",
+    "cleanup-final/results.json",
+    "contracts-acceptance/results.json",
+    "database-contracts/results.json",
+    "environment-reruns/results.json",
+    "final-review/results.json",
+    "financial-revenue-before/results.json",
+    "financial-revenue-before/sql/results.json",
+    "focused-final/results.json",
+    "full-acceptance/prepared-sql/results.json",
+    "full-acceptance/results.json",
+    "full-final/prepared-sql/results.json",
+    "full-final/results.json",
+    "full-original/prepared-sql/results.json",
+    "full-original/results.json",
+    "guards-acceptance/results.json",
+    "guards-final/results.json",
+    "migration-repeat-acceptance/results.json",
+    "post-report-verification/results.json",
+    "prepared-acceptance/results.json",
+    "prepared-acceptance/sql/results.json",
+    "prepared-original/results.json",
+    "prepared-original/sql/results.json",
+    "regression-original/results.json",
+    "remaining-audit-final/results.json",
+    "replay-acceptance/results.json",
+    "replay-final/results.json",
+    "replay-original/results.json",
+    "replay-verified/results.json",
+    "sql-all-acceptance/results.json",
+    "status/results.json",
+    "worker-race-after-initial/results.json",
+    "worker-race-before/results.json",
+    "worker-race-before-diagnostic/results.json",
+    "worker-race-repro-final/results.json"
+  ]
+}

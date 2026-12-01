@@ -1,0 +1,12 @@
+{
+  "request": {
+    "project": "xbvenkfmesugrbjuufyw",
+    "method": "GET",
+    "path": "/v1/projects/xbvenkfmesugrbjuufyw/database/backups",
+    "started_at": "2026-11-27T17:19:47.973839+00:00",
+    "result": "TRANSPORT_ERROR",
+    "error_class": "URLError",
+    "finished_at": "2026-11-27T17:19:48.057900+00:00"
+  },
+  "metadata": null
+}

@@ -12,6 +12,7 @@ export const isStandaloneRazorpayLiveBuild = Platform.OS === "android" &&
   Application.applicationId === "in.medveda.app" &&
   configuredProvider === "razorpay" &&
   extra?.medvedaDistribution !== "google-play-testing" &&
+  extra?.medvedaDistribution !== "google-play-production" &&
   extra?.medvedaBuildTarget === "production" &&
   process.env.EXPO_PUBLIC_SUPABASE_URL === "https://xbvenkfmesugrbjuufyw.supabase.co";
 export const isNonplayTestBuild = Platform.OS === "android" &&
@@ -30,8 +31,15 @@ export const isPlayTestingBuild = Platform.OS === "android" &&
   extra?.medvedaBuildTarget === "play-testing" &&
   extra?.medvedaBuildProfile === "play-billing-testing" &&
   process.env.EXPO_PUBLIC_SUPABASE_URL === "https://xbvenkfmesugrbjuufyw.supabase.co";
-export const playRestorationEnabled = isPlayTestingBuild;
-export const paymentProvider: PaymentProvider = isPlayTestingBuild ? "play" :
+export const isPlayProductionBuild = Platform.OS === "android" &&
+  Application.applicationId === "in.medveda.app" &&
+  configuredProvider === "play" &&
+  extra?.medvedaDistribution === "google-play-production" &&
+  extra?.medvedaBuildTarget === "production" &&
+  extra?.medvedaBuildProfile === "play-billing-production" &&
+  process.env.EXPO_PUBLIC_SUPABASE_URL === "https://xbvenkfmesugrbjuufyw.supabase.co";
+export const playRestorationEnabled = isPlayTestingBuild || isPlayProductionBuild;
+export const paymentProvider: PaymentProvider = (isPlayTestingBuild || isPlayProductionBuild) ? "play" :
   configuredProvider === "razorpay" && (isNonplayTestBuild || isStandaloneRazorpayLiveBuild)
     ? "razorpay" : "disabled";
 export const userChoiceBillingEnabled = false;

@@ -1,0 +1,90 @@
+REF-03 missing runtime evidence request — NOT deployment approval
+30 November 2026 UTC
+
+Owner approval requested only for the following bounded evidence collection on
+MedVeda, project xbvenkfmesugrbjuufyw, organization wkqgfqmqukvhyyrlarzg.
+This request has NOT been executed. Do not start it without explicit approval.
+An owner-supplied export of the same evidence is sufficient.
+
+1. Verify exactly that project with one management identity lookup. Stop on any
+   identity/organization mismatch. No other project access.
+
+2. Obtain the CURRENT effective PostgREST/gateway configuration from the platform
+   operator or support, rather than a generic documentation default. Allowlist:
+   deployed PostgREST version; effective transaction isolation and transaction-end
+   mode; transaction setting hoisting; pre-config and pre-request hook identities
+   and their sanitized definitions; role/request overrides of isolation/timeouts;
+   authenticator-to-authenticated/service_role role switching; gateway request,
+   Edge wall-time/CPU and upstream HTTP limits; cancellation/connection-loss
+   semantics. Include configuration precedence and observation timestamp. Export
+   no API keys, JWTs, database passwords, environment dump or secret values.
+   Existing role timeouts from 12:47:42 UTC are already accepted; do not repeat the
+   completed function/schema/ledger parity audit.
+
+3. Bracket six deployed endpoints with metadata reads before and after source
+   inspection: razorpay-webhook, verify-payment, play-payment-worker,
+   razorpay-compensation-worker, verify-play-purchase,
+   verify-standalone-play-purchase. Maximum 12 single-endpoint metadata reads.
+   Return revision, deployment timestamp, status, bundle hash and JWT flag only.
+   Reuse retained complete source archives if the bundle identity matches.
+   If different or incompletely retained, fetch at most one source bundle per
+   endpoint (maximum six bundles, 100 MiB total), parse as data without execution,
+   and retain first-party modules and hashes only. Stop on bracket drift or cap.
+   Never invoke an endpoint, trigger a worker or inspect secret values.
+
+4. Owner/operator provides existing application-path telemetry or an equivalent
+   complete effective-configuration/caller proof of READ COMMITTED for attribution,
+   Razorpay/Play settlement, each reversal path and compensation preparation/
+   completion, including rejected/no-purchase branches and direct privileged
+   callers. Identify deployed mobile build/source and every transaction wrapper,
+   request override and multi-buyer ordering. A metadata session or successful
+   purchase trigger is not this proof. If no such evidence exists, say so: new
+   instrumentation or financial probes need a separate reviewed authorization;
+   this request authorizes neither.
+
+5. Read ONLY existing sanitized aggregate telemetry for the last 24 hours ending
+   at approved collection start, maximum 1,440 one-minute buckets and 2 MiB output.
+   For the affected RPC/worker paths return counts, max and p95/p99 of database
+   lock wait, RPC duration, claim-to-finish and claim-to-start delay; timeout,
+   cancellation, deadlock and lease-lost counts; retry/park counts, oldest retry
+   age, backlog and completed-work throughput. Include collection coverage and
+   metric definitions. Return no query text, tokens, customer/order/payment/event
+   identifiers or payloads. Do not perform a raw production-row scan to create
+   missing metrics. If telemetry is absent or no affected work occurred, report
+   unavailable/unexercised; empty sweeps are not a recovery bound.
+
+6. Owner provides existing sanitized operations records: current schedule names,
+   active flags and cadence for the two workers (no cron command/header/secret);
+   deployment/runtime limits; incident records for HTTP abort, ambiguous response,
+   process death and expired/replaced leases; recovery owner and retry capacity.
+   Provide current provider event subscription types, enabled/delivery status,
+   configured retry/retention/redelivery horizon and manual replay/re-fetch
+   capability from owner records or dashboard export. No provider API access is
+   requested. Cover captures, authorizations, refunds, disputes and Play recovery.
+   Show where sufficient replay inputs survive (an ID/hash is not a full payload),
+   and how events arriving before/during a DB execution hold are eventually
+   settled or durably disposed. Include preservation capacity and escalation owner.
+
+7. Execute at most ONE database request: owner-ledger-schema-request.sql, using
+   BEGIN READ ONLY, 10s statement / 2s lock / 15s idle bounds. Catalog metadata only
+   for supabase_migrations.schema_migrations and its schema, plus current
+   deployment-principal privileges. No ledger contents, customer rows, financial
+   RPC, pg_stat_activity text or pg_stat_statements text. Stop on error; no retry.
+
+8. Owner identifies an ALREADY EXISTING execution-admission boundary that can hold
+   all affected new DB work durably while checkout and ingress remain available,
+   and proves completion of work admitted before a named cutoff. Include direct
+   callers and provider calls already in flight. Supply operator/window, maximum
+   hold/drain durations, measured wait/lease budgets, recovery capacity and numeric
+   observation/abort thresholds. A momentary zero-active-transactions result does
+   not qualify. If no mechanism exists, state that fact. This evidence request
+   authorizes no new barrier, worker change, purchase pause or operational hold.
+
+Stop after this bounded collection and report remaining gaps. No automatic
+follow-up access. No deployment, ledger repair, financial DML/RPC, provider action,
+worker activation/suspension, checkout change, session termination, backup or build.
+
+Deployment approval must NOT be requested until runtime evidence and an approved,
+concrete transition procedure pass. If safety requires an execution hold or other
+operational interruption, submit its exact covered callers, preservation/replay
+mechanism, duration and resumption conditions for separate owner approval first.

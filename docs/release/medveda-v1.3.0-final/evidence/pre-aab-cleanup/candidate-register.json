@@ -1,0 +1,674 @@
+[
+  {
+    "file": "mobile-app/App.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "PROTECTED \u2014 DO NOT REMOVE",
+    "reason": "Startup/navigation/authentication/payment/financial integration scope retained byte-for-byte",
+    "source_line": "import React, { useCallback, useEffect, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/BottomNav.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "PROTECTED \u2014 DO NOT REMOVE",
+    "reason": "Startup/navigation/authentication/payment/financial integration scope retained byte-for-byte",
+    "source_line": "import React, { useRef } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/BrandLogo.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/ChapterCard.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/ConfirmationDialog.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/ContinueLearningCard.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "SAFE TO REMOVE",
+    "reason": "Zero source AST React references; React named import retained; six installed Expo/Babel equivalence checks; only binding deleted",
+    "source_line": "import { useEffect, useRef } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/CustomButton.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/CustomInput.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/DailyQuoteCard.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/EmptyState.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/ErrorState.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/FeatureCard.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/FilterChip.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/GradientBackground.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "SAFE TO REMOVE",
+    "reason": "Zero source AST React references; React named import retained; six installed Expo/Babel equivalence checks; only binding deleted",
+    "source_line": "import { useMemo } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/HomeHeader.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useEffect, useRef, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/LoadError.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/MiniChapterCard.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/NotificationBell.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useEffect, useRef } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/NotificationRow.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/OptionCard.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "SAFE TO REMOVE",
+    "reason": "Zero source AST React references; React named import retained; six installed Expo/Babel equivalence checks; only binding deleted",
+    "source_line": "import { useEffect } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/ProductCard.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/ProductPosterCard.tsx",
+    "line": 2,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/ProfileAvatar.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/ProfileMenuCard.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/ProgressBar.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/ProgressRing.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "SAFE TO REMOVE",
+    "reason": "Zero source AST React references; React named import retained; six installed Expo/Babel equivalence checks; only binding deleted",
+    "source_line": "import { useEffect, useRef, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/PurchaseOwnershipStatus.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/SearchBar.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/SectionHeader.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/SettingsItem.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/Skeleton.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "SAFE TO REMOVE",
+    "reason": "Zero source AST React references; React named import retained; six installed Expo/Babel equivalence checks; only binding deleted",
+    "source_line": "import { useEffect, useRef } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/StatCard.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/StreakBadge.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "SAFE TO REMOVE",
+    "reason": "Zero source AST React references; React named import retained; six installed Expo/Babel equivalence checks; only binding deleted",
+    "source_line": "import { useEffect } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/StudentProfileCard.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/SubjectCard.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/UnlockOptionsPanel.tsx",
+    "line": 2,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/VideoCard.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/WebLink.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/YearCard.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "SAFE TO REMOVE",
+    "reason": "Zero source AST React references; React named import retained; six installed Expo/Babel equivalence checks; only binding deleted",
+    "source_line": "import { useRef } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/motion/SuccessBurst.tsx",
+    "line": 17,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useEffect } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/search/RecentSearchesRow.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/search/SearchEmptyState.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/search/SearchFiltersSheet.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/components/search/SearchResultRow.tsx",
+    "line": 2,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/about/AboutScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/auth/ForgotPasswordScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "PROTECTED \u2014 DO NOT REMOVE",
+    "reason": "Startup/navigation/authentication/payment/financial integration scope retained byte-for-byte",
+    "source_line": "import React, { useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/auth/LoginScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "PROTECTED \u2014 DO NOT REMOVE",
+    "reason": "Startup/navigation/authentication/payment/financial integration scope retained byte-for-byte",
+    "source_line": "import React, { useEffect, useRef, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/auth/RegisterScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "PROTECTED \u2014 DO NOT REMOVE",
+    "reason": "Startup/navigation/authentication/payment/financial integration scope retained byte-for-byte",
+    "source_line": "import React, { useRef, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/auth/ResetPasswordScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "PROTECTED \u2014 DO NOT REMOVE",
+    "reason": "Startup/navigation/authentication/payment/financial integration scope retained byte-for-byte",
+    "source_line": "import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/auth/SplashScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "PROTECTED \u2014 DO NOT REMOVE",
+    "reason": "Startup/navigation/authentication/payment/financial integration scope retained byte-for-byte",
+    "source_line": "import React, { useEffect, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/chapters/ChaptersScreen.tsx",
+    "line": 5,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useState, useCallback } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/details/ChapterDetailsScreen.tsx",
+    "line": 4,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useEffect, useCallback } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/downloads/DownloadsScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useCallback, useMemo, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/home/HomeScreen.tsx",
+    "line": 5,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useCallback, useEffect, useMemo, useRef, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/maintenance/MaintenanceScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/notes/NotesScreen.tsx",
+    "line": 6,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useCallback, useEffect, useMemo, useRef, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/notifications/NotificationPreferencesScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useEffect, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/notifications/NotificationsScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useCallback, useEffect, useRef, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/onboarding/SelectCourseYearScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useCallback, useEffect, useRef, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/payment/OrderSummaryScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "PROTECTED \u2014 DO NOT REMOVE",
+    "reason": "Startup/navigation/authentication/payment/financial integration scope retained byte-for-byte",
+    "source_line": "import React, { useCallback, useEffect, useRef, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/payment/PaymentCheckoutScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "PROTECTED \u2014 DO NOT REMOVE",
+    "reason": "Startup/navigation/authentication/payment/financial integration scope retained byte-for-byte",
+    "source_line": "import React, { useCallback, useEffect, useMemo, useRef, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/payment/PaymentFailedScreen.tsx",
+    "line": 2,
+    "symbol": "React",
+    "classification": "PROTECTED \u2014 DO NOT REMOVE",
+    "reason": "Startup/navigation/authentication/payment/financial integration scope retained byte-for-byte",
+    "source_line": "import React, { useCallback, useEffect, useRef, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/payment/PaymentSuccessScreen.tsx",
+    "line": 2,
+    "symbol": "React",
+    "classification": "PROTECTED \u2014 DO NOT REMOVE",
+    "reason": "Startup/navigation/authentication/payment/financial integration scope retained byte-for-byte",
+    "source_line": "import React, { useEffect, useRef, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "PROTECTED \u2014 DO NOT REMOVE",
+    "reason": "Startup/navigation/authentication/payment/financial integration scope retained byte-for-byte",
+    "source_line": "import React, { useCallback, useEffect, useRef, useState } from 'react';"
+  },
+  {
+    "file": "mobile-app/src/screens/pdf/PdfViewerScreen.native.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useCallback, useEffect, useRef, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/privacy/PrivacyScreen.tsx",
+    "line": 2,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/profile/ChangePasswordScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/profile/EditProfileScreen.tsx",
+    "line": 2,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useEffect, useRef, useState } from 'react';"
+  },
+  {
+    "file": "mobile-app/src/screens/profile/ProfileScreen.tsx",
+    "line": 2,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useCallback, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/purchases/MyPurchasesScreen.tsx",
+    "line": 4,
+    "symbol": "React",
+    "classification": "PROTECTED \u2014 DO NOT REMOVE",
+    "reason": "Startup/navigation/authentication/payment/financial integration scope retained byte-for-byte",
+    "source_line": "import React, { useCallback, useEffect, useRef, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/quiz/QuizScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useCallback, useEffect, useRef, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/quiz/TestListScreen.tsx",
+    "line": 4,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useCallback, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/referral/ReferralScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "PROTECTED \u2014 DO NOT REMOVE",
+    "reason": "Startup/navigation/authentication/payment/financial integration scope retained byte-for-byte",
+    "source_line": "import React, { useCallback, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/referral/ReferralTermsScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "PROTECTED \u2014 DO NOT REMOVE",
+    "reason": "Startup/navigation/authentication/payment/financial integration scope retained byte-for-byte",
+    "source_line": "import React, { useCallback, useEffect, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/reminder/StudyReminderScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useEffect, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/reminder/StudyReminderScreen.tsx",
+    "line": 101,
+    "symbol": "event",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "  async function handleTimeChange(event: any, selectedDate?: Date) {"
+  },
+  {
+    "file": "mobile-app/src/screens/search/SearchScreen.tsx",
+    "line": 2,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/settings/SettingsScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/store/StoreScreen.tsx",
+    "line": 3,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useCallback } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/subjects/SubjectsScreen.tsx",
+    "line": 4,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useCallback, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/terms/TermsScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/update/UpdateRequiredScreen.tsx",
+    "line": 1,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/videos/VideosScreen.tsx",
+    "line": 2,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useCallback, useEffect, useMemo, useState } from \"react\";"
+  },
+  {
+    "file": "mobile-app/src/screens/years/YearsScreen.tsx",
+    "line": 4,
+    "symbol": "React",
+    "classification": "REVIEW REQUIRED",
+    "reason": "Standalone React module evaluation, broader integration or callback arity not proved dispensable within this minimal cleanup",
+    "source_line": "import React, { useCallback } from \"react\";"
+  }
+]

@@ -11,7 +11,6 @@ import { alertUcb } from "../_shared/ucbAlert.ts";
 
 import { validatePlayPurchaseV1, validatePlayPurchaseV2 } from "../_shared/playPurchaseValidation.ts";
 
-const BATCH_SIZE = 20;
 const CONCURRENCY = 4;
 type Phase = "consume" | "reconcile" | "voids";
 type Job = { order_id: string; lease_id: string };
@@ -47,8 +46,13 @@ async function orderFor(job: Job): Promise<PlayOrder | null> {
     )
     .eq("id", job.order_id).maybeSingle();
   if (error) throw new Error("Play order lookup failed");
-  if (!data || data.id !== job.order_id || data.provider !== "play" || data.status !== "paid") return null;
-  if (!data.user_id || !data.product_id || !data.play_sku || !data.purchase_token ||
+  if (data === null) return null; // A deleted order is legitimate empty work.
+  if (!data || Array.isArray(data) || data.id !== job.order_id ||
+      typeof data.provider !== "string" || typeof data.status !== "string")
+    throw new Error("Play order response invalid");
+  if (data.provider !== "play" || data.status !== "paid") return null;
+  if (![data.user_id, data.product_id, data.play_sku, data.purchase_token]
+        .every(value => typeof value === "string" && value.length > 0) ||
       data.external_transaction_token || data.external_choice_bound_order_id) {
     throw new Error("Paid Play order missing SKU or token");
   }
@@ -59,7 +63,10 @@ async function reverse(token: string): Promise<void> {
   const { data, error } = await supabaseAdmin.rpc("reverse_play_payment", {
     p_purchase_token: token,
   });
-  if (error || !data || data.status === "unknown_payment") {
+  if (error || !data || ![
+      "no_referral_credit", "already_cancelled", "credit_cancelled", "already_reversed",
+      "referrer_gone", "credit_expired", "credit_reversed",
+    ].includes(data.status) || !Number.isSafeInteger(data.purchases_revoked) || data.purchases_revoked < 0) {
     throw new Error("Play entitlement reversal failed");
   }
 }
@@ -96,7 +103,9 @@ async function processJob(
         const purchase = await getProductPurchase(sku, token);
         if (
           (purchase.productId && purchase.productId !== sku) ||
-          (purchase.purchaseToken && purchase.purchaseToken !== token)
+          (purchase.purchaseToken && purchase.purchaseToken !== token) ||
+          purchase.obfuscatedExternalAccountId !== await sha256Hex(order.user_id) ||
+          purchase.obfuscatedExternalProfileId !== await sha256Hex(order.id)
         ) {
           throw new Error("Google Play purchase identity mismatch");
         }
@@ -161,7 +170,7 @@ async function processJob(
   } catch (error) {
     reason = error instanceof GoogleApiError
       ? `Google Play API ${error.status}`
-      : String(error);
+      : "Play recovery operation failed";
     console.error("Play payment job failed", {
       phase,
       orderId: job.order_id,
@@ -178,7 +187,7 @@ async function processJob(
       p_error: reason,
     },
   );
-  if (finishError || state === "lease_lost") {
+  if (finishError || (success ? state !== "done" : state !== "pending" && state !== "parked")) {
     throw new Error("Play job lease lost or finish failed");
   }
   if (state === "parked") {
@@ -192,7 +201,11 @@ async function processVoids(): Promise<{ processed: number; state: string }> {
     "claim_play_recovery_cursor",
   );
   if (claimError) throw new Error("Play void cursor claim failed");
-  if (!claim?.ok) return { processed: 0, state: "busy" };
+  if (!claim || typeof claim !== "object" || Array.isArray(claim) || typeof claim.ok !== "boolean")
+    throw new Error("Play void cursor response invalid");
+  if (claim.ok === false) return { processed: 0, state: "busy" };
+  if (typeof claim.lease_id !== "string" || !claim.lease_id)
+    throw new Error("Play void cursor lease invalid");
   const lease = String(claim.lease_id);
   let processed = 0;
   let success = false;
@@ -202,16 +215,29 @@ async function processVoids(): Promise<{ processed: number; state: string }> {
     const start = Number(claim.start_time_ms);
     const end = Number(claim.end_time_ms);
     if (
+      ![claim.start_time_ms, claim.end_time_ms].every(value =>
+        typeof value === "number" || typeof value === "string" && /^\d+$/.test(value)) ||
       !Number.isSafeInteger(start) || !Number.isSafeInteger(end) ||
-      start >= end ||
+      start >= end || end > Date.now() ||
       start < Date.now() - 29 * 86400_000
     ) throw new Error("Play void cursor outside safe Google history");
+    if (claim.next_page_token !== null && claim.next_page_token !== undefined &&
+        (typeof claim.next_page_token !== "string" || !claim.next_page_token || claim.next_page_token.length > 4096))
+      throw new Error("Play stored void cursor invalid");
     const page = await getVoidedPurchasesPage(
       start,
       claim.next_page_token || undefined,
       end,
       40,
     );
+    if (!page || typeof page !== "object" || Array.isArray(page) ||
+        (page.tokenPagination !== undefined && (!page.tokenPagination ||
+          typeof page.tokenPagination !== "object" || Array.isArray(page.tokenPagination))) ||
+        (page.voidedPurchases !== undefined && !Array.isArray(page.voidedPurchases)) ||
+        (page.voidedPurchases ?? []).some((item) => !item ||
+          typeof item.purchaseToken !== "string" || item.purchaseToken.length < 10 ||
+          item.purchaseToken.length > 4096))
+      throw new Error("Google Play void page invalid");
     const tokens = [
       ...new Set(
         (page.voidedPurchases ?? [])
@@ -230,18 +256,27 @@ async function processVoids(): Promise<{ processed: number; state: string }> {
         .select("id,purchase_token").eq("provider", "play").eq("status", "paid")
         .in("purchase_token", tokens);
       if (error) throw new Error("Voided Play token lookup failed");
-      await runBounded(orders ?? [], CONCURRENCY, async (order) => {
+      if (!Array.isArray(orders) || orders.some(order =>
+        !order || typeof order.id !== "string" || !order.id ||
+        typeof order.purchase_token !== "string" || !tokens.includes(order.purchase_token)))
+        throw new Error("Voided Play order response invalid");
+      await runBounded(orders, CONCURRENCY, async (order) => {
         await reverse(order.purchase_token);
         processed++;
         await alertUcb("Play purchase voided; entitlement reversed", order.id);
       });
     }
-    nextPage = page.tokenPagination?.nextPageToken || null;
+    const pageToken = page.tokenPagination?.nextPageToken;
+    if (pageToken != null && (typeof pageToken !== "string" || !pageToken || pageToken.length > 4096))
+      throw new Error("Google Play void page cursor invalid");
+    if (pageToken != null && pageToken === claim.next_page_token)
+      throw new Error("Google Play void page cursor did not advance");
+    nextPage = pageToken ?? null;
     success = true;
   } catch (error) {
     reason = error instanceof GoogleApiError
       ? `Google Play API ${error.status}`
-      : String(error);
+      : "Play void recovery operation failed";
     console.error("Play void sweep failed", reason);
     await alertUcb("Play void sweep failed");
   }
@@ -254,7 +289,7 @@ async function processVoids(): Promise<{ processed: number; state: string }> {
       p_error: reason,
     },
   );
-  if (finishError || state === "lease_lost") {
+  if (finishError || (success ? state !== "done" : state !== "retry")) {
     throw new Error("Play void cursor lease lost or finish failed");
   }
   return { processed, state: success ? "done" : "retry" };
@@ -265,8 +300,10 @@ Deno.serve(async (req: Request) => {
     return jsonResponse({ error: "Method not allowed." }, 405);
   }
   if (!authorized(req)) return jsonResponse({ error: "Unauthorized." }, 401);
-  const body = await req.json().catch(() => ({})) as { phase?: unknown };
-  const phase = body.phase;
+  const body: unknown = await req.json().catch(() => null);
+  if (!body || typeof body !== "object" || Array.isArray(body))
+    return jsonResponse({ error: "Invalid Play worker request." }, 400);
+  const phase = (body as { phase?: unknown }).phase;
   if (phase !== "consume" && phase !== "reconcile" && phase !== "voids") {
     return jsonResponse({ error: "Invalid Play worker phase." }, 400);
   }
@@ -287,20 +324,26 @@ Deno.serve(async (req: Request) => {
       "claim_play_payment_jobs",
       {
         p_kind: phase,
-        // Consumption validates the full receipt, proves the grant and may
-        // re-read after a 409. Claim one provider-call wave so these stronger
-        // checks cannot extend a batch beyond the scheduler request window.
-        p_limit: phase === "consume" ? CONCURRENCY : BATCH_SIZE,
+        // One provider-call wave for both phases. Five reconcile waves could
+        // spend 75 seconds in Publisher alone, before OAuth and database work.
+        p_limit: CONCURRENCY,
       },
     );
     if (claimError) throw new Error("Play job claim failed");
+    // A set-returning RPC produces [] for an empty queue. Null/malformed data
+    // must not turn a schema/protocol failure into a healthy empty sweep.
+    if (!Array.isArray(jobs) || jobs.length > CONCURRENCY ||
+        jobs.some(job => !job || typeof job.order_id !== "string" || !job.order_id ||
+          typeof job.lease_id !== "string" || !job.lease_id) ||
+        new Set(jobs.map(job => job.order_id)).size !== jobs.length)
+      throw new Error("Play job claim response invalid");
     const counts = { done: 0, retry: 0, parked: 0, failed: 0 };
     await runBounded((jobs ?? []) as Job[], CONCURRENCY, async (job) => {
       try {
         counts[await processJob(phase, job) as "done" | "retry" | "parked"]++;
-      } catch (error) {
+      } catch {
         counts.failed++;
-        console.error("Play job completion failed", String(error));
+        console.error("Play job completion failed", { phase, orderId: job.order_id });
       }
     });
     const { data: metrics, error: metricsError } = await supabaseAdmin.from(
@@ -309,7 +352,15 @@ Deno.serve(async (req: Request) => {
       .select(
         "backlog_count,parked_count,oldest_job_at,cursor_lag_seconds,cursor_failures",
       ).maybeSingle();
-    if (metricsError) throw new Error("Play recovery metrics unavailable");
+    if (metricsError || !metrics ||
+        ![metrics.backlog_count, metrics.parked_count, metrics.cursor_lag_seconds, metrics.cursor_failures]
+          .every(value => (typeof value === "number" || typeof value === "string" && /^\d+(?:\.\d+)?$/.test(value)) &&
+            Number.isFinite(Number(value)) && Number(value) >= 0) ||
+        ![metrics.backlog_count, metrics.parked_count, metrics.cursor_failures]
+          .every(value => Number.isSafeInteger(Number(value))) ||
+        (metrics.oldest_job_at !== null && (typeof metrics.oldest_job_at !== "string" ||
+          !Number.isFinite(Date.parse(metrics.oldest_job_at)))))
+      throw new Error("Play recovery metrics unavailable");
     if (
       metrics &&
       (Number(metrics.parked_count) > 0 ||
@@ -325,8 +376,8 @@ Deno.serve(async (req: Request) => {
       claimed: (jobs ?? []).length,
       ...counts,
     }, counts.retry || counts.parked || counts.failed ? 503 : 200);
-  } catch (error) {
-    console.error("Play worker unavailable", String(error));
+  } catch {
+    console.error("Play worker unavailable", { phase });
     return jsonResponse({ error: "Play worker unavailable." }, 503);
   }
 });

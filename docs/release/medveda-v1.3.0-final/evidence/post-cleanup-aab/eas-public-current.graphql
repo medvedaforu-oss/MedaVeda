@@ -1,0 +1,19 @@
+query ApprovedPostCleanupPreflight($appId: String!) {
+ app { byId(appId: $appId) {
+  id fullName
+  builds(offset: 0, limit: 20, filter: {platform: ANDROID}) { id status buildProfile appVersion appBuildVersion createdAt }
+  latestAppVersionByPlatformAndApplicationIdentifier(platform: ANDROID, applicationIdentifier: "in.medveda.app") {
+   id storeVersion buildVersion
+  }
+  androidAppCredentials(filter: {applicationIdentifier: "in.medveda.app"}) {
+   id applicationIdentifier isLegacy
+   androidAppBuildCredentialsList { id name isDefault isLegacy androidKeystore {
+    id type keyAlias sha1CertificateFingerprint sha256CertificateFingerprint createdAt updatedAt
+   } }
+  }
+  production: environmentVariables(environment: "production") { name type visibility environments }
+  ownerAccount { name
+   production: environmentVariables(environment: "production") { name type visibility environments linkedEnvironments(appId: $appId) }
+  }
+ } }
+}

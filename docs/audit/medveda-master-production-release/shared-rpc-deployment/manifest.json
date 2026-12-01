@@ -1,0 +1,46 @@
+{
+  "target": "xbvenkfmesugrbjuufyw",
+  "status": "PROPOSED_ONLY_NOT_EXECUTED_HOSTED",
+  "records": [
+    {
+      "version": "20261126190000",
+      "name": "private_purchase_history",
+      "migration": "supabase/migrations/20261126190000_private_purchase_history.sql",
+      "migration_sha256": "2622a4f4c2860540f77efee20319625fa08f5effc2f4c489fae53a00a20348dd",
+      "signature": "public.get_my_purchase_history(text)",
+      "wrapper": "docs/audit/medveda-master-production-release/shared-rpc-deployment/deploy-20261126190000_private_purchase_history.sql",
+      "wrapper_sha256": "176375b09bf009e8703554e87c4f8b02e7aea40880930bcf016ac35edc22c88f",
+      "function_body_sha256": "5a82058becc37d0e9e5cd58f80621150494c93ea010983d606594bae1edb1a78"
+    },
+    {
+      "version": "20261127130000",
+      "name": "purchase_content_destinations",
+      "migration": "supabase/migrations/20261127130000_purchase_content_destinations.sql",
+      "migration_sha256": "0c9f260afba452eb674c6a39b00ab105a6ec4ebfee5b69cd30f43fa5259476ab",
+      "signature": "public.get_my_purchase_destinations(text)",
+      "wrapper": "docs/audit/medveda-master-production-release/shared-rpc-deployment/deploy-20261127130000_purchase_content_destinations.sql",
+      "wrapper_sha256": "029d6dfce24d29b511b40da5b0beaddd45f00ccf5bcfa72eb0d634d0ee14b2fd",
+      "function_body_sha256": "4ff90577214438c01c3a902a69e17ef9c8fda637c702d50e6101408c018884f6"
+    }
+  ],
+  "required_ledger_schema": {
+    "version": "text",
+    "name": "text",
+    "statements": "text[]"
+  },
+  "no_original_migration_bytes_changed": true,
+  "single_transaction_per_function_and_ledger_entry": true,
+  "deploy_order": [
+    "20261126190000",
+    "20261127130000"
+  ],
+  "later_lane_digest_migrations_excluded": true,
+  "preflight": {
+    "file": "docs/audit/medveda-master-production-release/shared-rpc-deployment/preflight.sql",
+    "sha256": "41518bcac24ee78b592221d540e5d82c7c906e5fd3b8ee0b2e05b4d0e0c6a541"
+  },
+  "postflight": {
+    "file": "docs/audit/medveda-master-production-release/shared-rpc-deployment/postflight.sql",
+    "sha256": "e478bb966cc57118d05d438689e9ea6f9dc0f2ccee280ad087fb6c66ef3269ce"
+  }
+}

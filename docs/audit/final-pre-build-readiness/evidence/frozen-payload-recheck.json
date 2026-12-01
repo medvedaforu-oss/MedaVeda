@@ -1,0 +1,42 @@
+[
+  {
+    "function": "create-play-order",
+    "archive": "docs/audit/play-production-readiness-final/day-3-evidence/create-play-order-source.tar.gz",
+    "sha256": "9f68f187d0e8d6cbfbafd4eb427d6570b722f854341f401e2b9c4012f25380a3",
+    "archive_matches": true,
+    "bad_members": [],
+    "extra_members": [],
+    "current_source_mismatch": [],
+    "verify_jwt": true
+  },
+  {
+    "function": "verify-play-purchase",
+    "archive": "docs/audit/play-production-readiness-final/day-3-evidence/verify-play-purchase-source.tar.gz",
+    "sha256": "95fb4d7d342ecf1100f27f9caedc8e7249067df012db5ade554eeac281d51a75",
+    "archive_matches": true,
+    "bad_members": [],
+    "extra_members": [],
+    "current_source_mismatch": [],
+    "verify_jwt": true
+  },
+  {
+    "function": "play-payment-worker",
+    "archive": "docs/audit/play-production-readiness-final/day-3-evidence/play-payment-worker-source.tar.gz",
+    "sha256": "0fff5b777c6ffbd00eacabdfcbb6af9fb569e17c2c22e8ff9ecec0fa52111c06",
+    "archive_matches": true,
+    "bad_members": [],
+    "extra_members": [],
+    "current_source_mismatch": [],
+    "verify_jwt": false
+  },
+  {
+    "function": "sync-play-catalog",
+    "archive": "docs/audit/play-production-readiness-final/day-3-evidence/sync-play-catalog-source.tar.gz",
+    "sha256": "c5a924689286b259a7653e535f64f2f0ab4dcd6fbbd66d9833265f7d050de6c5",
+    "archive_matches": true,
+    "bad_members": [],
+    "extra_members": [],
+    "current_source_mismatch": [],
+    "verify_jwt": false
+  }
+]

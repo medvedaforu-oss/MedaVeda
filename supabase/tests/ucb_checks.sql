@@ -7,7 +7,7 @@ create function pg_temp.chk(p_name text,p_ok boolean) returns void language sql 
   insert into ucb_results values(p_name,coalesce(p_ok,false)) $$;
 create function pg_temp.try_play(p_user uuid,p_order text,p_token text) returns boolean language plpgsql as $$
 begin
-  perform public.settle_play_purchase(p_user,p_order,'ucb_product','notes_49',p_token,now());
+  perform public.settle_play_purchase(p_user,p_order,'ucb_product','notes_49',p_token,now(),'production');
   return true;
 exception when others then return false;
 end $$;
@@ -25,13 +25,13 @@ update public.profiles set course_id='bams' where id in
 insert into public.products(id,title,scope,price,chapter_id,active,product_type,course_id)
  values ('ucb_product','UCB notes','chapter',49,'seed_c',true,'notes','bams');
 select pg_temp.chk('no unapproved tier cannot create order',
-  public.create_play_order('c3000000-0000-0000-0000-000000000001','ucb_product')->>'code'='price_tier_pending');
+  public.create_play_order('c3000000-0000-0000-0000-000000000001','ucb_product','production')->>'code'='price_tier_pending');
 insert into public.play_price_tiers(price_inr,play_sku,active,purchase_option_id,verified_at)
   values(49,'notes_49',true,'buy',now());
 update public.play_price_sync set candidate_sku='notes_49',status='ready',last_synced_at=now()
   where price_inr=49;
 create temp table ucb_orders(id text,kind text);
-insert into ucb_orders select public.create_play_order('c3000000-0000-0000-0000-000000000001','ucb_product')->>'order_id','play';
+insert into ucb_orders select public.create_play_order('c3000000-0000-0000-0000-000000000001','ucb_product','production')->>'order_id','play';
 select pg_temp.chk('Play order uses exact tier and full price',
   exists(select 1 from public.orders where id=(select id from ucb_orders where kind='play')
     and provider='play' and play_sku='notes_49' and amount=49 and wallet_amount=0 and referral_discount=0));
@@ -68,22 +68,22 @@ select pg_temp.chk('bound buyer state cannot be changed',
 
 -- A second buyer completes a Play purchase. The Google response verification is
 -- outside SQL; only service_role can invoke this atomic settlement RPC.
-insert into ucb_orders select public.create_play_order('c3000000-0000-0000-0000-000000000002','ucb_product')->>'order_id','play2';
+insert into ucb_orders select public.create_play_order('c3000000-0000-0000-0000-000000000002','ucb_product','production')->>'order_id','play2';
 select public.settle_play_purchase('c3000000-0000-0000-0000-000000000002',
-    (select id from ucb_orders where kind='play2'),'ucb_product','notes_49','purchase_token_12345',now());
+    (select id from ucb_orders where kind='play2'),'ucb_product','notes_49','purchase_token_12345',now(),'production');
 select pg_temp.chk('Play settlement records one payment and entitlement',
   exists(select 1 from public.payments where purchase_token='purchase_token_12345' and provider='play'
     and razorpay_payment_id is null)
   and exists(select 1 from public.purchases where order_id=(select id from ucb_orders where kind='play2') and status='success'));
 select pg_temp.chk('Play settlement replay is idempotent',
   (public.settle_play_purchase('c3000000-0000-0000-0000-000000000002',
-    (select id from ucb_orders where kind='play2'),'ucb_product','notes_49','purchase_token_12345',now())->>'already_settled')='true'
+    (select id from ucb_orders where kind='play2'),'ucb_product','notes_49','purchase_token_12345',now(),'production')->>'already_settled')='true'
   and (select count(*)=1 from public.payments where purchase_token='purchase_token_12345')
   and (select count(*)=1 from public.purchases where order_id=(select id from ucb_orders where kind='play2')));
 select pg_temp.chk('wrong user cannot settle existing Play order',
   not pg_temp.try_play('c3000000-0000-0000-0000-000000000001',
     (select id from ucb_orders where kind='play2'),'purchase_token_other'));
-insert into ucb_orders select public.create_play_order('c3000000-0000-0000-0000-000000000001','ucb_product')->>'order_id','play3';
+insert into ucb_orders select public.create_play_order('c3000000-0000-0000-0000-000000000001','ucb_product','production')->>'order_id','play3';
 select pg_temp.chk('purchase token cannot settle another order',
   not pg_temp.try_play('c3000000-0000-0000-0000-000000000001',
     (select id from ucb_orders where kind='play3'),'purchase_token_12345'));
@@ -101,7 +101,7 @@ select pg_temp.chk('settlement RPC unavailable to clients',
 update public.app_config set value='18' where key='gst_rate_percent';
 insert into auth.users(id,email) values('c3000000-0000-0000-0000-000000000003','ucb3@example.com');
 update public.profiles set course_id='bams' where id='c3000000-0000-0000-0000-000000000003';
-insert into ucb_orders select public.create_play_order('c3000000-0000-0000-0000-000000000003','ucb_product')->>'order_id','play4';
+insert into ucb_orders select public.create_play_order('c3000000-0000-0000-0000-000000000003','ucb_product','production')->>'order_id','play4';
 select pg_temp.chk('new orders snapshot configured inclusive GST',
   (select gst_rate_percent=18 and tax_pre_amount=41.53 and tax_amount=7.47
      from public.orders where id=(select id from ucb_orders where kind='play4')));

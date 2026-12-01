@@ -18,7 +18,9 @@ module.exports = function quizFixture({ blanks = false, count = 2 } = {}) {
   });
   database.initDatabase(); database.initDatabase(); // Compatible, idempotent local schema upgrade.
   const auth = { getCurrentUser: () => state.owner ? { id: state.owner } : null, getAuthEpoch: () => 0 };
+  const progress = load('mobile-app/src/services/quizProgressEvents.ts', {});
   const sync = load('mobile-app/src/services/syncEngine.ts', {
+    './quizProgressEvents': progress,
     '../config/database': database, './authState': auth, '../utils/logger': { logDebug() {} },
     '@react-native-community/netinfo': { __esModule: true, default: { fetch: async () => ({ isConnected: state.online, isInternetReachable: state.online }) } },
     '../config/supabase': { supabase: {

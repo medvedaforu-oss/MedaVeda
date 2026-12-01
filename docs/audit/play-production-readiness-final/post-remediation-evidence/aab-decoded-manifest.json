@@ -1,0 +1,1188 @@
+{
+  "name": "manifest",
+  "attributes": {
+    "package": "in.medveda.app",
+    "versionCode": "17",
+    "versionName": "1.2.3",
+    "compileSdkVersion": "36",
+    "platformBuildVersionCode": "36",
+    "compileSdkVersionCodename": "16",
+    "platformBuildVersionName": "16"
+  },
+  "children": [
+    {
+      "name": "uses-sdk",
+      "attributes": {
+        "minSdkVersion": "24",
+        "targetSdkVersion": "36"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "android.permission.INTERNET"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "android.permission.POST_NOTIFICATIONS"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "android.permission.VIBRATE"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "com.android.vending.BILLING"
+      },
+      "children": []
+    },
+    {
+      "name": "queries",
+      "attributes": {},
+      "children": [
+        {
+          "name": "intent",
+          "attributes": {},
+          "children": [
+            {
+              "name": "action",
+              "attributes": {
+                "name": "android.intent.action.VIEW"
+              },
+              "children": []
+            },
+            {
+              "name": "category",
+              "attributes": {
+                "name": "android.intent.category.BROWSABLE"
+              },
+              "children": []
+            },
+            {
+              "name": "data",
+              "attributes": {
+                "scheme": "https"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "intent",
+          "attributes": {},
+          "children": [
+            {
+              "name": "action",
+              "attributes": {
+                "name": "android.intent.action.VIEW"
+              },
+              "children": []
+            },
+            {
+              "name": "data",
+              "attributes": {
+                "scheme": "http"
+              },
+              "children": []
+            },
+            {
+              "name": "category",
+              "attributes": {
+                "name": "android.intent.category.BROWSABLE"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "intent",
+          "attributes": {},
+          "children": [
+            {
+              "name": "action",
+              "attributes": {
+                "name": "android.intent.action.VIEW"
+              },
+              "children": []
+            },
+            {
+              "name": "data",
+              "attributes": {
+                "scheme": "upi"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "intent",
+          "attributes": {},
+          "children": [
+            {
+              "name": "action",
+              "attributes": {
+                "name": "android.intent.action.SENDTO"
+              },
+              "children": []
+            },
+            {
+              "name": "data",
+              "attributes": {
+                "scheme": "mailto"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "intent",
+          "attributes": {},
+          "children": [
+            {
+              "name": "action",
+              "attributes": {
+                "name": "org.chromium.intent.action.PAY"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "intent",
+          "attributes": {},
+          "children": [
+            {
+              "name": "action",
+              "attributes": {
+                "name": "org.chromium.intent.action.IS_READY_TO_PAY"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "intent",
+          "attributes": {},
+          "children": [
+            {
+              "name": "action",
+              "attributes": {
+                "name": "org.chromium.intent.action.UPDATE_PAYMENT_DETAILS"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "intent",
+          "attributes": {},
+          "children": [
+            {
+              "name": "action",
+              "attributes": {
+                "name": "android.intent.action.OPEN_DOCUMENT_TREE"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "intent",
+          "attributes": {},
+          "children": [
+            {
+              "name": "action",
+              "attributes": {
+                "name": "android.support.customtabs.action.CustomTabsService"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "intent",
+          "attributes": {},
+          "children": [
+            {
+              "name": "action",
+              "attributes": {
+                "name": "com.android.vending.billing.InAppBillingService.BIND"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "intent",
+          "attributes": {},
+          "children": [
+            {
+              "name": "action",
+              "attributes": {
+                "name": "com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND"
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "android.permission.ACCESS_NETWORK_STATE"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "android.permission.ACCESS_WIFI_STATE"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "android.permission.WAKE_LOCK"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "minSdkVersion": "34",
+        "name": "android.permission.DETECT_SCREEN_CAPTURE"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "android.permission.USE_BIOMETRIC"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "android.permission.USE_FINGERPRINT"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "com.google.android.c2dm.permission.RECEIVE"
+      },
+      "children": []
+    },
+    {
+      "name": "permission",
+      "attributes": {
+        "name": "in.medveda.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        "protectionLevel": "signature"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "in.medveda.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "com.sec.android.provider.badge.permission.READ"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "com.sec.android.provider.badge.permission.WRITE"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "com.htc.launcher.permission.READ_SETTINGS"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "com.htc.launcher.permission.UPDATE_SHORTCUT"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "com.sonyericsson.home.permission.BROADCAST_BADGE"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "com.sonymobile.home.permission.PROVIDER_INSERT_BADGE"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "com.anddoes.launcher.permission.UPDATE_COUNT"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "com.majeur.launcher.permission.UPDATE_BADGE"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "com.huawei.android.launcher.permission.CHANGE_BADGE"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "com.huawei.android.launcher.permission.READ_SETTINGS"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "com.huawei.android.launcher.permission.WRITE_SETTINGS"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "android.permission.READ_APP_BADGE"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "com.oppo.launcher.permission.READ_SETTINGS"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "com.oppo.launcher.permission.WRITE_SETTINGS"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "me.everything.badger.permission.BADGE_COUNT_READ"
+      },
+      "children": []
+    },
+    {
+      "name": "uses-permission",
+      "attributes": {
+        "name": "me.everything.badger.permission.BADGE_COUNT_WRITE"
+      },
+      "children": []
+    },
+    {
+      "name": "application",
+      "attributes": {
+        "allowBackup": "false",
+        "appComponentFactory": "androidx.core.app.CoreComponentFactory",
+        "dataExtractionRules": "@xml/secure_store_data_extraction_rules",
+        "enableOnBackInvokedCallback": "false",
+        "extractNativeLibs": "false",
+        "fullBackupContent": "@xml/secure_store_backup_rules",
+        "icon": "@mipmap/ic_launcher",
+        "label": "@string/app_name",
+        "name": "in.medveda.app.MainApplication",
+        "roundIcon": "@mipmap/ic_launcher_round",
+        "supportsRtl": "true",
+        "theme": "@style/AppTheme",
+        "usesCleartextTraffic": "false"
+      },
+      "children": [
+        {
+          "name": "meta-data",
+          "attributes": {
+            "name": "expo.modules.updates.ENABLED",
+            "value": "false"
+          },
+          "children": []
+        },
+        {
+          "name": "meta-data",
+          "attributes": {
+            "name": "expo.modules.updates.ENABLE_BSDIFF_PATCH_SUPPORT",
+            "value": "true"
+          },
+          "children": []
+        },
+        {
+          "name": "meta-data",
+          "attributes": {
+            "name": "expo.modules.updates.EXPO_RUNTIME_VERSION",
+            "value": "@string/expo_runtime_version"
+          },
+          "children": []
+        },
+        {
+          "name": "meta-data",
+          "attributes": {
+            "name": "expo.modules.updates.EXPO_UPDATES_CHECK_ON_LAUNCH",
+            "value": "ALWAYS"
+          },
+          "children": []
+        },
+        {
+          "name": "meta-data",
+          "attributes": {
+            "name": "expo.modules.updates.EXPO_UPDATES_LAUNCH_WAIT_MS",
+            "value": "0"
+          },
+          "children": []
+        },
+        {
+          "name": "meta-data",
+          "attributes": {
+            "name": "expo.modules.updates.EXPO_UPDATE_URL",
+            "value": "https://u.expo.dev/2d642c70-8ec1-4d7b-a388-2f2f99e8a8df"
+          },
+          "children": []
+        },
+        {
+          "name": "meta-data",
+          "attributes": {
+            "name": "expo.modules.updates.UPDATES_CONFIGURATION_REQUEST_HEADERS_KEY",
+            "value": "{\"expo-channel-name\":\"play-billing-testing\"}"
+          },
+          "children": []
+        },
+        {
+          "name": "activity",
+          "attributes": {
+            "configChanges": "keyboard|keyboardHidden|orientation|screenSize|screenLayout|uiMode|smallestScreenSize|assetsPaths",
+            "exported": "true",
+            "launchMode": "singleTask",
+            "name": "in.medveda.app.MainActivity",
+            "resizeableActivity": "true",
+            "screenOrientation": "unspecified",
+            "theme": "@style/Theme.App.SplashScreen",
+            "windowSoftInputMode": "adjustResize"
+          },
+          "children": [
+            {
+              "name": "intent-filter",
+              "attributes": {},
+              "children": [
+                {
+                  "name": "action",
+                  "attributes": {
+                    "name": "android.intent.action.MAIN"
+                  },
+                  "children": []
+                },
+                {
+                  "name": "category",
+                  "attributes": {
+                    "name": "android.intent.category.LAUNCHER"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "intent-filter",
+              "attributes": {},
+              "children": [
+                {
+                  "name": "action",
+                  "attributes": {
+                    "name": "android.intent.action.VIEW"
+                  },
+                  "children": []
+                },
+                {
+                  "name": "category",
+                  "attributes": {
+                    "name": "android.intent.category.DEFAULT"
+                  },
+                  "children": []
+                },
+                {
+                  "name": "category",
+                  "attributes": {
+                    "name": "android.intent.category.BROWSABLE"
+                  },
+                  "children": []
+                },
+                {
+                  "name": "data",
+                  "attributes": {
+                    "scheme": "medveda"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "intent-filter",
+              "attributes": {
+                "data-generated": "true",
+                "autoVerify": "true"
+              },
+              "children": [
+                {
+                  "name": "action",
+                  "attributes": {
+                    "name": "android.intent.action.VIEW"
+                  },
+                  "children": []
+                },
+                {
+                  "name": "data",
+                  "attributes": {
+                    "host": "www.medveda.in",
+                    "pathPrefix": "/question-paper/",
+                    "scheme": "https"
+                  },
+                  "children": []
+                },
+                {
+                  "name": "data",
+                  "attributes": {
+                    "host": "www.medveda.in",
+                    "pathPrefix": "/note/",
+                    "scheme": "https"
+                  },
+                  "children": []
+                },
+                {
+                  "name": "data",
+                  "attributes": {
+                    "host": "www.medveda.in",
+                    "pathPrefix": "/quiz/",
+                    "scheme": "https"
+                  },
+                  "children": []
+                },
+                {
+                  "name": "category",
+                  "attributes": {
+                    "name": "android.intent.category.DEFAULT"
+                  },
+                  "children": []
+                },
+                {
+                  "name": "category",
+                  "attributes": {
+                    "name": "android.intent.category.BROWSABLE"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "provider",
+          "attributes": {
+            "authorities": "in.medveda.app.fileprovider",
+            "exported": "false",
+            "grantUriPermissions": "true",
+            "name": "com.reactnativecommunity.webview.RNCWebViewFileProvider"
+          },
+          "children": [
+            {
+              "name": "meta-data",
+              "attributes": {
+                "name": "android.support.FILE_PROVIDER_PATHS",
+                "resource": "@xml/file_provider_paths"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "meta-data",
+          "attributes": {
+            "name": "org.unimodules.core.AppLoader#react-native-headless",
+            "value": "expo.modules.adapters.react.apploader.RNHeadlessAppLoader"
+          },
+          "children": []
+        },
+        {
+          "name": "meta-data",
+          "attributes": {
+            "name": "com.facebook.soloader.enabled",
+            "value": "true"
+          },
+          "children": []
+        },
+        {
+          "name": "meta-data",
+          "attributes": {
+            "name": "io.sentry.auto-init",
+            "value": "false"
+          },
+          "children": []
+        },
+        {
+          "name": "provider",
+          "attributes": {
+            "authorities": "in.medveda.app.provider",
+            "exported": "false",
+            "grantUriPermissions": "true",
+            "name": "com.ReactNativeBlobUtil.Utils.FileProvider"
+          },
+          "children": [
+            {
+              "name": "meta-data",
+              "attributes": {
+                "name": "android.support.FILE_PROVIDER_PATHS",
+                "resource": "@xml/provider_paths"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "provider",
+          "attributes": {
+            "authorities": "in.medveda.app.FileSystemFileProvider",
+            "exported": "false",
+            "grantUriPermissions": "true",
+            "name": "expo.modules.filesystem.FileSystemFileProvider"
+          },
+          "children": [
+            {
+              "name": "meta-data",
+              "attributes": {
+                "name": "android.support.FILE_PROVIDER_PATHS",
+                "resource": "@xml/file_system_provider_paths"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "provider",
+          "attributes": {
+            "authorities": "in.medveda.app.ClipboardFileProvider",
+            "exported": "false",
+            "grantUriPermissions": "true",
+            "name": "expo.modules.clipboard.ClipboardFileProvider"
+          },
+          "children": [
+            {
+              "name": "meta-data",
+              "attributes": {
+                "name": "expo.modules.clipboard.CLIPBOARD_FILE_PROVIDER_PATHS",
+                "resource": "@xml/clipboard_provider_paths"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "service",
+          "attributes": {
+            "exported": "false",
+            "name": "expo.modules.notifications.service.ExpoFirebaseMessagingService"
+          },
+          "children": [
+            {
+              "name": "intent-filter",
+              "attributes": {
+                "priority": "-1"
+              },
+              "children": [
+                {
+                  "name": "action",
+                  "attributes": {
+                    "name": "com.google.firebase.MESSAGING_EVENT"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "receiver",
+          "attributes": {
+            "enabled": "true",
+            "exported": "false",
+            "name": "expo.modules.notifications.service.NotificationsService"
+          },
+          "children": [
+            {
+              "name": "intent-filter",
+              "attributes": {
+                "priority": "-1"
+              },
+              "children": [
+                {
+                  "name": "action",
+                  "attributes": {
+                    "name": "expo.modules.notifications.NOTIFICATION_EVENT"
+                  },
+                  "children": []
+                },
+                {
+                  "name": "action",
+                  "attributes": {
+                    "name": "android.intent.action.BOOT_COMPLETED"
+                  },
+                  "children": []
+                },
+                {
+                  "name": "action",
+                  "attributes": {
+                    "name": "android.intent.action.REBOOT"
+                  },
+                  "children": []
+                },
+                {
+                  "name": "action",
+                  "attributes": {
+                    "name": "android.intent.action.QUICKBOOT_POWERON"
+                  },
+                  "children": []
+                },
+                {
+                  "name": "action",
+                  "attributes": {
+                    "name": "com.htc.intent.action.QUICKBOOT_POWERON"
+                  },
+                  "children": []
+                },
+                {
+                  "name": "action",
+                  "attributes": {
+                    "name": "android.intent.action.MY_PACKAGE_REPLACED"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "activity",
+          "attributes": {
+            "excludeFromRecents": "true",
+            "exported": "false",
+            "launchMode": "standard",
+            "name": "expo.modules.notifications.service.NotificationForwarderActivity",
+            "noHistory": "true",
+            "taskAffinity": "",
+            "theme": "@android:style/Theme.Translucent.NoTitleBar"
+          },
+          "children": []
+        },
+        {
+          "name": "activity",
+          "attributes": {
+            "exported": "false",
+            "launchMode": "singleTop",
+            "name": "expo.modules.webbrowser.BrowserProxyActivity",
+            "taskAffinity": ".webContainer",
+            "theme": "@android:style/Theme.Translucent.NoTitleBar"
+          },
+          "children": []
+        },
+        {
+          "name": "receiver",
+          "attributes": {
+            "exported": "true",
+            "name": "com.google.firebase.iid.FirebaseInstanceIdReceiver",
+            "permission": "com.google.android.c2dm.permission.SEND"
+          },
+          "children": [
+            {
+              "name": "intent-filter",
+              "attributes": {},
+              "children": [
+                {
+                  "name": "action",
+                  "attributes": {
+                    "name": "com.google.android.c2dm.intent.RECEIVE"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "meta-data",
+              "attributes": {
+                "name": "com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED",
+                "value": "true"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "service",
+          "attributes": {
+            "directBootAware": "true",
+            "exported": "false",
+            "name": "com.google.firebase.messaging.FirebaseMessagingService"
+          },
+          "children": [
+            {
+              "name": "intent-filter",
+              "attributes": {
+                "priority": "-500"
+              },
+              "children": [
+                {
+                  "name": "action",
+                  "attributes": {
+                    "name": "com.google.firebase.MESSAGING_EVENT"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "service",
+          "attributes": {
+            "directBootAware": "true",
+            "exported": "false",
+            "name": "com.google.firebase.components.ComponentDiscoveryService"
+          },
+          "children": [
+            {
+              "name": "meta-data",
+              "attributes": {
+                "name": "com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar",
+                "value": "com.google.firebase.components.ComponentRegistrar"
+              },
+              "children": []
+            },
+            {
+              "name": "meta-data",
+              "attributes": {
+                "name": "com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar",
+                "value": "com.google.firebase.components.ComponentRegistrar"
+              },
+              "children": []
+            },
+            {
+              "name": "meta-data",
+              "attributes": {
+                "name": "com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar",
+                "value": "com.google.firebase.components.ComponentRegistrar"
+              },
+              "children": []
+            },
+            {
+              "name": "meta-data",
+              "attributes": {
+                "name": "com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar",
+                "value": "com.google.firebase.components.ComponentRegistrar"
+              },
+              "children": []
+            },
+            {
+              "name": "meta-data",
+              "attributes": {
+                "name": "com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar",
+                "value": "com.google.firebase.components.ComponentRegistrar"
+              },
+              "children": []
+            },
+            {
+              "name": "meta-data",
+              "attributes": {
+                "name": "com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar",
+                "value": "com.google.firebase.components.ComponentRegistrar"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "meta-data",
+          "attributes": {
+            "name": "com.google.android.play.billingclient.version",
+            "value": "8.3.0"
+          },
+          "children": []
+        },
+        {
+          "name": "activity",
+          "attributes": {
+            "configChanges": "keyboard|keyboardHidden|screenLayout|screenSize|orientation",
+            "exported": "false",
+            "name": "com.android.billingclient.api.ProxyBillingActivity",
+            "theme": "@android:style/Theme.Translucent.NoTitleBar"
+          },
+          "children": []
+        },
+        {
+          "name": "activity",
+          "attributes": {
+            "configChanges": "keyboard|keyboardHidden|screenLayout|screenSize|orientation",
+            "exported": "false",
+            "name": "com.android.billingclient.api.ProxyBillingActivityV2",
+            "theme": "@android:style/Theme.Translucent.NoTitleBar"
+          },
+          "children": []
+        },
+        {
+          "name": "activity",
+          "attributes": {
+            "exported": "false",
+            "name": "com.google.android.gms.common.api.GoogleApiActivity",
+            "theme": "@android:style/Theme.Translucent.NoTitleBar"
+          },
+          "children": []
+        },
+        {
+          "name": "provider",
+          "attributes": {
+            "authorities": "in.medveda.app.firebaseinitprovider",
+            "directBootAware": "true",
+            "exported": "false",
+            "initOrder": "100",
+            "name": "com.google.firebase.provider.FirebaseInitProvider"
+          },
+          "children": []
+        },
+        {
+          "name": "uses-library",
+          "attributes": {
+            "name": "androidx.window.extensions",
+            "required": "false"
+          },
+          "children": []
+        },
+        {
+          "name": "uses-library",
+          "attributes": {
+            "name": "androidx.window.sidecar",
+            "required": "false"
+          },
+          "children": []
+        },
+        {
+          "name": "service",
+          "attributes": {
+            "directBootAware": "true",
+            "exported": "false",
+            "name": "androidx.room.MultiInstanceInvalidationService"
+          },
+          "children": []
+        },
+        {
+          "name": "provider",
+          "attributes": {
+            "authorities": "in.medveda.app.SentryInitProvider",
+            "exported": "false",
+            "name": "io.sentry.android.core.SentryInitProvider"
+          },
+          "children": []
+        },
+        {
+          "name": "provider",
+          "attributes": {
+            "authorities": "in.medveda.app.SentryPerformanceProvider",
+            "exported": "false",
+            "initOrder": "200",
+            "name": "io.sentry.android.core.SentryPerformanceProvider"
+          },
+          "children": []
+        },
+        {
+          "name": "provider",
+          "attributes": {
+            "authorities": "in.medveda.app.androidx-startup",
+            "exported": "false",
+            "name": "androidx.startup.InitializationProvider"
+          },
+          "children": [
+            {
+              "name": "meta-data",
+              "attributes": {
+                "name": "androidx.emoji2.text.EmojiCompatInitializer",
+                "value": "androidx.startup"
+              },
+              "children": []
+            },
+            {
+              "name": "meta-data",
+              "attributes": {
+                "name": "androidx.lifecycle.ProcessLifecycleInitializer",
+                "value": "androidx.startup"
+              },
+              "children": []
+            },
+            {
+              "name": "meta-data",
+              "attributes": {
+                "name": "androidx.profileinstaller.ProfileInstallerInitializer",
+                "value": "androidx.startup"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "meta-data",
+          "attributes": {
+            "name": "com.google.android.gms.version",
+            "value": "@integer/google_play_services_version"
+          },
+          "children": []
+        },
+        {
+          "name": "receiver",
+          "attributes": {
+            "directBootAware": "false",
+            "enabled": "true",
+            "exported": "true",
+            "name": "androidx.profileinstaller.ProfileInstallReceiver",
+            "permission": "android.permission.DUMP"
+          },
+          "children": [
+            {
+              "name": "intent-filter",
+              "attributes": {},
+              "children": [
+                {
+                  "name": "action",
+                  "attributes": {
+                    "name": "androidx.profileinstaller.action.INSTALL_PROFILE"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "intent-filter",
+              "attributes": {},
+              "children": [
+                {
+                  "name": "action",
+                  "attributes": {
+                    "name": "androidx.profileinstaller.action.SKIP_FILE"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "intent-filter",
+              "attributes": {},
+              "children": [
+                {
+                  "name": "action",
+                  "attributes": {
+                    "name": "androidx.profileinstaller.action.SAVE_PROFILE"
+                  },
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "intent-filter",
+              "attributes": {},
+              "children": [
+                {
+                  "name": "action",
+                  "attributes": {
+                    "name": "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+                  },
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "service",
+          "attributes": {
+            "exported": "false",
+            "name": "com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+          },
+          "children": [
+            {
+              "name": "meta-data",
+              "attributes": {
+                "name": "backend:com.google.android.datatransport.cct.CctBackendFactory",
+                "value": "cct"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "service",
+          "attributes": {
+            "exported": "false",
+            "name": "com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService",
+            "permission": "android.permission.BIND_JOB_SERVICE"
+          },
+          "children": []
+        },
+        {
+          "name": "receiver",
+          "attributes": {
+            "exported": "false",
+            "name": "com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

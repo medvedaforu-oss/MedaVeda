@@ -1,0 +1,8 @@
+{
+  "pass_all": false,
+  "hosted_operations": 0,
+  "ledger_predecessor_names_only_standin": true,
+  "real_94_predecessor_schema_clone": true,
+  "original_functional_suites_reused_not_rerun": true,
+  "local_postgres_stopped": false
+}

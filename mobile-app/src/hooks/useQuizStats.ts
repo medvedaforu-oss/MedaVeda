@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "../config/supabase";
 import { getAuthEpoch, getCurrentUser, subscribeAuthUser } from "../services/authState";
 import { logError } from "../utils/logger";
+import { subscribeQuizProgress } from "../services/quizProgressEvents";
 
 type Attempt = {
   id: string;
@@ -21,20 +22,29 @@ export default function useQuizStats() {
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState(EMPTY);
   const [error, setError] = useState<string | null>(null);
-  const lifecycle = useRef({ mounted: false, request: 0 });
+  const lifecycle = useRef({ mounted: false, request: 0, timer: undefined as ReturnType<typeof setTimeout> | undefined });
 
   const loadStats = useCallback(async () => {
+    clearTimeout(lifecycle.current.timer);
     const request = ++lifecycle.current.request;
     const uid = getCurrentUser()?.id;
     const epoch = getAuthEpoch();
     const current = () => lifecycle.current.mounted && request === lifecycle.current.request &&
       epoch === getAuthEpoch() && uid === getCurrentUser()?.id;
     if (!current()) return;
+    const timer = setTimeout(() => {
+      if (current()) {
+        setError("Study statistics timed out. Try again."); setLoading(false);
+        lifecycle.current.request++; // Ignore an eventual response from this read.
+      }
+    }, 15000);
+    lifecycle.current.timer = timer;
     setLoading(true);
     setError(null);
     if (!uid) {
       setStats(EMPTY);
       setLoading(false);
+      clearTimeout(timer);
       return;
     }
     try {
@@ -121,6 +131,7 @@ export default function useQuizStats() {
       logError("useQuizStats: failed to load stats", err);
       setError("Could not load your progress. Pull down to try again.");
     } finally {
+      clearTimeout(timer);
       if (current()) setLoading(false);
     }
   }, []);
@@ -134,11 +145,16 @@ export default function useQuizStats() {
       void loadStats();
     };
     const unsubscribe = subscribeAuthUser(onOwnerChange);
+    const unsubscribeProgress = subscribeQuizProgress(owner => {
+      if (owner === getCurrentUser()?.id) void loadStats();
+    });
     void loadStats();
     return () => {
       state.mounted = false;
       state.request++;
+      clearTimeout(state.timer);
       unsubscribe();
+      unsubscribeProgress();
     };
   }, [loadStats]);
 

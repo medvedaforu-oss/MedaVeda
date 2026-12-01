@@ -1,0 +1,3 @@
+{
+  "query": "BEGIN READ ONLY; SET LOCAL statement_timeout='15s'; SET LOCAL lock_timeout='2s';\nSELECT id,name,public,file_size_limit,allowed_mime_types FROM storage.buckets ORDER BY id;\nROLLBACK;"
+}

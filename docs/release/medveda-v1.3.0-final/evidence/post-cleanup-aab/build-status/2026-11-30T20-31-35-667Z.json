@@ -1,0 +1,38 @@
+{
+  "observed_at": "2026-11-30T20:31:35.667Z",
+  "build": {
+    "id": "0e4074b0-0b68-47be-8030-c67cd88ba959",
+    "status": "IN_PROGRESS",
+    "platform": "ANDROID",
+    "buildProfile": "play-billing-production",
+    "appIdentifier": "in.medveda.app",
+    "appVersion": "1.3.0",
+    "appBuildVersion": "18",
+    "createdAt": "2026-11-30T19:50:31.076Z",
+    "updatedAt": "2026-11-30T20:19:10.431Z",
+    "completedAt": null,
+    "queuePosition": null,
+    "estimatedWaitTimeLeftSeconds": null,
+    "app": {
+      "id": "2d642c70-8ec1-4d7b-a388-2f2f99e8a8df",
+      "slug": "ayurpulse",
+      "ownerAccount": {
+        "name": "ganeshp0305",
+        "__typename": "Account"
+      },
+      "__typename": "App"
+    },
+    "error": null,
+    "artifacts": {
+      "buildUrl": null,
+      "applicationArchiveUrl": null,
+      "buildArtifactsUrl": null,
+      "__typename": "BuildArtifacts"
+    },
+    "logFiles": [
+      "https://storage.googleapis.com/eas-workflows-production/logs/2d642c70-8ec1-4d7b-a388-2f2f99e8a8df/0e4074b0-0b68-47be-8030-c67cd88ba959/2026-11-30T20%3A19%3A05Z-ebaa2202-9720-4583-bfd5-883b2e0caae7.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=www-production%40exponentjs.iam.gserviceaccount.com%2F20261130%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261130T203135Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=80a69329ad21e5d9382b3be6b9eb4ded0e7b83b0a1e5fc66ae37aec26a0c2176201b10997ac37229174c1134efc9955b0d46e627018c88628cbccf6c37a39607b9875b8e19b41011a2014f50a3f4085e535f7248e1799b3797adc0fd8bb4ffddd0703a47a1cb4f24d952759f74256f0c79f690e7ae1d7a001fd89b46745e696e44ab01ef70f02ed18f7a6f23695c377bb791afeee0cec4c749b6c4ac0613bec96d7d78df5ac9ca91a3db122de53a234e4e1bcc18fdca49be2c071d90fc71cf39a6d72a9ba5ba4bc23070d0d7e7da0b2936ad30ab8a0bf3a9481e95828bacda0459cdd7e43e5e5f75a50e286ae87820fdba348d2b9edec71eeda4766cc72076a3"
+    ],
+    "metrics": null,
+    "__typename": "Build"
+  }
+}

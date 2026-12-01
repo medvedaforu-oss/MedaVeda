@@ -1,4 +1,4 @@
-import { ActivityIndicator, Platform, Text, View } from 'react-native';
+import { ActivityIndicator, Platform, ScrollView, Text, View } from 'react-native';
 import { COLORS } from '../../theme/colors';
 import { shareLink } from '../sharing/shareLink';
 import { paperShareMessage, paperShareUrl } from './questionPaperLinks';
@@ -15,12 +15,13 @@ export default function PaperReaderToolbar({ title, pdf }: {
     if (!pdf.value || !pdf.isCurrent()) return;
     await shareLink(title, paperShareMessage(pdf.paperId, title), paperShareUrl(pdf.paperId));
   };
-  return <View style={paperStyles.toolbar}>
+  return <ScrollView style={{maxHeight:"50%",flexGrow:0}} contentContainerStyle={paperStyles.toolbar}>
     <View style={paperStyles.actions}>
       <PaperButton title={pdf.busy ? 'Downloading paper' : 'Download paper'}
         disabled={disabled} onPress={() => void pdf.download()} />
       <PaperButton title="Share paper link" secondary disabled={disabled || !shareSupported} onPress={() => void share()} />
     </View>
+    {pdf.busy && <PaperButton title="Cancel download" secondary onPress={pdf.cancelDownload} />}
     {!!pdf.error && <View style={paperStyles.notice}>
       <Text accessibilityRole="alert" style={paperStyles.error}>{pdf.error}</Text>
       <PaperButton title="Retry" onPress={pdf.retry} disabled={pdf.loading || pdf.busy} />
@@ -28,7 +29,7 @@ export default function PaperReaderToolbar({ title, pdf }: {
     {!!pdf.status && !pdf.error && <View style={paperStyles.notice}>
       <Text accessibilityLiveRegion="polite" style={paperStyles.status}>{pdf.status}</Text>
     </View>}
-  </View>;
+  </ScrollView>;
 }
 
 export function PaperReaderLoading() {

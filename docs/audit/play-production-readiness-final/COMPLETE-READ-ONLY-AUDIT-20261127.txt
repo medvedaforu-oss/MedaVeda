@@ -1,0 +1,1486 @@
+MEDVEDA — CONSOLIDATED MOBILE AND CONNECTED BACKEND AUDIT
+2026-11-27 UTC | READ-ONLY SOURCE, LOCAL TEST AND ARTIFACT REVIEW
+Repository: /home/ganeshp8545/AyurPulse
+HEAD: dbae295073f6e62a8e4fc3d50e3e8983d34a4bc6
+
+A. EXECUTIVE SUMMARY AND EVIDENCE BOUNDARIES
+
+Overall decision: NO-GO for a production Google Play release or enabling paid
+checkout on the strength of this repository alone. Hosted operational readiness
+is UNKNOWN. The retained AAB is a standalone license-testing candidate, not a
+reviewed production Play billing distribution.
+
+CONFIRMED: the current C4.1 source is materially newer than the earlier REPORT.txt.
+It adds explicit server-selected order lanes, cross-lane denial and locked SQL
+settlement checks. The earlier report's statement that the current general
+verifier never checks test receipts is obsolete for this working tree. The fix
+is nevertheless a local candidate: its schema is absent from the latest stored
+migration ledger and the prepared deployment manifest has become stale.
+
+CONFIRMED: five migrations are pending relative to the latest complete LOCAL
+ledger capture: 98 local migration files minus 93 captured versions. Four are
+untracked candidates; one is a tracked Question Paper public-catalog migration.
+This is a LOCAL/REPOSITORY-ONLY comparison, NOT today's live pending count.
+
+Additional source findings include shared referral/wallet effects from the
+standalone Play test lane, checkout stalls when native dispatch returns without
+a listener callback, incomplete C4.1 SQL test integration, hidden resource errors,
+and a purchase-history destination that cannot open purchased content. No new
+Critical exploit was demonstrated. That does not certify the system secure.
+
+Fresh checks: 227/229 commands passed. Two commands failed on nested Node process
+execution with EPERM; all 30 suites in the failed aggregate wrapper passed when
+executed independently by the same source-check runner. Cached Deno unit tests:
+63 passed, zero failed. Focused Play boundary harness: 153 cases passed. These
+are synthetic/local results, not hosted Google Play acceptance.
+
+Artifact: existing MedVeda 1.2.3 versionCode 17, SHA-256
+ a96195c247bb9c727c9f1d8f461e0fae3721737880ae114e6412b20cdd2b4e94
+retains matching source provenance for all 316 manifest paths. Static bundle,
+ELF alignment and signature checks passed. No AAB was built. Backend-only work
+does not require replacing it. A client fix for the checkout findings, or an
+actual production Play distribution, WOULD require a new artifact: this one's
+OTA is disabled. Code 17's availability and registered upload signer remain
+NOT VERIFIED.
+
+Method and preservation
+-----------------------
+The audit inventoried 47 screen implementation files, 42 registered stack routes,
+two root availability gates, all 26 local Edge Function entrypoints, their shared
+helpers and workers, mobile/admin callers, local migrations, relevant SQL/test
+runners, release configuration and retained deployment/artifact metadata.
+Source review followed actual callers through repositories/RPCs/handlers rather
+than treating UI presence or Markdown as a functional test. Every screen has an
+entry below. Platform variants and conditional payment routes are explicit.
+
+A baseline SHA-256 snapshot covered 1,564 Git-visible tracked/nonignored untracked
+files before checks. Existing source, configuration, tests, migrations, reports,
+archives and uncommitted work were preserved. A final preservation check is at
+the end. The only intended repository addition is this consolidated report.
+Temporary test outputs are under /tmp/medveda-complete-audit-checks and /tmp;
+these are diagnostic logs, not additional audit reports.
+
+No production/staging connection, provider network call, real purchase, secret
+readout/change, sales switch, catalog write, migration application, deployment,
+commit, dependency installation, AAB build or remediation was performed. No
+staging environment was started or contacted. Source tests concerning staging
+only evaluate synthetic configuration. Database replay/concurrency runners were
+NOT executed because they create/drop databases, apply migrations and/or mutate
+fixtures, outside this read-only instruction. Native/browser visual acceptance
+was not performed. "Complete" here describes repository scope, not complete
+runtime/device/hosted verification or proof of absence of vulnerabilities.
+
+Evidence labels throughout
+--------------------------
+CONFIRMED = observed source, a fresh local check, or a specifically dated local
+capture. A dated capture confirms what it records, not current hosted state.
+LIKELY / inferred = a reasoned consequence not exercised end-to-end here.
+NOT VERIFIED = requires unavailable/unauthorized live, account, device or DB
+inspection, or a test that this audit intentionally did not run.
+
+B. PRIORITIZED FINDINGS
+
+HIGH H01 — C4.1 and purchase-history deployment dependencies are not reconciled
+Status: CONFIRMED local dependency mismatch; current hosted exposure NOT VERIFIED.
+Evidence:
+  supabase/functions/create-play-order/index.ts:27 (three-argument lane RPC)
+  supabase/functions/create-standalone-play-order/index.ts:34
+  supabase/functions/verify-play-purchase/index.ts:23,78
+  supabase/functions/verify-standalone-play-purchase/index.ts:34,83
+  supabase/migrations/20261127090000_play_order_lane_isolation.sql:6,33,69,79,84,116
+  mobile-app/src/repositories/purchasesRepository.ts:17
+  supabase/migrations/20261126190000_private_purchase_history.sql:4
+  build/medveda-final-source-20261126/owner-completion/hosted-definitions.json
+    (93 captured migration_versions; none of the five listed in E)
+  docs/audit/play-production-readiness-20261126/deployment-manifest.json:1
+    (hosted_deployment_performed=false; prepared hashes, not a deployment receipt).
+Fresh hash comparison finds all six function dependency bundles differ from that
+prepared manifest: four endpoint files and/or their googlePlay.ts dependency.
+Impact: code before schema cannot read the lane/call its overload; schema before
+old code rejects old creation/settlement signatures. The bundled client requires
+the history RPC without a fallback. An old hosted verifier cannot be assumed to
+have the local C4.1 boundary. Legacy NULL-lane orders deliberately stop settlement.
+Recommended fix: prepare a reviewed, exact schema/function rollout and rollback
+plan; reconcile actual ledger, function hashes and client compatibility through
+an independently authorized production read. Adjudicate outstanding legacy
+payments separately. Do not infer order provenance or blindly apply all files.
+Refresh the review/deployment manifest after the final source is decided.
+
+HIGH H02 — Standalone test payments can reach shared referral and wallet effects
+Status: CONFIRMED conditional source path; financial activity/flags NOT VERIFIED.
+Evidence:
+  supabase/functions/verify-standalone-play-purchase/index.ts:51,83
+  supabase/migrations/20261127090000_play_order_lane_isolation.sql:79,109
+  supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql:879,883,890,894,914
+The candidate wrapper delegates to the unchanged shared settlement body. That
+body inserts into public.payments/public.purchases, records first-purchase
+identity, qualifies public.referrals and can insert public.wallet_ledger credits.
+It does not exclude standalone_test. The beneficiary check only requires an
+unblocked referrer, not a standalone tester. Actual credit requires a qualifying
+first purchase and the existing referral/phone/settings gates; this is NOT an
+unconditional unauthenticated money-minting exploit.
+Impact: allowlisted license testers can generate business/referral effects in
+shared data and potentially credit a non-tester. Test entitlements also count
+in normal ownership/history/analytics and can consume first-purchase eligibility.
+C4.1 isolates endpoint provenance; it does not isolate all downstream effects.
+Recommended fix: explicitly review the desired test-data policy and prevent
+standalone receipts from creating spendable production referral value or changing
+production first-purchase eligibility. Use service-enforced classification and
+appropriate isolated records/eligibility rules; do not weaken the tester gate.
+Add SQL assertions for referral/wallet/identity effects in both lanes. No financial
+record or policy was changed in this audit.
+
+HIGH H03 — Native dispatch can leave checkout indefinitely busy; orphaned hints
+have no user-visible recovery outcome
+Status: CONFIRMED fresh synthetic reproduction and source; device frequency UNKNOWN.
+Evidence:
+  mobile-app/src/services/playBillingCore.ts:424-439,463,509-548,168
+  mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:69-83,91
+A resolved requestPurchase result is only passed to observeActiveReceipt; it is
+not verified through handlePurchase. If no update/error callback arrives, the
+function returns, clears its deadline, and emits no pending/success/error event.
+The screen keeps busy=true. This holds for an empty result and for a returned
+paid receipt without the update callback.
+Fresh probe using the repository's actual factory and existing synthetic ports:
+  empty-native-return: nativeCalls=1, verificationCalls=0, events=[], timers=0,
+    durableHints=1;
+  receipt-return-without-update-listener: same result;
+  orphaned-hint-no-native-receipt: restore summary all zero, hint remains,
+    createPlayOrder for another product rejects "awaiting confirmation".
+Impact: the student can be stuck on Awaiting Google Play, and a process-death /
+ambiguous attempt with no native receipt can block every subsequent Play checkout
+without an actionable restore result. Resume may recover a real receipt, but an
+all-zero summary does not explain a retained unresolved attempt.
+Recommended fix: process returned receipts through the same idempotent verifier,
+provide a bounded pending/support state when callbacks do not resolve dispatch,
+and expose unresolved attempts with an owner-bound check/support path. Preserve
+ambiguous paid attempts; do NOT clear hints merely because no receipt is returned.
+Add regression cases for callback loss, empty returns, restart and missing receipts.
+
+HIGH H04 — C4.1 SQL regression coverage is not wired into the current DB runner;
+existing fixtures still call the now-denied signatures
+Status: CONFIRMED source contracts; full DB suite NOT RUN.
+Evidence:
+  supabase/tests/run-all.sh:27-31,34,49-62
+  supabase/tests/play_order_lane_checks.sql:1,6,17,24,57,86,104
+  supabase/tests/play_duplicate_settlement_checks.sql:7-16
+  supabase/tests/play_entitlement_snapshot_checks.sql:14,18
+  supabase/tests/play-settlement-concurrency-local.py:9,30,36
+  supabase/migrations/20261127090000_play_order_lane_isolation.sql:69-74,116-124
+  .github/workflows/ci.yml:128
+The runner replays every migration, including the candidate, but never invokes
+play_order_lane_checks.sql. Existing tests still expect the old lane-less creator
+and settler to do real work, while the candidate intentionally returns
+play_order_lane_required. LIKELY: replaying all current migrations then these
+fixtures will fail; the old green DB logs predate this contract change.
+Independently, CI supplies PGHOST=127.0.0.1 while the newly invoked concurrency
+runner explicitly requires /tmp/ Unix sockets. That guard rejects CI's config
+before a SQL operation. This is separate from sandbox Node EPERM failures.
+Impact: local mock passes cannot substantiate SQL locking/grants/immutability;
+current CI cannot establish the claimed complete DB regression result.
+Recommended fix: integrate the lane assertions, update fixtures to explicit lanes
+while retaining old-signature negative tests, and align CI's disposable DB
+transport with runner guards. Under separate authorization, execute the updated
+SQL and independent-session race tests before rollout. No tests were edited.
+
+HIGH H05 — Play recovery jobs were inactive in the latest stored scheduler capture
+Status: CONFIRMED dated local evidence; current scheduler state NOT VERIFIED.
+Evidence:
+  build/medveda-final-source-20261126/owner-completion/scheduler-verification.json
+    play-catalog-sync, play-consume, play-reconcile, play-voids: active=false;
+    captured Razorpay compensation job active, scheduled HTTP 200 processed=0.
+  supabase/functions/play-payment-worker/index.ts:114-149,192-267,291-336
+  supabase/functions/sync-play-catalog/index.ts:84-89
+  supabase/migrations/20261015100000_play_payment_jobs.sql:40
+Impact if unchanged: failed server consumption is not recovered on schedule,
+void/refund reconciliation lags, and catalog tiers may expire/be unavailable.
+An installed worker source or old ACTIVE deployment does not establish job health.
+The separate Razorpay compensation observation proves no Play recovery behavior.
+Recommended fix: before any authorized checkout acceptance, inspect only the
+relevant hosted jobs, queues, leases, cron/Edge secret agreement and provider
+permissions. Prepare an exact owner-reviewed operational plan; do not turn on
+sales/jobs/catalog writes as part of an audit. Verify recovery after a controlled
+failure with a licensed test account in a separately authorized test exercise.
+
+MEDIUM M01 — Token privacy and maximum-token persistence depend on pending DDL
+Status: CONFIRMED local schema sequence; actual hosted grants/token lengths UNKNOWN.
+Evidence:
+  supabase/migrations/20260927110000_f8_revoke_excess_grants.sql:9-15,26
+  supabase/migrations/20261012100000_google_play_ucb.sql:78,82-93
+  supabase/migrations/20261126190100_private_payment_tokens.sql:4-15
+  supabase/migrations/20261126190200_play_token_digest_indexes.sql:5-18
+  supabase/functions/verify-play-purchase/index.ts:20
+  supabase/functions/verify-standalone-play-purchase/index.ts:31
+Before the pending privacy migration, the sequence retains table-level SELECT
+for authenticated owner/admin readers; RLS protects rows, not token columns.
+The candidate removes purchase_token/external_transaction_token from client
+SELECT. Existing clients' select('*') compatibility must be checked first.
+The verifier accepts opaque tokens up to 4096 characters, but pre-candidate
+uniqueness indexes use raw text btrees. LIKELY: sufficiently long incompressible
+tokens can exceed PostgreSQL's index-entry limit, preventing settlement. The
+pending fixed-size digest indexes address that class, but hosted use is UNKNOWN.
+Recommended fix: review old client projections and shared-provider impact,
+validate role/column grants and long-token persistence with real PostgreSQL,
+and roll out only reviewed missing DDL. Never expose tokens to diagnose it.
+This audit did not demonstrate cross-user token access or forged receipt grants.
+
+MEDIUM M02 — "My Purchases" is a history-only destination despite access prompts
+Status: CONFIRMED source journey.
+Evidence:
+  mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:57,94
+  mobile-app/src/screens/home/HomeScreen.tsx:184,396,416
+  mobile-app/src/screens/purchases/MyPurchasesScreen.tsx:79-84,104-139
+The checkout says "Open My Purchases to access your content" and owned packages
+route there. Its rows render Views/Text only: no content-opening handler and no
+per-order status/retry/support control. Restore runs on focus and ignores pending
+and failed counts; it reloads only if confirmed>0. Pull-to-refresh is absent.
+Impact: the post-purchase path ends at a receipt, and unresolved billing recovery
+can be invisible. Students must rediscover Notes through academic browsing.
+Recommended fix: add validated owner-scoped scope/content destinations and an
+explicit restore/status result with safe retry/support. Preserve history-only
+records for deleted/unavailable content, without using receipt existence as access.
+
+MEDIUM M03 — Several Home failures are rendered as legitimate empty content
+Status: CONFIRMED source branch behavior.
+Evidence:
+  mobile-app/src/hooks/useDashboardResource.ts:34-38,63-65
+  mobile-app/src/screens/home/HomeScreen.tsx:87,101,103-111,328-375,423
+The resource hook returns errors, but year-products, latest chapters, recommended
+chapters, recent activity and notifications omit them when destructuring. Initial
+failures therefore produce "No ... available", "No new updates", personalized
+empty copy, or an absent section. Years/purchases/stats do have visible error paths.
+Impact: outages are mistaken for missing catalog or personal activity; individual
+sections have no error-specific retry. Pull-to-refresh exists but cannot explain
+which request failed.
+Recommended fix: display each section's error/stale state and retry using its
+existing resource error/refresh API; distinguish zero data from failed data.
+
+MEDIUM M04 — Profile/edit-profile requests fail silently and stats can show zero
+Status: CONFIRMED source behavior; rendered-device appearance NOT VERIFIED.
+Evidence:
+  mobile-app/src/screens/profile/ProfileScreen.tsx:41-55,112-121
+  mobile-app/src/screens/profile/EditProfileScreen.tsx:44-55,79-95
+  mobile-app/src/hooks/useQuizStats.ts:22-24,120-125
+Profile only logs profile-fetch errors and renders stats without stats.loading or
+stats.error. Edit Profile logs its initial failure then shows a partially populated
+form with no retry warning. Name is saved to Auth metadata and profiles separately,
+so partial failure can also leave differing display values (LIKELY consequence).
+Impact: unavailable progress can look like zero achievement; account fields may
+appear missing and the user may unknowingly overwrite from an incomplete form.
+Recommended fix: expose loading/error/stale states with retry and disable saves
+until authoritative initial data loads; report and recover partial profile saves.
+
+MEDIUM M05 — Question Paper loading/export lacks bounded stall recovery
+Status: CONFIRMED absence of application deadlines; stalled-runtime behavior inferred.
+Evidence:
+  mobile-app/src/features/question-papers/service.ts:40
+  mobile-app/src/features/question-papers/usePaperResource.ts:18-25
+  mobile-app/src/features/question-papers/usePaperPdf.ts:29-46
+  mobile-app/src/features/question-papers/download.native.ts:15
+  mobile-app/src/features/question-papers/screens/QuestionPaperPdfScreen.native.tsx:16-24
+  mobile-app/src/features/question-papers/PaperReaderToolbar.tsx:11,24-26
+Neither the signing call nor native download/render has the bounded fallback
+used by Notes (secureNotesService.ts:48; PdfViewerScreen.native.tsx:140).
+Loading hides normal content; download-busy disables retry. cancelDownload is
+returned by the hook but not exposed by the toolbar.
+Impact: a hung sign/read/render/export can leave a spinner or disabled controls
+until navigation/resume; a real long-running native call was NOT exercised.
+Recommended fix: add generation-safe deadlines, actionable retry/cancel and
+bounded native-viewer fallback; retain valid export authority across the folder
+picker and avoid classifying permission handoff as an account change.
+
+MEDIUM M06 — Upload authorization treats a missing MFA policy row as MFA off
+Status: CONFIRMED source; occurrence/current policy NOT VERIFIED.
+Evidence:
+  supabase/functions/upload-note-pdf/index.ts:36-45
+  supabase/functions/send-push-notification/index.ts:57-60 (stricter comparator)
+Upload throws on a query error but accepts null/malformed settings via optional
+chaining. A missing require_mfa policy therefore allows an authenticated admin
+upload without AAL2; push-send fails closed for missing/nonboolean policy.
+Impact is limited to an already authenticated admin and a missing/malformed policy
+state. No student-to-admin escalation was demonstrated.
+Recommended fix: require one well-formed MFA settings row and apply the same
+fail-closed policy to all service-role admin entrypoints. Test missing row,
+malformed policy, AAL1/AAL2 and lookup failure. Do not change the MFA switch here.
+
+MEDIUM M07 — Checkout and fixed-card layouts need small-screen/large-text acceptance
+Status: CONFIRMED layout constraints; clipping/overflow LIKELY, not visually verified.
+Evidence:
+  mobile-app/src/screens/payment/PlayOrderSummaryScreen.tsx:86-102
+  mobile-app/src/components/ProductPosterCard.tsx:11,125-135,160-165
+  mobile-app/src/components/BottomNav.tsx:192-205
+  mobile-app/App.tsx:85
+  mobile-app/src/screens/settings/SettingsScreen.tsx:208-211
+Play summary is a non-scroll View with 72px top padding and dynamic title/status
+plus two buttons; large fonts/landscape can exceed viewport height. Poster width
+is fixed at 140 and cover height at 189; tabs use a raised element with negative
+margin. Root safe area excludes top and several screens substitute fixed top
+padding. These are review targets, not proof that normal devices clip. Academic
+Year cards are full-width minHeight=80 rows, not an oversized multi-column grid.
+Recommended fix: perform 320/360dp, landscape, cutout, gesture-nav and 200% font
+acceptance, then adapt only demonstrated issues using scroll/safe-area/flexible
+sizing. Test touch and screen-reader focus independently of visual bounds.
+
+MEDIUM M08 — Financial retention promise has no demonstrated expiry operation
+Status: CONFIRMED local inventory gap; live/manual retention NOT VERIFIED.
+Evidence:
+  supabase/functions/delete-account/index.ts:17-18,64-79
+  supabase/migrations/20260921130000_account_deletion_support.sql:4
+  supabase/migrations/20261114090000_fix5_wallet_expiry_facts.sql:1009
+  build/medveda-final-source-20261126/owner-completion/scheduler-verification.json
+Account deletion anonymizes selected financial records and describes retention
+"up to 8 years". Local jobs cover analytics, sessions, identity retention, wallets
+and payment recovery; no financial eight-year expiry job was found. This does not
+prove a live external/manual process is missing, nor is it a legal assessment.
+Recommended fix: reconcile the actual retention procedure, exported/backed-up
+copies, newly added account-linked tables and support handling with disclosures.
+Document/test the approved lifecycle without deleting records during this audit.
+
+LOW L01 — Question Paper gateway JWT setting is not explicitly pinned locally
+Status: CONFIRMED config omission; authentication still present in source.
+Evidence: supabase/config.toml:1; supabase/functions/question-paper-access/handler.ts:12-18.
+Other entrypoints have explicit stanzas; question-paper-access does not. A captured
+hosted deployment has verify_jwt=true, and the handler validates the session itself.
+Impact: redeployment policy is less reproducible; this is not an unauthenticated
+PDF-access finding. Recommended fix: explicitly pin the intended gateway setting
+and keep handler checks; verify parity on a separately authorized deployment.
+
+LOW L02 — Standalone verifier retains an unreachable legacy branch
+Status: CONFIRMED source.
+Evidence: supabase/functions/verify-standalone-play-purchase/index.ts:44,49,65-78.
+The earlier guard rejects a missing purchase option; the later v1 else branch
+requires that option to be absent. Its comment promises recovery it cannot provide.
+Recommended fix: remove misleading unreachable logic or explicitly document the
+separate legacy/NULL-lane support policy. Do not bypass the test context requirement.
+
+LOW L03 — Retained failure UI describes Play Billing as retired in a Play build
+Status: CONFIRMED copy; reachability from current standalone checkout NOT VERIFIED.
+Evidence: mobile-app/src/screens/payment/PaymentFailedScreen.tsx:133-155;
+mobile-app/src/navigation/AppNavigator.tsx:220.
+The shared route remains registered and says "Google Play Billing is retired in
+this app" for provider=play, while the dedicated build now supports standalone
+Play tests. Current standalone checkout uses its own summary, so do not label
+this a demonstrated normal-checkout blocker. Recommended fix: describe historical
+orders and distribution-specific recovery accurately when this route is reached.
+
+LOW L04 — Recommendation and empty-state labels overstate behavior / expose admin copy
+Status: CONFIRMED source.
+Evidence:
+  mobile-app/src/screens/home/HomeScreen.tsx:105-106,286,365-366
+  mobile-app/src/services/chaptersService.ts:41-58
+Home passes an empty owned-ID Set to the recommendation helper, so it cannot
+exclude owned chapters as its contract describes; selection is a bounded
+course/year heuristic. The empty Academic Years message tells students to add
+a year from the admin panel. Recommended fix: use accurate study recommendations
+or pass actual ownership signals; use student-facing availability/support copy.
+
+C. COMPLETE MOBILE SCREEN AND FLOW INVENTORY
+
+Inventory status applies to SOURCE, not an assertion that a feature works on a
+device. Every entry is CONFIRMED source present; end-to-end runtime and visual
+acceptance are NOT VERIFIED unless a specific synthetic check is identified.
+Paths below are relative to mobile-app/src; numbers are source anchors.
+
+Auth / startup
+  screens/auth/SplashScreen.tsx:24 — persisted-session and recovery-link routing;
+    session lookup errors show Retry; profile/course gate follows restore.
+    Network stalls/device restart behavior requires acceptance.
+  screens/auth/LoginScreen.tsx:44 — email/mobile password sign-in, validation,
+    local lockout, busy guard, generic credential/network errors, profile backfill,
+    course selection. Mobile path uses login-with-mobile. No social sign-in is
+    promised. Server Auth policies/rates/email verification remain unverified.
+  screens/auth/RegisterScreen.tsx:26 — name/email/mobile/password/confirmation,
+    password-strength hint, optional referral, busy guard, email-confirmation
+    message and referral-save warning. Actual email delivery/deep link unverified.
+  screens/auth/ForgotPasswordScreen.tsx:13 — email/mobile recovery; account-neutral
+    response even on transport failure. This prevents enumeration but cannot
+    establish a message was sent; live SMTP and reset redirect are unverified.
+  screens/auth/ResetPasswordScreen.tsx:31 — recovery controller states, token
+    parsing, enrolled MFA challenge, password policy, save and cleanup retry.
+    Pure recovery tests pass. Gmail/browser/custom-scheme handoff unverified.
+  screens/onboarding/SelectCourseYearScreen.tsx:23 — load courses/years, independent
+    loading/error/empty/retry, stale-year request guards, save and change-course
+    confirmation. No purchase is granted by this selection. Device back during
+    onboarding/save and actual profile persistence unverified.
+  screens/update/UpdateRequiredScreen.tsx:12 — root force-update gate with store
+    link and failure alert; root uses useForceUpdate. Actual store destination,
+    hosted minimum version and resume enforcement unverified.
+  screens/maintenance/MaintenanceScreen.tsx:7 — root maintenance notice/retry.
+    Hosted switch and failure policy unverified; source startup checks pass.
+
+Home / navigation / catalog
+  screens/home/HomeScreen.tsx:61 — sectioned dashboard, current course/year,
+    progress, recent/continue study, Academic Years, Quick Access, products,
+    purchases, notifications, pull refresh and bottom navigation. M03/L04 apply.
+  navigation/AppNavigator.tsx:130 — 42 declared routes, owner-keyed protected group,
+    lazy content screens, Notes-only conditional checkout routing; auth/recovery
+    group retained; owner changes invalidate protected stack. Default header is
+    hidden; study routes explicitly show native back headers. Hardware/predictive
+    back, repeated tab stack behavior and all modals need physical testing.
+  components/BottomNav.tsx:114 — custom inline stack-based tabs, selected state,
+    accessible names, 48dp minimum height. It is not a persistent tab navigator;
+    Android Back follows visited stack history. Raised store element: M07.
+  components/SideDrawer.tsx:56 — profile/menu, referrals-gated entry, contact/share,
+    logout confirmation, social links, modal Android-close handler. No placeholder
+    button handler identified; actual installed app/browser targets unverified.
+  screens/years/YearsScreen.tsx:30 — route-validated notes/video/quiz modes; loading,
+    cached/error/retry/empty list and course-scoped year browsing.
+  screens/subjects/SubjectsScreen.tsx:23 — filter subjects; Notes goes to chapters,
+    free Videos/MCQ go directly to subject-level lists. Loading/error/empty/retry.
+  screens/chapters/ChaptersScreen.tsx:26 — filter chapters, purchase-status warning,
+    Notes shortcut or ChapterDetails, focus ownership refresh; load/empty/retry.
+  screens/details/ChapterDetailsScreen.tsx:28 — Notes, free lectures, free MCQ and
+    Notes unlock options; ownership warning and recent-activity recording.
+    Duplicated entry paths intentionally converge on the same Notes/list screens.
+  screens/store/StoreScreen.tsx:40 — year/subject Notes products, ownership,
+    stale-catalog/error/retry/empty states, gated buy buttons and bottom tabs.
+    Availability source is not evidence of active Play products. M07 fixed posters.
+  screens/search/SearchScreen.tsx:37 — debounced global search, recent searches,
+    filters, grouped results/see-all, owner-scoped cache, offline banner,
+    load/error/retry/empty and guarded content open. Results are reauthorized by
+    destination APIs; search text is disclosed as analytics data. Real scale,
+    large histories, screen-reader filters and online/offline handoff unverified.
+
+Notes / video / downloads / quizzes
+  screens/notes/NotesScreen.tsx:39 — list/search, free-preview classification,
+    purchase warnings, signed-URL opening with focus/owner guards, unlock panel,
+    sharing and free-preview download/remove. Paid Notes are ONLINE-ONLY by
+    current policy. No route-supplied unlocked flag authorizes server access.
+    Loading/error/retry/empty states present; no actual PDF entitlement tested.
+  screens/pdf/PdfViewerScreen.native.tsx:16 — validates local downloaded preview
+    and owner/7-day verification; remote signed link refresh on resume; masks on
+    account/background changes, no remote cache, TLS verification, retry and
+    45-second fallback, page count and share link. Native PDF/DRM behavior unverified.
+  screens/pdf/PdfViewerScreen.web.tsx:10 — HTTPS iframe with explicit refresh,
+    owner invalidation and error UI. Browser iframe onError cannot prove the PDF
+    successfully rendered; browser PDF handling remains unverified.
+  screens/videos/VideosScreen.tsx:31 — free subject video list/search, errors,
+    retry/pull refresh/empty and validated external YouTube/browser opening.
+    Current mobile source reads published video URLs directly, not get-video-url.
+    Playback uses another app/browser; there is no in-app paid-video entitlement.
+  screens/downloads/DownloadsScreen.tsx:43 — local storage totals/filter/list,
+    offline badge, pause/resume/retry/cancel/remove/clear confirmation. Paid Notes
+    are filtered out. Answer-stripped quiz downloads are supported in current
+    source; one-time startup cleanup removes older answer-bearing quiz files
+    (downloadManager.ts:513-522). Free Question Paper exports are a separate subsystem
+    and do NOT appear here. OS file persistence/pickers need device verification.
+  screens/quiz/TestListScreen.tsx:35 — public answer-stripped test data, loading,
+    retry/empty, share and open Quiz. Download/remove controls are wired to saveQuizForOffline/loadOfflineQuiz;
+    stored playable questions exclude answer keys. Offline attempts await server
+    grading after reconnect; an offline local score is not verified credit.
+  screens/quiz/QuizInfoScreen.tsx:16 — share-link destination information, retry,
+    owner/focus guarded load/start and fresh get_public_quiz_tests read.
+  screens/quiz/QuizScreen.tsx:48 — validates test/options, opens persisted draft,
+    answer/save retry, prior/next/question selection, time deadline, leave guard,
+    app-state persistence, locally committed submission and later verified result.
+    A client score is not promoted to verified; server RPC grades answer selections.
+    Restart/clock/background and sync race harnesses pass; physical timing not verified.
+
+Question Papers — independent free-content flow
+  features/question-papers/screens/QuestionPaperYearsScreen.tsx:10 — course-scoped
+    years; PaperLayout load/offline/empty/retry; Quick Access entry is wired.
+  features/question-papers/screens/QuestionPaperSubjectsScreen.tsx:9 — course and
+    route mismatch rejects; subject list and states through PaperLayout.
+  features/question-papers/screens/QuestionPaperSessionsScreen.tsx:11 — published
+    papers paginated at 100 rows then grouped by exam year/session/month; session
+    cards lead to PDFs. Long lists use a ScrollView/map, not virtualization;
+    real catalog size/performance unverified.
+  features/question-papers/screens/QuestionPaperPdfScreen.native.tsx:10 — short-lived
+    signed URL, TLS-checked native viewer, page label, free export and share link.
+    M05 applies. PDF export MIME/length/signature checks and cleanup present.
+  features/question-papers/screens/QuestionPaperPdfScreen.web.tsx:12 — browser
+    preview/download with link refresh; actual hosted frame/CORS/renderer unverified.
+  features/question-papers/usePaperResource.ts:6 / usePaperPdf.ts:8 — account,
+    course, focus and background invalidation; folder-picker export authority
+    intentionally survives ordinary app handoff. Signed URLs are 120-second bearer
+    capabilities, not permanently revocable sessions. Already exported free PDFs
+    stay in the user's folder; unpublish cannot erase external copies.
+
+Account / communication
+  screens/profile/ProfileScreen.tsx:29 — profile, course/year change, stats,
+    purchases/downloads/password/edit/about/contact/share/logout and referrals
+    visibility. M04 applies; default data must not be interpreted as fresh success.
+  screens/profile/EditProfileScreen.tsx:26 — name/phone normalization and account
+    change guards; phone RPC result handling. M04 partial/error states apply.
+    No SMS verification flow is implemented here; normalized phone is not proof
+    of possession. Server phone-change caps/uniqueness exist in migration source.
+  screens/profile/ChangePasswordScreen.tsx:25 — current-password reauthentication,
+    password policy, matching confirmation, busy and error handling. Actual enrolled
+    MFA/password-change and network recovery require an authorized account.
+  screens/settings/SettingsScreen.tsx:23 — reminders, Notes, rate/share/contact,
+    legal screens, logout and destructive account-deletion confirmation; deletion
+    busy state. Buttons have handlers; external targets require device checks.
+  screens/purchases/MyPurchasesScreen.tsx:67 — token-free paginated history,
+    loading/error/empty and focus restore; H01 and M02. It is not a content library.
+  screens/referral/ReferralScreen.tsx:60 — settings/profile/wallet/history, copy and
+    share referral code, terms, load/error/empty. Program-off content can preserve
+    existing balance/history. Normal menu entry hides when program disabled.
+    Availability of off-program history through that route is a usability test
+    target. H02 shared test credit and live settings remain unresolved.
+  screens/referral/ReferralTermsScreen.tsx:14 — dynamic terms/settings, external
+    terms URL with in-app fallback, error/retry; link ownership/currentness unverified.
+  screens/notifications/NotificationsScreen.tsx:31 — feed/read/archive, owner epoch,
+    loading/error/empty/retry and preferences link. Current feed is broadcast-only.
+  screens/notifications/NotificationPreferencesScreen.tsx:19 — device-local category
+    switches, save error; explains foreground/feed versus background delivery.
+    Preferences do not subscribe/unsubscribe categories on the server. Source is
+    explicit; no promise that a toggle suppresses closed-app push.
+  screens/reminder/StudyReminderScreen.tsx:36 — local daily schedule/time picker,
+    settings retry, permission denial/open settings, save errors and unsupported
+    platform states. Exact timing after reboot/DND/OS throttling unverified.
+  screens/contact/ContactScreen.tsx:51 — validated draft opens email composer,
+    preserves draft and handles no-mail-app; configured social links. Opening a
+    composer is correctly not reported as confirmed delivery.
+  screens/about/AboutScreen.tsx:16 — static brand/app information; no backend
+    functional guarantee follows. Current contact/outbound service ownership unknown.
+  screens/privacy/PrivacyScreen.tsx:16 — data/provider disclosure, retention,
+    deletion and support; linked privacyInventory.ts describes current source
+    including conditional Sentry and test-only Play. M08 operational gap applies.
+  screens/terms/TermsScreen.tsx:14 — static terms/refund/content limitations;
+    current account/Play policy acceptance and legal accuracy not assessed here.
+
+Payment variants and status routes
+  screens/payment/PlayOrderSummaryScreen.tsx:11 — selected only for play provider,
+    server quote + exact native offer, allowlisted standalone test flow, owner
+    binding, cancel/pending/success and history link. H01-H03/M02/M07 apply.
+  screens/payment/OrderSummaryScreen.tsx:34 — Razorpay variant; server quote,
+    wallet/program gates, owner/focus epochs, ambiguous confirmation and retry.
+    Not the Google Play testing route. UCB UI remains disabled in paymentProvider.
+  screens/payment/PaymentCheckoutScreen.tsx:35 — Razorpay WebView checkout, fixed
+    expected provider URLs, origin/navigation constraints, signed callback/server
+    verification, dismissal/pending handling. Real WebView/3DS/payment unverified.
+  screens/payment/PaymentSuccessScreen.tsx:17 — readback verifies owner/order and
+    access before rendering confirmed success, bounded check and history/home
+    destinations. Does not trust amount/title/navigation params as entitlement.
+  screens/payment/PaymentFailedScreen.tsx:36 — owner-bound non-Play recovery,
+    focus/resume polling, pending/terminal/auth states and support. L03 stale
+    historical Play copy; no general verifier is used by new standalone checkout.
+
+Cross-cutting flow assessment
+----------------------------
+CONFIRMED: native auth sessions are encrypted before AsyncStorage, with random
+per-write keys/generations stored in SecureStore (config/secureSessionStorage.ts:80).
+Web uses plain browser storage; that is a documented platform fallback, not native
+keystore protection. AppState drives Auth auto-refresh (config/supabase.ts:54).
+Auth epochs/owner queues protect logout/account switch and many async requests
+(services/authState.ts:16,35,99,177). A failed logout is surfaced and push cleanup
+can resume. Offline file admission fails closed if owner claim/cleanup fails.
+
+CONFIRMED: current content sharing accepts constrained branded note/quiz/paper
+links, defers behind login/course selection, re-resolves a destination under the
+current session, and routes notifications through an allowlist instead of trusting
+arbitrary params/ownership/URLs (services/notificationRouting.ts:32). App Links
+configuration exists in app.config.js:58. Domain association deployment, actual
+Android verification and all cold/warm Gmail/browser links are NOT VERIFIED.
+
+CONFIRMED: all four Quick Access actions have destinations. Free Videos/MCQ are
+subject-level; Notes are chapter-level with larger purchase scopes. No universal
+"working" label is assigned. Sharing opens a real share flow but OS/browser
+support is not proven. Legal/social/store URLs were not contacted by this audit;
+local website link checks only establish local target structure.
+
+UI: theme is deliberately dark (app.json userInterfaceStyle, theme/colors.ts:1,
+AppNavigator.tsx:98), with no implemented light theme/toggle. This is a product
+capability limit, not proof of an accidental broken light theme. Many controls
+now have labels/roles and >=44/48dp sizing; static accessibility checks pass.
+Settings/search/contact/card controls still need TalkBack traversal, selected/
+busy announcements, large font and touch testing. The input doesn't justify
+claiming specific visible clipping, bad spacing or dead buttons without rendering.
+Poster emoji covers are intentional fallback visuals; actual catalog cover data
+is not verified. Screenshot prevention is global; it is not evidence of DRM or
+protection on rooted devices/other cameras.
+
+Offline: free-preview Notes can be used under the local seven-day verification
+policy, with denial/revocation state and owner checks (offlineNoteAccess.ts:20).
+Paid Notes are online-only. Quiz drafts/answers are queued, pinned to the original
+bearer/owner and graded by submit_quiz_attempt (syncEngine.ts:124-169,175-209).
+Stale/rejected/legacy attempts are distinct. Physical airplane-mode, device time
+changes, disk full, keystore reset, process death and shared-phone logout remain
+NOT VERIFIED. No OS storage or notification permission was requested in this audit.
+
+D. GOOGLE PLAY BILLING SECURITY TRACE AND C4.1 REVIEW
+
+1. Product/catalog and price authority — CONFIRMED source
+   SQL creator selects an active, published Notes product for the authenticated
+   profile's course, verified tier <24h old, INR/IN and ready sync. C4.1 creator
+   inserts price/scope/SKU/BUY/lane atomically (lane migration:41-62). Product IDs
+   from the client are lookup keys, not authority to choose price/SKU/user/scope.
+   sync-play-catalog:44-77 checks server price validation and eligible Notes,
+   reads Google, requires an exact SKU/BUY/price approval before create/activate,
+   reads back active IN/INR BUY and uses a lease-fenced finish RPC. It will not
+   silently reprice/rotate a mismatched existing SKU. Live products/options,
+   service-account API permissions and freshness are NOT VERIFIED.
+
+2. Creation and initiation — CONFIRMED source + synthetic tests
+   Both endpoint types validate Auth.getUser and fail-closed creation limiters.
+   Sales is separately gated by purchase_settings; source defaults false, but
+   the current hosted switch is NOT VERIFIED. General creation additionally uses
+   notesChoiceAllowed. Standalone requires literal true and a wholly valid UUID
+   allowlist; caller body/header lane/test/uid/price flags grant no authority.
+   General hardcodes production; standalone hardcodes standalone_test. Both read
+   back stored lane/price/SKU/BUY before returning. User endpoints are locally
+   configured verify_jwt=true. Client selects a single standard exact-price INR
+   offer, initializes listeners before dispatch and stores owner/order hints.
+   Native Play account eligibility, license testing and price acceptance are
+   NOT VERIFIED. H03 qualifies the callback-loss behavior.
+
+3. Receipt verification — CONFIRMED source + 153 boundary cases
+   verify-play-purchase:23-36 rejects mismatched owner/product/provider/external
+   payment state and unknown/cross lanes BEFORE Google. Its v2 branch rejects
+   testPurchaseContext presence, including null/malformed markers; legacy v1
+   rejects purchaseType===0 before pending/replay. Standalone:23,41-54 requires
+   tester auth, standalone lane, BUY snapshot and a Google v2 test context.
+   Both validate completed purchase, SKU/BUY, no offer, one item/quantity, IN,
+   hashed account+order binding, refundable status and purchase time; pending
+   grants nothing. Already-consumed unpaid receipts reject. Forged JSON/native
+   success is not a verified Google receipt. No general verifier caller exists
+   in current mobile source; that endpoint is retained for eligible general
+   orders, not an alternate standalone recovery route.
+
+4. Locked atomic grant and replay — CONFIRMED design, SQL runtime NOT VERIFIED
+   Candidate lane wrapper follows wallet-party -> buyer advisory -> order-row
+   locking, validates owner/product/provider/SKU/external exclusions, then the
+   locked lane before even the paid replay shortcut (migration:94-110). Old
+   two-argument create and six-argument settle signatures deny without work.
+   Retained internal settlement is revoked from public/anon/authenticated AND
+   service_role. Only the SECURITY DEFINER wrapper can invoke it as owner.
+   Existing token uniqueness, order locks, payment/purchase transaction and
+   duplicate dispositions remain. Snapshot trigger overrides current catalog
+   scope with the immutable order scope (20261111110000:5-29); proof joins all
+   commitments (same migration:31-52). Thus a forged scope/price/uid is not a
+   source-supported grant path. H02/M01/H04 qualify remaining downstream/DDL/test
+   risks. No fresh SQL execution or hosted row-level concurrency result is claimed.
+
+5. Entitlement proof, acknowledgement/consumption — CONFIRMED source/tests
+   Verifiers re-read committed identity, including lane, require strictly true
+   play_entitlement_committed before consume, and require play_duplicate_recorded
+   before returning terminal duplicate. A duplicate charge grants no second
+   entitlement and is not consumed. Consumption failure leaves durable access and
+   guarded failed status; a concurrent consumed status is not downgraded. Client
+   does not finishTransaction as a second consumer. The implemented native
+   products are reusable one-time consumables for permanent backend Notes access;
+   there is no subscription lifecycle established here. There is no separate
+   acknowledge API call/readback asserted by this audit. Successful real provider
+   consumption/acknowledgement, including its deadline, remains NOT VERIFIED.
+
+6. Worker recovery, refunds and voids — CONFIRMED source, hosted operation UNKNOWN
+   play-payment-worker:43-55 selects paid bound Play orders only; it does not
+   settle unpaid orders or create new grants. It checks Google identity, refunds,
+   commitment proof and a fresh receipt before consume, handles consume 409 with
+   readback, and uses lease-fenced job completion/cursor advancement and bounded
+   concurrency. Void tokens are retained before reversing matching paid orders.
+   A void observed before a later settlement is checked by paid-order recovery;
+   no claim of zero revocation latency is made. report-external-transaction and
+   retained index.fix3 contain additional paid-Play consume/reconcile branches;
+   their source exists but deployment is not established by the function list.
+   They are not additional unauthenticated entitlement-creation endpoints.
+   H05 is the recorded scheduler concern. No RTDN endpoint/local RTDN setup was
+   identified; source recovery is polling/void jobs. Console RTDN status unknown.
+
+7. C4.1 legacy and unknown policy — CONFIRMED source
+   play_order_lane is nullable, no default or backfill. New Play INSERT requires
+   it; UPDATE cannot change a known lane, clear it or promote NULL to a guessed
+   lane. Unknown legacy rows remain UNKNOWN regardless of receipt version,
+   timestamps, allowlists or client hints. Owned unknown rows return 409,
+   pending=true, play_order_lane_unknown and support/do-not-pay-again before
+   Google/settlement/consume. Paid owner-scoped get_my_play_fulfillment and existing
+   paid worker recovery continue without classifying provenance. No reclassification
+   endpoint was added. This deliberately holds genuine unsettled legacy purchases
+   too; operational adjudication is an unresolved release task, not automatic
+   recovery. Standalone disable/removal also stops unpaid standalone verifier
+   access while paid commitments remain recoverable. A rejected receipt is not
+   proof no charge occurred.
+
+8. SQL assertions review — CONFIRMED prepared coverage; NOT EXECUTED
+   play_order_lane_checks.sql requires a disposable local socket DB named
+   ap_ci_* or ap_play_lane_*, wraps fixtures in BEGIN/ROLLBACK, exercises missing/
+   invalid creation lane, stored lane, UPDATE immutability, missing/invalid INSERT,
+   simulated legacy NULL and no guessed update, both cross-lane settlements with
+   no financial write, legacy committed fulfillment for owner/foreign user,
+   same-lane duplicate/replay and locked-lane paid replay denial, old API denial,
+   internal service-role exclusion and anon/authenticated entrypoint/table ACLs.
+   The superuser-only trigger disable/internal function call at lines48/73 are
+   fixture setup, not client capabilities. It does not itself run independent
+   concurrent lane sessions, prove hosted owner/grants, test long receipt tokens,
+   or assert test-lane referral/identity isolation. Same-lane grant tests mostly
+   become duplicates after seeding the legacy commitment. Add a clean same-lane
+   successful first grant and role-execution tests, not only privilege predicates.
+   H04: the runner does not execute this file and older fixtures use old signatures.
+
+9. Sensitive data / secrets / trust — CONFIRMED local safeguards, bounded evidence
+   Service-role credentials remain server references. googlePlay.ts:42-68 creates
+   OAuth assertions server-side, pins package in.medveda.app, has bounded provider
+   requests and projects/redacts diagnostic errors. No purchase token returned
+   in new client order/history projections. Authenticated users cannot directly
+   call settlement. M01 concerns schema column grants. Secret scan found zero
+   recognized patterns across 1,564 Git-visible files including decompressed
+   audit archives. This does not certify ignored credential files, historical
+   remote logs or hosted secrets; their values were not printed/verified.
+
+E. DATABASE / MIGRATIONS — EXACT LOCAL STATUS AND LIMITS
+
+LOCAL/REPOSITORY-ONLY pending count against latest complete stored ledger: FIVE.
+Local migration files: 98. Captured applied versions: 93. Captured versions absent
+from local filenames: zero. Duplicate version prefixes in local files: zero.
+Authoritative local comparison input:
+  build/medveda-final-source-20261126/owner-completion/hosted-definitions.json,
+  key migration_versions; dated 2026-11-26 evidence, not a new DB query.
+
+Absent from that ledger, in filename order:
+  1. 20261126160000_question_paper_public_catalog.sql
+     Tracked local migration; no applied version in this capture. Adds an
+     explicitly projected, published-ancestry-only metadata RPC for anon/auth.
+     It returns no PDF path or URL and confers no signed-file access. Mobile
+     signing uses the existing Question Paper endpoint, not this public RPC.
+  2. 20261126190000_private_purchase_history.sql
+     Untracked candidate. Creates auth.uid()-scoped token-free keyset history
+     RPC over shared purchases/orders (250 rows/page). Current mobile requires it.
+  3. 20261126190100_private_payment_tokens.sql
+     Untracked candidate. Shared orders/payments column SELECT tightening.
+     Changes older select('*') behavior for ALL providers, not only Play.
+  4. 20261126190200_play_token_digest_indexes.sql
+     Untracked candidate. Drops/recreates two uniqueness indexes as SHA-256
+     expression indexes; adds hash lookups; adds stored play_void_tokens digest
+     column and replaces its primary key. Physical work/locks, despite no
+     explicit historical financial-row DML.
+  5. 20261127090000_play_order_lane_isolation.sql
+     Untracked C4.1 candidate. Adds nullable constrained lane/trigger, explicit
+     creation overload, locked settlement wrapper and old-signature denial.
+
+"Pending" here means absent from a dated local ledger; it does NOT prove these
+are still unapplied today. Four candidates are also explicitly described as
+unapplied/local in current source/evidence. No production database connection was
+authorized or made. Needed to establish today's exact hosted count: current
+supabase_migrations.schema_migrations version/name rows for the intended project,
+plus actual pg_proc definitions/ACLs, pg_policy, constraints/index definitions,
+columns and bucket configuration. Ledger equality alone does not prove byte-level
+schema parity or absence of manual drift.
+
+Evidence reconciliation:
+  docs/audit/targeted-rollout-20261124/hosted-migrations.json has only 86 versions.
+  Comparing today's 98 files to that OLD capture gives 12 absent filenames, NOT
+  12 currently pending. Its final-verification pending_count=2 described that
+  release subset at that date. The supported-price release recorded 3 at that
+  date. The later 93-version capture supersedes those counts for this comparison.
+  Its own pending_migrations=[] predates the subsequent five files, so it cannot
+  establish zero pending now. /home/ganeshp8545/medveda-release-execution-20261126/
+  hosted-migrations.json and current-deployment-checkpoint.json are intermediate
+  local captures; their two pending admin/index files also predate the later
+  93-version repository evidence. They were read as local files only.
+
+Migration ordering / drift / safety:
+  CONFIRMED: historical files include 8-digit July/August versions alongside
+  14-digit versions and a phase1a migration folding several earlier migrations.
+  Preserve established version identities; do not renumber/replay their schema
+  as if it were all fresh pending work. Baseline reconstructs policy/function
+  state and is not a command to overwrite a live database.
+  CONFIRMED: current source has repeated historical function definitions. The
+  final has_content_access is 20261114040000:3-20 and DOES check blocked profiles;
+  judging only the older 20261020104000 definition would produce a false finding.
+  C4.1 deliberately renames the prior six-argument settlement; it assumes that
+  exact predecessor exists and no internal-named collision exists. Application
+  roles are revoked from the retained implementation. Installed owner/overload
+  drift must be checked before this non-idempotent migration.
+  CONFIRMED: C4.1 is transactional but not a zero-downtime protocol; old calls
+  intentionally stop. Its check constraint scans existing orders and DDL takes
+  locks. Digest migration has ordinary (not CONCURRENTLY) index builds, stored
+  generated-column/table work and no explicit lock/statement timeouts. LIKELY:
+  deployment can block writers on a material database. No live-size estimate made.
+  CONFIRMED: the private-token grant migration runs before the lane column is
+  introduced, so it does not automatically grant client SELECT on the later lane.
+  Current mobile projections do not request that lane; service-role readers do.
+  This is compatible with treating provenance as server authority.
+  CONFIRMED source: unique order/payment identifiers and purchases.order_id
+  constraints, snapshot triggers, wallet locks, queue leases and all-row FK index
+  migration 20261111175746 are present. Full schema replay/FK-coverage SQL was not
+  executed. Current hosted missing/invalid indexes, constraints, RLS and grants
+  therefore remain NOT VERIFIED, not declared absent or healthy.
+
+Backend security review:
+  CONFIRMED source: order/payment/purchase writes are server-only with ACLs and
+  write-block triggers; admin status transitions use admin_set_order_status.
+  Student profile writes are constrained and phone changes use a capped RPC.
+  RLS checks owner/course/publication and later blocked-account gates; quizzes
+  expose answer-stripped RPC data, retain grading keys server-side and grade
+  submitted selections. Public catalog metadata is not a PDF authorization.
+  Notes bucket reads are service-only and require a short-lived signed URL;
+  Question Paper storage direct read/update/delete is restrictively denied,
+  immutable validated paths protect upload receipts. Thumbnails/public content
+  are distinct. Live bucket public flags and path inventory were not queried.
+  CONFIRMED: service-role helpers explicitly validate caller identity/ownership
+  because service_role bypasses RLS. SECURITY DEFINER functions generally pin
+  search_path; newer sensitive routines use pg_catalog,public,pg_temp or empty
+  search_path and qualified relations. Several historical/latest retained
+  routines still use search_path=public. No attacker object-creation ability
+  was demonstrated; schema CREATE/ownership grants and temp-schema behavior in
+  the actual DB require verification. Do not call all such routines exploitable
+  merely from their search_path text.
+  CONFIRMED: am_i_admin checks admins.id plus AAL2 when admin_settings requires
+  MFA (20261001100000:27-31); enrollment policy is switchable, default false.
+  AAL is decoded only after token validation in relevant Edge helpers. M06 is an
+  inconsistency on missing policy. Admin UI is not the authority for role access.
+  NOT VERIFIED: current MFA enablement/enrollment, Auth leaked-password/CAPTCHA/
+  email-redirect settings, actual RLS penetration/IDOR attempts and live ACL drift.
+  CONFIRMED source: identity deletion anonymizes selected business data before
+  Auth admin delete; these operations are not one cross-service transaction.
+  Failure after erasure returns a retry message. Production FK and newly added
+  table deletion behavior were not exercised; don't certify complete erasure.
+
+F. EDGE FUNCTION INVENTORY AND DEPLOYMENT EVIDENCE
+
+All 26 names below have local supabase/functions/<name>/index.ts. "Source present"
+is CONFIRMED for each. "Observed ACTIVE vN" refers only to stored, dated metadata.
+For EVERY row: CURRENTLY DEPLOYED = NOT VERIFIED; CURRENT LIVE BEHAVIOR = NOT
+VERIFIED. An observed deployment or passing mock is never promoted to either.
+
+Evidence keys:
+  OBS24 = docs/audit/targeted-rollout-20261124/hosted-functions.json (25 entries).
+  OBS26 = /home/ganeshp8545/medveda-release-execution-20261126/
+          current-deployment-checkpoint.json (local Nov26 record: QP v4,
+          send-push v53, login-mobile v20, sourceParity=true at capture).
+  COMP26 = build/medveda-final-source-20261126/owner-completion/deployed-worker.json
+           (ACTIVE compensation v3, five source files matched at capture).
+  PREP26 = docs/audit/play-production-readiness-20261126/deployment-manifest.json
+           (prepared source only; explicitly no hosted deployment).
+  JWT yes/no = explicit supabase/config.toml setting, except QP as noted.
+
+Name | actual current callers | auth requirements | relevant local tests | observation
+
+create-play-order
+  No direct current mobile/admin caller; retained general/Notes-choice API.
+  JWT yes + Auth.getUser; sales, Notes choice, rate limit; server production lane.
+  Tests: play-order, play-test-boundary, play-body selftests.
+  OBS24 ACTIVE v4. Local current lane implementation not shown deployed.
+verify-play-purchase
+  No direct current mobile/admin caller; retained general receipt/recovery API.
+  JWT yes + owner, production lane, Google receipt + strict proof; test receipts deny.
+  Tests: play-verification, play-test-boundary, play-consumption-guards selftests.
+  OBS24 ACTIVE v4. Local current receipt/lane fixes not shown deployed.
+create-standalone-play-order
+  mobile-app/src/services/playBillingCore.ts:172 via playBillingService.
+  JWT yes + Auth.getUser + explicit enable/UUID allowlist, sales/Notes/limiter.
+  Tests: play-billing-tests/backend.cjs; standalone-play-entitlement,
+    play-order and play-test-boundary selftests.
+  OBS24 ACTIVE v1. Local current lane implementation not shown deployed.
+verify-standalone-play-purchase
+  playBillingCore.ts:194 for listener, restore and unpaid-order recheck.
+  JWT yes + same tester gate, owner/standalone lane and Google test context.
+  Tests: play-billing-tests/verification.cjs; standalone-play-entitlement,
+    play-test-boundary, play-consumption-guards.
+  OBS24 ACTIVE v1. Local current lane implementation not shown deployed.
+sync-play-catalog
+  Server cron play-catalog-sync; no mobile/admin invocation identified.
+  JWT no; x-play-catalog-cron-secret (>=32 chars), service-only queue RPCs.
+  Tests: play-catalog-worker, play-catalog-creation, play-worker-boundary;
+    Deno play_catalog_api/unit/patch_diagnostic tests.
+  OBS24 ACTIVE v7. PREP26 is not proof current code deployed. H05 scheduler.
+play-payment-worker
+  Server cron phases consume/reconcile/voids; no user invocation identified.
+  JWT no; x-play-payment-cron-secret (>=32 chars); paid identity/proof and leases.
+  Tests: play-payment-worker, play-consumption-guards, play-worker-boundary,
+    play-reconcile-fairness. Relevant SQL/concurrency NOT RUN.
+  OBS24 ACTIVE v4. PREP26 is not current deployment proof. H05 scheduler.
+question-paper-access
+  Mobile features/question-papers/service.ts:40 (sign);
+  admin-panel/src/features/question-papers/service.ts:47,70 (validate/sign).
+  Local gateway setting omitted (L01); OBS24 gateway JWT true. Handler validates
+  user JWT/nonanonymous, uses user's RLS for sign; am_i_admin for validate.
+  120s signedUrl response matches current callers; private immutable PDF bucket.
+  Tests: question-paper-access selftest, Deno access/structure tests; mobile
+    question-paper/papers routing/lifecycle/download tests.
+  OBS24 ACTIVE v1; OBS26 v4 with capture-time source parity. Current unknown.
+create-order
+  Mobile paymentService.ts:11 (Razorpay); website payment paths share backend.
+  JWT yes + Auth.getUser; server sales/pricing/course/ownership gates, useWallet
+  is only intent; body price/uid ignored. Callback URL is server-selected.
+  Tests: razorpay-routing/security, mv005-create-order, payment request/summary.
+  OBS24 ACTIVE v25.
+verify-payment
+  Mobile paymentService.ts:12, WebView/website signed callbacks, owner recovery.
+  JWT no for signed callbacks; Razorpay HMAC + provider API. Unsigned recover
+  explicitly needs Auth.getUser + owner-scoped order. No arbitrary uid authority.
+  Tests: razorpay-security, recovery, mv004-recovery, payment-verdict/owner tests.
+  OBS24 ACTIVE v71.
+razorpay-webhook
+  Razorpay provider HTTP webhook, not mobile/admin UI.
+  JWT no; raw-body HMAC current/previous webhook secret, durable event inbox.
+  Tests: razorpay-security; webhook harness/SQL integration NOT RUN here.
+  OBS24 ACTIVE v53. Current provider webhook configuration unverified.
+razorpay-compensation-worker
+  Server compensation cron; no mobile/admin call.
+  JWT no; dedicated worker secret + enable flag/cutoff; service-only fenced RPCs.
+  Tests: razorpay-compensation-worker, compensation-worker, Deno refund test;
+    actual PostgreSQL consumer checks NOT RUN here.
+  COMP26 ACTIVE v3. Captured scheduled HTTP200 processed=0 confirms an empty
+  worker run only; it proves no real refund execution or present scheduler health.
+create-order-play-choice
+  No current mobile/admin caller found; userChoiceBillingEnabled=false.
+  JWT yes; handleNotesChoiceOrder checks authenticated server eligibility and
+  token-bound Notes-choice reservation before provider creation.
+  Tests: notes-choice-order, payment-gate; integration SQL NOT RUN.
+  Not in OBS24 list; no current deployment evidence. Source exists only.
+attach-external-token
+  No current mobile/admin caller found; retained UCB endpoint.
+  JWT yes + Auth.getUser; owner-bound attach_ucb_external_token RPC and limiter.
+  Tests: notes-choice-order/b-to-c source harness families; DB cases NOT RUN.
+  Not in OBS24 list; no current deployment evidence. Source exists only.
+report-external-transaction
+  Retained server UCB/payment job worker, including paid Play recovery branches.
+  JWT no; x-ucb-cron-secret; lease/proof/provider checks. index.fix3.ts is a
+  retained alternative file, not an additional deployed function by existence.
+  Tests: google-reporting, billing-recovery-worker, play-consumption-guards,
+    play-consumption and reporting selftests.
+  Not in OBS24 list; no current deployment evidence. Source exists only.
+get-note-url
+  Mobile secureNotesService.ts:46; ordinary signed Notes access/free preview.
+  JWT yes + verified user + service-only user_can_access_note_with_aal.
+  Tests: notes-open/entitlement, content-url-publication (DB-dependent skipped),
+    pure publication/security regressions where runnable.
+  OBS24 ACTIVE v21; short-lived url/expiresIn contract matches caller.
+get-video-url
+  No current mobile/admin caller found; Videos opens validated repository URLs.
+  JWT yes + verified user + user_can_access_video_with_aal.
+  Tests: content publication tests; video-data/link/tap test current client path.
+  OBS24 ACTIVE v21. Retained endpoint is not proof mobile playback traverses it.
+upload-note-pdf
+  Admin storageService.ts:36,71 (multipart/quarantine); server validator worker.
+  JWT no, handler validates JWT/admin + MFA policy; bounded upload/hash/validation.
+  Tests: Deno upload-note-pdf/upload-body/PDF/hash/quarantine tests (passed).
+  OBS24 ACTIVE v4. M06; actual worker runtime/quarantine queue/storage unverified.
+delete-account
+  Mobile usersService.ts:94 from Settings confirmation.
+  JWT yes plus actual Auth.getUser; user identity from token only; fail-closed
+  IP/user limiter, admin-account deny, erase then Auth admin delete.
+  Tests: delete-account-rate-limit and account-deletion source checks;
+    SQL account deletion suites NOT RUN (no real deletion performed).
+  OBS24 ACTIVE v20. data.ok/status contract explicitly validated by client.
+login-with-mobile
+  Mobile features/auth/authService.ts:34 before login.
+  JWT no; normalized phone lookup, fail-closed IP/phone limits, Supabase password
+  sign-in; returns session only after authentication, not public profile email.
+  Tests: audit-login-body, login-network/submit, auth-recovery selftests.
+  OBS24 ACTIVE v19; OBS26 v20 source-parity capture. Actual sign-in unverified.
+request-password-reset-by-mobile
+  Mobile features/auth/authService.ts:72 before login.
+  JWT no; account-neutral result, hashed rate limit keys; looks up own account's
+  email and queues reset send, never caller-selected recipient. Limiter defaults
+  fail-open on DB error here, unlike login; rate limits alone aren't guaranteed
+  on limiter outage. Email provider has its own unverified controls.
+  Tests: password-recovery/auth-recovery/security source tests.
+  OBS24 ACTIVE v19. SMTP/redirect/email receipt NOT VERIFIED.
+send-push-notification
+  Admin services/notificationService.ts:22.
+  JWT no; actual JWT/admin + strict settings/AAL2 when enabled; request UUID,
+  idempotent reservation/feed, broadcast-only validation, provider-ticket parsing.
+  Tests: audit-push-policy, p1-push-delivery, p0-notification,
+    audit-remediation-notification selftests.
+  OBS24 ACTIVE v52; OBS26 v53 with capture-time parity. Ticket acceptance does
+  not establish FCM/APNs device delivery; no targeted push support asserted.
+nonplay-test-catalog
+  Mobile nonplayTestService.ts via dynamic test route; isolated test build only.
+  JWT yes + server nonplay test config/user allowlist and separate test tables.
+  Tests: nonplay-test-isolation, nonplay-provider-security; actual DB test skipped.
+  OBS24 ACTIVE v2.
+create-order-nonplay-test
+  Mobile nonplayTestService.ts; no normal Play route.
+  JWT yes + separate test keys/product+user allowlists/server test-sales gate;
+  explicitly nonplay_test_* data, no shared wallet use.
+  Tests: nonplay-create-gate (Deno passed), nonplay isolation/security; DB skipped.
+  OBS24 ACTIVE v2.
+verify-payment-nonplay-test
+  Isolated nonplay client/checkout callback route only.
+  JWT yes plus shared test handler's owner/test-provider signature/API checks.
+  Tests: nonplay-test isolation/security; actual DB integration skipped.
+  OBS24 ACTIVE v2.
+razorpay-webhook-nonplay-test
+  Dedicated test Razorpay webhook; no app/admin direct call.
+  JWT no; distinct test webhook HMAC/config and nonplay_test_* data only.
+  Tests: nonplay test config/gate/isolation; integration skipped.
+  OBS24 ACTIVE v2.
+get-note-url-nonplay-test
+  Isolated nonplayTestService testNoteUrl path, npt_* identifiers.
+  JWT yes + test gates/owned test entitlement; normal build rejects npt_ notes.
+  Tests: nonplay-test-isolation/notes-open source cases; DB integration skipped.
+  OBS24 ACTIVE v2.
+
+Observed remote-only diagnostic functions
+-----------------------------------------
+OBS24 also lists diagnose-play-service-account v3 (gateway JWT false),
+diagnose-play-matrix v4 and diagnose-play-pricing v3 (gateway JWT true). Their
+canonical supabase/functions/<name>/index.ts files are absent. Archived source /
+bundle copies exist under audit evidence, including deployed diagnostic snapshots;
+no current mobile/admin caller was found. This is a reproducibility/retirement
+inventory gap, not proof they are public/unauthorized today. The false gateway
+setting alone is not an authorization assessment. Current deployment, handler
+protection and retirement status require an authorized read; do not redeploy
+archived diagnostic code or delete a hosted endpoint in this audit.
+
+Missing/stale calls and contract assessment
+-------------------------------------------
+No current literal mobile/admin Edge caller was found without local entrypoint
+source. A static RPC scan also found migration definitions for all 14 distinct
+mobile RPC names and 11 admin names. Source existence is not schema availability:
+H01 history/lane overloads remain key dependencies. Some endpoints have no current
+caller but remain available for historical/provider/cron uses; they are not
+automatically dead features. General and standalone verifier routing must remain
+separate. QP uses signedUrl while Notes uses url; current callers match those
+contracts. Push payload requires a requestId and client supplies it. Backend
+failures are mostly denied or reported pending, with the specific UI gaps above.
+
+Config/secret dependencies — values NOT inspected or changed
+-----------------------------------------------------------
+Shared Edge: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY; unauthenticated Auth/QP
+clients also SUPABASE_ANON_KEY. These are runtime references, not exposed secrets.
+Play: GOOGLE_PLAY_PACKAGE_NAME must equal in.medveda.app;
+GOOGLE_PLAY_SERVICE_ACCOUNT_JSON must contain valid server-only credentials;
+PLAY_STANDALONE_TEST_ENABLED/USER_IDS; independent PLAY_CATALOG_CRON_SECRET and
+PLAY_PAYMENT_CRON_SECRET; PLAY_CATALOG_WRITE_APPROVALS and catalog region/version
+configuration; service-only queue/RPC grants, sales/tier/publication state.
+Retained choice/UCB: explicit enrolled/accepted/checkout gates, APP_ENV and
+UCB_REPORT_CRON_SECRET. Their presence does not prove Console enrollment.
+Razorpay: live provider key/secret and webhook secrets; separate compensation
+secret/enable/cutoff. Isolated nonplay uses NONPLAY_TEST_* credentials, environment,
+allowlists, sales switches and separate data. Never reuse live credentials there.
+Uploads/notifications: Notes storage/quarantine/validator runtime, Expo push/FCM
+configuration; signed URL/storage permissions. Client Sentry DSN is conditional.
+Cron helpers use Vault/HTTP secret configuration and job leases. No secret values,
+provider enrollment, scheduled execution or deployment settings were inferred
+from .env.example. No setup/deploy/cron SQL script was executed.
+
+G. FRESH TEST / CHECK RESULTS
+
+Primary command (safe source checks; --full was deliberately NOT used):
+  python3 scripts/check-readiness-local.py \
+    --output /tmp/medveda-complete-audit-checks
+Result: exit 1; 229 commands, 227 passed, two failed. This is not an all-green audit.
+The runner strips service credentials from child environments, disables dotenv,
+uses cached Deno dependencies and synthetic ports. No --allow-net tests were run.
+
+Passed:
+  Mobile TypeScript --noEmit; admin app and node TypeScript --noEmit.
+  ESLint mobile App/src and admin src; local website link structure.
+  Cached Deno type checks for all 26 current entrypoints plus PDF validator worker
+    (runner's historical label is deno-check-20; count is dynamically discovered).
+  Deno unit bundle: 63 cases across catalog, QP, compensation-refund and bounded
+    PDF/upload/hash/quarantine tests. No provider/database network allowed.
+  Five Deno source/selftest commands for payment queue/gates and Razorpay
+    environment/refund/recovery behavior.
+  213/215 Node entrypoint commands. All 20 MOB-* test entrypoints passed.
+  Focused billing routing, verification, lifecycle, summary, backend harnesses;
+    Play test-boundary =153 cases, consumption/proof/worker/catalog harnesses.
+  Android bundle-validator SELFTEST (synthetic fixtures, not an AAB build).
+  Recognized-secret scan: 1,564 Git-visible files, zero potential patterns;
+    decompressed audit .gz contents included. Ignored private credentials and
+    actual hosted secrets/logs are outside that result.
+
+Failed, environment-limited:
+  node-mobile-app/scripts/closed-testing-selftest.cjs
+    Nested spawnSync /usr/local/bin/node EPERM for all 30 subprocesses.
+    Each of those exact 30 individual script paths passed in the same runner.
+    Thus aggregate invocation failed; do not call those functional tests failed
+    solely from the wrapper error or claim this wrapper passed.
+  node-mobile-app/scripts/play-billing-tests/build-inputs.cjs
+    execFileSync/spawnSync EPERM launching expo-modules-autolinking resolve.
+    Its complete native autolinking assertion is NOT VERIFIED by this run.
+No sandbox escalation or approval request was used to bypass these restrictions.
+
+Additional fresh read-only probes:
+  In-memory reuse of lifecycle.test.cjs setup + actual playBillingCore factory,
+    all ports synthetic: reproduced empty native return, returned receipt without
+    listener, orphaned hint/all-zero restore/new-order denial (H03). Reproduction
+    succeeded; the desired bounded recovery behavior is deficient.
+  SHA-256 compare 316 build source paths: zero mismatches.
+  Six prepared Edge bundle comparisons: each has changed input(s); H01.
+  98 migration filenames versus 93 capture versions: exact five absent; E.
+  Artifact SHA-256/ZIP/R8/manifest-config inspection: PASS when baseline=16.
+    First invocation passed --min-version-code 17 and failed the tool's strict
+    '> baseline' assertion (actual code equals 17). Corrected baseline=16 passed.
+    This was an audit command-argument error, not a defect in version 17.
+  verify-artifact.py: 54 ELF64 arm64/x86_64 LOAD alignments PASS, embedded test
+    profile/OTA=false; relies on retained XML for manifest attributes.
+  Java JarFile signature verifier: 1,348 signed payload entries, zero unsigned,
+    zero duplicate ZIP entries; single signer SHA-256
+    8c9598e4ea0722bcd6f2690b1060b001d9fff619f7c18b4b3bb5b092a4cbf300.
+
+Skipped / not run, intentionally:
+  Every SQL replay/migration/application/concurrency runner, including
+    supabase/tests/run-all.sh and play_order_lane_checks.sql: mutates test DBs,
+    applies migrations and/or creates/drops databases, outside read-only scope.
+    This audit reviewed their source and contracts; historical green logs are
+    historical evidence only. Current SQL candidate has NOT passed a fresh DB run.
+  DB-dependent Node harnesses excluded by the runner: audit-batch1,
+    b-to-c-handlers, content-url-publication, mv003-entitlement, mv005-history,
+    phase-b-handlers, phase-b-history, play-cron-config and ucb-cron-config.
+  hosted_quiz_controlled_test.ts / run_hosted_quiz_controlled.cjs and provider
+    smoke scripts: require hosted authorized accounts and can write real data.
+  note_upload_staging_test.ts and staging use: explicitly prohibited/paused.
+  Startup browser/Playwright acceptance: not launched against a real browser;
+    no production login or visual screenshot acceptance is asserted.
+  Admin production build, Expo export/prebuild, Android/Gradle/AAB/EAS build:
+    user said do not build. Type/lint/artifact inspection sufficed for this audit.
+  npm audit/Expo doctor against live registries: not run; current vulnerability
+    advisory/SDK-policy status is not established by dated dependency reports.
+  New bundletool validation: no new tool download/execution; retained dump and
+    prior validation are historical. Static ZIP/DEX/ELF/signature checks are fresh.
+  Any Google Play real receipt, consume/acknowledge, refund or catalog API:
+    prohibited without explicit controlled-test authorization; all ports mocked.
+
+Release configuration assessment:
+  CONFIRMED: app.json and package.json version 1.2.3; eas.json appVersionSource
+  remote, so next remote versionCode cannot be computed from the repository.
+  play-billing-testing is store/AAB, remote credentials, autoIncrement=false,
+  preview environment, isolated runtime and OTA disabled. Native Android Gradle
+  root is generated; the EAS pre-install hook removes expo-iap's local autolinking
+  exclusion on the builder. That mutating hook was read, not run. Current source
+  uses expo-iap 3.4.4, Expo57/React Native0.86 dependencies and release shrinker
+  plugins. Existing artifact contains Billing8.3.0 and R8 mapping metadata.
+  CONFIRMED source: default production/internal profiles select Razorpay; the
+  exact Play gate requires the testing profile/package/project. Do not mistake
+  default "production" profile for an approved production Play implementation.
+  NOT VERIFIED: EAS remote credentials/env/version, Console upload certificate,
+  code17 reuse/track precedence, installed APK ABI packaging and 16KB runtime,
+  actual target-SDK/monetization policy acceptance or signing-key custody.
+
+AAB decision:
+  Retain build/medveda-remediation-20261126/MedVeda-1.2.3-17-remediation.aab as a
+  locally inspected testing candidate. Size 85,401,676 bytes; package in.medveda.app;
+  retained manifest version1.2.3/code17, target36/min24, nondebuggable/backup off/
+  cleartext off. Current source manifest still matches. A backend-only lane/grant/
+  scheduler correction is not a technical reason to rebuild this unchanged file.
+  A fix to H03 or any other bundled mobile/native/build/signing change DOES require
+  a rebuild because this test artifact disables OTA. A production Play lane needs
+  a separately reviewed client/build/backend policy and new artifact. No new AAB
+  is authorized or generated by this audit. A passing signature is not proof it
+  is registered/accepted in Play Console.
+
+H. RELEASE BLOCKERS AND PRIORITIZED FIX PLAN — RECOMMENDATIONS ONLY
+
+1. Keep production paid release on HOLD while hosted parity/legacy payment policy
+   remain unknown. Review H01 and reconcile the current ledger, function bundles,
+   ACLs, tokens, sales/catalog/worker settings in an explicitly authorized read.
+   Do not alter paused staging, switch on sales or apply old reports blindly.
+2. Decide and enforce standalone test isolation for referral/wallet/identity
+   effects (H02). Enumerate existing test commitments and legacy unknown orders
+   for separately authorized adjudication; never guess lanes or regrant access.
+3. Correct the callback-loss/pending-hint behavior and history recovery journey
+   (H03/M02), preserving owner-bound no-double-charge rules. Those client fixes
+   require a replacement testing AAB after review; do not build until requested.
+4. Repair DB regression coverage and CI configuration (H04), then under separate
+   local-fixture authorization run migrations, C4.1 assertions, clean same-lane
+   grants, role execution, both cross-lane directions, legacy/paid recovery,
+   token replay/long-token, referral side effects and independent-session races.
+5. Prepare a bounded, coordinated schema/Edge rollout for only genuinely pending
+   reviewed changes, with shared-provider/old-client compatibility and lock
+   assessment. Update manifest hashes. Obtain a concrete deployment authorization
+   outside this read-only task; do not infer it from this fix recommendation.
+6. Resolve Play operational evidence (H05): exact products/BUY/IN/INR, licensing,
+   account permissions, independent cron secrets, queues, leases and recovery
+   health. Source default-off gates stay untouched by this audit.
+7. Address M03-M08 and low-severity clarity/reproducibility items; perform actual
+   small-screen/TalkBack/offline/session/deep-link/permission/device acceptance.
+   Where an issue is inferred, reproduce it before changing UI behavior.
+8. Controlled Play testing must separately demonstrate success/cancel/decline/
+   slow pending, duplicate callback/request, process death/restore, account
+   switch, late completion, consume failure/retry/readback, duplicate disposition,
+   refund/void revocation and owner-only history after consumption. Record redacted
+   Google/device/server evidence. Mocks cannot close these release gates.
+9. Production GO requires the reviewed production billing distribution, current
+   backend/DB parity, actual acceptance evidence, Console app access/listing/Data
+   safety/privacy/deletion declarations and an owner release decision. This
+   report authorizes no deployment, purchase, remediation or release.
+
+I. EXPLICIT NOT-VERIFIED LIST
+
+- Today's live migration count/schema, function versions/source hashes/JWT settings,
+  table/column/function grants, actual RLS/search_path/ownership state, storage
+  public flags/files/validation receipts, query plans/index validity/lock duration.
+- Hosted C4.1 deployment or absence of its historical vulnerability; an old capture
+  does not establish current exposure. No current forged/replayed real receipt,
+  IDOR, arbitrary-user grant or unauthenticated settlement exploit was executed.
+- Clean actual SQL grant/concurrency behavior for the candidate migration; SQL
+  assertions are prepared, not evidence of execution. Test-runner issues remain.
+- Current sales/MFA/test allowlist switches and secret configuration, including
+  Play OAuth/Publisher permissions, UCB enrollment, billing program acceptance,
+  catalog write approvals, cron Vault/Edge secret correspondence and worker health.
+- Play Console developer/merchant verification, linked payment profile, holds,
+  countries/currency/SKU/BUY price and active state, track/testing/license accounts,
+  opt-in, distribution eligibility, registered upload key, code17 availability,
+  Play App Signing, actual release/upload/policy acceptance and app declarations.
+- Real Google purchase/acknowledgement/consumption timing or refund/revocation;
+  no actual paid product was bought, acknowledged, consumed or refunded.
+- Native Android installation/startup, keystore persistence, ABI/16KB runtime,
+  back/predictive back, OS app-link verification, reboot, foreground/background,
+  notification permission/delivery, email/password recovery/MFA/deletion, folder
+  picker/export, PDF rendering, YouTube/browser handoff and account switching.
+- Visual clipping/overflow/spacing on actual screens, all large font sizes,
+  TalkBack traversal/labels, touch hit regions, contrast under device rendering,
+  dark-theme system interactions and iOS accessibility/layout. No light-mode
+  implementation is present, so light-mode support is not certified.
+- Current production website deep links, assetlinks.json association, SMTP/Resend,
+  mail delivery, actual support ownership, legal accuracy and operational retention
+  fulfillment. Local website link checks do not probe hosted pages.
+- Current dependency advisories, external provider terms/SDK deadlines, Google
+  policy changes and EAS remote metadata. No dated report is promoted to a current
+  fact about any of these.
+
+The audit intentionally stops at findings and a reviewable fix plan. No finding
+was fixed. Existing REPORT.txt and C4.1-LANE-FIX.txt remain historical evidence.
+
+SUPPLEMENTARY SOURCE REVIEW NOTES
+
+CONFIRMED: a final mobile/admin/Edge source scan found no obvious "coming soon",
+example-domain or empty action handlers in product flows. ConfirmationDialog.tsx:54
+has an intentional no-op press to absorb touches inside the modal card; it is not
+a dead CTA. Matches on download-event subscriptions / PDF-parser "todo" arrays
+are identifiers, not unfinished user flows. This scan is not proof every button
+works, and does not supersede the functional findings above.
+
+CONFIRMED: quiz-download controls really are wired in TestListScreen.tsx:105-109
+and components/TestCard.tsx:70-89 to answer-stripped JSON persistence
+(utils/downloadManager.ts:565-648). The startup cleanup is a one-time removal of
+legacy answer-bearing downloads, not a permanent ban on quiz downloads. Offline
+reopen is through Downloads -> Quiz(offlineFileUri); results need server grading.
+
+CONFIRMED: supabase/workers/validate-note-pdf.ts is a separate worker source,
+not an additional deployed Edge Function merely because its file exists. It
+participated in the cached type check and injected PDF/quarantine tests. Its
+actual hosted runtime, authentication environment, queue progress and deployment
+are NOT VERIFIED. It must be reviewed alongside upload-note-pdf for large PDFs.
+
+APPENDIX — EXACT FRESH SOURCE-CHECK COMMAND INVENTORY
+Each line records this audit run, not a historical test result.
+PASS | mobile-tsc | exit=0
+PASS | admin-app-tsc | exit=0
+PASS | admin-node-tsc | exit=0
+PASS | lint | exit=0
+PASS | deno-check-20 | exit=0
+PASS | website-links | exit=0
+PASS | node-mobile-app/scripts/accessibility-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/android-release-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/android-vault-preflight-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/audit-firebase-profile-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/audit-icon-controls-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/audit-navigation-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/audit-remediation-export-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/audit-remediation-pause-cancel-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/audit-remediation-quiz-index-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/audit-remediation-removal-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/audit-remediation-streak-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/audit-reminder-service-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/auth-recovery-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/auth-state-race-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/browser-sharing-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/checkout-html-selftest.mjs | exit=0
+PASS | node-mobile-app/scripts/checkout-security-selftest.cjs | exit=0
+FAIL | node-mobile-app/scripts/closed-testing-selftest.cjs | exit=1
+PASS | node-mobile-app/scripts/content-screens-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/content-sharing-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/course-state-race-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/course-year-confirmation-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/course-year-picker-race-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/course-year-selection-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/deep-link-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/download-actions-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/final-offline-note-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/final-offline-race-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/final-play-launch-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/final-referral-persistence-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/final-registration-warning-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/firebase-config-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/home-context-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/list-states-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/load-resource-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/login-network-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/login-submit-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/mv004-recovery-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/mv007-billing-boundary-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/mv008-ownership-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/mv009-store-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/mv010-options-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/mv011-accessibility-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/mv012-history-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/navigation-lazy-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/nonplay-provider-security-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/nonplay-test-isolation-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/notes-entitlement-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/notes-open-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/notification-account-hook-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/notification-inflight-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/notification-owner-screen-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/notification-preferences-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/notification-reads-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/notification-routing-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/offline-download-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/offline-license-storage-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/offline-owner-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/p2-registration-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/password-policy-selftest.mjs | exit=0
+PASS | node-mobile-app/scripts/password-recovery.test.cjs | exit=0
+PASS | node-mobile-app/scripts/payment-poll-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/payment-provider-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/payment-request-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/payment-routing-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/payment-success-owner-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/payment-summary-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/payment-verdict-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/pdf-lifecycle-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/pdf-remote-retry-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/personal-storage-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/profile-save-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/purchase-history-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/purchases-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/purchases-unavailable-ui-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/push-lifecycle-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/question-paper-destination-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/question-paper-links-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/question-paper-referrer-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/question-paper-routing-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/question-paper-runtime-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/question-papers-download-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/question-papers-lifecycle-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/question-papers-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/question-papers-sessions-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/question-papers-ui-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/question-papers-web-preview-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/quiz-editing-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/quiz-hooks-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/quiz-input-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/quiz-timer-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/razorpay-internal-test-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/razorpay-live-testing-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/razorpay-reenable-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/readiness-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/release-payments-disabled-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/remaining-audit-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/retired-billing-ui-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/route-validation-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/same-project-build-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/search-cache-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/search-lazy-hook-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/search-owner-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/search-pagination-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/sentry-config-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/staging-build-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/startup-availability-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/sync-concurrency-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/verify-signature-selftest.js | exit=0
+PASS | node-mobile-app/scripts/video-data-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/video-link-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/video-tap-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/wallet-expired-ui-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/wallet-terms-selftest.cjs | exit=0
+PASS | node-mobile-app/scripts/years-inflight-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/audit-remediation-contract-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/audit-remediation-dialog-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/audit-remediation-ui-contract-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/audit-settings-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/auth-race-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/batch2-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/final-order-lookup-ui-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/final-order-reference-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/final-product-covers-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/final-product-covers-ui-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/final-referral-audit-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/list-retry-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/mutation-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/p1-financial-ui-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/pagination-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/pdf-validation-selftest.mjs | exit=0
+PASS | node-admin-panel/scripts/product-classification-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/product-concurrency-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/product-readiness-race-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/product-readiness-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/question-papers-form-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/question-papers-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/question-papers-sessions-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/question-papers-ui-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/request-race-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/retired-billing-ui-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/settings-save-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/upload-error-selftest.mjs | exit=0
+PASS | node-admin-panel/scripts/wallet-expiry-selftest.mjs | exit=0
+PASS | node-admin-panel/scripts/wallet-rejection-selftest.cjs | exit=0
+PASS | node-admin-panel/scripts/wallet-settings-save-selftest.cjs | exit=0
+PASS | node-supabase/tests/audit-login-body-selftest.cjs | exit=0
+PASS | node-supabase/tests/audit-push-policy-selftest.cjs | exit=0
+PASS | node-supabase/tests/audit-remediation-notification-selftest.cjs | exit=0
+PASS | node-supabase/tests/b-to-c-reporting-selftest.cjs | exit=0
+PASS | node-supabase/tests/b-to-c-worker-selftest.cjs | exit=0
+PASS | node-supabase/tests/billing-recovery-worker-selftest.cjs | exit=0
+PASS | node-supabase/tests/compensation-worker-selftest.cjs | exit=0
+PASS | node-supabase/tests/delete-account-rate-limit-selftest.cjs | exit=0
+PASS | node-supabase/tests/f10-coverage-selftest.cjs | exit=0
+PASS | node-supabase/tests/google-reporting-selftest.cjs | exit=0
+PASS | node-supabase/tests/identity-retention-selftest.cjs | exit=0
+PASS | node-supabase/tests/mv004-recovery-selftest.cjs | exit=0
+PASS | node-supabase/tests/mv005-create-order-selftest.cjs | exit=0
+PASS | node-supabase/tests/mv006-restoration-selftest.cjs | exit=0
+PASS | node-supabase/tests/notes-choice-order-selftest.cjs | exit=0
+PASS | node-supabase/tests/p0-notification-selftest.cjs | exit=0
+PASS | node-supabase/tests/p0-reversal-selftest.cjs | exit=0
+PASS | node-supabase/tests/p1-push-delivery-selftest.cjs | exit=0
+PASS | node-supabase/tests/phase-b-recovery-selftest.cjs | exit=0
+PASS | node-supabase/tests/phase-c-gates-selftest.cjs | exit=0
+PASS | node-supabase/tests/play-body-selftest.cjs | exit=0
+PASS | node-supabase/tests/play-catalog-creation-selftest.cjs | exit=0
+PASS | node-supabase/tests/play-catalog-worker-selftest.cjs | exit=0
+PASS | node-supabase/tests/play-consumption-guards-selftest.cjs | exit=0
+PASS | node-supabase/tests/play-consumption-selftest.cjs | exit=0
+PASS | node-supabase/tests/play-order-selftest.cjs | exit=0
+PASS | node-supabase/tests/play-payment-worker-selftest.cjs | exit=0
+PASS | node-supabase/tests/play-reconcile-fairness-selftest.cjs | exit=0
+PASS | node-supabase/tests/play-test-boundary-selftest.cjs | exit=0
+PASS | node-supabase/tests/play-verification-selftest.cjs | exit=0
+PASS | node-supabase/tests/play-worker-boundary-selftest.cjs | exit=0
+PASS | node-supabase/tests/question-paper-access-selftest.cjs | exit=0
+PASS | node-supabase/tests/razorpay-compensation-worker-selftest.cjs | exit=0
+PASS | node-supabase/tests/razorpay-routing-selftest.cjs | exit=0
+PASS | node-supabase/tests/razorpay-security-selftest.cjs | exit=0
+PASS | node-supabase/tests/readiness-migrations-selftest.cjs | exit=0
+PASS | node-supabase/tests/recovery-selftest.cjs | exit=0
+PASS | node-supabase/tests/settle-timestamp-selftest.cjs | exit=0
+PASS | node-supabase/tests/standalone-play-entitlement-selftest.cjs | exit=0
+PASS | node-scripts/p2-admin-labels-selftest.cjs | exit=0
+PASS | node-scripts/p2-performance-selftest.cjs | exit=0
+PASS | node-scripts/p2-quality-selftest.cjs | exit=0
+PASS | node-scripts/secret-scan-selftest.mjs | exit=0
+PASS | node-mobile-app/scripts/play-billing-tests/routing.cjs | exit=0
+PASS | node-mobile-app/scripts/play-billing-tests/verification.cjs | exit=0
+PASS | node-mobile-app/scripts/play-billing-tests/lifecycle.test.cjs | exit=0
+PASS | node-mobile-app/scripts/play-billing-tests/summary.cjs | exit=0
+PASS | node-mobile-app/scripts/play-billing-tests/backend.cjs | exit=0
+FAIL | node-mobile-app/scripts/play-billing-tests/build-inputs.cjs | exit=1
+PASS | node-mobile-app/__tests__/MOB-01.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-03.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-04-service.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-04.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-05.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-06.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-07.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-08.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-09.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-10.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-11.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-13.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-14-backoff.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-14.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-15.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-16.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-17.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-18.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-19.cjs | exit=0
+PASS | node-mobile-app/__tests__/MOB-20.cjs | exit=0
+PASS | android-bundle-validator | exit=0
+PASS | deno-unit | exit=0
+PASS | deno-payment-backlog-load | exit=0
+PASS | deno-payment-gate | exit=0
+PASS | deno-razorpay-order-recovery | exit=0
+PASS | deno-razorpay-env | exit=0
+PASS | deno-razorpay-refund | exit=0
+PASS | secret-scan-including-archives | exit=0
+
+FINAL PRESERVATION AND REPORT VALIDATION
+CONFIRMED: SHA-256 recheck of all 1564 pre-existing Git-visible files: zero changed or missing.
+CONFIRMED: the only new Git-visible file is this consolidated report.
+CONFIRMED: all 260 full relative source/evidence file references resolve locally; sections A-I and all five pending filenames present.
+No fixes, migrations, deployments, purchases, sales switches, commits or AAB builds performed.

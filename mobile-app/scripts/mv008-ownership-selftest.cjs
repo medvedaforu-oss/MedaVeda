@@ -156,11 +156,12 @@ async function test(name, fn) { await fn(); passed++; console.log('PASS ' + name
       '../../navigation/withRouteValidation': { withRouteValidation: screen => screen },
       '../../hooks/useLoadResource': { __esModule: true, default: () => ({ value: [note], loading: false, error: false, retry() {} }) },
       '../../hooks/useDownloads': { __esModule: true, default: () => ({ isDownloaded: () => false, getItem: () => null }) },
-      '../../services/notesService': {}, '../../services/authState': s.auth, '../../utils/logger': { logError() {} },
+      '../../services/notesService': {}, '../../services/authState': { getAuthEpoch: () => 0, ...s.auth }, '../../utils/logger': { logError() {} },
       '../../services/secureNotesService': { NoteAccessError, async getSecureNoteUrl() { reads++; if (denied) throw new NoteAccessError(); return 'https://synthetic.invalid/authorized'; } },
     };
     for (const name of ['PurchaseOwnershipStatus', 'LoadError', 'NoteCard', 'EmptyState', 'SearchBar', 'UnlockOptionsPanel']) mocks['../../components/' + name] = { __esModule: true, default: name };
     for (const [file, key] of [['colors', 'COLORS'], ['fonts', 'FONT'], ['spacing', 'SPACING']]) mocks['../../theme/' + file] = { [key]: {} };
+    mocks['../../features/sharing/ContentShareButton'] = { __esModule: true, default: 'ContentShareButton' };
     const Screen = load('mobile-app/src/screens/notes/NotesScreen.tsx', mocks).default;
     const card = () => nodes(s.render(Screen)).find(n => n.type === 'List').props.renderItem({ item: note });
     card(); assert.equal(s.requests.length, 2, 'mount and navigation focus both refresh ownership');
@@ -179,12 +180,13 @@ async function test(name, fn) { await fn(); passed++; console.log('PASS ' + name
         '../repositories/purchasesRepository': { getPurchasesByUser: uid => new Promise((resolve, reject) => s.requests.push({ uid, resolve, reject })) } });
       const mocks = { react: s.react, 'react/jsx-runtime': jsx,
         'react-native': { View: 'View', Text: 'Text', FlatList: 'List', ActivityIndicator: 'Spinner', StyleSheet: { create: x => x } },
-        '@react-navigation/native': { useFocusEffect: fn => s.react.useEffect(fn, [fn]) },
-        '../../hooks/usePurchaseResource': { __esModule: true, default: s.resource }, '../../services/authState': s.auth,
-        '../../services/purchasesService': service, '../../config/paymentProvider': { paymentProvider: 'disabled' },
+        '@react-navigation/native': { useNavigation: () => ({ navigate() {} }), useFocusEffect: fn => s.react.useEffect(fn, [fn]) },
+        '../../hooks/usePurchaseResource': { __esModule: true, default: s.resource }, '../../services/authState': { getAuthEpoch: () => 0, ...s.auth },
+        '../../services/purchaseNavigation': {fetchPurchaseDestinations:async()=>{throw Error('Unexpected navigation');}},
+    '../../services/purchasesService': service, '../../config/paymentProvider': { paymentProvider: 'disabled' },
         '../../services/paymentService': { recoverMyPendingPayments: () => new Promise(resolve => { recovered = resolve; }) },
       };
-      for (const name of ['EmptyState', 'ErrorState', 'BottomNav']) mocks['../../components/' + name] = { __esModule: true, default: name };
+      for (const name of ['EmptyState', 'ErrorState', 'BottomNav', 'CustomButton']) mocks['../../components/' + name] = { __esModule: true, default: name };
       for (const [file, key] of [['colors', 'COLORS'], ['fonts', 'FONT'], ['spacing', 'SPACING'], ['radius', 'RADIUS'], ['shadows', 'SHADOW']]) mocks['../../theme/' + file] = { [key]: {} };
       const Screen = load('mobile-app/src/screens/purchases/MyPurchasesScreen.tsx', mocks).default;
       s.render(Screen); assert.equal(s.requests.length, 2);

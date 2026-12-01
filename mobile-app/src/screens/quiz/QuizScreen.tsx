@@ -493,7 +493,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     width: "100%",
   },
-  buttonText: { color: COLORS.white, fontSize: FONT.body, fontWeight: "700" },
+  buttonText: { color: COLORS.background, fontSize: FONT.body, fontWeight: "700" },
   navRow: {
     flexDirection: "row",
     flexWrap: "wrap",
