@@ -1,9 +1,0 @@
-import pathlib,json,subprocess
-OUT=pathlib.Path(__file__).resolve().parents[1];meta=json.loads((OUT/'sql/instance.json').read_text());env=meta['environment'];assert env['PGHOST'].startswith('/tmp/medveda-referral-disposable-')
-query="""begin read only;
-select jsonb_build_object('transaction_isolation',current_setting('transaction_isolation'),'default_transaction_isolation',current_setting('default_transaction_isolation'),'database',current_database(),'listen_addresses',current_setting('listen_addresses'),'server_address',inet_server_addr());
-select jsonb_agg(jsonb_build_object('table',conrelid::regclass::text,'name',conname,'definition',pg_get_constraintdef(oid))) from pg_constraint where conrelid in('public.referrals'::regclass,'public.orders'::regclass,'public.purchases'::regclass,'public.wallet_ledger'::regclass);
-select jsonb_agg(jsonb_build_object('table',tgrelid::regclass::text,'name',tgname,'definition',pg_get_triggerdef(oid))) from pg_trigger where not tgisinternal and tgrelid in('public.referrals'::regclass,'public.orders'::regclass,'public.purchases'::regclass,'public.wallet_ledger'::regclass);
-select jsonb_agg(jsonb_build_object('table',tablename,'name',indexname,'definition',indexdef)) from pg_indexes where schemaname='public' and tablename in('referrals','orders','purchases','wallet_ledger');
-rollback;"""
-r=subprocess.run(['psql','-XqAtw','-v','ON_ERROR_STOP=1'],input=query,env=env,text=True,capture_output=True,timeout=30);assert r.returncode==0,r.stderr;objects=[json.loads(line) for line in r.stdout.splitlines() if line.strip()];(OUT/'sql/eligibility-catalog.json').write_text(json.dumps(dict(identity=objects[0],constraints=objects[1],triggers=objects[2],indexes=objects[3]),indent=2)+'\n');print('PASS read-only disposable isolation, constraints, triggers and indexes captured')

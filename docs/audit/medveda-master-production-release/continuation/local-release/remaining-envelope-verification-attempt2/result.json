@@ -1,9 +1,0 @@
-{
-  "pass_all": true,
-  "hosted_operations": 0,
-  "ledger_predecessor_names_only_standin": true,
-  "real_94_predecessor_schema": true,
-  "original_functional_suites_reused_not_rerun": true,
-  "local_postgres_stopped": true,
-  "task_owned_local_work": "/tmp/medveda-remaining-envelope-bc682nhv"
-}

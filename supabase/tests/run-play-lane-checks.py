@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-MANIFEST = ROOT / 'docs/audit/play-production-readiness-final/day-2-evidence/play-remediation-manifest.json'
+MANIFEST = ROOT / 'supabase/operations/play-remediation-manifest.json'
 SUITES = ('play_order_lane_checks.sql', 'play_test_financial_isolation_checks.sql',
           'play_duplicate_settlement_checks.sql', 'play_entitlement_snapshot_checks.sql',
           'play_terminal_recovery_checks.sql', 'play_payment_pg_checks.sql',

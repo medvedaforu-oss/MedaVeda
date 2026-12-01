@@ -51,7 +51,7 @@ try:
     assert before == fingerprint(), 'MV005 migration rewrote historical rows'
     print('PASS MV005 migration twice: historical financial fingerprints unchanged', flush=True)
     # Confirm inspected live function definitions match this exact baseline.
-    evidence = root / 'docs/audit/evidence/mv006-20261110/production-readonly.json'
+    evidence = root / 'supabase/tests/fixtures/mv006-production-readonly.json'
     if evidence.exists():
         import json
         live = json.loads(evidence.read_text())[0]['evidence']['function_hashes']

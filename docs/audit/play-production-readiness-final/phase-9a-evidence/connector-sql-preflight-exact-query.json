@@ -1,6 +1,0 @@
-{
-  "query": "BEGIN READ ONLY;\nSET LOCAL statement_timeout='15s';\nSET LOCAL lock_timeout='2s';\nSELECT current_user AS role,session_user AS session_role,current_database() AS database,current_setting('transaction_read_only') AS read_only,clock_timestamp() AS observed_at,r.rolsuper,r.rolbypassrls FROM pg_roles r WHERE r.rolname=current_user;\nROLLBACK;",
-  "query_sha256": "c1dc70c83a9925d6e73224d4fc9d1f89aae34436f837b1c427f935690b43a4ed",
-  "response_file": "connector-sql-preflight.json",
-  "note": "This is the exact original query from the tool transcript. The query field in the initial evidence record was abbreviated; the original response is unchanged."
-}

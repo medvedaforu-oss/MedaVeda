@@ -1,3 +1,0 @@
-{
-  "query": "BEGIN READ ONLY; SET LOCAL statement_timeout='15s'; SET LOCAL lock_timeout='2s';\nSELECT 'admin_mfa' AS setting,pg_catalog.count(*) AS singleton_rows,\n pg_catalog.bool_and(require_mfa) AS enabled FROM public.admin_settings WHERE id=true\n UNION ALL SELECT 'new_orders',pg_catalog.count(*),pg_catalog.bool_and(new_orders_enabled)\n FROM public.purchase_settings WHERE id=true;\nROLLBACK;"
-}

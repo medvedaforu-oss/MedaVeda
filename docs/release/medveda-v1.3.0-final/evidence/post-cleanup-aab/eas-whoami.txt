@@ -1,2 +1,0 @@
-
-request to https://api.expo.dev/graphql failed, reason: getaddrinfo EAI_AGAIN api.expo.dev

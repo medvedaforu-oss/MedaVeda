@@ -11,7 +11,7 @@ import sys
 import uuid
 
 root = Path(__file__).resolve().parents[2]
-output = root / 'docs/audit/evidence/mv001-20261111'
+output = Path('/tmp/medveda-mv001-checks')
 output.mkdir(parents=True, exist_ok=True)
 if '--choice-sql' in sys.argv:
     assert os.environ.get('PGHOST', '').startswith('/tmp/'), 'explicit /tmp Unix socket required'

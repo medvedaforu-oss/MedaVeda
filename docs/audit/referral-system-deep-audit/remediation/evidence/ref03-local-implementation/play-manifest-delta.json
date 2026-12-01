@@ -1,5 +1,0 @@
-{
-  "path": "docs/audit/play-production-readiness-final/day-2-evidence/play-remediation-manifest.json",
-  "only_change": "Add new REF-03 migration SHA256 to prepared source inventory",
-  "sha256": "2a4fe2f77bdf33296b51ba9a6747c1906ee75f5294e11d7cb12d4ab06985a878"
-}

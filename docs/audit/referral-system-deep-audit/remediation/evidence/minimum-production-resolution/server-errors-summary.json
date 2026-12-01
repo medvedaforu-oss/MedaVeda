@@ -1,5 +1,0 @@
-{
-  "deadlock_errors": 0,
-  "expected_lock_timeouts": 9,
-  "notes": "Negative controls include ownership/ACL denials and raw long-token index failure; transcript preserves each."
-}

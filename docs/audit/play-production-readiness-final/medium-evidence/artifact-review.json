@@ -1,9 +1,0 @@
-{
-  "report_sha256": "5649c7af04bda96d28b8a0909b24e149676acd4d97f6e49735dbdbe2832faebb",
-  "report_references_valid": true,
-  "secret_scan_exit": 0,
-  "secret_scan_scope": "all task-added Git-visible text/source/evidence files",
-  "cleanup_complete": true,
-  "baseline_missing": [],
-  "prior_migrations_unchanged": 100
-}

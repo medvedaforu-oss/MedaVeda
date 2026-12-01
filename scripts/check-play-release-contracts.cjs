@@ -5,7 +5,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const ts = require('../mobile-app/node_modules/typescript');
 const root = path.resolve(__dirname, '..');
-const destination = 'docs/audit/play-production-readiness-final/day-2-evidence/play-remediation-manifest.json';
+const destination = 'supabase/operations/play-remediation-manifest.json';
 const endpoints = ['create-play-order','create-standalone-play-order','verify-play-purchase',
   'verify-standalone-play-purchase','play-payment-worker','sync-play-catalog','razorpay-compensation-worker','question-paper-access'];
 const hash = text => crypto.createHash('sha256').update(text).digest('hex');

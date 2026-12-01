@@ -1,8 +1,0 @@
-{
-  "command": [
-    "node",
-    "docs/audit/play-production-readiness-final/phase-7-evidence/independent-recovery-final.cjs"
-  ],
-  "exit": 0,
-  "seconds": 4.23
-}

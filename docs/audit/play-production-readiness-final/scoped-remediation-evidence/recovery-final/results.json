@@ -1,8 +1,0 @@
-{
-  "command": [
-    "node",
-    "mobile-app/scripts/play-recovery-pagination-selftest.cjs"
-  ],
-  "exit": 0,
-  "seconds": 7.78
-}

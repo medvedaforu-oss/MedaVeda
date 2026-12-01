@@ -1,9 +1,0 @@
-{
-  "artifact": "build/medveda-remediation-20261126/MedVeda-1.2.3-17-remediation.aab",
-  "sha256": "a96195c247bb9c727c9f1d8f461e0fae3721737880ae114e6412b20cdd2b4e94",
-  "built_in_this_followup": false,
-  "profile": "play-billing-testing",
-  "ota_disabled_source": "mobile-app/app.config.js:65",
-  "source_comparison": "h03-artifact-source-comparison.json",
-  "hosted_version_code_maximum": "NOT VERIFIED"
-}

@@ -1,6 +1,0 @@
-{
-  "function": "create-standalone-play-order",
-  "archive_sha256": "3c21ef155ff62b9dc1e7639f9c108534bd19bbea3c3d5d823c4978a581c60d98",
-  "archive_bytes": 20000000,
-  "parse_error_class": "ValueError"
-}

@@ -1,9 +1,0 @@
-{
-  "content": [
-    {
-      "type": "text",
-      "text": "{\"id\":\"xbvenkfmesugrbjuufyw\",\"ref\":\"xbvenkfmesugrbjuufyw\",\"organization_id\":\"wkqgfqmqukvhyyrlarzg\",\"organization_slug\":\"wkqgfqmqukvhyyrlarzg\",\"name\":\"MedVeda\",\"region\":\"ap-northeast-2\",\"status\":\"ACTIVE_HEALTHY\",\"database\":{\"host\":\"db.xbvenkfmesugrbjuufyw.supabase.co\",\"version\":\"17.6.1.147\",\"postgres_engine\":\"17\",\"release_channel\":\"ga\"},\"created_at\":\"2026-07-16T12:02:48.489171Z\"}"
-    }
-  ],
-  "isError": false
-}

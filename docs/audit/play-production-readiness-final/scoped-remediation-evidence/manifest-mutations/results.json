@@ -1,8 +1,0 @@
-{
-  "command": [
-    "node",
-    "supabase/tests/play-release-contracts-selftest.cjs"
-  ],
-  "exit": 0,
-  "seconds": 2.44
-}

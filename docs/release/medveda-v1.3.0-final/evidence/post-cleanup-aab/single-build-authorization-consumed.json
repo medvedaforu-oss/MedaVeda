@@ -1,6 +1,0 @@
-{
-  "recorded_at": "2026-11-30T19:44:48.277134+00:00",
-  "maximum_invocations": 1,
-  "command": "EAS_NO_VCS=1 EAS_PROJECT_ROOT=/home/ganeshp8545/AyurPulse/mobile-app eas build --platform android --profile play-billing-production --freeze-credentials --non-interactive --no-wait",
-  "scope": "Only this next invocation; never automatically retry."
-}

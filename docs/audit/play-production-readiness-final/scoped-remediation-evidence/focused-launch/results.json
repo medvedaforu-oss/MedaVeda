@@ -1,8 +1,0 @@
-{
-  "command": [
-    "node",
-    "mobile-app/scripts/final-play-launch-selftest.cjs"
-  ],
-  "exit": 0,
-  "seconds": 8.91
-}

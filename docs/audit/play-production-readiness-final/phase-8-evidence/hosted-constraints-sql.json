@@ -1,3 +1,0 @@
-{
-  "query": "BEGIN READ ONLY; SET LOCAL statement_timeout='15s'; SET LOCAL lock_timeout='2s';\nSELECT n.nspname AS schema,c.relname AS relation,k.conname AS name,\n k.contype AS type,k.convalidated AS validated,pg_catalog.pg_get_constraintdef(k.oid) AS definition\n FROM pg_catalog.pg_constraint AS k JOIN pg_catalog.pg_class AS c ON c.oid=k.conrelid\n JOIN pg_catalog.pg_namespace AS n ON n.oid=c.relnamespace\n WHERE n.nspname IN ('public','storage') ORDER BY n.nspname,c.relname,k.conname;\nROLLBACK;"
-}

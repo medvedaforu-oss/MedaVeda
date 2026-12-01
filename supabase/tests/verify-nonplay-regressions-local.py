@@ -9,7 +9,7 @@ import time
 import uuid
 
 root = Path(__file__).resolve().parents[2]
-output = root / 'docs/audit/evidence/nonplay-verification-20261116'
+output = Path('/tmp/medveda-nonplay-checks')
 output.mkdir(parents=True, exist_ok=True)
 postgres_bin = Path(subprocess.check_output(['pg_config', '--bindir'], text=True).strip())
 environment = {

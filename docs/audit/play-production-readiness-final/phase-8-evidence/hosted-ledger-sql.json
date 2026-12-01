@@ -1,3 +1,0 @@
-{
-  "query": "BEGIN READ ONLY; SET LOCAL statement_timeout='15s'; SET LOCAL lock_timeout='2s';\nSELECT version,name,pg_catalog.array_length(statements,1) AS statement_count,\n pg_catalog.md5(pg_catalog.array_to_string(statements,E'\\n')) AS statements_md5\n FROM supabase_migrations.schema_migrations ORDER BY version;\nROLLBACK;"
-}

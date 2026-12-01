@@ -1,5 +1,0 @@
-{
-  "metadata_unchanged": true,
-  "differences": [],
-  "note": "Matching bracketing metadata is not an atomic cross-service snapshot or signed source provenance."
-}

@@ -1,3 +1,0 @@
-{
-  "query": "BEGIN READ ONLY; SET LOCAL statement_timeout='15s'; SET LOCAL lock_timeout='2s';\nSELECT kind,status,pg_catalog.count(*) AS count,\n pg_catalog.min(created_at) AS oldest_created_at,pg_catalog.max(attempts) AS max_attempts,\n pg_catalog.count(*) FILTER(WHERE next_attempt_at<=now()) AS due_count,\n pg_catalog.count(*) FILTER(WHERE lease_until<now()) AS expired_lease_count,\n pg_catalog.min(next_attempt_at) AS earliest_next_attempt\n FROM public.payment_jobs GROUP BY kind,status ORDER BY kind,status;\nROLLBACK;"
-}

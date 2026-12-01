@@ -1,3 +1,0 @@
-import pathlib,json,subprocess
-OUT=pathlib.Path(__file__).resolve().parents[1];meta=json.loads((OUT/'sql/instance.json').read_text());work=pathlib.Path(meta['work']);assert str(work).startswith('/tmp/medveda-referral-disposable-') and work.resolve()==work
-r=subprocess.run(['/usr/lib/postgresql/17/bin/pg_ctl','-D',str(work/'data'),'-m','fast','-w','stop'],text=True,capture_output=True,timeout=30);(OUT/'sql/stop.log').write_text(r.stdout+r.stderr);assert r.returncode==0,r.stderr;meta['stopped']=True;meta['stop_exit']=r.returncode;(OUT/'sql/instance.json').write_text(json.dumps(meta,indent=2)+'\n');print('PASS disposable server stopped; owner stack untouched')

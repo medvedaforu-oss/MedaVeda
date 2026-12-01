@@ -1,7 +1,0 @@
-{
-  "path": "build/medveda-remediation-20261126/MedVeda-1.2.3-17-remediation.aab",
-  "bytes": 85401676,
-  "sha256": "a96195c247bb9c727c9f1d8f461e0fae3721737880ae114e6412b20cdd2b4e94",
-  "is_final_production_candidate": false,
-  "reason": "Stale standalone-testing-route artifact; current source is different."
-}

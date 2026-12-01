@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Offline regression checks only. No credentials, hosted operations or native acceptance."""
 import json,os,pathlib,subprocess,time
-root=pathlib.Path(__file__).resolve().parents[1];output=root/'docs/audit/evidence/remaining-bugs-20261112';output.mkdir(parents=True,exist_ok=True)
+root=pathlib.Path(__file__).resolve().parents[1];output=pathlib.Path('/tmp/medveda-remaining-checks');output.mkdir(parents=True,exist_ok=True)
 env={k:os.environ[k] for k in ('PATH','HOME','DENO_DIR','LANG','TMPDIR') if k in os.environ};env.update(EXPO_NO_DOTENV='1',CI='1')
 jobs=[]
 for f in ['remaining-audit-selftest.cjs','audit-reminder-service-selftest.cjs','audit-navigation-selftest.cjs','audit-icon-controls-selftest.cjs','audit-firebase-profile-selftest.cjs','navigation-lazy-selftest.cjs','staging-build-selftest.cjs']:

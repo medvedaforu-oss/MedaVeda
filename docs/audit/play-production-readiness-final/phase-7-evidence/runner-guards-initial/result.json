@@ -1,8 +1,0 @@
-{
-  "command": [
-    "python3",
-    "supabase/tests/play_prepared_runner_test.py"
-  ],
-  "exit": 1,
-  "seconds": 0.23
-}

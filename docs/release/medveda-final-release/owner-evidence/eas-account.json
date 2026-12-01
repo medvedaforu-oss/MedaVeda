@@ -1,8 +1,0 @@
-{
-  "observed_during": "2026-11-30 owner evidence collection",
-  "cli_version": "24.14.0",
-  "command": "eas whoami",
-  "authenticated_account": "ganeshp0305",
-  "expected_account_role": "Owner",
-  "email_retained": false
-}

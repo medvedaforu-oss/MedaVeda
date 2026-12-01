@@ -1,3 +1,0 @@
-{
-  "query": "BEGIN READ ONLY; SET LOCAL statement_timeout='15s'; SET LOCAL lock_timeout='2s';\nSELECT status,pg_catalog.count(*) AS count,\n pg_catalog.max(attempts) AS max_attempts,pg_catalog.min(updated_at) AS oldest_updated_at,\n pg_catalog.count(*) FILTER(WHERE next_attempt_at<=now()) AS due_count,\n pg_catalog.count(*) FILTER(WHERE lease_until<now()) AS expired_lease_count,\n pg_catalog.min(last_synced_at) AS oldest_last_synced_at,pg_catalog.max(last_synced_at) AS latest_last_synced_at\n FROM public.play_price_sync GROUP BY status ORDER BY status;\nROLLBACK;"
-}

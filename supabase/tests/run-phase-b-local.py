@@ -54,7 +54,7 @@ try:
     assert before == fingerprint(), 'MV005 migration rewrote historical rows'
     print('PASS MV005 migration twice: historical financial fingerprints unchanged', flush=True)
     # Confirm inspected live function definitions match this exact baseline.
-    evidence = root / 'docs/audit/evidence/mv006-20261110/production-readonly.json'
+    evidence = root / 'supabase/tests/fixtures/mv006-production-readonly.json'
     if evidence.exists():
         import json
         live = json.loads(evidence.read_text())[0]['evidence']['function_hashes']
@@ -80,7 +80,7 @@ try:
     run(['node', 'supabase/tests/phase-b-recovery-selftest.cjs'])
     psql('-f', 'supabase/tests/razorpay_snapshot_retry_checks.sql', stdout=subprocess.DEVNULL)
     print('PASS retained Razorpay scope, snapshot, discount, wallet, refund and replay SQL regressions', flush=True)
-    run(['python3', 'docs/audit/evidence/phase-a-final-20261111/extra-local-checks.py'])
+    run(['python3', 'supabase/tests/support/phase-a-extra-local-checks.py'])
     print('PASS exact Phase A acceptance; no excluded future migration executed', flush=True)
 
 finally:

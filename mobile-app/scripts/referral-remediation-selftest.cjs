@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {load,harness,jsx,nodes,tick} = require('./ui-harness.cjs');
-const out = path.resolve(__dirname,'../../docs/audit/referral-system-deep-audit/remediation/evidence');
+const out = '/tmp';
 const rows=[];
 function record(id,actual){ rows.push({scenario_id:id,result:'PASS',actual}); console.log('PASS',id); }
 const deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve};};

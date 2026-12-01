@@ -1,3 +1,0 @@
-{
-  "query": "BEGIN READ ONLY; SET LOCAL statement_timeout='15s'; SET LOCAL lock_timeout='2s';\nSELECT pg_catalog.clock_timestamp() AS observed_at,current_user AS role,\n pg_catalog.current_setting('transaction_read_only') AS transaction_read_only,\n (SELECT pg_catalog.count(*) FROM supabase_migrations.schema_migrations) AS migration_count,\n (SELECT new_orders_enabled FROM public.purchase_settings WHERE id=true) AS new_orders_enabled,\n (SELECT require_mfa FROM public.admin_settings WHERE id=true) AS admin_mfa_required;\nROLLBACK;"
-}

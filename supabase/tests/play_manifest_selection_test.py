@@ -23,7 +23,7 @@ class ManifestSelectionTests(unittest.TestCase):
         execute.assert_not_called()
 
     def test_superseded_manifest_remains_rejected(self):
-        old = runner.ROOT / 'docs/audit/play-production-readiness-final/play-remediation-manifest.json'
+        old = runner.ROOT / 'supabase/tests/fixtures/play-remediation-stale.json'
         with patch.object(runner, 'MANIFEST', old), \
                 patch.object(runner.subprocess, 'run') as execute, \
                 self.assertRaisesRegex(ValueError, 'Stale local review manifest'):

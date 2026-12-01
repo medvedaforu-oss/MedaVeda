@@ -1,8 +1,0 @@
-{
-  "command": [
-    "node",
-    "website/scripts/question-paper-selftest.cjs"
-  ],
-  "exit": 0,
-  "seconds": 0.14
-}

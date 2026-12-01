@@ -1,7 +1,0 @@
-begin read only;
-select jsonb_build_object('kind','functions','rows',jsonb_agg(jsonb_build_object('signature',p.oid::regprocedure::text,'owner',pg_get_userbyid(p.proowner),'definer',p.prosecdef,'settings',p.proconfig,'acl',p.proacl::text,'anon',has_function_privilege('anon',p.oid,'execute'),'authenticated',has_function_privilege('authenticated',p.oid,'execute'),'service',has_function_privilege('service_role',p.oid,'execute'),'definition',pg_get_functiondef(p.oid)) order by p.oid::regprocedure::text)) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.prokind='f';
-select jsonb_build_object('kind','tables','rows',jsonb_agg(jsonb_build_object('table',c.relname,'kind',c.relkind,'rls',c.relrowsecurity,'force_rls',c.relforcerowsecurity,'acl',c.relacl::text) order by c.relname)) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind in ('r','v','p');
-select jsonb_build_object('kind','policies','rows',jsonb_agg(to_jsonb(p) order by schemaname,tablename,policyname)) from pg_policies p where schemaname in ('public','storage');
-select jsonb_build_object('kind','indexes','rows',jsonb_agg(to_jsonb(i) order by tablename,indexname)) from pg_indexes i where schemaname='public';
-select jsonb_build_object('kind','buckets','rows',jsonb_agg(jsonb_build_object('id',id,'public',public))) from storage.buckets;
-rollback;

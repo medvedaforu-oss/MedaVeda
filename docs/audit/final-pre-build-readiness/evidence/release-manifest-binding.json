@@ -1,9 +1,0 @@
-{
-  "count": 156,
-  "mismatch": [
-    "mobile-app/src/services/playBillingCore.ts",
-    "mobile-app/src/services/playBillingService.ts",
-    "scripts/check-play-release-contracts.cjs",
-    "supabase/functions/create-play-order/index.ts"
-  ]
-}

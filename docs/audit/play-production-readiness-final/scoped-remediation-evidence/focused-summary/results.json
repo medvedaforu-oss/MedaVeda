@@ -1,8 +1,0 @@
-{
-  "command": [
-    "node",
-    "mobile-app/scripts/play-billing-tests/summary.cjs"
-  ],
-  "exit": 0,
-  "seconds": 0.43
-}

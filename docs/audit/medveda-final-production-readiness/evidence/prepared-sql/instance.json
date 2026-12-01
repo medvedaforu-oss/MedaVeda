@@ -1,8 +1,0 @@
-{
-  "work": "/tmp/medveda-final-lane-64f026bc",
-  "socket": "/tmp/medveda-final-lane-64f026bc/socket",
-  "database": "ap_ci_final_lane",
-  "no_tcp_listener": true,
-  "no_hosted_access": true,
-  "stopped": true
-}

@@ -1,8 +1,0 @@
-{
-  "command": [
-    "node",
-    "mobile-app/scripts/closed-testing-selftest.cjs"
-  ],
-  "exit": 0,
-  "seconds": 22.71
-}

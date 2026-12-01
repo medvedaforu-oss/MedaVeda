@@ -1,6 +1,0 @@
-{
-  "function": "upload-note-pdf",
-  "archive_sha256": "6b9ede3f10cd40651d15f1941d01580969d4d5cc5db2f01911a2690b4ba85c51",
-  "archive_bytes": 20000000,
-  "parse_error_class": "ValueError"
-}

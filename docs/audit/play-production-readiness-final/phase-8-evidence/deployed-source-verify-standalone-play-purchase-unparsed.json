@@ -1,6 +1,0 @@
-{
-  "function": "verify-standalone-play-purchase",
-  "archive_sha256": "3a1d8300d3c7e9a58af6b4f11cf12585675edcc3c6938ce863c646689c3f0bb4",
-  "archive_bytes": 20000000,
-  "parse_error_class": "ValueError"
-}

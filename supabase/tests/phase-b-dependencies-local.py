@@ -5,7 +5,7 @@ from pathlib import Path
 import os,subprocess,json,hashlib,re
 assert os.environ.get('PGHOST','').startswith('/tmp/')
 assert re.fullmatch('mv003_[0-9a-f]+',os.environ.get('PGDATABASE',''))
-r=Path(__file__).resolve().parents[2];e=r/'docs/audit/evidence/phase-b-20261111'
+r=Path(__file__).resolve().parents[2];e=r/'supabase/tests/fixtures/phase-b'
 prod=json.loads((e/'production-readonly.json').read_text())['database']
 q="select json_agg(json_build_object('name',proname,'args',pg_get_function_identity_arguments(oid),'definition',pg_get_functiondef(oid))) from pg_proc where pronamespace='public'::regnamespace"
 local=json.loads(subprocess.check_output(['psql','-XqAt','-v','ON_ERROR_STOP=1','-c',q],text=True))

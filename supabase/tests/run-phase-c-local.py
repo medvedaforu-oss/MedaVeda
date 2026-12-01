@@ -9,7 +9,8 @@ assert os.environ.get('PGPORT') and os.environ.get('PGUSER')
 db='mv003_'+uuid.uuid4().hex[:12]
 env={k:os.environ[k] for k in ('PATH','PGHOST','PGPORT','PGUSER')}
 env.update(PGDATABASE=db,PGOPTIONS='-c search_path=public,extensions')
-evidence=root/'docs/audit/evidence/phase-c-20261111'
+evidence=Path('/tmp/medveda-phase-c-checks')
+evidence.mkdir(parents=True, exist_ok=True)
 def run(args,**kw):return subprocess.run(args,cwd=root,env=env,check=True,**kw)
 def sql(*args,database=db,**kw):return run(['psql','-Xq','-v','ON_ERROR_STOP=1','-d',database,*args],**kw)
 def query(q):return subprocess.check_output(['psql','-XqAt','-v','ON_ERROR_STOP=1','-c',q],cwd=root,env=env,text=True).strip()

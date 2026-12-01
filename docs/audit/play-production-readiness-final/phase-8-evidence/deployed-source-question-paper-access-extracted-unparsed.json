@@ -1,6 +1,0 @@
-{
-  "function": "question-paper-access",
-  "archive_sha256": "399076964d419984bec51953f480f65f8e3e3ccc60461a9f15774525cb925cdd",
-  "archive_bytes": 20000000,
-  "parse_error_class": "ValueError"
-}

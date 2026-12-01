@@ -1,3 +1,0 @@
-{
-  "query": "BEGIN READ ONLY; SET LOCAL statement_timeout='15s'; SET LOCAL lock_timeout='2s';\nSELECT c.relname,pg_catalog.pg_relation_size(c.oid) AS heap_bytes,\n pg_catalog.pg_total_relation_size(c.oid) AS total_bytes,c.reltuples::bigint AS estimated_rows\n FROM pg_catalog.pg_class AS c JOIN pg_catalog.pg_namespace AS n ON n.oid=c.relnamespace\n WHERE n.nspname='public' AND c.relname IN ('orders','payments','play_void_tokens');\nROLLBACK;"
-}

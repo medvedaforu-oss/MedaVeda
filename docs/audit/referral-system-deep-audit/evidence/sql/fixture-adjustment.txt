@@ -1,1 +1,0 @@
-Initial schema-only fixture omitted app_config GST configuration; all initial order errors were missing-fixture failures, not product defects. Seeded repository migration defaults gst_rate_percent=0 and require_ucb_for_razorpay=false in disposable template only. No migration applied; original tests unchanged.

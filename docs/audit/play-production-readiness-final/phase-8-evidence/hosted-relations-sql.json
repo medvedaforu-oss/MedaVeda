@@ -1,3 +1,0 @@
-{
-  "query": "BEGIN READ ONLY; SET LOCAL statement_timeout='15s'; SET LOCAL lock_timeout='2s';\nSELECT n.nspname AS schema,c.relname AS name,c.relkind AS kind,\n c.relrowsecurity AS rls,c.relforcerowsecurity AS force_rls,c.relacl::text AS acl,\n pg_catalog.pg_get_userbyid(c.relowner) AS owner,c.reloptions,\n pg_catalog.pg_total_relation_size(c.oid) AS total_bytes\n FROM pg_catalog.pg_class AS c JOIN pg_catalog.pg_namespace AS n ON n.oid=c.relnamespace\n WHERE n.nspname IN ('public','storage') AND c.relkind IN ('r','p','v','m') ORDER BY n.nspname,c.relname;\nROLLBACK;"
-}

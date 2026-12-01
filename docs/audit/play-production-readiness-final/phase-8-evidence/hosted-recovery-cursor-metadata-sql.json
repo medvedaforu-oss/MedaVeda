@@ -1,3 +1,0 @@
-{
-  "query": "BEGIN READ ONLY; SET LOCAL statement_timeout='15s'; SET LOCAL lock_timeout='2s';\nSELECT start_time_ms,end_time_ms,\n (next_page_token IS NOT NULL AND next_page_token<>'') AS page_token_present,\n lease_until,attempts,next_attempt_at,(last_error IS NOT NULL) AS error_present,updated_at\n FROM public.play_recovery_cursor WHERE id=true;\nROLLBACK;"
-}

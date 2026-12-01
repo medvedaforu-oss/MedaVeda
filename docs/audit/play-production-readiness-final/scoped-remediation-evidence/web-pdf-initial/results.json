@@ -1,8 +1,0 @@
-{
-  "command": [
-    "node",
-    "mobile-app/scripts/web-notes-document-selftest.cjs"
-  ],
-  "exit": 1,
-  "seconds": 0.78
-}
