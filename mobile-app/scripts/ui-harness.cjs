@@ -2,7 +2,10 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const ts = require('typescript');
+// Admin CI installs only admin-panel dependencies. Keep mobile resolution first.
+const ts = require(require.resolve('typescript', {
+  paths: [__dirname, path.resolve(__dirname, '../../admin-panel')],
+}));
 function harness() {
   let slots = [], cursor = 0, pending = [];
   const react = {

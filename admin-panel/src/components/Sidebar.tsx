@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { NavLink } from "react-router-dom";
 
 const menus = [
@@ -21,20 +22,26 @@ const menus = [
 ];
 
 export default function Sidebar() {
+  const [open, setOpen] = useState(false);
   return (
-    <aside className="w-64 bg-green-700 text-white min-h-screen p-6">
+    <aside className="bg-green-700 text-white p-4 lg:min-h-screen lg:w-64 lg:shrink-0 lg:p-6">
+      <button type="button" className="float-right rounded border px-3 py-1 lg:hidden"
+        aria-expanded={open} aria-controls="admin-navigation" onClick={() => setOpen(!open)}>
+        Menu
+      </button>
       <h1 className="text-3xl font-bold">
         MedVeda
       </h1>
 
-      <p className="text-green-100 mb-10">
+      <p className="text-green-100 lg:mb-10">
         Admin Panel
       </p>
 
-      <nav className="space-y-2">
+      <nav id="admin-navigation" className={`${open ? "block" : "hidden"} mt-4 space-y-2 lg:mt-0 lg:block`}>
         {menus.map((menu) => (
           <NavLink
             key={menu.path}
+            onClick={() => setOpen(false)}
             to={menu.path}
             end={menu.path === "/"}
             className={({ isActive }) =>

@@ -31,7 +31,7 @@ export default function Orders() {
   const filteredOrders = useMemo(() => {
     return orders.filter((order) => {
       const matchesSearch =
-        order.userName?.toLowerCase().includes(search.toLowerCase()) ||
+        !search || order.userName?.toLowerCase().includes(search.toLowerCase()) ||
         order.userEmail?.toLowerCase().includes(search.toLowerCase()) ||
         order.productTitle?.toLowerCase().includes(search.toLowerCase());
 
@@ -62,10 +62,12 @@ export default function Orders() {
     }
   }
 
+  const filtered = Boolean(search || status || courseFilter);
+
   if (loading && !hasLoaded) {
     return (
-      <h2 className="text-xl">
-        Loading...
+      <h2 role="status" className="text-xl">
+        {error ? "Retrying orders..." : "Loading orders..."}
       </h2>
     );
   }
@@ -73,7 +75,7 @@ export default function Orders() {
   return (
     <div>
       <LookupStatus label="courses" loading={coursesLoading} error={coursesError} onRetry={reloadCourses} />
-      {loading && <p role="status" className="mb-4 text-sm text-gray-500">Refreshing...</p>}
+      {loading && <p role="status" className="mb-4 text-sm text-gray-500">{error ? "Retrying orders..." : "Refreshing orders..."}</p>}
       <div className="mb-6">
         <h1 className="text-3xl font-bold">Orders</h1>
         <p className="text-gray-500 mt-1">
@@ -94,22 +96,32 @@ export default function Orders() {
           />
         </div>
 
-        <SearchBar value={search} onChange={setSearch} />
+        <SearchBar value={search} onChange={setSearch} placeholder="Search orders" />
         <OrderFilter value={status} onChange={setStatus} />
+        {hasLoaded && !error && (
+          <button type="button" disabled={loading} onClick={() => { void reload(); }}
+            className="min-h-11 rounded-lg border px-4 text-green-800 disabled:opacity-60">
+            Refresh orders
+          </button>
+        )}
       </div>
 
-      {error && <div role="alert" className="text-red-500 mb-4"><p>{error}</p><button type="button" onClick={() => { void reload(); }}>Retry</button></div>}
+      {error && <div role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 p-4 text-red-800">
+        <p>{error}</p>
+        {hasLoaded && orders.length > 0 && <p>Showing the last successful results. These orders may be out of date.</p>}
+        <button type="button" disabled={loading} className="min-h-11 font-semibold underline disabled:opacity-60"
+          onClick={() => { void reload(); }}>Retry</button>
+      </div>}
 
-      {filteredOrders.length === 0 ? (
-        <div className="bg-white rounded-xl p-10 text-center shadow">
-          <h2 className="text-xl font-semibold">No Orders Found</h2>
-          <p className="text-gray-500 mt-2">Try changing your filters.</p>
+      {search && !error && !loading && <h2 className="mb-3 font-semibold">Order search results ({filteredOrders.length})</h2>}
+      {hasLoaded && !error && !loading && filteredOrders.length === 0 && (
+        <div role="status" className="bg-white rounded-xl p-10 text-center shadow">
+          <h2 className="text-xl font-semibold">{filtered ? "No matching orders" : "No Orders Found"}</h2>
+          {filtered && <p className="text-gray-500 mt-2">Try changing your search or filters.</p>}
         </div>
-      ) : (
-        <OrdersTable
-          orders={filteredOrders}
-          onStatusChange={requestStatusChange}
-        />
+      )}
+      {filteredOrders.length > 0 && (
+        <OrdersTable orders={filteredOrders} onStatusChange={requestStatusChange} />
       )}
 
       <ConfirmDialog

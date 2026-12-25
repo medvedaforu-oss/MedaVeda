@@ -132,7 +132,7 @@ export default function Notes() {
         </div>
 
         <div className="w-full min-w-0 sm:w-auto [&_input]:min-h-11 [&_input]:text-sm [&_input]:focus-visible:ring-1 [&_input]:focus-visible:ring-green-600">
-          <SearchBar value={search} onChange={setSearch} />
+          <SearchBar value={search} onChange={setSearch} placeholder="Search notes" />
         </div>
 
         <select aria-label="Filter by chapter"
@@ -152,10 +152,11 @@ export default function Notes() {
       {error && <div role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"><p>{error}</p><button type="button" className="mt-1 min-h-11 rounded px-2 font-medium underline focus-visible:outline-2 focus-visible:outline-red-700" onClick={() => { void reload(); }}>Retry</button></div>}
       {deleteError && <p className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{deleteError}</p>}
 
+      {search && !error && !loading && <h2 className="mb-3 font-semibold">Notes search results ({filteredNotes.length})</h2>}
       {filteredNotes.length === 0 ? (
-        <div className="rounded-lg border border-gray-200 bg-white px-4 py-8 text-center">
+        !error && !loading && <div role="status" className="rounded-lg border border-gray-200 bg-white px-4 py-8 text-center">
           <h2 className="text-base font-semibold text-gray-800">
-            No Notes Found
+            {search || chapterId || courseFilter ? "No matching notes" : "No Notes Found"}
           </h2>
 
           <p className="mt-2 text-sm text-gray-500">

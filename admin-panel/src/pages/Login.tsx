@@ -3,6 +3,8 @@ import { useNavigate, useLocation } from "react-router-dom";
 
 import { supabase } from "../config/supabase";
 
+type Step = "password" | "setup" | "challenge" | "enroll";
+
 export default function Login() {
   const navigate = useNavigate();
   const location = useLocation() as { state?: { from?: string } };
@@ -12,162 +14,197 @@ export default function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Sign-in has up to three steps: password -> (TOTP code | TOTP enrolment).
-  // Nothing here grants access: every admin policy/RPC checks am_i_admin() on the server, which
-  // requires an AAL2 session once admin MFA is switched on (docs/security/ADMIN_MFA.md).
-  const [step, setStep] = useState<"password" | "challenge" | "enroll">("password");
+  // Server-side am_i_admin() remains authoritative throughout the staged rollout.
+  const [step, setStep] = useState<Step>("password");
   const [factorId, setFactorId] = useState("");
+  const [choices, setChoices] = useState<{ id: string; friendly_name?: string }[]>([]);
   const [qr, setQr] = useState("");
   const [secret, setSecret] = useState("");
   const [code, setCode] = useState("");
   const [canSkipEnroll, setCanSkipEnroll] = useState(false);
 
-  // Single-flight guard: the mount effect (getSession) and handleSubmit (signInWithPassword) can both
-  // ask to continue sign-in. Only one MFA flow may run, and once it has reached the challenge/enroll
-  // screen it is not restarted (a second run would unenrol the factor whose QR code is on screen).
-  const flowRef = useRef<Promise<void> | null>(null);
-  const stepRef = useRef<"password" | "challenge" | "enroll">("password");
+  const owner = useRef<string | null>(null);
+  const generation = useRef(0);
+  const busy = useRef(false);
 
-  function goToStep(next: "password" | "challenge" | "enroll") {
-    stepRef.current = next;
-    setStep(next);
+  function invalidateRequests() {
+    generation.current++;
+    busy.current = false;
   }
 
-  function runFlow(): Promise<void> {
-    if (flowRef.current) return flowRef.current;
-    if (stepRef.current !== "password") return Promise.resolve();
-    const p = continueAfterPassword().finally(() => {
-      flowRef.current = null;
-    });
-    flowRef.current = p;
-    return p;
+  function reset(message: string) {
+    invalidateRequests();
+    owner.current = null;
+    setLoading(false);
+    setStep("password");
+    setError(message);
+    setCode("");
+    setPassword("");
+    setFactorId("");
+    setChoices([]);
+    setQr("");
+    setSecret("");
+    setCanSkipEnroll(false);
   }
 
-  function done() {
+  async function finish(run: number, requireVerified = true) {
+    const { data: aal, error } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (error) throw error;
+    if (requireVerified ? aal.currentLevel !== "aal2" : aal.nextLevel === "aal2") {
+      throw new Error("Assurance changed");
+    }
+    const { data: allowed, error: denied } = await supabase.rpc("am_i_admin");
+    if (denied) throw denied;
+    if (generation.current !== run) return;
+    if (allowed !== true) {
+      setCanSkipEnroll(false);
+      setError("Access could not be confirmed. Sign out and sign in again or contact the project owner.");
+      return;
+    }
+    setQr("");
+    setSecret("");
+    setCode("");
     navigate(location.state?.from || "/", { replace: true });
   }
 
   async function reject(message: string) {
-    const { error: signOutError } = await supabase.auth.signOut();
+    const { error: signOutError } = await supabase.auth.signOut({ scope: "local" });
     if (signOutError) throw signOutError;
-    goToStep("password");
-    setError(message);
+    reset(message);
   }
 
-  async function handleSignOut() {
+  async function perform(task: (run: number) => Promise<void>) {
+    if (busy.current) return;
+    busy.current = true;
+    const run = ++generation.current;
+    setLoading(true);
+    setError("");
     try {
-      await reject("");
-    } catch (err) {
-      console.error("Failed to sign out:", err);
-      setError("Could not sign out. Please try again.");
+      await task(run);
+    } catch (reason) {
+      if (run !== generation.current) return;
+      const { code: cause, message, status } = (reason ?? {}) as { code?: string; message?: string; status?: number };
+      if (cause === "mfa_challenge_expired") {
+        setError("That challenge expired. Enter a fresh code from your authenticator app.");
+      } else if (cause === "mfa_verification_failed" || cause === "mfa_factor_not_found") {
+        setError("That code didn't work. Check the authenticator and try a fresh code.");
+      } else if (cause === "invalid_credentials" || message?.includes("Invalid login credentials")) {
+        setError("Incorrect email or password.");
+      } else if (status === 429 || message?.includes("rate limit")) {
+        setError("Too many attempts. Please try again later.");
+      } else if (status === 401 || ["bad_jwt", "session_expired", "session_not_found", "PGRST301", "PGRST303"].includes(cause ?? "")) {
+        reset("Your session expired. Please sign in again.");
+      } else {
+        setError("Could not complete this step. Try again or contact the project owner.");
+      }
+      setCode("");
+    } finally {
+      if (run === generation.current) {
+        busy.current = false;
+        setLoading(false);
+      }
     }
   }
 
   // Decide what a signed-in session still needs before the panel opens.
-  async function continueAfterPassword() {
+  async function continueAfterPassword(run: number, userId: string) {
+    if (generation.current !== run) return;
+    owner.current = userId;
     const { data: isAccount, error: acctError } = await supabase.rpc("is_admin_account");
+    if (generation.current !== run) return;
     if (acctError) throw acctError;
     if (!isAccount) return reject("This account doesn't have admin access.");
 
     const { data: aal, error: aalError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
     if (aalError) throw aalError;
 
-    if (aal.currentLevel === "aal2") return done();
+    if (generation.current !== run) return;
+    if (aal.currentLevel === "aal2") return finish(run);
 
     if (aal.nextLevel === "aal2") {
       const { data: factors, error: listError } = await supabase.auth.mfa.listFactors();
       if (listError) throw listError;
+      if (generation.current !== run) return;
       const totp = factors.totp[0];
       if (!totp) throw new Error("No verified authenticator found.");
+      setChoices(factors.totp);
       setFactorId(totp.id);
       setCode("");
-      goToStep("challenge");
+      setStep("challenge");
       return;
     }
 
     // No verified factor yet. While the server does not require MFA the admin may skip once.
-    const { data: allowed } = await supabase.rpc("am_i_admin");
-    setCanSkipEnroll(!!allowed);
-    await startEnroll();
+    const { data: allowed, error } = await supabase.rpc("am_i_admin");
+    if (error) throw error;
+    if (generation.current !== run) return;
+    setCanSkipEnroll(allowed === true);
+    setStep("setup");
   }
 
-  async function startEnroll() {
-    // drop half-finished enrolments so a retry does not collide on the friendly name
-    const { data: factors } = await supabase.auth.mfa.listFactors();
-    for (const f of factors?.all ?? []) {
-      if (f.factor_type === "totp" && f.status === "unverified") await supabase.auth.mfa.unenroll({ factorId: f.id });
-    }
+  async function startEnroll(run: number) {
+    // Only an explicit action starts enrollment. Leave all existing factors intact.
+    const session = await supabase.auth.getSession();
+    if (session.error) throw session.error;
+    if (generation.current !== run) return;
+    if (session.data.session?.user.id !== owner.current) return reset("Please sign in again.");
     const { data, error: enrollError } = await supabase.auth.mfa.enroll({
       factorType: "totp",
-      friendlyName: "MedVeda Admin",
+      friendlyName: "MedVeda Admin " + Date.now(),
     });
     if (enrollError) throw enrollError;
+    if (generation.current !== run) return;
     setFactorId(data.id);
     setQr(data.totp.qr_code);
     setSecret(data.totp.secret);
     setCode("");
-    goToStep("enroll");
+    setStep("enroll");
   }
 
   async function handleCode(e: React.FormEvent) {
     e.preventDefault();
-    setError("");
-    setLoading(true);
-    try {
+    if (step === "setup") return perform(startEnroll);
+    if (!factorId || code.length !== 6) return;
+    await perform(async run => {
       const { error: verifyError } = await supabase.auth.mfa.challengeAndVerify({
         factorId,
         code: code.trim(),
       });
       if (verifyError) throw verifyError;
-      done();
-    } catch {
-      setError("That code didn't work. Check the code in your authenticator app and try again.");
-    } finally {
-      setLoading(false);
-    }
+      if (generation.current === run) await finish(run);
+    });
   }
 
   // A page refresh (or being bounced here at AAL1) resumes the MFA step instead of asking for the password again.
   useEffect(() => {
-    let cancelled = false;
-    supabase.auth.getSession().then(({ data, error: sessionError }) => {
+    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT" || (owner.current && session?.user.id !== owner.current)) {
+        reset("Your session changed. Please sign in again.");
+      }
+    });
+    void perform(async run => {
+      const { data, error: sessionError } = await supabase.auth.getSession();
       if (sessionError) throw sessionError;
-      if (cancelled || !data.session) return;
-      return runFlow();
-    }).catch((err) => {
-      console.error("Could not continue sign-in:", err);
-      if (!cancelled) setError("Could not continue sign-in. Please sign in again.");
+      if (data.session) await continueAfterPassword(run, data.session.user.id);
     });
     return () => {
-      cancelled = true;
+      invalidateRequests();
+      listener.subscription.unsubscribe();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setError("");
-    setLoading(true);
-
-    try {
-      const { error: signInError } = await supabase.auth.signInWithPassword({
+    await perform(async run => {
+      const { data, error: signInError } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,
       });
       if (signInError) throw signInError;
       setPassword("");
-      await runFlow();
-    } catch (err: any) {
-      const message =
-        err.message?.includes("Invalid login credentials")
-          ? "Incorrect email or password."
-          : err.message?.includes("rate limit")
-          ? "Too many attempts. Please try again later."
-          : "Could not sign in. Please try again.";
-      setError(message);
-    } finally {
-      setLoading(false);
-    }
+      await continueAfterPassword(run, data.user.id);
+    });
   }
 
   if (step !== "password") {
@@ -178,7 +215,8 @@ export default function Login() {
           <p className="text-sm leading-6 text-gray-500 mb-5">
             {step === "challenge"
               ? "Enter the 6-digit code from your authenticator app."
-              : "Set up two-step verification: scan the QR code with an authenticator app, then enter the code it shows."}
+              : step === "setup" ? "Set up two-step verification with an authenticator app to protect your admin account."
+              : "Scan the QR code with your authenticator app, then enter the code it shows."}
           </p>
           {error && <div role="alert" className="bg-red-50 text-red-700 text-sm rounded-lg p-3 mb-4">{error}</div>}
           {step === "enroll" && (
@@ -189,7 +227,14 @@ export default function Login() {
               </p>
             </div>
           )}
-          <input aria-label="Authenticator code"
+          {step === "challenge" && choices.length > 1 && (
+            <select aria-label="Authenticator" value={factorId} disabled={loading}
+              onChange={e => { setFactorId(e.target.value); setCode(""); }}
+              className="w-full min-h-11 mb-3 border rounded-lg">
+              {choices.map((choice, index) => <option key={choice.id} value={choice.id}>{choice.friendly_name || "Authenticator " + (index + 1)}</option>)}
+            </select>
+          )}
+          {step !== "setup" && <input aria-label="Authenticator code"
             inputMode="numeric"
             pattern="[0-9]{6}"
             maxLength={6}
@@ -199,20 +244,21 @@ export default function Login() {
             value={code}
             onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
             className="w-full min-h-11 border border-gray-300 rounded-lg px-3 py-2 text-sm mb-4 tracking-widest text-center focus:outline-none focus:ring-2 focus:ring-green-600"
-          />
+          />}
           <button
             type="submit"
-            disabled={loading || code.length !== 6}
+            disabled={loading || (step !== "setup" && code.length !== 6)}
             className="w-full min-h-11 bg-green-700 hover:bg-green-800 disabled:opacity-60 text-white text-sm font-semibold rounded-lg py-2.5 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700"
           >
-            {loading ? "Verifying..." : step === "enroll" ? "Verify and finish setup" : "Verify"}
+            {loading ? "Please wait..." : step === "setup" ? "Set up authenticator" : step === "enroll" ? "Verify and finish setup" : "Verify"}
           </button>
-          {step === "enroll" && canSkipEnroll && (
-            <button type="button" onClick={done} className="w-full min-h-11 mt-2 text-sm text-gray-600 underline focus-visible:outline-2 focus-visible:outline-green-700">
+          {step === "setup" && canSkipEnroll && (
+            <button type="button" disabled={loading} onClick={() => perform(run => finish(run, false))} className="w-full min-h-11 mt-2 text-sm text-gray-600 underline focus-visible:outline-2 focus-visible:outline-green-700">
               Skip for now (only until MFA is switched on)
             </button>
           )}
-          <button type="button" onClick={handleSignOut} className="w-full min-h-11 mt-2 text-sm text-gray-600 underline focus-visible:outline-2 focus-visible:outline-green-700">
+          <p className="mt-3 text-sm text-gray-600">Lost access? Use another verified authenticator or contact the project owner for identity checks. Never share a code or setup key.</p>
+          <button type="button" disabled={loading} onClick={() => perform(() => reject(""))} className="w-full min-h-11 mt-2 text-sm text-gray-600 underline focus-visible:outline-2 focus-visible:outline-green-700">
             Sign out
           </button>
         </form>

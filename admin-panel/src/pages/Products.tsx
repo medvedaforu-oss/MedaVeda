@@ -142,7 +142,7 @@ export default function Products() {
         </p>
       )}
 
-      <div className="flex gap-4 mb-6">
+      <div className="flex flex-wrap gap-4 mb-6">
         <div className="w-48">
           <CoursePicker
             courses={courses}
@@ -155,7 +155,7 @@ export default function Products() {
           />
         </div>
 
-        <SearchBar value={search} onChange={setSearch} />
+        <SearchBar value={search} onChange={setSearch} placeholder="Search products" />
         <ProductFilter value={scope} onChange={setScope} />
       </div>
 
@@ -163,12 +163,17 @@ export default function Products() {
 
       <p className="mb-3 text-sm text-gray-600">Publication controls visibility. Paid Notes require verified Google Play readiness before purchase.</p>
       {billingError && <div role="alert" className="mb-4 text-amber-700"><p>{billingError}</p><button type="button" onClick={() => { void loadBilling(); }}>Recheck status</button></div>}
-      <ProductTable
-        billing={billing}
-        products={filteredProducts}
-        onEdit={openEdit}
-        onDelete={(product) => { setActionError(null); setDeleteTarget(product); }}
-      />
+      {search && !error && !loading && <h2 className="mb-3 font-semibold">Product search results ({filteredProducts.length})</h2>}
+      {filteredProducts.length === 0 && (search || scope || courseFilter) ? (
+        !error && !loading && <p role="status" className="rounded-xl bg-white p-6 text-center shadow">No matching products</p>
+      ) : (
+        <ProductTable
+          billing={billing}
+          products={filteredProducts}
+          onEdit={openEdit}
+          onDelete={(product) => { setActionError(null); setDeleteTarget(product); }}
+        />
+      )}
 
       <ProductFormModal
         lookupsReady={lookupsReady}

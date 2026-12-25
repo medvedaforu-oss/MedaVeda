@@ -32,9 +32,9 @@ function scopeTarget(product: Product): string {
 }
 
 const BILLING_LABELS: Record<BillingState, string> = {
-  ready: "Ready", pending: "Pending", running: "Syncing", failed: "Failed", stale: "Stale",
+  ready: "Ready for Google Play", pending: "Pending", running: "Syncing", failed: "Failed", stale: "Stale",
   catalog_inactive: "Unpublished", tier_inactive: "Inactive Play option",
-  not_billable_notes: "Not billable Notes", free: "Free", unsupported_price: "Unsupported Play price",
+  not_billable_notes: "Not billable Notes", missing_paid_pdf: "Missing paid PDF", free: "Free", unsupported_price: "Unsupported Play price",
 };
 
 export default function ProductTable({ products, billing = {}, onEdit, onDelete }: Props) {
@@ -47,7 +47,7 @@ export default function ProductTable({ products, billing = {}, onEdit, onDelete 
   }
 
   return (
-    <div className="bg-white rounded-xl shadow overflow-hidden">
+    <div className="bg-white rounded-xl shadow overflow-x-auto" role="region" aria-label="Product table" tabIndex={0}>
       <table className="w-full">
         <thead className="bg-green-700 text-white">
           <tr>
@@ -103,6 +103,12 @@ export default function ProductTable({ products, billing = {}, onEdit, onDelete 
 
               <td className="p-4 text-sm">
                 <p>{status ? BILLING_LABELS[status.status] : "Not checked"}</p>
+                {status?.mapping && (
+                  <dl className="mt-1 max-w-xs break-all text-xs text-gray-600">
+                    <div><dt className="inline font-medium">SKU </dt><dd className="inline">{status.mapping.sku}</dd></div>
+                    <div><dt className="inline font-medium">Purchase option </dt><dd className="inline">{status.mapping.purchaseOptionId}</dd></div>
+                  </dl>
+                )}
                 {status?.message && (
                   <p className="mt-1 max-w-xs text-xs text-amber-700">{status.message}</p>
                 )}
