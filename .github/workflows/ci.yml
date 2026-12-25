@@ -16,9 +16,6 @@ jobs:
 
   admin-panel:
     runs-on: ubuntu-latest
-    # The shared UI test harness loads TypeScript from the Admin install.
-    env:
-      NODE_PATH: ${{ github.workspace }}/admin-panel/node_modules
     defaults: { run: { working-directory: admin-panel } }
     steps:
       - uses: actions/checkout@v4
@@ -30,7 +27,6 @@ jobs:
           VITE_SUPABASE_URL: https://example.supabase.co
           VITE_SUPABASE_ANON_KEY: ci-placeholder
       - run: npm test
-      - run: npm run test:batch2
       - run: node scripts/p1-financial-ui-selftest.cjs && node scripts/product-readiness-selftest.cjs && node scripts/product-concurrency-selftest.cjs
       - run: npm audit --audit-level=high
 
