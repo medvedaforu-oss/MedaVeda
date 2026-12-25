@@ -16,7 +16,7 @@ export default function Header() {
   }
 
   return (
-    <div className="bg-white rounded-xl shadow p-5 flex justify-between items-center">
+    <div className="bg-white rounded-xl shadow p-5 flex flex-wrap justify-between items-center gap-3">
       <div>
         <h2 className="text-2xl font-bold">
           Dashboard
@@ -27,8 +27,8 @@ export default function Header() {
         </p>
       </div>
 
-      <div className="flex items-center gap-4">
-        <div className="text-right">
+      <div className="flex min-w-0 flex-wrap items-center gap-4">
+        <div className="min-w-0 text-right [overflow-wrap:anywhere]">
           <p className="font-semibold">
             Admin
           </p>

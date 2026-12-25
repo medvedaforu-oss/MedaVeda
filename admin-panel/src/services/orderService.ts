@@ -10,15 +10,34 @@ const TABLE = "orders";
 // denormalized these fields onto the order itself; Postgres joins them
 // live instead, so the data is never stale).
 export async function getOrders(filters: ContentFilters = {}): Promise<Order[]> {
-  // orders has no year_id of its own that means "this order's year", so
-  // only the course filter applies.
-  const rows = await fetchAllPages<any>(() => applyContentFilters(
-    supabase
-      .from(TABLE)
-      .select(`id,user_id,product_id,amount,status,razorpay_order_id,razorpay_payment_id,created_at,updated_at,scope,chapter_id,subject_id,year_id,year_ids,course_id,provider,play_sku, products ( title ), courses ( name )`)
-      .order("created_at", { ascending: false }).order("id"),
-    { courseId: filters.courseId }
-  ));
+  // Bound all pages, including profiles. Preserve HTTP status before unwrapping errors.
+  const signal = AbortSignal.timeout(45_000);
+  function checkRead(result: { data: unknown; error: unknown; status: number }, expectRows = true) {
+    if (signal.aborted) throw { status: 408 };
+    if (result.error || result.status < 200 || result.status >= 300) {
+      throw { ...result.error as object, status: result.status };
+    }
+    if (expectRows && !Array.isArray(result.data)) throw new Error("Invalid order response");
+  }
+  const rows = await fetchAllPages<any>(() => ({
+    async range(start: number, end: number) {
+      const response = await applyContentFilters(
+        supabase
+          .from(TABLE)
+          .select(`id,user_id,product_id,amount,status,razorpay_order_id,razorpay_payment_id,created_at,updated_at,scope,chapter_id,subject_id,year_id,year_ids,course_id,provider,play_sku, products ( title ), courses ( name )`)
+          .order("created_at", { ascending: false }).order("id"),
+        { courseId: filters.courseId }
+      ).range(start, end).abortSignal(signal);
+      checkRead(response);
+      return response;
+    },
+  }));
+  if (!rows.length) {
+    // RLS can also return an empty array after admin access is revoked.
+    const gate = await supabase.rpc("am_i_admin").abortSignal(signal);
+    checkRead(gate, false);
+    if (gate.data !== true) throw { status: 403 };
+  }
 
   // orders.user_id references auth.users, not profiles, so PostgREST cannot
   // embed profiles on orders. Fetch the names/emails separately. user_id is
@@ -27,12 +46,13 @@ export async function getOrders(filters: ContentFilters = {}): Promise<Order[]> 
   const userIds = [...new Set(rows.map((r: any) => r.user_id).filter(Boolean))] as string[];
   const profileById = new Map<string, { name: string; email: string }>();
   for (let i = 0; i < userIds.length; i += 100) {
-    const { data: profiles, error: profilesError } = await supabase
+    const response = await supabase
       .from("profiles")
       .select("id, name, email")
-      .in("id", userIds.slice(i, i + 100));
-    if (profilesError) throw profilesError;
-    for (const p of profiles ?? []) profileById.set(p.id, { name: p.name, email: p.email });
+      .in("id", userIds.slice(i, i + 100))
+      .abortSignal(signal);
+    checkRead(response);
+    for (const p of response.data ?? []) profileById.set(p.id, { name: p.name, email: p.email });
   }
 
   return rows.map((row: any) => {

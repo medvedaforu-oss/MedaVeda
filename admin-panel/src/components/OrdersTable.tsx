@@ -34,7 +34,7 @@ export default function OrdersTable({ orders, onStatusChange }: Props) {
   }
 
   return (
-    <div className="bg-white rounded-xl shadow overflow-hidden">
+    <div className="bg-white rounded-xl shadow overflow-x-auto" role="region" aria-label="Order table" tabIndex={0}>
       <table className="w-full">
         <thead className="bg-green-700 text-white">
           <tr>
