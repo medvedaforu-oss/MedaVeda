@@ -3,7 +3,7 @@
   var f = A.readFragment();
 
   if (f.error || f.errorCode) {
-    A.setText("error-msg", A.friendlyError(f));
+    A.setText("error-msg", A.friendlyError(f, "verification"));
     A.show("state-error");
     return;
   }
@@ -12,7 +12,7 @@
     var token = f.accessToken;
     A.show("state-loading");
     function failed() {
-      A.setText("error-msg", "We couldn't verify this link. Request a new one from the app and try again.");
+      A.setText("error-msg", "We couldn't verify this link.");
       A.show("state-error");
     }
     if (!client) { failed(); return; }
