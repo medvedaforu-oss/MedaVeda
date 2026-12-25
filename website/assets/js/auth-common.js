@@ -19,14 +19,15 @@ window.MedVedaAuth = (function () {
     };
   }
 
-  function friendlyError(f) {
+  function friendlyError(f, purpose) {
+    var verification = purpose === "verification";
     var code = (f.errorCode || "").toLowerCase();
     var desc = (f.errorDescription || "").toLowerCase();
     if (code === "otp_expired" || desc.indexOf("expired") !== -1 || desc.indexOf("invalid") !== -1) {
-      return "This link has expired or was already used. Request a new one from the app.";
+      return "This link has expired or was already used." + (verification ? "" : " Request a new one from the app.");
     }
-    if (code === "access_denied") return "This link is no longer valid. Request a new one from the app.";
-    return "We couldn't verify this link. Request a new one from the app and try again.";
+    if (code === "access_denied") return "This link is no longer valid." + (verification ? "" : " Request a new one from the app.");
+    return "We couldn't verify this link." + (verification ? "" : " Request a new one from the app and try again.");
   }
 
   function show(id) {
